@@ -134,7 +134,7 @@ for (const [language, trip] of Object.entries(TRIP)) {
     await use(["--shell-verb", "compress", ...items], settings, async (window) => {
       await window.click("label", "7z");
       await window.type("input[type=password]", null, "네 등불 under 1 bridge");
-      await window.click("label", trip.hide);
+      await window.find("label:has(input:checked)", trip.hide);
       await save(window, `create-${suffix}`);
     });
   }

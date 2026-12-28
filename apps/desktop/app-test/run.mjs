@@ -226,7 +226,7 @@ await trial("a 7z with a password is created", async () => {
   await use(["--shell-verb", "compress", files], environment, async (window) => {
     await window.click("label", "7z");
     await window.type("input[type=password]", "Password", PASSWORD);
-    await window.click("label", "Hide the file names, too");
+    await window.find("label:has(input:checked)", "Hide the file names, too");
     await window.picture(join(pictures, "create.png"));
     await window.click("button", "Compress", { exact: true });
     await window.read("Compressed 8 files");
