@@ -15,6 +15,14 @@ and handles ALZip's ALZ and EGG in both directions.
 <a href="README.ko.md">한국어 (아기사슴)</a>
 </p>
 
+**Install on macOS with [Homebrew](https://brew.sh):**
+
+```sh
+brew install --cask gcjjyy/tap/babydeer
+```
+
+For Windows, Linux and the disk image for macOS, see [Download](#download).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/archive-dark.webp">
   <img src="docs/images/archive-light.webp" alt="An open archive: a strip shows what takes up the space, below it the files and a preview">
@@ -59,11 +67,8 @@ and handles ALZip's ALZ and EGG in both directions.
 
 They are on the [page of the latest release](https://github.com/gcjjyy/babydeer/releases/latest).
 
-On macOS, the [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap) installs both the app and the command.
-
-```sh
-brew install --cask gcjjyy/tap/babydeer
-```
+On macOS, `brew install --cask gcjjyy/tap/babydeer` installs both the app and the command from the
+[shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap).
 
 If you installed from the previous tap, [switch to the shared tap](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기) once.
 

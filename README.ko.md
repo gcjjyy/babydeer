@@ -15,6 +15,14 @@
 <a href="README.md">English (Baby Deer)</a>
 </p>
 
+**맥에서는 [Homebrew](https://brew.sh/ko/)로 바로 설치할 수 있어요.**
+
+```sh
+brew install --cask gcjjyy/tap/babydeer
+```
+
+윈도우와 리눅스, 맥용 디스크 이미지(DMG)는 [내려받기](#내려받기)에 있어요.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/archive-ko-dark.webp">
   <img src="docs/images/archive-ko-light.webp" alt="압축 파일을 연 화면. 위쪽 띠는 무엇이 공간을 차지하는지, 아래는 파일 목록과 미리 보기를 보여 줘요">
@@ -58,11 +66,8 @@
 
 모두 [최신 릴리스 페이지](https://github.com/gcjjyy/babydeer/releases/latest)에 있어요.
 
-Homebrew를 쓰는 맥에서는 [통합 Homebrew tap](https://github.com/gcjjyy/homebrew-tap)으로 앱과 명령줄 프로그램을 함께 설치할 수 있어요.
-
-```sh
-brew install --cask gcjjyy/tap/babydeer
-```
+맥에서는 `brew install --cask gcjjyy/tap/babydeer`로 [통합 Homebrew tap](https://github.com/gcjjyy/homebrew-tap)에서
+앱과 명령줄 프로그램을 함께 설치할 수 있어요.
 
 기존 개별 탭에서 설치한 경우 [통합 탭 이전 안내](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기)를 한 번 따라 주세요.
 
