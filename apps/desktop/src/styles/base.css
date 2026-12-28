@@ -16,7 +16,7 @@ body,
 
 body {
   overflow: hidden;
-  background: var(--ramie);
+  background: var(--paper);
   color: var(--ink);
   font: var(--normal);
   font-synthesis: none;
@@ -69,7 +69,7 @@ svg {
 }
 
 a {
-  color: var(--indigo);
+  color: var(--forest);
 }
 
 :focus {
@@ -77,14 +77,14 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--indigo);
+  outline: 2px solid var(--forest);
   outline-offset: 2px;
 }
 
 ::selection {
   /* WebKit replaces an opaque colour by a transparent one that looks the same on white,
      which leaves dark text on a dark background in the dark theme. */
-  background: color-mix(in srgb, var(--indigo) 99%, transparent);
+  background: color-mix(in srgb, var(--forest) 99%, transparent);
   color: var(--paper);
 }
 

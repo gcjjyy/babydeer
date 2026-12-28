@@ -26,8 +26,8 @@ A field for a password with a button that makes it readable.
     height: 24px;
     margin-inline-end: 3px;
     padding-inline: 8px;
-    border-radius: 4px;
-    color: var(--indigo);
+    border-radius: var(--round-small);
+    color: var(--forest);
     font-weight: 500;
   }
 

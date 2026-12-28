@@ -14,6 +14,8 @@ A checkbox with its label.
     /** The label. */
     children: Snippet;
     hint?: string;
+    /** A switch for what is on or off; in settings it is at the end of the line. */
+    look?: "box" | "switch" | "setting";
   }
   let {
     checked = $bindable(false),
@@ -22,12 +24,13 @@ A checkbox with its label.
     onchange,
     children,
     hint,
+    look = "box",
   }: Props = $props();
 
   const id = $props.id();
 </script>
 
-<label class={{ disabled }}>
+<label class={[look, { disabled }]}>
   <input
     type="checkbox"
     bind:checked
@@ -68,7 +71,7 @@ A checkbox with its label.
     height: 16px;
     margin: 2px 0;
     border: 1px solid var(--edge);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--paper);
     cursor: default;
   }
@@ -78,8 +81,8 @@ A checkbox with its label.
   }
 
   input:is(:checked, :indeterminate) {
-    border-color: var(--indigo);
-    background: var(--indigo);
+    border-color: var(--forest);
+    background: var(--forest);
   }
 
   /* The tick, cut out of the colour of the text on indigo. */
@@ -99,7 +102,59 @@ A checkbox with its label.
     clip-path: inset(43% 22%);
   }
 
+  :is(.switch, .setting) input {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--edge);
+    transition: background-color var(--quick);
+  }
+
+  :is(.switch, .setting):hover input:not(:checked, :disabled) {
+    background: linear-gradient(var(--hover), var(--hover)) var(--edge);
+  }
+
+  :is(.switch, .setting) input:checked {
+    background: var(--forest);
+  }
+
+  :is(.switch, .setting) input::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    clip-path: none;
+    transition: inset-inline-start var(--quick);
+  }
+
+  :is(.switch, .setting) input:checked::before {
+    inset-inline-start: 17px;
+  }
+
+  .setting {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .setting > span {
+    font-weight: 500;
+  }
+
   @media (forced-colors: active) {
+    :is(.switch, .setting) input {
+      outline: 1px solid CanvasText;
+    }
+
     input::before {
       background: CanvasText;
     }

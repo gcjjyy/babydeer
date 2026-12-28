@@ -1,81 +1,87 @@
 # Design language
 
-Baby Deer is 아기사슴 in Korean. A spotted fawn appears in the app icon and
-beside the hanok during setup. Use flat shapes with a terracotta coat, ivory
-muzzle and deep teal background. At small sizes, its ears, forehead spots and
-cream muzzle keep it recognizable. Archive icons show a format label and
-colour so people can tell files apart without relying on colour alone.
-The layout takes two cues from Korean homes.
+Calm, clean and a little cute. Surfaces are quiet and have few lines; one green does the
+work; the fawn gives it its character.
 
-## The patchwork (조각보)
+## The fawn (아기사슴)
 
-*Jogakbo* is the traditional wrapping cloth sewn from left-over pieces of fabric.
-It is our one decorative element, and it always carries information:
+Baby Deer is 아기사슴 in Korean. The fawn has a round head, ears that lie to the side,
+white spots, and a small cream muzzle. Do not draw a mask or upright pointed ears, or it
+turns into a fox. The app icon shows the same face on forest green, and the icons of
+archives show it with the coat dyed in the colour of the format and the extension on a
+label, so that nobody has to tell files apart by colour alone.
 
-* Each kind of file has a dyed-cloth colour. A small square patch marks it in
-  lists.
-* The strip above the file list shows what an archive consists of: one patch per
-  kind, as wide as its share of the total size.
-* During a job, the patch moves beside the current file name. A continuous blue
-  bar replaces the strip. The percentage stays aligned to the right as it changes.
-* During setup each answer dyes a part of a small hanok. Stitches on the faded parts
-  show what is left. The tiled roof and paper windows pick up the colours of the patches.
+It is more than decoration: its mood follows what is going on.
 
-Patches are plain rectangles with sharp corners and a narrow seam between them.
-Nothing else in the interface looks like that.
+| Mood    | When                                     | Looks                       |
+|---------|------------------------------------------|-----------------------------|
+| calm    | usually                                  | open eyes                   |
+| curious | files are held over the window           | ears up, large eyes         |
+| sleepy  | a job is paused                          | closed eyes                 |
+| happy   | a job or the setup is done               | laughing eyes               |
+| sad     | something failed or cannot be read       | hanging ears                |
+
+It lies in the meadow on the start screen, during setup and while an archive is locked,
+looks over the doorstep from the preview pane if there is room, and walks along on top of
+the progress bar. There is never a second one of the same pose in a view, and none among
+settings or forms. A text always says the same as the mood; screen readers skip the fawn.
 
 ## The doorstep (문턱)
 
-Things enter and leave a house over its doorstep. The bar at the bottom of the
+Things enter and leave over the doorstep. The bar at the bottom of the
 window always shows where files will go and holds the one main button for the
 current situation: *Extract*, *Compress*, or *Cancel* while something is running.
 Most tasks need no dialog at all.
 
 ## Colour
 
-Names come from natural dyes.
+| Token     | Light     | Dark      | Use                                           |
+|-----------|-----------|-----------|-----------------------------------------------|
+| paper     | `#ffffff` | `#19211f` | window, lists, inputs                         |
+| mist      | `#f3f7f5` | `#212b28` | areas on it: preview, choices, settings       |
+| meadow    | `#dcece3` | `#24403a` | where the fawn lies                           |
+| ink       | `#1f2c28` | `#e7efec` | text                                          |
+| forest    | `#2c6a5c` | `#93d6bf` | main action, selection, focus, links, progress |
+| safflower | `#c13f52` | `#f08a97` | destructive actions, errors                   |
 
-| Token         | Light     | Dark      | Use                                     |
-|---------------|-----------|-----------|-----------------------------------------|
-| ramie 모시     | `#f3f6f4` | `#151b29` | window background                       |
-| paper 한지     | `#ffffff` | `#1c2436` | lists, inputs                           |
-| ink 먹         | `#1d2433` | `#e6ebf2` | text                                    |
-| indigo 쪽      | `#25436f` | `#8fb0e6` | selection, focus, links                 |
-| gardenia 치자  | `#f2b84b` | `#f2b84b` | light in the window: main action (dark) |
-| safflower 홍화 | `#c13f52` | `#f08a97` | destructive actions, errors             |
+The fawn has the same coat by day and by night: `#cf9264`, with `#f3a998` for its cheeks.
 
-In light mode the main button is indigo; in dark mode it is gardenia yellow, like
-a lit window at night.
+Areas differ by their background, not by lines around them. Only text fields have an
+outline. What is selected has a pale green background; a ring is for the keyboard focus
+and for the chosen one of several tiles.
 
-### Patches
+### Kinds of files
 
 Each kind of file always has the same colour, whatever else is in the archive.
 The order below is the order in the strip.
 
-| Kind      | Dye            | Light     | Dark      |
-|-----------|----------------|-----------|-----------|
-| Documents | indigo 쪽       | `#1d5fa9` | `#317ccd` |
-| Images    | gardenia 치자   | `#e5a519` | `#c68f1c` |
-| Video     | safflower 홍화  | `#a2093c` | `#d94e70` |
-| Audio     | gromwell 자초   | `#ab84f1` | `#ad84ea` |
-| Code      | jade 옥         | `#1f9885` | `#05928c` |
-| Archives  | persimmon 감    | `#bc5c0a` | `#b15508` |
-| Programs  | mugwort 쑥      | `#74c881` | `#66b36f` |
-| Other     | stone 돌        | `#8b93a1` | `#7a8496` |
+| Kind      | Light     | Dark      |
+|-----------|-----------|-----------|
+| Documents | `#5e93d6` | `#78abe6` |
+| Images    | `#eeb346` | `#ecc25b` |
+| Video     | `#ec6879` | `#f67d8c` |
+| Audio     | `#a08ce5` | `#aca3ff` |
+| Code      | `#3ca996` | `#4ec2ae` |
+| Archives  | `#cf843f` | `#dc9356` |
+| Programs  | `#55dd6f` | `#9bde99` |
+| Other     | `#9caaa8` | `#8b9a94` |
 
 The values were searched for, not picked by eye: neighbours differ by at least 19
 (normal vision) and 11 (simulated red-green colour blindness) in OKLab ΔE × 100,
-where 15 and 8 are the usual minimum. Some light-mode patches have less than 3:1
-contrast to the background, so colour is never the only cue: patches carry a
-label when it fits, a legend names them, and the list below shows the kind of
-every file.
+where 15 and 8 are the usual minimum. Colour is never the only cue: the legend names the
+kinds with their shares, and files have an icon with a small picture.
+
+## Shape
+
+Controls and rows have a radius of 10 px, areas 18, the meadow 26, and what is inside of a
+control 7. The strip is a thin bar with round ends. Shadows are only for menus.
 
 ## Type
 
 [Wanted Sans](https://github.com/wanteddev/wanted-sans) (OFL) for Latin and
-Hangul, the system fonts for everything else. Four sizes: 12, 13 (lists and
-controls), 16 (section titles), 24 (questions during setup). Numbers in columns
-use tabular figures.
+Hangul, the system fonts for everything else. Sizes: 12, 13 (lists and
+controls), 16 (titles), 20 (pages of the settings), 26 (questions during setup), and up to
+34 on the start screen. Numbers in columns use tabular figures.
 
 ## Behaviour
 

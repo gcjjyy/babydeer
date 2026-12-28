@@ -4,6 +4,7 @@ A continuous bar for measured progress, or a moving marker while the total is un
 -->
 <script lang="ts">
   import { formatPercent } from "$lib/i18n/format";
+  import Fawn, { type Mood } from "./Fawn.svelte";
 
   interface Props {
     label: string;
@@ -11,10 +12,26 @@ A continuous bar for measured progress, or a moving marker while the total is un
     done: number | null;
     paused?: boolean;
     stopped?: boolean;
+    /** The fawn walks along on top of the bar. */
+    fawn?: boolean;
   }
-  let { label, done, paused = false, stopped = false }: Props = $props();
+  let { label, done, paused = false, stopped = false, fawn = false }: Props = $props();
+
+  const mood = $derived.by((): Mood => {
+    if (stopped) return "sad";
+    if (done === 1) return "happy";
+    return paused ? "sleepy" : "calm";
+  });
 </script>
 
+{#if fawn}
+  <div class="way">
+    <!-- Without a total there is no place to be at. -->
+    {#if done !== null}
+      <div class="fawn" style:inset-inline-start="{done * 100}%"><Fawn pose="face" {mood} /></div>
+    {/if}
+  </div>
+{/if}
 <div
   class={["track", { paused, stopped, complete: done === 1 }]}
   role="progressbar"
@@ -28,18 +45,35 @@ A continuous bar for measured progress, or a moving marker while the total is un
 </div>
 
 <style>
+  /* As wide as the places the middle of the fawn can be at. */
+  .way {
+    position: relative;
+    height: 32px;
+    margin-inline: calc(var(--margin) + 24px);
+  }
+
+  /* Its chin is behind the bar. */
+  .fawn {
+    position: absolute;
+    bottom: -4px;
+    width: 48px;
+    margin-inline-start: -24px;
+    transition: inset-inline-start var(--quick) linear;
+  }
+
   .track {
-    height: 9px;
+    position: relative;
+    height: 10px;
     margin-inline: var(--margin);
     overflow: hidden;
-    border-radius: 8px;
-    background: var(--seam);
+    border-radius: 5px;
+    background: light-dark(#e1eae5, #33413c);
   }
 
   .fill {
     height: 100%;
     border-radius: inherit;
-    background: var(--progress);
+    background: var(--forest);
     transition: width var(--quick) linear;
   }
 
@@ -48,7 +82,6 @@ A continuous bar for measured progress, or a moving marker while the total is un
   }
 
   .complete .fill {
-    background: var(--progress-complete);
     transition: none;
   }
 

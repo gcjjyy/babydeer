@@ -56,7 +56,7 @@ How the right-click menu of the system will look, for files or for an archive.
     max-width: 100%;
     padding: 2px 8px;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     background: var(--chosen);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -82,6 +82,7 @@ How the right-click menu of the system will look, for files or for an archive.
 
   .patch {
     flex: none;
+    border-radius: 50%;
     width: 8px;
     height: 8px;
     background: var(--main);

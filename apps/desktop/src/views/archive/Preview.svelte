@@ -6,6 +6,7 @@ about it. Without a selection, the archive itself.
 <script lang="ts">
   import { getApp } from "$lib/app.svelte";
   import type { Preview } from "$lib/api/types";
+  import Fawn, { type Mood } from "$lib/components/Fawn.svelte";
   import Button from "$lib/components/Button.svelte";
   import Player from "$lib/components/Player.svelte";
   import { formatDate, formatNumber, formatPercent, formatSize } from "$lib/i18n/format";
@@ -53,6 +54,14 @@ about it. Without a selection, the archive itself.
       clearTimeout(outdated);
       clearTimeout(reading);
     };
+  });
+
+  const mood = $derived.by((): Mood => {
+    const { job, drag } = archive;
+    if (drag) return "curious";
+    if (job?.paused) return "sleepy";
+    if (!job?.result) return "calm";
+    return job.result.outcome === "done" ? "happy" : "sad";
   });
 
   type Fact = [label: Key, value: string | null | false | undefined];
@@ -133,6 +142,9 @@ about it. Without a selection, the archive itself.
       <Button onclick={() => archive.askPassword()}>{t("jobs.unlock")}</Button>
     {/if}
   {/if}
+  <div class="perch">
+    <div class="fawn"><Fawn pose="peeking" {mood} /></div>
+  </div>
 </aside>
 
 <style>
@@ -140,10 +152,33 @@ about it. Without a selection, the archive itself.
     display: flex;
     flex: none;
     flex-direction: column;
-    width: 280px;
-    padding: 16px;
-    border-inline-start: 1px solid var(--seam);
-    overflow-y: auto;
+    width: 272px;
+    margin-inline: 4px 12px;
+    padding: 14px 14px 0;
+    border-radius: var(--round-large) var(--round-large) 0 0;
+    background: var(--mist);
+    overflow: hidden auto;
+  }
+
+  /* The fawn looks over the doorstep if nothing else needs the room. */
+  .perch {
+    display: flex;
+    flex: 1 0 16px;
+    align-items: end;
+    justify-content: end;
+    container-type: size;
+  }
+
+  .fawn {
+    display: none;
+    width: 88px;
+    margin-inline-end: 6px;
+  }
+
+  @container (min-height: 76px) {
+    .fawn {
+      display: block;
+    }
   }
 
   @media (max-width: 759px) {
@@ -156,18 +191,21 @@ about it. Without a selection, the archive itself.
     display: grid;
     flex: none;
     place-items: center;
-    height: 186px;
+    height: 164px;
     margin-bottom: 12px;
+    border-radius: 12px;
     background: var(--paper);
+    overflow: hidden;
   }
 
   img {
     max-width: 100%;
-    max-height: 186px;
+    max-height: 164px;
   }
 
   video {
     flex: none;
+    border-radius: 12px;
     width: 100%;
     margin-bottom: 12px;
   }
@@ -186,7 +224,7 @@ about it. Without a selection, the archive itself.
     min-height: 96px;
     margin-bottom: 12px;
     padding: 8px 10px;
-    border: 1px solid var(--seam);
+    border-radius: 12px;
     background: var(--paper);
     font: 11px/16px var(--mono);
     white-space: pre-wrap;

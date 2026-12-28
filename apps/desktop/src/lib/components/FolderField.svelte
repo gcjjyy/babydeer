@@ -68,5 +68,5 @@ lately, or any other. On the doorstep, or in a form.
 {#if look === "field"}
   <DropDown {label} hideLabel value={name} {detail} {entries} />
 {:else}
-  <DoorstepField {label} value={name} {detail} {entries} />
+  <DoorstepField icon="folder" {label} value={name} {detail} {entries} />
 {/if}

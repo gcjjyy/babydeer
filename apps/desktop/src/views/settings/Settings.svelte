@@ -141,7 +141,6 @@ words, and every page can go back to how it was after the installation.
     flex: 1;
     grid-template-columns: 216px minmax(0, 1fr);
     min-height: 0;
-    border-top: 1px solid var(--seam);
   }
 
   nav {
@@ -156,7 +155,7 @@ words, and every page can go back to how it was after the installation.
   nav button {
     width: 100%;
     min-height: var(--row);
-    padding: 6px 10px;
+    padding: 6px 12px;
     border-radius: var(--round);
     font-weight: 500;
   }
@@ -167,6 +166,8 @@ words, and every page can go back to how it was after the installation.
 
   nav button[aria-current] {
     background: var(--chosen);
+    color: var(--forest);
+    font-weight: 650;
   }
 
   .content {
@@ -178,7 +179,7 @@ words, and every page can go back to how it was after the installation.
 
   section {
     width: 100%;
-    max-width: 640px;
+    max-width: 680px;
   }
 
   .top {
@@ -187,7 +188,7 @@ words, and every page can go back to how it was after the installation.
     justify-content: space-between;
     gap: 16px;
     min-height: var(--row);
-    margin-top: 14px;
+    margin-block: 10px 12px;
   }
 
   .top :global(.button) {
@@ -195,7 +196,8 @@ words, and every page can go back to how it was after the installation.
   }
 
   h2 {
-    font: var(--title);
+    font: 700 20px/28px var(--font);
+    letter-spacing: -0.01em;
   }
 
   @media (max-width: 719px) {

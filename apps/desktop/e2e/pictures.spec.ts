@@ -116,7 +116,8 @@ test("the keyboard stays with the files, whatever shows them", async ({ page }) 
   await openArchive(page, "laptop");
   await page.keyboard.type("pic");
   await page.keyboard.press("Enter");
-  await page.getByText("Pictures", { exact: true }).last().click();
+  // The folder has the same name.
+  await page.getByRole("group", { name: "View" }).getByText("Pictures", { exact: true }).click();
   await expect(tiles(page)).toBeFocused();
 
   // There are no pictures in the folder around it.

@@ -3,7 +3,7 @@ import { fileList, panel, row, watchOutside } from "./window";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Drop an archive/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drop files here");
 });
 
 test("opens an archive with the keyboard and goes back to the start", async ({ page }) => {
@@ -13,7 +13,7 @@ test("opens an archive with the keyboard and goes back to the start", async ({ p
   await expect(fileList(page)).toBeFocused();
 
   await page.getByRole("button", { name: "Home" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Drop an archive/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Drop files here");
   await expect(page).toHaveTitle("Baby Deer");
 });
 
@@ -49,7 +49,7 @@ test("says what will happen while files are over the window", async ({ page }) =
   await page.evaluate(() => mock.drag("over", []));
   await expect(sentence).toHaveText("Open Jeju trip.zip");
   await page.evaluate(() => mock.drag("leave", []));
-  await expect(sentence).toHaveText(/^Drop an archive/);
+  await expect(sentence).toHaveText("Drop files here");
 
   await page.evaluate(() => mock.drag("enter", mock.samples()));
   await expect(sentence).toHaveText("Compress 5 files");

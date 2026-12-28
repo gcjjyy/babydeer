@@ -62,13 +62,12 @@ A field that shows a value and opens a menu for changing it.
     gap: 8px;
     height: var(--row);
     padding-inline: 10px 8px;
-    border: 1px solid var(--edge);
     border-radius: var(--round);
-    background: var(--paper);
+    background: var(--fill);
   }
 
   button:hover {
-    background: linear-gradient(var(--hover), var(--hover)) var(--paper);
+    background: linear-gradient(var(--hover), var(--hover)) var(--fill);
   }
 
   button:disabled {

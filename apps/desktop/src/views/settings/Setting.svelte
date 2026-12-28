@@ -37,7 +37,7 @@ being searched for, only settings that fit are there.
 
 <style>
   .setting {
-    padding-block: 14px;
+    padding-block: 12px;
     border-bottom: 1px solid var(--seam);
   }
 
@@ -48,7 +48,7 @@ being searched for, only settings that fit are there.
   .beside {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
-    align-items: start;
+    align-items: center;
     gap: 4px 24px;
   }
 
@@ -59,11 +59,7 @@ being searched for, only settings that fit are there.
 
   h3 {
     font: inherit;
-    font-weight: 500;
-  }
-
-  .beside h3 {
-    padding-top: 6px;
+    font-weight: 600;
   }
 
   p {
@@ -75,14 +71,15 @@ being searched for, only settings that fit are there.
     min-width: 0;
   }
 
+  .beside > .control > :global(.button) {
+    display: flex;
+    margin-inline-start: auto;
+  }
+
   /* Texts need room; the controls can go below them. */
   @media (max-width: 719px) {
     .beside {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .beside h3 {
-      padding-top: 0;
     }
   }
 </style>

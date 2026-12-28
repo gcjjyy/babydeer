@@ -85,7 +85,7 @@ What became of every answer, and what only the user can do.
   }
 
   li :global(svg) {
-    color: var(--indigo);
+    color: var(--forest);
   }
 
   .failed :global(svg) {

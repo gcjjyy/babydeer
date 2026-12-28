@@ -79,12 +79,10 @@ describe("SetupState", () => {
     await expect.poll(() => setup.system).not.toBeNull();
     expect(setup.step).toBe("format");
     expect([setup.position, setup.questions.length]).toEqual([3, 5]);
-    expect(setup.parts).toHaveLength(4);
     setup.back();
     expect(setup.step).toBe("click");
     for (let i = 0; i < 3; i += 1) setup.next();
     expect(setup.step).toBe("summary");
-    expect(setup.parts).toHaveLength(6);
     setup.back();
     expect(setup.step).toBe("terminal");
     expect(setup.answers.menu).toBe("no");

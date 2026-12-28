@@ -46,7 +46,7 @@ left out, because people compare the beginning and the end.
     max-width: 100%;
     margin-inline: -4px;
     padding-inline: 4px;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     font: 12px/20px var(--mono);
     color: var(--ink);
   }

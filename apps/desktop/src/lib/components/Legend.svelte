@@ -4,6 +4,7 @@ Names the patches of a `Strip`, in the same order. Every name is a switch that
 shows only files of this kind.
 -->
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { KINDS, type Kind, type KindShare } from "$lib/api/types";
   import { formatPercent } from "$lib/i18n/format";
   import { t } from "$lib/i18n/index.svelte";
@@ -17,15 +18,20 @@ shows only files of this kind.
     chosen?: Kind | null;
     /** Called with null when the chosen kind is selected again. */
     onchoose?: (kind: Kind | null) => void;
-    /** At the end if there is room, usually the total. */
-    summary?: string;
+    /** At the end, e.g. another way to show the files. */
+    end?: Snippet;
   }
-  let { shares, chosen = null, onchoose, summary }: Props = $props();
+  let { shares, chosen = null, onchoose, end }: Props = $props();
 
   const present = $derived(
     KINDS.flatMap((kind) => shares.filter((share) => share.kind === kind && share.files > 0)),
   );
   const parts = $derived(neverMoreThanAll(partsOf(present)));
+
+  /** Something that is there is never 0 %. */
+  function percent(part: number): string {
+    return part < 0.005 ? `<${formatPercent(0.01)}` : formatPercent(part);
+  }
 </script>
 
 <div class="legend">
@@ -41,23 +47,23 @@ shows only files of this kind.
         >
           <Patch kind={share.kind} size={8} />
           <span {@attach tooltip(ifCutOff)}>{t(`kinds.${share.kind}`)}</span>
+          <span class="part numbers">{percent(parts[i]!)}</span>
         </button>
       </li>
     {/each}
   </ul>
-  {#if summary}<p class="numbers">{summary}</p>{/if}
+  {@render end?.()}
 </div>
 
 <style>
   .legend {
     display: flex;
     flex: none;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0 16px;
-    height: 24px;
-    padding-inline: calc(var(--margin) - 6px) var(--margin);
-    overflow: hidden;
+    gap: 16px;
+    height: 36px;
+    padding-inline: calc(var(--margin) - 7px) var(--margin);
     font: var(--small);
     line-height: 24px;
     color: var(--ink-soft);
@@ -65,9 +71,8 @@ shows only files of this kind.
 
   ul {
     display: flex;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
-    max-width: 100%;
   }
 
   li {
@@ -79,10 +84,9 @@ shows only files of this kind.
     align-items: center;
     gap: 6px;
     max-width: 100%;
-    height: 20px;
-    margin-block: 2px;
-    padding-inline: 6px;
-    border-radius: 4px;
+    height: 24px;
+    padding-inline: 7px;
+    border-radius: var(--round-small);
   }
 
   button:not(:disabled):hover {
@@ -105,7 +109,23 @@ shows only files of this kind.
     white-space: nowrap;
   }
 
-  p {
-    white-space: nowrap;
+  button .part {
+    flex: none;
+  }
+
+  /* The strip above shows the shares as well. */
+  @media (max-width: 759px) {
+    ul {
+      gap: 0;
+    }
+
+    button {
+      gap: 4px;
+      padding-inline: 5px;
+    }
+
+    button .part {
+      display: none;
+    }
   }
 </style>

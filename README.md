@@ -46,7 +46,7 @@ and handles ALZip's ALZ and EGG in both directions.
   <img src="docs/images/create-light.webp" alt="Making a new archive: the files on the left, format, compression, password and size of the parts on the right">
 </picture>
 
-[First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [Finder extraction window](docs/images/task-light.webp) · [File icons](docs/images/file-icons.webp)
+[Start screen](docs/images/start-light.webp) · [First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [Finder extraction window](docs/images/task-light.webp) · [File icons](docs/images/file-icons.webp)
 
 ## Download
 

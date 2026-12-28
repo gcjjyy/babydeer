@@ -25,7 +25,7 @@ const PICTURES: Record<string, [address: string, prepare?: (page: Page) => Promi
   setup: [
     "view=setup",
     async (page) => {
-      // Four answers build half of the house and lead to the menu.
+      // Three answers lead to the menu.
       for (let i = 0; i < 3; i++) {
         await page.keyboard.press("Enter");
         await page.waitForTimeout(300);
@@ -63,7 +63,7 @@ for (const [language, locale] of Object.entries(LANGUAGES)) {
     });
     for (const [name, [address, prepare]] of Object.entries(PICTURES)) {
       const page = await context.newPage();
-      if (name === "task") await page.setViewportSize({ width: 480, height: 196 });
+      if (name === "task") await page.setViewportSize({ width: 480, height: 220 });
       await page.goto(`/?${address}&lang=${language}&theme=${theme}`);
       await page.getByRole("main").or(page.locator("#app > *")).first().waitFor();
       await page.waitForTimeout(800);

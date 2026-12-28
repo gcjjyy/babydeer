@@ -1,5 +1,19 @@
 # Changes
 
+## 1.0.0
+
+- The app has a new look: fewer lines, one forest green for everything that
+  can be done, softer colours for kinds of files, and icons in the lists. It
+  follows the light and dark theme as before.
+- A new fawn (아기사슴) shows what is going on. It looks up when files are held
+  over the window, walks along on top of the progress bar, dozes while a job is
+  paused and is glad when it is done. Texts say the same.
+- The start screen has one large place to drop files, with the recent archives
+  below. The list of an archive has more room, and settings are grouped.
+- The app, the archive formats and self-extracting programs have new icons.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate, so the system may ask before first launch.
+
 ## 0.4.3
 
 - The Finder extraction window now shows file counts and sizes on one row,

@@ -7,7 +7,7 @@ out of it.
   import { formatRemaining, formatSpeed } from "$lib/i18n/format";
   import { t } from "$lib/i18n/index.svelte";
   import LongName from "$lib/components/LongName.svelte";
-  import Patch from "$lib/components/Patch.svelte";
+  import FileIcon from "$lib/components/FileIcon.svelte";
   import { fileName } from "$lib/paths";
   import { describeJob, describeResult } from "./describe";
   import type { JobState } from "./job.svelte";
@@ -30,32 +30,29 @@ out of it.
   {/if}
 </div>
 {#if !result}
-  <dl class="numbers">
-    <div class="file">
-      <dt>{describeJob(job.request)}</dt>
-      <dd title={progress?.current ?? undefined}>
-        {#if progress?.current}
-          <Patch kind={job.kind} />
-          <LongName name={fileName(progress.current)} />
+  <div class="now numbers">
+    <span class="icon">
+      {#if progress?.current}<FileIcon kind={job.kind} size={26} />{/if}
+    </span>
+    <div class="text">
+      <strong title={progress?.current ?? undefined}>
+        {#if progress?.current}<LongName name={fileName(progress.current)} />{/if}
+      </strong>
+      <small>
+        <span class="what">{describeJob(job.request)}</span>
+        {#if !compact}
+          {#if job.paused}
+            <span>{t("jobs.paused")}</span>
+          {:else if progress}
+            {#if progress.remaining != null}
+              <span>{t("jobs.timeLeft")} {formatRemaining(progress.remaining)}</span>
+            {/if}
+            {#if progress.speed}<span class="speed">{formatSpeed(progress.speed)}</span>{/if}
+          {/if}
         {/if}
-      </dd>
+      </small>
     </div>
-    {#if !compact}
-      <!-- The label waits for the number; its place is kept. -->
-      <div class="left">
-        {#if job.paused || progress?.remaining != null}
-          <dt>{t("jobs.timeLeft")}</dt>
-          <dd>{job.paused ? t("jobs.paused") : formatRemaining(progress!.remaining!)}</dd>
-        {/if}
-      </div>
-      <div class="speed">
-        {#if progress && !job.paused}
-          <dt>{t("jobs.speed")}</dt>
-          <dd>{formatSpeed(progress.speed)}</dd>
-        {/if}
-      </div>
-    {/if}
-  </dl>
+  </div>
 {/if}
 
 <style>
@@ -67,16 +64,35 @@ out of it.
     position: absolute;
   }
 
+  .now {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+  }
+
+  .text {
+    flex: 1;
+    min-width: 0;
+  }
+
   strong {
     display: block;
+    min-height: 20px;
     overflow: hidden;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  small,
-  dt {
+  small {
     display: block;
     overflow: hidden;
     font: var(--small);
@@ -85,40 +101,8 @@ out of it.
     white-space: nowrap;
   }
 
-  dl {
-    display: flex;
-    flex: 1;
-    gap: 24px;
-    min-width: 0;
-  }
-
-  dt {
-    margin-bottom: 2px;
-  }
-
-  dd {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 20px;
-    margin: 0;
-    font-weight: 500;
-  }
-
-  /* Fixed widths, so that nothing jumps when the numbers change. */
-  .file {
-    flex: 0 1 300px;
-    min-width: 0;
-  }
-
-  .left {
-    flex: none;
-    width: 120px;
-  }
-
-  .speed {
-    flex: none;
-    width: 88px;
+  small span:not(:last-child) {
+    margin-inline-end: 10px;
   }
 
   @media (max-width: 700px) {

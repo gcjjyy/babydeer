@@ -15,11 +15,13 @@
 
   interface Props {
     archive: ArchiveState;
+    /** How much is inside. */
+    summary: string;
     search?: HTMLInputElement;
     /** The user wants to go on in the list. */
     ondone: () => void;
   }
-  let { archive, search = $bindable(), ondone }: Props = $props();
+  let { archive, summary, search = $bindable(), ondone }: Props = $props();
 
   const app = getApp();
   const open = $derived(archive.status === "open");
@@ -161,7 +163,10 @@
 </script>
 
 <HomeButton onclick={() => app.home()} />
-<h1><span {@attach tooltip(() => archive.path)}><LongName name={archive.name} /></span></h1>
+<div class="title">
+  <h1><span {@attach tooltip(() => archive.path)}><LongName name={archive.name} /></span></h1>
+  {#if open && summary}<p class="numbers">{summary}</p>{/if}
+</div>
 
 {#if open}
   <div class="search">
@@ -213,11 +218,23 @@
 </Button>
 
 <style>
-  h1 {
-    display: flex;
+  .title {
     flex: 1;
     min-width: 0;
+  }
+
+  h1 {
+    display: flex;
     font: var(--title);
+    line-height: 20px;
+  }
+
+  p {
+    overflow: hidden;
+    font: var(--small);
+    color: var(--ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   h1 span {
@@ -230,6 +247,10 @@
   }
 
   @media (max-width: 759px) {
+    .search {
+      flex-basis: 180px;
+    }
+
     .toggle {
       display: none;
     }

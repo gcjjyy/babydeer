@@ -42,9 +42,9 @@ readers from the element itself, so it is hidden from them here.
     gap: 10px;
     max-width: min(480px, calc(100vw - 16px));
     padding: 4px 8px;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     background: var(--ink);
-    color: var(--ramie);
+    color: var(--paper);
     font: var(--small);
     overflow-wrap: anywhere;
     pointer-events: none;

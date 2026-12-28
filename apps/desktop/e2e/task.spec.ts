@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { panel, watchOutside } from "./window";
 
-test.use({ viewport: { width: 480, height: 196 } });
+test.use({ viewport: { width: 480, height: 220 } });
 
 /** What the interface asked the window to be, in pixels. */
 const height = (page: Page) => page.evaluate(() => parseFloat(document.body.style.height));
@@ -33,10 +33,10 @@ test("grows for a question", async ({ page }) => {
   await expect(panel(page)).toHaveAccessibleName(/already exists here$/);
   await expect.poll(() => height(page)).toBeGreaterThan(260);
   // Title, strip and numbers stay visible above it.
-  await expect.poll(async () => (await panel(page).boundingBox())!.y).toBeCloseTo(132, 0);
+  await expect.poll(async () => (await panel(page).boundingBox())!.y).toBeCloseTo(156, 0);
   await page.getByLabel("Do the same for all other files").check();
   await page.getByRole("button", { name: "Keep both" }).click();
-  await expect.poll(() => height(page)).toBe(196);
+  await expect.poll(() => height(page)).toBe(220);
 });
 
 test("stays with an explanation after a failure", async ({ page }) => {
@@ -91,8 +91,8 @@ test("keeps file counts, size, speed and time readable in a narrow extraction wi
     await expect(metrics).toContainText(lang === "ko" ? "남은 시간" : "Restzeit");
     await expect(metrics.locator("span")).toHaveCount(4);
     // A smaller logical viewport simulates larger text in the same physical window.
-    await page.setViewportSize({ width: 300, height: 196 });
-    await expect.poll(() => height(page)).toBeGreaterThan(196);
+    await page.setViewportSize({ width: 300, height: 220 });
+    await expect.poll(() => height(page)).toBeGreaterThan(220);
     await expect
       .poll(() =>
         metrics.evaluate((root) => {
@@ -108,7 +108,7 @@ test("keeps file counts, size, speed and time readable in a narrow extraction wi
         }),
       )
       .toEqual([]);
-    await page.setViewportSize({ width: 480, height: 196 });
-    await expect.poll(() => height(page)).toBe(196);
+    await page.setViewportSize({ width: 480, height: 220 });
+    await expect.poll(() => height(page)).toBe(220);
   }
 });

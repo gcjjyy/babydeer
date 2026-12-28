@@ -57,8 +57,8 @@ the focus stays on it when "Extract" turns into "Cancel".
     gap: 16px;
     height: 64px;
     padding-inline: var(--margin);
-    border-top: 4px solid var(--sill-edge);
-    background: var(--sill);
+    border-top: 1px solid var(--seam);
+    background: var(--paper);
   }
 
   .content {
@@ -82,7 +82,8 @@ the focus stays on it when "Extract" turns into "Cancel".
   }
 
   .actions :global(.button:not(.main, .danger)) {
-    height: 40px;
-    padding-inline: 16px;
+    height: 44px;
+    padding-inline: 18px;
+    border-radius: 14px;
   }
 </style>

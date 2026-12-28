@@ -5,6 +5,7 @@ An open archive: what is inside and where it goes.
 <script lang="ts">
   import { tick } from "svelte";
   import { getApp } from "$lib/app.svelte";
+  import Choice from "$lib/components/Choice.svelte";
   import Frame from "$lib/components/Frame.svelte";
   import Legend from "$lib/components/Legend.svelte";
   import ProgressBar from "$lib/components/ProgressBar.svelte";
@@ -128,12 +129,30 @@ An open archive: what is inside and where it goes.
 
 {#snippet panel()}<Panels {archive} />{/snippet}
 
+{#snippet view()}
+  <div class="view">
+    <Choice
+      label={t("archive.view")}
+      options={[
+        { value: "list", label: t("archive.asList") },
+        { value: "pictures", label: t("archive.asPictures") },
+      ]}
+      value={archive.asPictures ? "pictures" : "list"}
+      onchange={(value) => {
+        archive.asPictures = value === "pictures";
+        // Whoever clicked goes on in the list; the keyboard stays where it is.
+        if (!document.activeElement?.matches(":focus-visible")) goToList();
+      }}
+    />
+  </div>
+{/snippet}
+
 <Frame
   panel={archive.panel || archive.job?.question ? panel : undefined}
   makeRoom={archive.status !== "open"}
 >
   {#snippet header()}
-    <Header {archive} bind:search ondone={goToList} />
+    <Header {archive} {summary} bind:search ondone={goToList} />
   {/snippet}
 
   {#snippet strip()}
@@ -153,7 +172,7 @@ An open archive: what is inside and where it goes.
         shares={content.kinds}
         chosen={archive.kind}
         onchoose={(kind) => archive.filter(kind)}
-        {summary}
+        end={archive.hasPictures ? view : undefined}
       />
     {/if}
   {/snippet}
@@ -182,6 +201,10 @@ An open archive: what is inside and where it goes.
     display: flex;
     flex: 1;
     min-height: 0;
-    border-top: 1px solid var(--seam);
+  }
+
+  .view :global(.segments label) {
+    height: 24px;
+    padding-inline: 10px;
   }
 </style>

@@ -65,15 +65,14 @@ A search field. Escape empties it; `onkeydown` receives all other keys.
     min-width: 0;
     height: var(--row);
     padding-inline: 9px 4px;
-    border: 1px solid var(--edge);
     border-radius: var(--round);
-    background: var(--paper);
+    background: var(--fill);
     color: var(--ink-soft);
   }
 
   .search:focus-within {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 1px var(--indigo);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 2px var(--forest);
   }
 
   input {
@@ -102,7 +101,7 @@ A search field. Escape empties it; `onkeydown` receives all other keys.
     width: 24px;
     height: 24px;
     place-items: center;
-    border-radius: 4px;
+    border-radius: var(--round-small);
   }
 
   button:hover {

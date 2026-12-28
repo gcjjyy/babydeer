@@ -1,6 +1,6 @@
 <!--
 @component
-One line above the content that says something about it and offers one action.
+A line or two above the content that says something about it and offers one action.
 -->
 <script lang="ts">
   import Glyph from "./Glyph.svelte";
@@ -42,10 +42,11 @@ One line above the content that says something about it and offers one action.
     flex: none;
     align-items: center;
     gap: 8px;
-    height: 36px;
-    padding-inline: var(--margin);
-    border-top: 1px solid var(--seam);
-    background: var(--paper);
+    min-height: 36px;
+    padding: 6px 12px;
+    margin: 0 12px 6px;
+    border-radius: var(--round);
+    background: var(--mist);
   }
 
   .notice > :global(svg) {
@@ -58,9 +59,11 @@ One line above the content that says something about it and offers one action.
 
   p {
     min-width: 0;
+    display: -webkit-box;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 
   span {
@@ -71,8 +74,8 @@ One line above the content that says something about it and offers one action.
     flex: none;
     height: 24px;
     padding-inline: 8px;
-    border-radius: 4px;
-    color: var(--indigo);
+    border-radius: var(--round-small);
+    color: var(--forest);
     font-weight: 600;
   }
 

@@ -125,7 +125,7 @@ middle of it moves into a menu.
     max-width: 280px;
     height: 24px;
     padding-inline: 6px;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -157,7 +157,7 @@ middle of it moves into a menu.
   .target {
     background: var(--chosen);
     color: var(--ink);
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 

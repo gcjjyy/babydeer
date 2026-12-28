@@ -42,8 +42,8 @@
   }
 
   textarea:focus {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 1px var(--indigo);
+    border-color: var(--forest);
+    box-shadow: 0 0 0 1px var(--forest);
     outline: none;
   }
 </style>

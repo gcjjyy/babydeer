@@ -121,10 +121,10 @@ async function open(page: Page, language: string, state: (typeof STATES)[number]
   return page.evaluate(look);
 }
 
-const server = await preview({ preview: { port: 4175, strictPort: true } });
+const server = await preview({ preview: { port: 0 } });
 const browser = await chromium.launch();
 const newPage = (viewport: (typeof SIZES)[number]) =>
-  browser.newPage({ baseURL: "http://localhost:4175", viewport, reducedMotion: "reduce" });
+  browser.newPage({ baseURL: server.resolvedUrls!.local[0]!, viewport, reducedMotion: "reduce" });
 
 /** Tasks that several pages work on. */
 const tasks = SIZES.flatMap((size) => STATES.map((state) => ({ size, state })));

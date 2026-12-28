@@ -76,8 +76,7 @@ The formats most people need as tiles, and a menu with the others.
     min-width: 0;
     min-height: 52px;
     padding-inline: 12px 8px;
-    border: 1px solid var(--edge-soft);
-    border-radius: var(--round);
+    border-radius: 12px;
     background: var(--paper);
     font-weight: 500;
     transition: background-color var(--quick);
@@ -89,8 +88,7 @@ The formats most people need as tiles, and a menu with the others.
 
   .chosen,
   .chosen:hover {
-    border-color: var(--indigo);
     background: var(--chosen);
-    box-shadow: inset 0 0 0 1px var(--indigo);
+    box-shadow: inset 0 0 0 2px var(--forest);
   }
 </style>

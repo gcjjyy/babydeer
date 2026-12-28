@@ -18,7 +18,7 @@ test("follows the theme of the system unless one was chosen", async ({ page }) =
   const body = page.locator("body");
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await expect(body).toHaveCSS("background-color", "rgb(21, 27, 41)");
+  await expect(body).toHaveCSS("background-color", "rgb(25, 33, 31)");
   await page.goto("/?theme=light");
-  await expect(body).toHaveCSS("background-color", "rgb(243, 246, 244)");
+  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });

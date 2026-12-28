@@ -2,8 +2,9 @@
   import Button from "$lib/components/Button.svelte";
   import Updates from "../Updates.svelte";
   import Checkbox from "$lib/components/Checkbox.svelte";
-  import House from "$lib/components/House.svelte";
+  import Fawn from "$lib/components/Fawn.svelte";
   import { t } from "$lib/i18n/index.svelte";
+  import Group from "../Group.svelte";
   import Setting from "../Setting.svelte";
   import { getSettings } from "../state.svelte";
 
@@ -16,29 +17,34 @@
   void backend.licences().then((text) => (licences = text));
 </script>
 
-<Setting id="version" layout="own">
-  <div class="about">
-    <div class="picture"><House lit /></div>
-    <div>
-      <h3 class="selectable">{t("settings.version", { version: startup.version })}</h3>
-      <p>{t("settings.versionHint")}</p>
-      <Button onclick={() => backend.openUrl(WEBSITE)}>{t("settings.website")}</Button>
+<Group>
+  <Setting id="version" layout="own">
+    <div class="about">
+      <div class="picture"><Fawn mood="happy" /></div>
+      <div>
+        <h3 class="selectable">{t("settings.version", { version: startup.version })}</h3>
+        <p>{t("settings.versionHint")}</p>
+        <Button onclick={() => backend.openUrl(WEBSITE)}>{t("settings.website")}</Button>
+      </div>
     </div>
-  </div>
-</Setting>
-<Setting id="updates" layout="own">
-  <Checkbox
-    checked={model.settings.checkUpdates}
-    onchange={(checkUpdates) => model.change({ checkUpdates })}
-  >
-    {t("settings.updates")}
-  </Checkbox>
-  <Updates app={model.app} manual />
-</Setting>
-<Setting id="licences" layout="below">
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex (it has to be scrolled with the keyboard) -->
-  <pre class="selectable" tabindex="0" lang="en" dir="ltr">{licences}</pre>
-</Setting>
+  </Setting>
+  <Setting id="updates" layout="own">
+    <Checkbox
+      look="setting"
+      checked={model.settings.checkUpdates}
+      onchange={(checkUpdates) => model.change({ checkUpdates })}
+    >
+      {t("settings.updates")}
+    </Checkbox>
+    <Updates app={model.app} manual />
+  </Setting>
+</Group>
+<Group>
+  <Setting id="licences" layout="below">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex (it has to be scrolled with the keyboard) -->
+    <pre class="selectable" tabindex="0" lang="en" dir="ltr">{licences}</pre>
+  </Setting>
+</Group>
 
 <style>
   .about {
@@ -49,11 +55,14 @@
 
   .picture {
     flex: none;
-    width: 160px;
-    height: 160px;
+    display: flex;
+    align-items: end;
+    width: 176px;
+    height: 132px;
+    padding-inline: 10px;
     overflow: hidden;
-    border-radius: var(--round);
-    background: var(--sky);
+    border-radius: 14px;
+    background: var(--meadow);
   }
 
   h3 {

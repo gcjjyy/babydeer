@@ -8,6 +8,7 @@
   import { EFFORTS, effortOf, levelOf, parsePatterns, parseSize } from "../../create/options";
   import SplitChoice from "../../create/SplitChoice.svelte";
   import { hintOf } from "../pages";
+  import Group from "../Group.svelte";
   import Setting from "../Setting.svelte";
   import { getSettings } from "../state.svelte";
 
@@ -32,139 +33,156 @@
   }
 </script>
 
-<Setting id="format">
-  <Select
-    label={t("settings.format")}
-    hideLabel
-    options={formats.map(({ id, name }) => ({ value: id, label: name }))}
-    value={create.format}
-    onchange={chooseFormat}
-  />
-</Setting>
-{#if methods.length > 0}
-  <Setting id="level">
+<Group>
+  <Setting id="format">
     <Select
-      label={t("settings.level")}
+      label={t("settings.format")}
       hideLabel
-      options={EFFORTS.map((effort) => ({ value: effort, label: t(`create.effort_${effort}`) }))}
-      value={effortOf(create.level)}
-      onchange={(effort) => model.create({ level: levelOf(effort) })}
+      options={formats.map(({ id, name }) => ({ value: id, label: name }))}
+      value={create.format}
+      onchange={chooseFormat}
     />
   </Setting>
-{/if}
-{#if methods.length > 1}
-  <Setting id="method">
+  {#if methods.length > 0}
+    <Setting id="level">
+      <Select
+        label={t("settings.level")}
+        hideLabel
+        options={EFFORTS.map((effort) => ({ value: effort, label: t(`create.effort_${effort}`) }))}
+        value={effortOf(create.level)}
+        onchange={(effort) => model.create({ level: levelOf(effort) })}
+      />
+    </Setting>
+  {/if}
+  {#if methods.length > 1}
+    <Setting id="method">
+      <Select
+        label={t("settings.method")}
+        hideLabel
+        options={[
+          { value: null, label: t("formats.automatic") },
+          ...methods.map(({ id, name }) => ({ value: id, label: name })),
+        ]}
+        value={create.method}
+        onchange={(method) => model.create({ method })}
+      />
+    </Setting>
+  {/if}
+  {#if write?.volumes}
+    <Setting id="split">
+      <SplitChoice
+        value={create.volumeSize}
+        onchange={(volumeSize) => model.create({ volumeSize })}
+        bind:own={ownSize}
+        stacked
+      />
+    </Setting>
+  {/if}
+</Group>
+<Group>
+  <Setting id="dateSuffix">
     <Select
-      label={t("settings.method")}
+      label={t("settings.dateSuffix")}
       hideLabel
       options={[
-        { value: null, label: t("formats.automatic") },
-        ...methods.map(({ id, name }) => ({ value: id, label: name })),
+        { value: "none", label: "archive" },
+        { value: "date", label: "archive_2026-12-27" },
+        { value: "datetime", label: "archive_2026-12-27_15-30-00" },
       ]}
-      value={create.method}
-      onchange={(method) => model.create({ method })}
+      value={create.dateSuffix}
+      onchange={(dateSuffix) => model.create({ dateSuffix })}
     />
   </Setting>
-{/if}
-{#if write?.volumes}
-  <Setting id="split">
-    <SplitChoice
-      value={create.volumeSize}
-      onchange={(volumeSize) => model.create({ volumeSize })}
-      bind:own={ownSize}
-      stacked
+  <Setting id="saveTo">
+    <FolderField
+      look="field"
+      label={t("settings.saveTo")}
+      title={t("settings.saveTo")}
+      value={create.destination}
+      beside={null}
+      besideLabel={t("create.besideFiles")}
+      onchange={(destination) => model.create({ destination })}
     />
   </Setting>
-{/if}
-<Setting id="dateSuffix">
-  <Select
-    label={t("settings.dateSuffix")}
-    hideLabel
-    options={[
-      { value: "none", label: "archive" },
-      { value: "date", label: "archive_2026-12-27" },
-      { value: "datetime", label: "archive_2026-12-27_15-30-00" },
-    ]}
-    value={create.dateSuffix}
-    onchange={(dateSuffix) => model.create({ dateSuffix })}
-  />
-</Setting>
-<Setting id="saveTo">
-  <FolderField
-    look="field"
-    label={t("settings.saveTo")}
-    title={t("settings.saveTo")}
-    value={create.destination}
-    beside={null}
-    besideLabel={t("create.besideFiles")}
-    onchange={(destination) => model.create({ destination })}
-  />
-</Setting>
-<Setting id="createJunk" layout="own">
-  <Checkbox
-    checked={create.skipJunk}
-    onchange={(skipJunk) => model.create({ skipJunk })}
-    hint={hintOf("createJunk") ?? undefined}
-  >
-    {t("settings.createJunk")}
-  </Checkbox>
-</Setting>
-<Setting id="createExclude">
-  <Field
-    label={t("settings.createExclude")}
-    hideLabel
-    value={create.exclude.join(", ")}
-    onchange={(event) => model.create({ exclude: parsePatterns(event.currentTarget.value) })}
-  />
-</Setting>
-<Setting id="followLinks" layout="own">
-  <Checkbox
-    checked={create.followLinks}
-    onchange={(followLinks) => model.create({ followLinks })}
-    hint={hintOf("followLinks") ?? undefined}
-  >
-    {t("settings.followLinks")}
-  </Checkbox>
-</Setting>
-<Setting id="test" layout="own">
-  <Checkbox
-    checked={create.test}
-    onchange={(test) => model.create({ test })}
-    hint={hintOf("test") ?? undefined}
-  >
-    {t("settings.test")}
-  </Checkbox>
-</Setting>
-<Setting id="trashSource" layout="own">
-  <Checkbox checked={create.trashSource} onchange={(trashSource) => model.create({ trashSource })}>
-    {t("settings.trashSource")}
-  </Checkbox>
-</Setting>
-<Setting id="presets" layout="below">
-  {#if presets.length === 0}
-    <p>{t("settings.presetsNone")}</p>
-  {:else}
-    <ul>
-      {#each presets as preset (preset.name)}
-        <li>
-          <span class="name">{preset.name}</span>
-          <Checkbox
-            checked={preset.inMenu}
-            onchange={(on) =>
-              model.change({
-                presets: presets.map((p) => (p === preset ? { ...p, inMenu: on } : p)),
-              })}
-          >
-            {t("settings.presetInMenu")}
-          </Checkbox>
-          <Button look="quiet" onclick={() => model.removePreset(preset.name)}>
-            {t("settings.presetRemove")}
-          </Button>
-        </li>
-      {/each}
-    </ul>
-  {/if}
-</Setting>
+</Group>
+<Group>
+  <Setting id="createJunk" layout="own">
+    <Checkbox
+      look="setting"
+      checked={create.skipJunk}
+      onchange={(skipJunk) => model.create({ skipJunk })}
+      hint={hintOf("createJunk") ?? undefined}
+    >
+      {t("settings.createJunk")}
+    </Checkbox>
+  </Setting>
+  <Setting id="createExclude">
+    <Field
+      label={t("settings.createExclude")}
+      hideLabel
+      value={create.exclude.join(", ")}
+      onchange={(event) => model.create({ exclude: parsePatterns(event.currentTarget.value) })}
+    />
+  </Setting>
+  <Setting id="followLinks" layout="own">
+    <Checkbox
+      look="setting"
+      checked={create.followLinks}
+      onchange={(followLinks) => model.create({ followLinks })}
+      hint={hintOf("followLinks") ?? undefined}
+    >
+      {t("settings.followLinks")}
+    </Checkbox>
+  </Setting>
+</Group>
+<Group>
+  <Setting id="test" layout="own">
+    <Checkbox
+      look="setting"
+      checked={create.test}
+      onchange={(test) => model.create({ test })}
+      hint={hintOf("test") ?? undefined}
+    >
+      {t("settings.test")}
+    </Checkbox>
+  </Setting>
+  <Setting id="trashSource" layout="own">
+    <Checkbox
+      look="setting"
+      checked={create.trashSource}
+      onchange={(trashSource) => model.create({ trashSource })}
+    >
+      {t("settings.trashSource")}
+    </Checkbox>
+  </Setting>
+</Group>
+<Group>
+  <Setting id="presets" layout="below">
+    {#if presets.length === 0}
+      <p>{t("settings.presetsNone")}</p>
+    {:else}
+      <ul>
+        {#each presets as preset (preset.name)}
+          <li>
+            <span class="name">{preset.name}</span>
+            <Checkbox
+              checked={preset.inMenu}
+              onchange={(on) =>
+                model.change({
+                  presets: presets.map((p) => (p === preset ? { ...p, inMenu: on } : p)),
+                })}
+            >
+              {t("settings.presetInMenu")}
+            </Checkbox>
+            <Button look="quiet" onclick={() => model.removePreset(preset.name)}>
+              {t("settings.presetRemove")}
+            </Button>
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  </Setting>
+</Group>
 
 <style>
   p {

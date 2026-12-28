@@ -33,9 +33,9 @@ cannot be edited.
   }
 </script>
 
-<div class="name">
+<div class={["name", { wrong: problem }]}>
   <label for={id}>{t("create.name")}</label>
-  <div class={["box", { wrong: problem }]}>
+  <div class="box">
     <input
       {id}
       type="text"
@@ -56,32 +56,29 @@ cannot be edited.
   .name {
     flex: 0 1 260px;
     min-width: 0;
+    height: 44px;
+    padding: 4px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    background: var(--paper);
   }
 
   label {
     display: block;
-    margin-bottom: 2px;
-    font: var(--small);
+    font: 11px/14px var(--font);
     color: var(--ink-soft);
   }
 
   .box {
     display: flex;
     align-items: center;
-    /* Around the line of text, which stays level with the field next to it. */
-    height: 24px;
-    margin-block: -2px;
-    padding-inline-end: 8px;
-    border: 1px solid var(--edge);
-    border-radius: 4px;
-    background: var(--paper);
-    font-weight: 500;
+    height: 20px;
+    font-weight: 600;
   }
 
-  /* Inside, because the label is right above. */
-  .box:focus-within {
-    border-color: var(--indigo);
-    box-shadow: inset 0 0 0 1px var(--indigo);
+  .name:focus-within {
+    border-color: var(--forest);
+    box-shadow: inset 0 0 0 1px var(--forest);
   }
 
   .wrong,
@@ -94,7 +91,7 @@ cannot be edited.
     flex: 1;
     min-width: 0;
     height: 100%;
-    padding-inline: 8px 0;
+    padding: 0;
     border: 0;
     background: none;
     outline: none;

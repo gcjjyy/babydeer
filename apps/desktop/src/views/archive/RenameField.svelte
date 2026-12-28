@@ -5,7 +5,7 @@ The name of a row while it is being edited.
 <script lang="ts">
   import { onMount } from "svelte";
   import type { Row } from "$lib/api/types";
-  import Patch from "$lib/components/Patch.svelte";
+  import FileIcon from "$lib/components/FileIcon.svelte";
   import { hideTip, showTip } from "$lib/components/tips.svelte";
   import { t } from "$lib/i18n/index.svelte";
   import { stem } from "$lib/paths";
@@ -51,10 +51,8 @@ The name of a row while it is being edited.
 <span class={["rename", { below }]}>
   {#if below}
     <!-- The picture says what it is. -->
-  {:else if row.folder}
-    <span class="folder"></span>
   {:else}
-    <Patch kind={row.kind} />
+    <FileIcon kind={row.folder ? "folder" : row.kind} />
   {/if}
   <input
     type="text"
@@ -82,9 +80,8 @@ The name of a row while it is being edited.
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 5px;
+    gap: 3px;
     min-width: 0;
-    padding-inline-start: 3px;
   }
 
   .below {
@@ -95,19 +92,15 @@ The name of a row while it is being edited.
     text-align: center;
   }
 
-  .folder {
-    width: 10px;
-  }
-
   input {
     flex: 1;
     min-width: 0;
     height: 24px;
     padding-inline: 5px;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     background: var(--paper);
-    box-shadow: inset 0 0 0 2px var(--indigo);
+    box-shadow: inset 0 0 0 2px var(--forest);
     outline: none;
   }
 

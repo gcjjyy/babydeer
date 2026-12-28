@@ -17,6 +17,7 @@ Takes the place of strip and legend while a job is running.
 
 <div class="job">
   <ProgressBar
+    fawn
     label={describeJob(job.request)}
     done={job.done}
     paused={job.paused}
@@ -27,12 +28,7 @@ Takes the place of strip and legend while a job is running.
 
 <style>
   .job {
-    display: grid;
     flex: none;
-    align-content: center;
-    gap: 7px;
-    min-height: 52px;
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 3px 6px;
+    padding-bottom: 4px;
   }
 </style>

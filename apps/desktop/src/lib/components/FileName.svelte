@@ -7,7 +7,7 @@ Name of a file or folder with the patch of its kind.
   import type { Kind } from "$lib/api/types";
   import { t } from "$lib/i18n/index.svelte";
   import LongName from "./LongName.svelte";
-  import Patch from "./Patch.svelte";
+  import FileIcon from "./FileIcon.svelte";
   import { ifCutOff, tooltip } from "./tips.svelte";
 
   interface Props {
@@ -23,13 +23,11 @@ Name of a file or folder with the patch of its kind.
 </script>
 
 <span class="file" {@attach tooltip((element) => hint ?? (ifCutOff(element) ? name : null))}>
-  <span class="mark">
-    {#if folder}
-      <Glyph name="folder" aria-label={t("kinds.folder", { count: 1 })} />
-    {:else}
-      <Patch {kind} />
-    {/if}
-  </span>
+  {#if folder}
+    <FileIcon kind="folder" aria-label={t("kinds.folder", { count: 1 })} />
+  {:else}
+    <FileIcon {kind} />
+  {/if}
   <LongName {name} />
   {#if linkTarget}
     <span class="link"><Glyph name="arrowRight" size={12} /><LongName name={linkTarget} /></span>
@@ -45,14 +43,6 @@ Name of a file or folder with the patch of its kind.
     align-items: center;
     gap: 8px;
     min-width: 0;
-  }
-
-  .mark {
-    display: grid;
-    flex: none;
-    width: 16px;
-    place-items: center;
-    color: var(--ink-soft);
   }
 
   .link {

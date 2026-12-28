@@ -157,26 +157,27 @@ Each file begins with a comment that says what it is for; the types of the props
 are the full documentation. All of them work with the keyboard, mirror for
 right-to-left languages and need no wrapper for screen readers.
 
-| Component                                     | For                                                                                                                                                  |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Frame`                                       | every view: snippets `header`, `strip`, `doorstep`, `panel`; the content are the children                                                            |
-| `ViewHeader`                                  | header with the way back and a title                                                                                                                 |
-| `Doorstep`                                    | what will happen (children), secondary buttons (`actions`) and the `main` action                                                                     |
-| `DoorstepField`                               | a label and a value on the doorstep that opens a menu                                                                                                |
-| `Panel`                                       | rises from the doorstep: `title`, `main`, `onclose`, `actions`, `note`. Enter runs `main`, Escape closes. `data-autofocus` marks what gets the focus |
-| `Button`                                      | `look`: `plain` `main` `danger` `quiet`; with `label` it is an icon with a tooltip                                                                   |
-| `Field`, `PasswordField`, `SearchField`       | text inputs with label, hint and error                                                                                                               |
-| `Checkbox`, `Choice`, `Select`                | yes or no; one of a few (`segments`, `tiles`, `rows`); one of many                                                                                   |
-| `FormRow`, `FolderField`                      | a label with what belongs to it; a folder with the usual ones in a menu                                                                              |
-| `List`, `Tiles`                               | rows with columns, or thumbnails, for a `ListModel`, any number of them                                                                              |
-| `Strip`, `Legend`                             | what is inside, by kind; `onchoose` makes them a filter                                                                                              |
-| `ProgressBar`                                 | job progress, with a marker when the total is unknown                                                                                                |
-| `Breadcrumb`, `FileName`, `LongName`, `Patch` | paths, names (cut in the middle), kinds                                                                                                              |
-| `House`, `FawnMark`, `HomeButton`             | the house; `parts` are those already built                                                                                                           |
-| `Notice`                                      | one line above the content with one action                                                                                                           |
-| `Message`                                     | instead of missing content: what is the matter and what to do                                                                                        |
-| `FileTypes`, `MenuPicture`                    | which files open with Baby Deer; what the right-click menu looks like                                                                                |
-| `Player`, `CopyDetails`                       | sound; details of problems for the clipboard                                                                                                         |
+| Component                               | For                                                                                                                                                  |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Frame`                                 | every view: snippets `header`, `strip`, `doorstep`, `panel`; the content are the children                                                            |
+| `ViewHeader`                            | header with the way back and a title                                                                                                                 |
+| `Doorstep`                              | what will happen (children), secondary buttons (`actions`) and the `main` action                                                                     |
+| `DoorstepField`                         | a label and a value on the doorstep that opens a menu                                                                                                |
+| `Panel`                                 | rises from the doorstep: `title`, `main`, `onclose`, `actions`, `note`. Enter runs `main`, Escape closes. `data-autofocus` marks what gets the focus |
+| `Button`                                | `look`: `plain` `main` `danger` `quiet`; with `label` it is an icon with a tooltip                                                                   |
+| `Field`, `PasswordField`, `SearchField` | text inputs with label, hint and error                                                                                                               |
+| `Checkbox`, `Choice`, `Select`          | yes or no (`box`, `switch`, or `setting` with the switch at the end); one of a few (`segments`, `tiles`, `rows`); one of many                        |
+| `FormRow`, `FolderField`                | a label with what belongs to it; a folder with the usual ones in a menu                                                                              |
+| `List`, `Tiles`                         | rows with columns, or thumbnails, for a `ListModel`, any number of them                                                                              |
+| `Strip`, `Legend`                       | what is inside, by kind; `onchoose` makes them a filter                                                                                              |
+| `ProgressBar`                           | job progress, with a marker when the total is unknown; `fawn` walks along                                                                            |
+| `Breadcrumb`, `FileName`, `LongName`    | paths, names (cut in the middle)                                                                                                                     |
+| `FileIcon`, `Patch`                     | the kind of a file: an icon in lists, a dot in the legend                                                                                            |
+| `Fawn`, `FawnMark`, `HomeButton`        | the fawn, with a `pose` and a `mood`; its face in the header                                                                                         |
+| `Notice`                                | one line above the content with one action                                                                                                           |
+| `Message`                               | instead of missing content: what is the matter and what to do                                                                                        |
+| `FileTypes`, `MenuPicture`              | which files open with Baby Deer; what the right-click menu looks like                                                                                |
+| `Player`, `CopyDetails`                 | sound; details of problems for the clipboard                                                                                                         |
 
 Two things are attached to elements instead of being components:
 

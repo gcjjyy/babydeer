@@ -2,7 +2,6 @@
 import { asProblem } from "$lib/api/problem";
 import type { Association, Problem, SystemChange, SystemState } from "$lib/api/types";
 import type { App } from "$lib/app.svelte";
-import { HOUSE_PARTS, type HousePart } from "$lib/components/House.svelte";
 import { language, setLanguage } from "$lib/i18n/index.svelte";
 import { bestLanguage } from "$lib/i18n/language";
 import { languages } from "$lib/i18n/messages";
@@ -93,13 +92,7 @@ export class SetupState {
     return this.#revising || (this.position > 0 && this.step !== "result");
   }
 
-  /** Every answer adds a part to the house. */
-  get parts(): readonly HousePart[] {
-    const place = QUESTIONS.indexOf(this.step as Question);
-    return this.#revising || place < 0 ? HOUSE_PARTS : HOUSE_PARTS.slice(0, place);
-  }
-
-  /** All of it is done, somebody is at home. */
+  /** All of it is done. */
   get finished(): boolean {
     return this.step === "result" && !this.working && !this.problem;
   }

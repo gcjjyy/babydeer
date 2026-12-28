@@ -4,6 +4,7 @@
   import { confirmAt } from "$lib/components/tips.svelte";
   import { t } from "$lib/i18n/index.svelte";
   import { hintOf } from "../pages";
+  import Group from "../Group.svelte";
   import Setting from "../Setting.svelte";
   import { getSettings } from "../state.svelte";
 
@@ -23,23 +24,26 @@
   }
 </script>
 
-{#if model.wanted}
-  <Setting id="commandLine" layout="own">
-    <Checkbox
-      checked={model.wanted.commandLine}
-      onchange={(commandLine) => model.changeSystem({ commandLine })}
-      hint={path ? t("settings.commandLinePath", { path }) : (hintOf("commandLine") ?? undefined)}
-    >
-      {t("settings.commandLine")}
-    </Checkbox>
+<Group>
+  {#if model.wanted}
+    <Setting id="commandLine" layout="own">
+      <Checkbox
+        look="setting"
+        checked={model.wanted.commandLine}
+        onchange={(commandLine) => model.changeSystem({ commandLine })}
+        hint={path ? t("settings.commandLinePath", { path }) : (hintOf("commandLine") ?? undefined)}
+      >
+        {t("settings.commandLine")}
+      </Checkbox>
+    </Setting>
+  {/if}
+  <Setting id="assistants" layout="below">
+    <div class="instruction">
+      <p class="selectable" lang="en" dir="ltr">{INSTRUCTION}</p>
+      <Button onclick={copy}>{t("settings.copy")}</Button>
+    </div>
   </Setting>
-{/if}
-<Setting id="assistants" layout="below">
-  <div class="instruction">
-    <p class="selectable" lang="en" dir="ltr">{INSTRUCTION}</p>
-    <Button onclick={copy}>{t("settings.copy")}</Button>
-  </div>
-</Setting>
+</Group>
 
 <style>
   .instruction {

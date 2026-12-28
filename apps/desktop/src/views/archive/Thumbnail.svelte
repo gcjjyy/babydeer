@@ -1,12 +1,11 @@
 <!--
 @component
-A file of the picture grid: what is in it, or a patch of its kind if that cannot be shown.
+A file of the picture grid: what is in it, or an icon of its kind if that cannot be shown.
 -->
 <script lang="ts">
-  import Glyph from "$lib/components/Glyph.svelte";
   import type { Row } from "$lib/api/types";
   import { getApp } from "$lib/app.svelte";
-  import Patch from "$lib/components/Patch.svelte";
+  import FileIcon from "$lib/components/FileIcon.svelte";
   import { preferences } from "$lib/preferences.svelte";
   import { isPicture, resolution } from "./pictures";
   import type { ArchiveState } from "./state.svelte";
@@ -53,11 +52,8 @@ A file of the picture grid: what is in it, or a patch of its kind if that cannot
     {@attach load(source)}
   />
 {:else}
-  <span class="cloth" style:--tint="var(--{row.folder ? 'ink-soft' : row.kind})">
-    {#if row.folder}<Glyph name="folder" size={32} strokeWidth={1.25} />{:else}<Patch
-        kind={row.kind}
-        size={24}
-      />{/if}
+  <span class="cloth" style:--tint="var(--{row.folder ? 'forest' : row.kind})">
+    <FileIcon kind={row.folder ? "folder" : row.kind} size={44} />
   </span>
 {/if}
 
@@ -69,13 +65,14 @@ A file of the picture grid: what is in it, or a patch of its kind if that cannot
     max-height: 100%;
     aspect-ratio: 4 / 3;
     place-items: center;
+    border-radius: var(--round);
     background: color-mix(in srgb, var(--tint) 14%, transparent);
-    color: var(--ink-soft);
   }
 
   img {
     max-width: 100%;
     max-height: var(--size);
+    border-radius: var(--round);
     opacity: 0;
   }
 

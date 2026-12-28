@@ -1,37 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="A spotted fawn">
   <defs>
     <g id="ear">
-      <path fill="#db7846" d="M432 423C333 542 167 497 106 322Q88 270 145 263C281 246 385 299 432 423Z"/>
-      <path fill="#fff1d4" d="M363 434C283 474 208 424 163 337Q151 314 176 312C276 304 359 345 363 434Z"/>
-      <path fill="#f5a27c" d="M330 432C297 390 256 372 207 368C242 417 287 436 330 432Z"/>
+      <path fill="#b87a4f" d="M37 42C24 47 4 40 1 25C0 18 6 16 13 17C27 19 38 29 41 38Z"/>
+      <path fill="#f3a998" d="M33 38C23 40 11 35 8 26C7 22 11 22 15 23C24 25 31 31 33 38Z"/>
+    </g>
+    <g id="eye">
+      <ellipse cx="41" cy="57" rx="5.6" ry="6.8" fill="#33241d"/>
+      <circle cx="42.8" cy="54" r="2.1" fill="#fff"/>
+      <circle cx="39.2" cy="60" r="1" fill="#fff"/>
     </g>
   </defs>
 
-  <rect x="64" y="64" width="896" height="896" rx="204" fill="#286366"/>
-  <use xlink:href="#ear"/>
-  <use xlink:href="#ear" transform="translate(1024) scale(-1 1)"/>
-
-  <!-- Collar and zipper pull -->
-  <path fill="#203844" d="M351 662H673V755C673 860 351 860 351 755Z"/>
-  <path fill="#ffca59" fill-rule="evenodd" d="M490 774H534Q545 774 548 789L562 859Q565 880 544 880H480Q459 880 462 859L476 789Q479 774 490 774ZM493 852H531L527 827H497Z"/>
-
-  <!-- Crown and forehead spots -->
-  <path fill="#db7846" d="M234 533C234 393 319 282 452 254Q437 232 412 214C391 198 404 182 428 184Q475 187 506 218Q515 185 563 164C586 154 598 169 587 191Q573 220 572 254C705 282 790 393 790 533Q790 615 688 663Q637 688 617 720Q582 774 512 774Q442 774 407 720Q387 688 336 663Q234 615 234 533Z"/>
-  <g fill="#fff1d4">
-    <ellipse cx="512" cy="315" rx="23" ry="34"/>
-    <ellipse cx="440" cy="365" rx="21" ry="28" transform="rotate(-26 440 365)"/>
-    <ellipse cx="584" cy="365" rx="21" ry="28" transform="rotate(26 584 365)"/>
-    <path d="M234 533C279 582 353 612 405 584C443 565 465 527 512 527C559 527 581 565 619 584C671 612 745 582 790 533Q790 615 688 663Q637 688 617 720Q582 774 512 774Q442 774 407 720Q387 688 336 663Q234 615 234 533Z"/>
-  </g>
-  <path fill="none" stroke="#fff1d4" stroke-width="19" stroke-linecap="round" d="M320 435Q344 408 376 415M704 435Q680 408 648 415"/>
-  <g fill="#f5a27c">
-    <ellipse cx="341" cy="624" rx="31" ry="15" transform="rotate(19 341 624)"/>
-    <ellipse cx="683" cy="624" rx="31" ry="15" transform="rotate(-19 683 624)"/>
-  </g>
-  <g fill="#203844">
-    <ellipse cx="369" cy="501" rx="37" ry="49"/>
-    <ellipse cx="655" cy="501" rx="37" ry="49"/>
-    <path d="M452 617C452 574 572 574 572 617C572 641 533 669 512 669C491 669 452 641 452 617Z"/>
-    <path fill="none" stroke="#203844" stroke-linecap="round" stroke-width="16" d="M512 657V681M466 689Q487 706 512 681Q537 706 558 689"/>
+  <rect x="64" y="64" width="896" height="896" rx="204" fill="#2c6a5c"/>
+  <!-- The same face as in the app, see Fawn.svelte. -->
+  <g transform="translate(128 192) scale(6.4)">
+    <use xlink:href="#ear"/>
+    <use xlink:href="#ear" transform="translate(120) scale(-1 1)"/>
+    <path fill="#cf9264" d="M60 17C82 17 97 33 97 55C97 78 80 91 60 91C40 91 23 78 23 55C23 33 38 17 60 17Z"/>
+    <path fill="#cf9264" d="M52 20Q52 10 61 8Q59 13 63 14Q66 11 70 12Q70 18 64 21Z"/>
+    <g fill="#fff6e9">
+      <ellipse cx="60" cy="29" rx="2.8" ry="3.8"/>
+      <ellipse cx="49" cy="33" rx="2.6" ry="3.4" transform="rotate(-24 49 33)"/>
+      <ellipse cx="71" cy="33" rx="2.6" ry="3.4" transform="rotate(24 71 33)"/>
+      <ellipse cx="60" cy="74" rx="17" ry="13"/>
+    </g>
+    <g fill="#f3a998">
+      <ellipse cx="33.5" cy="68" rx="6" ry="3.8"/>
+      <ellipse cx="86.5" cy="68" rx="6" ry="3.8"/>
+    </g>
+    <use xlink:href="#eye"/>
+    <use xlink:href="#eye" transform="translate(38)"/>
+    <path fill="#33241d" d="M53.5 67Q53.5 63.5 60 63.5T66.5 67Q66 71 60 72Q54 71 53.5 67Z"/>
+    <path fill="none" stroke="#33241d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M54.5 75.5Q57.200 79.100 60 75.5Q62.800 79.100 65.5 75.5"/>
   </g>
 </svg>

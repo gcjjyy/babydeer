@@ -1,10 +1,10 @@
 <!--
 @component
-What is shown instead of the files as long as they cannot be read: a house whose
-door is closed or, if this is no archive, an unfinished house.
+What is shown instead of the files as long as they cannot be read: the fawn waits for the
+password or, if this is no archive, lets its ears hang.
 -->
 <script lang="ts">
-  import House from "$lib/components/House.svelte";
+  import Fawn from "$lib/components/Fawn.svelte";
   import type { ArchiveState } from "./state.svelte";
 
   interface Props {
@@ -15,7 +15,7 @@ door is closed or, if this is no archive, an unfinished house.
 
 {#if archive.status !== "opening"}
   <div>
-    {#if archive.status === "locked"}<House closed />{:else}<House parts={["ground"]} />{/if}
+    <Fawn mood={archive.status === "locked" ? "calm" : "sad"} />
   </div>
 {/if}
 
@@ -23,9 +23,19 @@ door is closed or, if this is no archive, an unfinished house.
   div {
     display: flex;
     flex: 1;
+    align-items: end;
+    justify-content: center;
     min-height: 0;
+    margin: 0 var(--margin) var(--margin);
     padding-top: 24px;
-    background: var(--sky);
+    border-radius: 26px;
+    background: var(--meadow);
     overflow: hidden;
+  }
+
+  div > :global(svg) {
+    width: auto;
+    max-width: 80%;
+    height: min(100%, 260px);
   }
 </style>

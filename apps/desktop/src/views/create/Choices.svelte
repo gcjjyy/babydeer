@@ -133,6 +133,7 @@ format does not have are not there, but what was chosen comes back with one that
         {/if}
         {#if write.encryptNames && encrypting}
           <Checkbox
+            look="switch"
             checked={options.encryptNames}
             onchange={(encryptNames) => create.change({ encryptNames })}
           >
@@ -157,12 +158,17 @@ format does not have are not there, but what was chosen comes back with one that
     <FormRow>
       <div class="stack">
         {#if create.items.length > 1}
-          <Checkbox bind:checked={create.each} onchange={() => create.runner.settle()}>
+          <Checkbox
+            look="switch"
+            bind:checked={create.each}
+            onchange={() => create.runner.settle()}
+          >
             {t("create.each")}
           </Checkbox>
         {/if}
         {#if write.selfExtracting && !create.each}
           <Checkbox
+            look="switch"
             checked={create.selfExtractor !== null}
             onchange={toggleSelfExtractor}
             hint={create.selfExtractor ? t("create.selfExtractingHint") : undefined}
@@ -201,33 +207,40 @@ format does not have are not there, but what was chosen comes back with one that
 <style>
   .choices {
     display: grid;
-    gap: 12px;
-    padding: 12px var(--margin) 16px;
+    gap: 14px;
+    padding: 18px 20px;
   }
 
   .presets {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 2px;
+    border-radius: var(--round);
+    background: var(--fill);
   }
 
   .presets button {
     max-width: 200px;
-    height: var(--row);
-    padding-inline: 10px;
+    height: calc(var(--row) - 4px);
+    padding-inline: 12px;
     overflow: hidden;
-    border-radius: var(--round);
+    border-radius: 8px;
     font-weight: 500;
+    color: var(--ink-soft);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .presets button:hover {
-    background: var(--hover);
+    color: var(--ink);
   }
 
   .presets button[aria-pressed="true"] {
-    background: var(--chosen);
+    background: var(--thumb);
+    color: var(--ink);
+    font-weight: 650;
   }
 
   .stack {

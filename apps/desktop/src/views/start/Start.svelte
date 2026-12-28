@@ -1,6 +1,6 @@
 <!--
 @component
-The first thing to see: the house, into which everything can be dropped, and what
+The first thing to see: a meadow with the fawn, where everything can be dropped, and what
 was opened lately.
 -->
 <script lang="ts">
@@ -13,7 +13,7 @@ was opened lately.
   import Doorstep from "$lib/components/Doorstep.svelte";
   import FileName from "$lib/components/FileName.svelte";
   import Frame from "$lib/components/Frame.svelte";
-  import House from "$lib/components/House.svelte";
+  import Fawn from "$lib/components/Fawn.svelte";
   import Panel from "$lib/components/Panel.svelte";
   import { tooltip } from "$lib/components/tips.svelte";
   import { formatDay } from "$lib/i18n/format";
@@ -183,100 +183,129 @@ was opened lately.
         : undefined}
 >
   <div class={["start", { dragging: dragged }]}>
-    <div class="picture"><House lit={dragged !== null} /></div>
-    <div class="side">
-      <div class="settings">
-        <Button look="quiet" disabled={runner.running} onclick={() => app.show({ name: "queue" })}>
-          <Glyph name="queue" />{t("jobs.queue")}
-          {#if app.queue.waiting.length}
-            ({app.queue.waiting.length}){/if}
-        </Button>
-        <Button
-          look="quiet"
-          label={t("common.settings")}
-          keys={keysOf("settings")}
-          disabled={runner.running}
-          onclick={() => app.show({ name: "settings", page: null })}
-        >
-          <Glyph name="settings" />
-        </Button>
-      </div>
-      <h1 aria-live="polite">{dragged ? announce(dragged) : t("start.welcome")}</h1>
-      <div class="buttons">
-        <Button large look="main" onclick={() => app.chooseArchive()}>
-          {t("common.openArchive")}
-        </Button>
-        <Button large onclick={() => app.chooseFilesToCompress()}>
-          {t("common.compressFiles")}
-        </Button>
-      </div>
-      {#if !runner.running && !undecided.length && !extractTo && !mixed}{@render updates()}{/if}
-      {#if recent.length > 0}
-        <section>
-          <h2>{t("start.recent")}</h2>
-          <ul>
-            {#each recent as { path, name, openedAt, exists } (path)}
-              <li>
-                <button
-                  type="button"
-                  disabled={!exists}
-                  onclick={() => app.openArchive(path)}
-                  {@attach tooltip(() => path)}
-                >
-                  <FileName {name} kind="archive" />
-                  <span class="when">{exists ? formatDay(openedAt) : t("start.missing")}</span>
-                </button>
-              </li>
-            {/each}
-          </ul>
-        </section>
-      {/if}
+    <div class="tools">
+      <Button look="quiet" disabled={runner.running} onclick={() => app.show({ name: "queue" })}>
+        <Glyph name="queue" />{t("jobs.queue")}
+        {#if app.queue.waiting.length}
+          ({app.queue.waiting.length}){/if}
+      </Button>
+      <Button
+        look="quiet"
+        label={t("common.settings")}
+        keys={keysOf("settings")}
+        disabled={runner.running}
+        onclick={() => app.show({ name: "settings", page: null })}
+      >
+        <Glyph name="settings" />
+      </Button>
     </div>
+    <div class="meadow">
+      <div class="words">
+        <div>
+          <h1 aria-live="polite">{dragged ? announce(dragged) : t("start.drop")}</h1>
+          {#if !dragged}<p>{t("start.welcome")}</p>{/if}
+        </div>
+        <div class="buttons">
+          <Button large look="main" onclick={() => app.chooseArchive()}>
+            {t("common.openArchive")}
+          </Button>
+          <Button large onclick={() => app.chooseFilesToCompress()}>
+            {t("common.compressFiles")}
+          </Button>
+        </div>
+      </div>
+      <div class="fawn"><Fawn mood={dragged ? "curious" : "calm"} /></div>
+    </div>
+    {#if !runner.running && !undecided.length && !extractTo && !mixed}{@render updates()}{/if}
+    {#if recent.length > 0}
+      <section>
+        <h2>{t("start.recent")}</h2>
+        <ul>
+          {#each recent as { path, name, openedAt, exists } (path)}
+            <li>
+              <button
+                type="button"
+                disabled={!exists}
+                onclick={() => app.openArchive(path)}
+                {@attach tooltip(() => path)}
+              >
+                <FileName {name} kind="archive" />
+                <span class="when">{exists ? formatDay(openedAt) : t("start.missing")}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   </div>
 </Frame>
 
 <style>
   .start {
-    display: grid;
+    display: flex;
     flex: 1;
-    grid-template-columns: 45% minmax(0, 1fr);
+    flex-direction: column;
     min-height: 0;
   }
 
-  .picture {
+  .tools {
     display: flex;
-    background: var(--sky);
-    overflow: hidden;
+    flex: none;
+    align-items: center;
+    justify-content: end;
+    gap: 4px;
+    height: 56px;
+    padding-inline: 12px;
   }
 
-  .side {
+  .meadow {
     position: relative;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 0;
-    gap: 24px;
-    padding: 48px clamp(24px, 5vw, 64px) 24px;
+    flex: none;
+    align-items: center;
+    height: clamp(208px, 49vh, 420px);
+    margin-inline: var(--margin);
+    padding-inline: clamp(20px, 4.2vw, 56px);
+    border-radius: 26px;
+    background: var(--meadow);
+    overflow: hidden;
+    transition: background-color var(--slow);
   }
 
-  .settings {
-    display: flex;
-    gap: 4px;
-    position: absolute;
-    inset-block-start: 8px;
-    inset-inline-end: 8px;
+  .dragging .meadow {
+    background: var(--meadow-awake);
   }
 
-  /* Always as high as two lines, so that nothing jumps when the text changes. */
-  h1 {
+  .words {
     display: grid;
-    align-content: end;
-    min-height: 64px;
-    max-width: 440px;
-    font: var(--question);
-    letter-spacing: -0.01em;
+    gap: clamp(14px, 3.6vh, 28px);
+    width: 54%;
+  }
+
+  h1 {
+    font: 700 clamp(20px, 3.1vw, 34px) / 1.3 var(--font);
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
     text-wrap: balance;
+  }
+
+  p {
+    margin-top: 6px;
+    font-size: clamp(13px, 1.55vw, 16px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .fawn {
+    position: absolute;
+    inset-inline-end: clamp(12px, 3.8vw, 64px);
+    bottom: 0;
+    width: min(39%, 56vh);
+  }
+
+  /* It stands on the edge of the meadow, whatever the size. */
+  .fawn :global(svg) {
+    margin-bottom: -1px;
   }
 
   /* While something is dragged, only the sentence matters. */
@@ -296,21 +325,34 @@ was opened lately.
     gap: 8px;
   }
 
+  .buttons :global(.button:not(.main)) {
+    background: var(--paper);
+  }
+
+  .buttons :global(.button:not(.main):hover) {
+    background: linear-gradient(var(--hover), var(--hover)) var(--paper);
+  }
+
   section {
     display: flex;
+    flex: 1;
     flex-direction: column;
     min-height: 0;
-    max-width: 440px;
+    padding: 18px 24px 8px;
   }
 
   h2 {
-    margin-bottom: 4px;
+    margin: 0 10px 4px;
     font: inherit;
-    font-weight: 600;
+    font-weight: 650;
   }
 
   ul {
-    margin-inline: -8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 0 16px;
+    min-height: 0;
     overflow-y: auto;
   }
 
@@ -320,9 +362,10 @@ was opened lately.
     justify-content: space-between;
     gap: 16px;
     width: 100%;
-    height: var(--row);
-    padding-inline: 8px;
-    border-radius: var(--round);
+    height: 44px;
+    padding-inline: 10px;
+    border-radius: 12px;
+    font-weight: 500;
   }
 
   li button:hover:not(:disabled) {
@@ -335,18 +378,32 @@ was opened lately.
 
   li button:disabled {
     color: var(--ink-soft);
+    font-weight: 400;
   }
 
-  li button:disabled :global(.patch) {
+  li button:disabled :global(svg) {
     opacity: 0.4;
   }
 
   .when {
     flex: none;
+    font-weight: 400;
     color: var(--ink-soft);
   }
 
-  p {
-    color: var(--ink-soft);
+  @media (max-width: 759px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-height: 560px) {
+    section {
+      padding-top: 10px;
+    }
+
+    li button {
+      height: 36px;
+    }
   }
 </style>

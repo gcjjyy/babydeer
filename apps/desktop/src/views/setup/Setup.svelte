@@ -1,6 +1,6 @@
 <!--
 @component
-Six questions that make a Baby Deer that fits. Every answer adds a part to the house at
+Six questions that make a Baby Deer that fits. The fawn keeps company at
 the left; nothing is changed before the last step, and all of it can be skipped.
 -->
 <script lang="ts">
@@ -11,7 +11,7 @@ the left; nothing is changed before the last step, and all of it can be skipped.
   import Button from "$lib/components/Button.svelte";
   import Doorstep, { type MainAction } from "$lib/components/Doorstep.svelte";
   import Frame from "$lib/components/Frame.svelte";
-  import House from "$lib/components/House.svelte";
+  import Fawn, { type Mood } from "$lib/components/Fawn.svelte";
   import { t } from "$lib/i18n/index.svelte";
   import QuestionStep from "./QuestionStep.svelte";
   import ResultStep from "./ResultStep.svelte";
@@ -24,6 +24,11 @@ the left; nothing is changed before the last step, and all of it can be skipped.
   let side: HTMLElement | undefined = $state();
 
   const question = $derived(QUESTIONS.find((id) => id === setup.step));
+
+  const mood = $derived.by((): Mood => {
+    if (setup.problem) return "sad";
+    return setup.finished ? "happy" : "calm";
+  });
 
   const main = $derived.by((): MainAction => {
     const run = () => setup.next();
@@ -60,7 +65,7 @@ the left; nothing is changed before the last step, and all of it can be skipped.
 
 <Frame onsubmit={main.run}>
   <div class="setup">
-    <div class="picture"><House parts={setup.parts} lit={setup.finished} /></div>
+    <div class="picture"><Fawn {mood} /></div>
     <div class="side" bind:this={side}>
       {#key setup.step}
         <div class="page" in:fly={turn}>
@@ -95,13 +100,19 @@ the left; nothing is changed before the last step, and all of it can be skipped.
   .setup {
     display: grid;
     flex: 1;
-    grid-template-columns: 45% minmax(0, 1fr);
+    grid-template-columns: 42% minmax(0, 1fr);
     min-height: 0;
   }
 
   .picture {
     display: flex;
-    background: var(--sky);
+    align-items: end;
+    justify-content: center;
+    margin-block: var(--margin);
+    margin-inline-start: var(--margin);
+    padding-inline: 5%;
+    border-radius: 26px;
+    background: var(--meadow);
     overflow: hidden;
   }
 
@@ -114,6 +125,10 @@ the left; nothing is changed before the last step, and all of it can be skipped.
   .page {
     width: 100%;
     max-width: 480px;
+  }
+
+  .picture :global(svg) {
+    max-width: 420px;
   }
 
   @media (max-width: 759px) {

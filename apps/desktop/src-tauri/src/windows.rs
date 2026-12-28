@@ -34,7 +34,7 @@ use crate::{
 };
 
 pub const TASK_WIDTH: f64 = 480.0;
-const TASK_HEIGHT: f64 = 196.0;
+const TASK_HEIGHT: f64 = 220.0;
 /// Windows opens every selected file with a start of its own. They come this close together.
 const TOGETHER: Duration = Duration::from_millis(250);
 /// For so long, files that arrive are taken for the rest of a selection. Elsewhere, all of
@@ -434,8 +434,8 @@ fn is_own_page(url: &Url) -> bool {
 /// `--ramie` in `styles/tokens.css`, for the moments when there is no page to be seen.
 fn background(window: &WebviewWindow) -> Color {
     match window.theme() {
-        Ok(Theme::Dark) => Color(0x15, 0x1b, 0x29, 255),
-        _ => Color(0xf3, 0xf6, 0xf4, 255),
+        Ok(Theme::Dark) => Color(0x19, 0x21, 0x1f, 255),
+        _ => Color(0xff, 0xff, 0xff, 255),
     }
 }
 

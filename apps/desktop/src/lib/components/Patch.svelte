@@ -1,6 +1,6 @@
 <!--
 @component
-The small patch that marks the kind of a file.
+A dot in the colour of a kind of files, for the legend. Rows of files have a `FileIcon`.
 -->
 <script lang="ts">
   import type { Kind } from "$lib/api/types";
@@ -18,6 +18,7 @@ The small patch that marks the kind of a file.
 <style>
   .patch {
     display: inline-block;
+    border-radius: 50%;
     flex: none;
   }
 </style>

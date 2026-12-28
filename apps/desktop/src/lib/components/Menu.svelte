@@ -182,10 +182,10 @@ Draws the open menu; the window has one of these. See `popup.svelte.ts`.
     min-width: 176px;
     max-width: min(360px, calc(100vw - 16px));
     /* Leaves room for the button on the doorstep that opened it. */
-    max-height: min(420px, calc(100vh - 80px));
+    max-height: min(480px, calc(100vh - 80px));
     padding: 4px;
     border: 1px solid var(--edge-soft);
-    border-radius: 8px;
+    border-radius: 14px;
     background: var(--paper);
     box-shadow: var(--shadow);
     overflow-y: auto;
@@ -196,9 +196,9 @@ Draws the open menu; the window has one of these. See `popup.svelte.ts`.
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 28px;
-    padding: 4px 8px;
-    border-radius: 4px;
+    min-height: 30px;
+    padding: 4px 9px;
+    border-radius: var(--round);
     outline: none;
   }
 

@@ -74,8 +74,8 @@ wrong and replaces the hint. Anything in `end` sits inside the field.
   }
 
   .box:focus-within {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 1px var(--indigo);
+    border-color: var(--forest);
+    box-shadow: 0 0 0 1px var(--forest);
   }
 
   .wrong,

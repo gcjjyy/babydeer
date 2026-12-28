@@ -75,7 +75,7 @@ All answers once more, before anything is changed.
     margin-inline-end: -8px;
     padding-inline: 8px;
     border-radius: var(--round);
-    color: var(--indigo);
+    color: var(--forest);
     font-weight: 500;
   }
 

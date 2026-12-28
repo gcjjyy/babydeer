@@ -5,6 +5,7 @@ value, which opens a menu.
 -->
 <script lang="ts">
   import Glyph from "./Glyph.svelte";
+  import type { GlyphName } from "./glyphs";
   import { menuButton, type MenuEntry } from "./popup.svelte";
   import { ifCutOff, tooltip } from "./tips.svelte";
 
@@ -14,8 +15,9 @@ value, which opens a menu.
     entries: () => MenuEntry[];
     /** Longer form of the value, e.g. the whole path of a folder. */
     detail?: string;
+    icon?: GlyphName;
   }
-  let { label, value, entries, detail }: Props = $props();
+  let { label, value, entries, detail, icon }: Props = $props();
 </script>
 
 <button
@@ -23,54 +25,53 @@ value, which opens a menu.
   {@attach menuButton(entries, { label })}
   {@attach tooltip((element) => detail ?? ifCutOff(element.querySelector(".value")!))}
 >
-  <span class="label">{label}</span>
-  <span class="line">
+  {#if icon}<Glyph name={icon} size={18} />{/if}
+  <span class="text">
+    <span class="label">{label}</span>
     <span class="value" dir="auto">{value}</span>
-    <Glyph name="chevronDown" size={14} />
   </span>
+  <Glyph name="chevronDown" size={14} />
 </button>
 
 <style>
   button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     min-width: 0;
-    padding: 4px 8px;
-    border-radius: var(--round);
+    height: 44px;
+    padding-inline: 12px;
+    border-radius: 14px;
+    background: var(--mist);
   }
 
-  /* The text is aligned with everything else at the edge of the window. */
-  button:first-child {
-    margin-inline-start: -8px;
+  .text {
+    min-width: 0;
   }
 
   button:hover,
   button:global([aria-expanded="true"]) {
-    background: var(--hover);
+    background: linear-gradient(var(--hover), var(--hover)) var(--mist);
   }
 
   .label {
     display: block;
-    margin-bottom: 2px;
     overflow: hidden;
-    font: var(--small);
+    font: 11px/14px var(--font);
     color: var(--ink-soft);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .line {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 500;
-  }
-
-  .line :global(svg) {
+  button > :global(svg) {
     color: var(--ink-soft);
   }
 
   .value {
-    min-width: 0;
+    display: block;
     max-width: 240px;
+    font-weight: 600;
+    line-height: 18px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

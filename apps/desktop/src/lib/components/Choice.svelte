@@ -104,7 +104,7 @@ same: `segments` for a word or two, `tiles` with a short sentence each, and
 
   label:has(:focus-visible) {
     z-index: 1;
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: 2px;
   }
 
@@ -125,26 +125,33 @@ same: `segments` for a word or two, `tiles` with a short sentence each, and
   .segments {
     display: inline-flex;
     max-width: 100%;
+    padding: 2px;
+    border-radius: var(--round);
+    background: var(--fill);
   }
 
   .segments label {
     min-width: 0;
-    height: var(--row);
+    height: calc(var(--row) - 4px);
     padding-inline: 12px;
-    border: 1px solid var(--edge-soft);
-    border-inline-start-width: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink-soft);
     white-space: nowrap;
   }
 
-  .segments label:first-child {
-    border-inline-start-width: 1px;
-    border-start-start-radius: var(--round);
-    border-end-start-radius: var(--round);
+  .segments label:hover {
+    color: var(--ink);
   }
 
-  .segments label:last-child {
-    border-start-end-radius: var(--round);
-    border-end-end-radius: var(--round);
+  .segments .chosen,
+  .segments .chosen:hover {
+    background: var(--thumb);
+    color: var(--ink);
+  }
+
+  .segments .chosen .name {
+    font-weight: 650;
   }
 
   .tiles {
@@ -156,9 +163,8 @@ same: `segments` for a word or two, `tiles` with a short sentence each, and
   .tiles label {
     min-width: 0;
     min-height: 52px;
-    padding: 5px 12px;
-    border: 1px solid var(--edge-soft);
-    border-radius: var(--round);
+    padding: 6px 9px;
+    border-radius: 12px;
   }
 
   .rows {
@@ -170,15 +176,18 @@ same: `segments` for a word or two, `tiles` with a short sentence each, and
     gap: 12px;
     min-height: 56px;
     padding: 8px 16px;
-    border: 1px solid var(--edge-soft);
-    border-radius: var(--round);
+    border-radius: 14px;
+    background: var(--mist);
   }
 
-  .chosen,
-  .chosen:hover {
-    border-color: var(--indigo);
+  .rows label:hover {
+    background: linear-gradient(var(--hover), var(--hover)) var(--mist);
+  }
+
+  :is(.tiles, .rows) .chosen,
+  :is(.tiles, .rows) .chosen:hover {
     background: var(--chosen);
-    box-shadow: inset 0 0 0 1px var(--indigo);
+    box-shadow: inset 0 0 0 2px var(--forest);
   }
 
   .dot {
@@ -191,6 +200,6 @@ same: `segments` for a word or two, `tiles` with a short sentence each, and
   }
 
   .chosen .dot {
-    border: 5px solid var(--indigo);
+    border: 5px solid var(--forest);
   }
 </style>

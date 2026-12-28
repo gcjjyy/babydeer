@@ -52,24 +52,23 @@ With a `label` it shows only an icon, and its label appears as a tooltip.
     gap: 6px;
     height: var(--row);
     padding-inline: 12px;
-    border: 1px solid var(--edge-soft);
+    border: 0;
     border-radius: var(--round);
-    background: var(--paper);
+    background: var(--fill);
     font-weight: 500;
     white-space: nowrap;
     transition: background-color var(--quick);
   }
 
   .button:hover {
-    background: linear-gradient(var(--hover), var(--hover)) var(--paper);
+    background: linear-gradient(var(--hover), var(--hover)) var(--fill);
   }
 
   .button:active {
-    background: linear-gradient(var(--pressed), var(--pressed)) var(--paper);
+    background: linear-gradient(var(--pressed), var(--pressed)) var(--fill);
   }
 
   .main {
-    border-color: transparent;
     background: var(--main);
     color: var(--on-main);
     font-weight: 600;
@@ -81,7 +80,6 @@ With a `label` it shows only an icon, and its label appears as a tooltip.
   }
 
   .danger {
-    border-color: transparent;
     background: var(--danger);
     color: var(--on-danger);
     font-weight: 600;
@@ -93,7 +91,6 @@ With a `label` it shows only an icon, and its label appears as a tooltip.
   }
 
   .quiet {
-    border-color: transparent;
     background: none;
   }
 
@@ -102,14 +99,19 @@ With a `label` it shows only an icon, and its label appears as a tooltip.
     background: var(--hover);
   }
 
-  .quiet:active,
-  .quiet[aria-pressed="true"] {
+  .quiet:active {
     background: var(--pressed);
   }
 
+  .quiet[aria-pressed="true"] {
+    background: var(--chosen);
+    color: var(--forest);
+  }
+
   .large {
-    height: 40px;
-    padding-inline: 20px;
+    height: 44px;
+    padding-inline: 22px;
+    border-radius: 14px;
   }
 
   .icon {
@@ -118,13 +120,12 @@ With a `label` it shows only an icon, and its label appears as a tooltip.
   }
 
   .button:disabled {
-    border-color: var(--seam);
-    background: none;
+    background: var(--fill);
     color: var(--ink-soft);
     opacity: 0.6;
   }
 
   .quiet:disabled {
-    border-color: transparent;
+    background: none;
   }
 </style>

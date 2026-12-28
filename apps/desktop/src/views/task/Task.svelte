@@ -32,9 +32,9 @@ went well and nobody is looking, and grows for questions.
   const runner = new JobRunner(backend);
 
   // The strip can grow when a translation or a file count needs another line.
-  const HEADER = 48;
+  const HEADER = 56;
   const FOOTER = 64;
-  let stripHeight = $state(84);
+  let stripHeight = $state(100);
   /** Long enough to read the result, in milliseconds. */
   const LINGER = 1600;
 
@@ -137,8 +137,7 @@ went well and nobody is looking, and grows for questions.
 <style>
   .strip {
     flex: none;
-    min-height: 84px;
-    padding-bottom: 4px;
+    min-height: 100px;
   }
 
   h1 {

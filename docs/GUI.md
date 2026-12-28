@@ -13,9 +13,9 @@ the doorstep and leaves the rest visible.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ header: home, name, search, actions                          │ 48
-│ strip: what is inside, one patch per kind                    │ 28
-│ legend                                                       │ 24
+│ header: home, name and size, search, actions                 │ 56
+│ strip: what is inside, one colour per kind                   │ 16
+│ legend with shares                            [List|Pictures]│ 36
 ├──────────────────────────────────────────────────────────────┤
 │                                                              │
 │ content                                                      │
@@ -40,11 +40,11 @@ folder*, until the next action.
 
 ## Start
 
-Left: the house, 45 % of the width. It is the drop target; while files are
-dragged over the window, its door lights up and the text next to it says what
-will happen: "Open photos.zip" or "Compress 12 files". Right: one sentence, the
-buttons *Open archive* and *Compress files*, and the recently opened archives.
-Recent archives that no longer exist are greyed out.
+Above: the meadow with the fawn. It has one sentence and the buttons *Open archive* and
+*Compress files*. Files can be dropped anywhere in the window; while they are held over it,
+the fawn looks up and the sentence says what will happen: "Open photos.zip" or "Compress 12
+files". Below: the recently opened archives, in two columns if there is room. Those that no
+longer exist are greyed out.
 
 Dropping one archive opens it, dropping anything else starts a new archive.
 Several archives at once are rarely meant to be looked at, so a panel asks:
@@ -58,11 +58,11 @@ Header: home button, name of the archive (tooltip: path), search field, *Add*,
 and a menu with the remaining actions: test, convert, repair, password, comment,
 encoding of file names, information, checksums, folders, settings, delete archive.
 
-**Strip.** A patch per kind, width proportional to size, 2 px seams. A patch
-shows its share if the text fits. The legend names the kinds in the same order.
-Selecting a patch or legend item filters: the list then shows all files of that
+**Strip.** One piece per kind, width proportional to size, with 3 px between them. The
+legend names the kinds in the same order with their shares.
+Selecting a piece or a legend item filters: the list then shows all files of that
 kind in the whole archive, selecting it again or Escape removes the filter.
-Patches narrower than 4 px are drawn 4 px wide.
+Pieces narrower than 8 px are drawn 8 px wide.
 
 **Search.** Use the sliders next to the search box to combine a name pattern,
 folder or kind with an inclusive range of local modification dates, sizes or a
@@ -79,9 +79,10 @@ entries. For local ISO images, *Mount ISO read-only* opens the operating system'
 mount tool after confirmation. On Linux this requires UDisks.
 
 **Path.** Breadcrumb from the archive's name to the current folder; every part is
-clickable and a drop target for adding files.
+clickable and a drop target for adding files. At the top of the archive there is none,
+because the title says the same.
 
-**List.** Columns: name (with patch and link target), size, compressed size,
+**List.** Columns: name (with icon and link target), size, compressed size,
 modified, kind; optional: method, checksum. Click on a header sorts, folders stay
 on top. Rows are 32 px high and virtualised: a folder with 200 000 files scrolls
 smoothly. Selection works as in a file manager: click, Ctrl/⌘ click, Shift click,
@@ -98,11 +99,11 @@ arrow keys move through it and unfold it; the list follows as soon as they rest,
 Enter goes on in the list. Its folders take what is dropped on them.
 
 **Pictures.** A folder with pictures can be shown as a grid of thumbnails instead of
-a list; the switch is next to the path and only there if the folder has any. It is
+a list; the switch is next to the legend and only there if the folder has any. It is
 never switched on by itself. Ctrl+wheel and Ctrl+plus/minus change the size, which is
 remembered; Ctrl+0 brings back the usual one. Thumbnails are made while scrolling, for
-what is visible, and only from formats the web view can show. Everything else is a
-piece of cloth as large as a photo, in a light shade of the colour of its kind, so
+what is visible, and only from formats the web view can show. Everything else is
+an icon on an area as large as a photo, in a light shade of the colour of its kind, so
 that the grid has no holes. Selection and keys are the same as in the list.
 
 **Opening.** Enter on a file unpacks it to a private folder and opens it with its
@@ -127,7 +128,7 @@ Names that look broken are recognised by the encoding: if it was guessed, a line
 above the list says "File names were read as Korean (CP949)" with *Change*. The
 panel shows the first names in each plausible encoding; clicking one applies it.
 
-**Preview.** The pane at the right shows images, text, audio and video of the
+**Preview.** The area at the right shows images, text, audio and video of the
 selected file, and size, dates, method and checksum below. PDF, Office Open XML,
 OpenDocument and HWPX previews display text only. Macros never run. Scanned pages
 and custom font encodings may yield no text. A notice marks text clipped at 512 KiB.
@@ -228,7 +229,8 @@ to save them: *Save in the archive*, or *Close*. This is the same for Ctrl+W.
 
 ## Task window
 
-Jobs from the right-click menu run in a small window (480 × 196). File count,
+Jobs from the right-click menu run in a small window (480 × 220). The fawn walks along on
+top of the progress bar. File count,
 data size and percentage appear below the progress bar. Time left and speed
 have their own line. The window grows to fit wrapped text and questions.
 The bottom bar shows the current file and controls. The title is the name of the archive, with
@@ -239,28 +241,27 @@ explanation after a failure.
 ## Setup
 
 Six questions, one per screen, answered with one click or Enter; *Back* always
-works and nothing is changed before the last step. On the left the house is
-coloured in, one part per answer. Pale stitches mark the parts still to come. On the
-right the question, always at the same height, a sentence why it is asked, and the
+works and nothing is changed before the last step. On the left the fawn
+keeps company. On the right the question, always at the same height, a sentence why it is asked, and the
 answers as large rows with the recommended one selected. A language is tried out as
 soon as it is chosen. The questions come when Baby Deer is started by itself; whoever opens
 an archive sees the archive.
 
-| # | Question | Answers | Part of the house |
-|---|----------|---------|-------------------|
-| 1 | Which language do you want to use? | detected language first, then all others | ground |
-| 2 | Which files should open with Baby Deer? | all archives, the common ones, let me choose, none for now | walls |
-| 3 | What should a double click do? | show what is inside, extract right away | door |
-| 4 | Do you want Baby Deer in the right-click menu? | yes, no; a small picture of the menu | windows |
-| 5 | How do you usually want to compress? | ZIP: opens everywhere; 7z: smallest; EGG: for ALZip | roof |
-| 6 | Do you also use a terminal or an AI assistant? | set up the `babydeer` command, no | chimney |
+| # | Question | Answers |
+|---|----------|---------|
+| 1 | Which language do you want to use? | detected language first, then all others |
+| 2 | Which files should open with Baby Deer? | all archives, the common ones, let me choose, none for now |
+| 3 | What should a double click do? | show what is inside, extract right away |
+| 4 | Do you want Baby Deer in the right-click menu? | yes, no; a small picture of the menu |
+| 5 | How do you usually want to compress? | ZIP: opens everywhere; 7z: smallest; EGG: for ALZip |
+| 6 | Do you also use a terminal or an AI assistant? | set up the `babydeer` command, no |
 
 The fourth question is left out if no file manager of the computer can have more entries
 in its menu, which happens on Linux.
 
 Then a summary of the answers, each of which leads back to its question, with *Set up
 Baby Deer*, the result of each step, and on systems that insist on it, a button to the
-system's settings with one sentence what to do there. The door lights up. A button leads
+system's settings with one sentence what to do there. The fawn is glad. A button leads
 to the text that tells AI assistants about the command. *Skip setup* is available on
 every screen and leaves everything as it is; setup can be repeated from the settings.
 

@@ -45,7 +45,7 @@
   <img src="docs/images/create-ko-light.webp" alt="새 압축 파일을 만드는 화면. 왼쪽에는 파일 목록, 오른쪽에는 형식, 압축률, 암호, 나누기 설정이 있어요">
 </picture>
 
-[첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [Finder 압축 풀기 창](docs/images/task-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
+[시작 화면](docs/images/start-ko-light.webp) · [첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [Finder 압축 풀기 창](docs/images/task-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
 
 ## 내려받기
 

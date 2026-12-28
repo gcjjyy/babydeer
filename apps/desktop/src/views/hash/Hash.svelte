@@ -246,7 +246,7 @@ them, and a list of checksums is checked.
   }
 
   p :global(svg) {
-    color: var(--indigo);
+    color: var(--forest);
   }
 
   p :global(.none) {
@@ -257,7 +257,6 @@ them, and a list of checksums is checked.
     display: flex;
     flex: 1;
     min-height: 0;
-    border-top: 1px solid var(--seam);
   }
 
   .name {
@@ -277,7 +276,7 @@ them, and a list of checksums is checked.
   }
 
   strong {
-    color: var(--indigo);
+    color: var(--forest);
   }
 
   .verdict {

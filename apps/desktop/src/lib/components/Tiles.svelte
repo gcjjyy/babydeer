@@ -216,12 +216,12 @@ them and works with the same keys; Ctrl and the wheel, plus or minus change the 
   /* Something dragged over the tile would land in this folder. */
   .tile[data-target="true"] {
     background: var(--chosen);
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 
   .tiles:focus-visible .current {
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 

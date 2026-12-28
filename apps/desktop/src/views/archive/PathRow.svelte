@@ -29,6 +29,8 @@ Where the files of the list are: the current folder, or what was searched for.
     if (!query) return t("common.files", { count });
     return t("archive.found", { count, query });
   });
+  /** The name of the archive is at the top of the window already. */
+  const bare = $derived(!archive.searching && !archive.folder && !archive.archive?.inside?.length);
   /** Whoever clicked goes on in the list; the keyboard stays where it is. */
   function goOn() {
     if (!document.activeElement?.matches(":focus-visible")) ondone();
@@ -36,7 +38,7 @@ Where the files of the list are: the current folder, or what was searched for.
 </script>
 
 {#if archive.showFilters}<SearchFilters {archive} />{/if}
-<div class="path">
+<div class={["path", { bare }]}>
   <!-- Here from the beginning: screen readers only tell what changes in it. -->
   <p class={["numbers", { waiting: !text }]} role="status">
     {text}
@@ -64,11 +66,10 @@ Where the files of the list are: the current folder, or what was searched for.
         }}
       />
     {/if}
-    {@render view()}
     <Button look="quiet" label={t("archive.showAll")} onclick={() => archive.leave()}>
       <Glyph name="close" />
     </Button>
-  {:else}
+  {:else if !bare}
     <Breadcrumb
       inside={archive.archive?.inside}
       root={archive.name}
@@ -76,26 +77,8 @@ Where the files of the list are: the current folder, or what was searched for.
       target={archive.drag?.folder ?? null}
       onopen={(folder) => archive.enter(folder)}
     />
-    {@render view()}
   {/if}
 </div>
-
-{#snippet view()}
-  {#if archive.hasPictures}
-    <Choice
-      label={t("archive.view")}
-      options={[
-        { value: "list", label: t("archive.asList") },
-        { value: "pictures", label: t("archive.asPictures") },
-      ]}
-      value={archive.asPictures ? "pictures" : "list"}
-      onchange={(value) => {
-        archive.asPictures = value === "pictures";
-        goOn();
-      }}
-    />
-  {/if}
-{/snippet}
 
 <style>
   .path {
@@ -114,6 +97,11 @@ Where the files of the list are: the current folder, or what was searched for.
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* Only for what it will tell screen readers. */
+  .bare {
+    position: absolute;
   }
 
   .waiting {

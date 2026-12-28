@@ -62,6 +62,7 @@ Percentage and amounts below the strip while a job is running.
     gap: 4px 12px;
     align-items: start;
     min-height: 24px;
+    margin-top: 6px;
     padding-inline: var(--margin);
     font: var(--small);
     line-height: 20px;

@@ -6,9 +6,8 @@ screen readers, so this is only for the mouse.
 -->
 <script lang="ts">
   import type { Kind, KindShare } from "$lib/api/types";
-  import { formatPercent } from "$lib/i18n/format";
   import { describeKind } from "$lib/strip/describe";
-  import { layOut, neverMoreThanAll } from "$lib/strip/strip";
+  import { layOut } from "$lib/strip/strip";
   import { tooltip } from "./tips.svelte";
 
   interface Props {
@@ -19,12 +18,8 @@ screen readers, so this is only for the mouse.
   }
   let { shares, chosen = null, onchoose }: Props = $props();
 
-  /** Narrower patches have no room for a number. */
-  const LABEL = 48;
-
   let width = $state(0);
   const patches = $derived(layOut(shares, width));
-  const numbers = $derived(neverMoreThanAll(patches.map((patch) => patch.share)));
 
   function describe(kind: Kind): string {
     return describeKind(
@@ -35,19 +30,18 @@ screen readers, so this is only for the mouse.
 </script>
 
 <div class="strip" aria-hidden="true" bind:clientWidth={width}>
-  {#each patches as patch, i (patch.kind)}
+  {#each patches as patch (patch.kind)}
+    <!-- svelte-ignore a11y_consider_explicit_label (hidden; the legend has the words) -->
     <button
       type="button"
       tabindex="-1"
       class={["patch", { faded: chosen && chosen !== patch.kind }]}
       style:width="{patch.width}px"
       style:--cloth="var(--{patch.kind})"
-      style:color="var(--on-{patch.kind})"
       disabled={!onchoose}
       onclick={() => onchoose?.(chosen === patch.kind ? null : patch.kind)}
       {@attach tooltip(() => describe(patch.kind))}
     >
-      {#if patch.width >= LABEL}<span>{formatPercent(numbers[i]!)}</span>{/if}
     </button>
   {/each}
 </div>
@@ -56,40 +50,38 @@ screen readers, so this is only for the mouse.
   .strip {
     display: flex;
     flex: none;
-    gap: 2px;
-    height: 28px;
+    gap: 3px;
+    height: 16px;
+    margin-inline: var(--margin);
     overflow: hidden;
   }
 
+  /* Easier to hit than it looks. */
   button {
     flex: none;
+    padding-block: 4px;
+  }
+
+  button::before {
+    content: "";
+    display: block;
+    height: 8px;
+    border-radius: 4px;
     background: var(--cloth);
-    font: var(--small);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    white-space: nowrap;
     transition: background-color var(--quick);
   }
 
-  /* The first number stands where all other text begins. */
-  button:first-child {
-    text-align: start;
+  button:not(:disabled):hover::before {
+    filter: brightness(1.06);
   }
 
-  button:first-child span {
-    padding-inline-start: var(--margin);
+  .faded::before {
+    background: color-mix(in oklab, var(--cloth) 30%, var(--mist));
   }
 
-  button:not(:disabled):hover {
-    filter: brightness(1.08);
-  }
-
-  .faded {
-    background: color-mix(in oklab, var(--cloth) 30%, var(--ramie));
-  }
-
-  .faded span {
-    visibility: hidden;
+  @media (forced-colors: active) {
+    button::before {
+      forced-color-adjust: none;
+    }
   }
 </style>

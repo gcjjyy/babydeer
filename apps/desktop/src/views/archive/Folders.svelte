@@ -183,7 +183,7 @@ All folders of the archive as a tree, at the left of the files.
     flex: none;
     width: 208px;
     padding-inline: 6px;
-    border-inline-end: 1px solid var(--seam);
+    margin-inline-start: 6px;
     overflow: hidden auto;
     outline: none;
   }
@@ -197,7 +197,7 @@ All folders of the archive as a tree, at the left of the files.
     align-items: center;
     height: 28px;
     padding-inline-end: 8px;
-    border-radius: 4px;
+    border-radius: var(--round-small);
     white-space: nowrap;
   }
 
@@ -212,12 +212,12 @@ All folders of the archive as a tree, at the left of the files.
   /* Something dragged over the row would land in this folder. */
   .row[data-target="true"] {
     background: var(--chosen);
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 
   .tree:focus-visible .current {
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 

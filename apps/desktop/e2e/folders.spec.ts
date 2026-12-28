@@ -33,7 +33,8 @@ test("follows the list, and the list follows it", async ({ page }) => {
   expect(name).toContain((await here.textContent())!.trim());
 
   await folder(page, "Old laptop.7z").click();
-  await expect(page.getByRole("navigation")).toHaveText("Old laptop.7z");
+  // At the top, the title of the window says where that is.
+  await expect(page.getByRole("navigation")).toHaveCount(0);
   await expect(fileList(page)).toContainText(name.trim());
 });
 

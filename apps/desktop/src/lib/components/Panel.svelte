@@ -146,7 +146,7 @@ presses the main button, Escape calls `onclose`. An element with
     z-index: 1;
     inset-inline: 0;
     bottom: 0;
-    max-height: calc(100% - 48px);
+    max-height: calc(100% - 56px);
   }
 
   [role="dialog"],
@@ -164,9 +164,9 @@ presses the main button, Escape calls `onclose`. An element with
 
   .body {
     min-height: 0;
-    padding: 16px var(--margin) 20px;
-    border-top: 1px solid var(--edge-soft);
-    background: var(--paper);
+    padding: 20px 20px;
+    border-radius: var(--round-large) var(--round-large) 0 0;
+    background: var(--mist);
     overflow-y: auto;
   }
 

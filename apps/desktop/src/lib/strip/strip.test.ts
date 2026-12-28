@@ -18,7 +18,7 @@ describe("layOut", () => {
   });
 
   test("widths follow the sizes, in the order of the strip", () => {
-    const patches = layOut([share("video", 300), share("document", 100)], 402);
+    const patches = layOut([share("video", 300), share("document", 100)], 403);
     expect(patches).toEqual([
       { kind: "document", share: 0.25, width: 100 },
       { kind: "video", share: 0.75, width: 300 },
@@ -41,7 +41,7 @@ describe("layOut", () => {
   });
 
   test("empty files count by their number", () => {
-    const patches = layOut([share("code", 0, 3), share("other", 0, 1)], 402);
+    const patches = layOut([share("code", 0, 3), share("other", 0, 1)], 403);
     expect(patches.map((p) => p.width)).toEqual([300, 100]);
   });
 

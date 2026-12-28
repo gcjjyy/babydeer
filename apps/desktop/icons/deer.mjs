@@ -14,7 +14,7 @@ const DYES = {
     ink: "#5f428d",
     clasp: "M3 12H5V15H3ZM7 12H9V15H7ZM11 12H13V15H11Z",
   },
-  persimmon: { coat: "#db7846", ink: "#8d4024", clasp: "M5 12H11L8 15Z" },
+  persimmon: { coat: "#d98a55", ink: "#8d4a24", clasp: "M5 12H11L8 15Z" },
   red: {
     coat: "#e8848a",
     ink: "#922f43",
@@ -121,25 +121,32 @@ function word(text, { x, y, width, height, weight }) {
 /** A fawn with the archive extension on a label. */
 export function badge(name) {
   const { coat, ink } = dye(name);
-  const box = { x: 32, y: 149, width: 192, height: 75, weight: name.length > 3 ? 13 : 17 };
+  const box = { x: 32, y: 151, width: 192, height: 75, weight: name.length > 3 ? 13 : 17 };
   const letters = word(name.toUpperCase(), box);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="16" y="97" width="224" height="146" rx="26" fill="${ink}"/>
-  <path fill="${coat}" d="M87 56Q65 20 20 26Q5 27 10 43Q23 85 69 86ZM169 56Q191 20 236 26Q251 27 246 43Q233 85 187 86Z"/>
-  <path fill="#fff1d4" d="M27 41Q54 40 76 59L61 73Q39 68 27 41ZM229 41Q202 40 180 59L195 73Q217 68 229 41Z"/>
-  <path fill="${coat}" d="M55 90C55 54 82 29 111 26Q108 20 101 16Q94 8 105 8Q118 8 128 17Q135 8 146 6Q154 5 150 12Q146 19 145 26C174 29 201 54 201 90Q169 112 128 112Q87 112 55 90Z"/>
-  <g fill="#fff1d4">
-    <ellipse cx="128" cy="42" rx="6.5" ry="9"/>
-    <circle cx="109" cy="55" r="6"/>
-    <circle cx="147" cy="55" r="6"/>
-    <path d="M55 90Q79 108 106 97Q128 82 150 97Q177 108 201 90C201 110 177 111 159 124Q128 146 97 124C79 111 55 110 55 90Z"/>
+  <g transform="translate(32 -10) scale(1.6)">
+    <path fill="${coat}" d="M37 42C24 47 4 40 1 25C0 18 6 16 13 17C27 19 38 29 41 38ZM83 42C96 47 116 40 119 25C120 18 114 16 107 17C93 19 82 29 79 38Z"/>
+    <path fill="#fff6e9" opacity=".75" d="M33 38C23 40 11 35 8 26C7 22 11 22 15 23C24 25 31 31 33 38ZM87 38C97 40 109 35 112 26C113 22 109 22 105 23C96 25 89 31 87 38Z"/>
+    <path fill="${coat}" d="M60 17C82 17 97 33 97 55C97 78 80 91 60 91C40 91 23 78 23 55C23 33 38 17 60 17Z"/>
+    <path fill="${coat}" d="M52 20Q52 10 61 8Q59 13 63 14Q66 11 70 12Q70 18 64 21Z"/>
+    <g fill="#fff6e9">
+      <ellipse cx="60" cy="29" rx="3" ry="4"/>
+      <ellipse cx="48" cy="33" rx="3" ry="3.8" transform="rotate(-24 48 33)"/>
+      <ellipse cx="72" cy="33" rx="3" ry="3.8" transform="rotate(24 72 33)"/>
+      <ellipse cx="60" cy="74" rx="17" ry="13"/>
+    </g>
+    <g fill="#33241d">
+      <ellipse cx="41" cy="55" rx="6.5" ry="8"/>
+      <ellipse cx="79" cy="55" rx="6.5" ry="8"/>
+      <path d="M52 67Q52 63 60 63T68 67Q67 72 60 73Q53 72 52 67Z"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="43" cy="52" r="2.4"/>
+      <circle cx="81" cy="52" r="2.4"/>
+    </g>
   </g>
-  <g fill="#203844">
-    <ellipse cx="91" cy="81" rx="11" ry="14"/>
-    <ellipse cx="165" cy="81" rx="11" ry="14"/>
-    <path d="M112 109C112 98 144 98 144 109Q144 118 128 122Q112 118 112 109Z"/>
-  </g>
-  <path fill="none" stroke="#fffaec" stroke-width="${box.weight}" stroke-linecap="round" stroke-linejoin="round" d="${letters}"/>
+  <rect x="16" y="134" width="224" height="109" rx="26" fill="${ink}"/>
+  <path fill="none" stroke="#fff" stroke-width="${box.weight}" stroke-linecap="round" stroke-linejoin="round" d="${letters}"/>
 </svg>
 `;
 }
@@ -148,13 +155,14 @@ export function badge(name) {
 export function smallBadge(name) {
   const { coat, ink, clasp } = dye(name);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <rect fill="${ink}" x="1" y="8" width="14" height="8" rx="2"/>
-  <path fill="${coat}" d="M5.5 3Q3.5 1.5 1 2Q0 2 .5 3.5Q1 6 3 6.5L2.5 8H13.5L13 6.5Q15 6 15.5 3.5Q16 2 15 2Q12.5 1.5 10.5 3L9 2L9.5 1Q9 0 8 1.5Q7 0 6 .5L6.5 2Z"/>
-  <path fill="#fff1d4" d="M2 3Q4 3 4.5 4L3.5 5.5ZM14 3Q12 3 11.5 4L12.5 5.5ZM8 3Q10 5.5 8 5.5Q6 5.5 8 3ZM2.5 8Q5 9 8 7.5Q11 9 13.5 8Q13.5 10 10 11.5H6Q2.5 10 2.5 8Z"/>
-  <g fill="#203844">
-    <ellipse cx="5.5" cy="7" rx="1" ry="1.5"/><ellipse cx="10.5" cy="7" rx="1" ry="1.5"/>
-    <path d="M6.5 9.5Q8 8.5 9.5 9.5Q9 11 8 11Q7 11 6.5 9.5Z"/>
+  <path fill="${coat}" d="M5 5.5Q2 6.5 .5 4Q0 2 2 2Q4.5 2 6 4ZM11 5.5Q14 6.5 15.5 4Q16 2 14 2Q11.5 2 10 4Z"/>
+  <path fill="${coat}" d="M8 1.5C11.5 1.5 13.5 4 13.5 7.5V12H2.5V7.5C2.5 4 4.5 1.5 8 1.5ZM7 2Q7 .5 8.5 0Q8.5 1 9.5 .8L9 2Z"/>
+  <path fill="#fff6e9" d="M8 2.5Q8.8 4 8 4.5Q7.2 4 8 2.5ZM8 8Q10.5 8 10.5 10.5V12H5.5V10.5Q5.5 8 8 8Z"/>
+  <g fill="#33241d">
+    <ellipse cx="5" cy="7" rx="1" ry="1.4"/><ellipse cx="11" cy="7" rx="1" ry="1.4"/>
+    <ellipse cx="8" cy="9.5" rx="1.3" ry="1"/>
   </g>
+  <rect fill="${ink}" x="1" y="11" width="14" height="5" rx="1.5"/>
   <path fill="#fff1d4" d="M2 12H14V15H2Z"/>
   <path fill="${ink}" d="${clasp}"/>
 </svg>

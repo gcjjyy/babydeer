@@ -141,14 +141,18 @@ files and presses Enter gets a sensible archive; everything else is optional.
 {/snippet}
 
 <Frame onsubmit={start} panel={saving || job?.question || runner.trouble ? panel : undefined}>
-  {#snippet header()}<ViewHeader title={create.title} onback={() => app.back()} />{/snippet}
+  {#snippet header()}<ViewHeader
+      title={create.title}
+      note={job ? undefined : total}
+      onback={() => app.back()}
+    />{/snippet}
 
   {#snippet strip()}
     {#if job}
       <JobStrip {job} />
     {:else}
       <Strip shares={create.shares} />
-      <Legend shares={create.shares} summary={total} />
+      <Legend shares={create.shares} />
     {/if}
   {/snippet}
 
@@ -259,7 +263,6 @@ files and presses Enter gets a sensible archive; everything else is optional.
     flex: 1;
     grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
     min-height: 0;
-    border-top: 1px solid var(--seam);
     transition: opacity var(--quick);
   }
 
@@ -272,15 +275,14 @@ files and presses Enter gets a sensible archive; everything else is optional.
     display: flex;
     flex-direction: column;
     min-height: 0;
-    border-inline-end: 1px solid var(--seam);
-    background: var(--paper);
   }
 
   .dropping::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: 2px solid var(--indigo);
+    border: 2px solid var(--forest);
+    border-radius: var(--round-large);
     pointer-events: none;
   }
 
@@ -296,11 +298,14 @@ files and presses Enter gets a sensible archive; everything else is optional.
   .tools p {
     padding-inline: 12px;
     font-weight: 600;
-    color: var(--indigo);
+    color: var(--forest);
   }
 
   .how {
     overflow-y: auto;
+    margin-inline: 4px 12px;
+    border-radius: var(--round-large) var(--round-large) 0 0;
+    background: var(--mist);
   }
 
   .late {
@@ -320,11 +325,10 @@ files and presses Enter gets a sensible archive; everything else is optional.
 
     .files {
       height: calc(var(--rows) * var(--row) + 76px);
-      border-inline-end: 0;
-      border-bottom: 1px solid var(--seam);
     }
 
     .how {
+      margin-inline-start: 12px;
       overflow: visible;
     }
   }

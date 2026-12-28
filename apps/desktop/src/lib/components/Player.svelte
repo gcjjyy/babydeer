@@ -65,6 +65,7 @@ browsers look different everywhere and follow neither theme.
 
   input::-webkit-slider-runnable-track {
     height: 4px;
+    border-radius: 2px;
     background: linear-gradient(var(--audio), var(--audio)) no-repeat 0 / var(--done) var(--seam);
   }
 
@@ -78,7 +79,7 @@ browsers look different everywhere and follow neither theme.
   }
 
   input:focus-visible {
-    border-radius: 4px;
+    border-radius: var(--round-small);
     outline-offset: 0;
   }
 

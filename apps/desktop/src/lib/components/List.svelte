@@ -244,7 +244,6 @@ in a `ListModel`, which the owner fills.
     z-index: 1;
     top: 0;
     height: 28px;
-    border-bottom: 1px solid var(--seam);
     background: var(--paper);
     font: var(--small);
     color: var(--ink-soft);
@@ -262,7 +261,7 @@ in a `ListModel`, which the owner fills.
     width: 100%;
     height: 100%;
     padding-inline: 8px;
-    border-radius: 4px;
+    border-radius: var(--round-small);
   }
 
   .header button:hover {
@@ -286,6 +285,12 @@ in a `ListModel`, which the owner fills.
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .row {
+    margin-inline: 8px;
+    padding-inline: calc(var(--margin) - 8px);
+    border-radius: var(--round);
   }
 
   .rows {
@@ -317,12 +322,12 @@ in a `ListModel`, which the owner fills.
   /* Something dragged over the row would land in this folder. */
   .row[data-target="true"] {
     background: var(--chosen);
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 
   .list:focus-visible .current {
-    outline: 2px solid var(--indigo);
+    outline: 2px solid var(--forest);
     outline-offset: -2px;
   }
 

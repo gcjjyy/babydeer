@@ -122,6 +122,7 @@ and after.
       {#if startup.platform !== "windows"}
         <div class="wide">
           <Checkbox
+            look="switch"
             checked={value === "yes"}
             onchange={(on) => setExtra(key, on ? "yes" : null)}
             hint={t("formats.posixHint")}
@@ -133,6 +134,7 @@ and after.
     {:else if key === "precise-times"}
       <div class="wide">
         <Checkbox
+          look="switch"
           checked={value === "yes"}
           onchange={(on) => setExtra(key, on ? "yes" : null)}
           hint={t("formats.precise-timesHint")}
@@ -189,10 +191,11 @@ and after.
   {/if}
 
   <div class="wide checks">
-    <Checkbox checked={options.test} onchange={(test) => create.change({ test })}>
+    <Checkbox look="switch" checked={options.test} onchange={(test) => create.change({ test })}>
       {t("create.test")}
     </Checkbox>
     <Checkbox
+      look="switch"
       checked={options.trashSource}
       onchange={(trashSource) => create.change({ trashSource })}
     >
@@ -243,8 +246,8 @@ and after.
   }
 
   textarea:focus {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 1px var(--indigo);
+    border-color: var(--forest);
+    box-shadow: 0 0 0 1px var(--forest);
     outline: none;
   }
 

@@ -3,6 +3,7 @@
   import FileTypes from "$lib/components/FileTypes.svelte";
   import Select from "$lib/components/Select.svelte";
   import { t } from "$lib/i18n/index.svelte";
+  import Group from "../Group.svelte";
   import Setting from "../Setting.svelte";
   import { getSettings } from "../state.svelte";
 
@@ -14,33 +15,37 @@
 
 <svelte:window onfocus={() => model.lookAgain()} />
 
-<Setting id="doubleClick">
-  <Select
-    label={t("settings.doubleClick")}
-    hideLabel
-    options={(["open", "extract"] as const).map((action) => ({
-      value: action,
-      label: t(`settings.doubleClick_${action}`),
-    }))}
-    value={settings.extract.doubleClick}
-    onchange={(doubleClick) => model.extract({ doubleClick })}
-  />
-</Setting>
-<Setting id="types" layout="below">
-  {#if refused}
-    <div class="refused" role="alert">
-      <p><strong>{t("setup.confirmFiles", { types: refused })}</strong></p>
-      <FileTypeHelp />
-    </div>
-  {/if}
-  {#if system && wanted}
-    <FileTypes
-      associations={system.associations}
-      chosen={wanted.associations}
-      onchange={(associations) => model.changeSystem({ associations })}
+<Group>
+  <Setting id="doubleClick">
+    <Select
+      label={t("settings.doubleClick")}
+      hideLabel
+      options={(["open", "extract"] as const).map((action) => ({
+        value: action,
+        label: t(`settings.doubleClick_${action}`),
+      }))}
+      value={settings.extract.doubleClick}
+      onchange={(doubleClick) => model.extract({ doubleClick })}
     />
-  {/if}
-</Setting>
+  </Setting>
+</Group>
+<Group>
+  <Setting id="types" layout="below">
+    {#if refused}
+      <div class="refused" role="alert">
+        <p><strong>{t("setup.confirmFiles", { types: refused })}</strong></p>
+        <FileTypeHelp />
+      </div>
+    {/if}
+    {#if system && wanted}
+      <FileTypes
+        associations={system.associations}
+        chosen={wanted.associations}
+        onchange={(associations) => model.changeSystem({ associations })}
+      />
+    {/if}
+  </Setting>
+</Group>
 
 <style>
   .refused {
@@ -50,7 +55,7 @@
     margin-bottom: 16px;
     padding: 10px 12px;
     border-radius: var(--round);
-    background: var(--sill);
+    background: var(--fill);
   }
 
   .refused :global(.button) {

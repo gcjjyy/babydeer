@@ -7,7 +7,7 @@ and covers it; the rest stays visible and usable.
   import type { Snippet } from "svelte";
 
   interface Props {
-    /** 48 px. */
+    /** 56 px. */
     header?: Snippet;
     /** Strip and legend, or anything else between header and content. */
     strip?: Snippet | undefined;
@@ -68,8 +68,8 @@ and covers it; the rest stays visible and usable.
     flex: none;
     align-items: center;
     gap: 8px;
-    height: 48px;
-    padding-inline: 8px;
+    height: 56px;
+    padding-inline: 12px;
   }
 
   main {

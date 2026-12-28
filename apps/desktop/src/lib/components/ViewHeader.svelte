@@ -11,24 +11,38 @@ Anything else at the end of the header are the children.
 
   interface Props {
     title: string;
+    /** A few words about it, below the title. */
+    note?: string | undefined;
     onback: () => void;
     children?: Snippet;
   }
-  let { title, onback, children }: Props = $props();
+  let { title, note, onback, children }: Props = $props();
 </script>
 
 <Button look="quiet" label={t("common.back")} onclick={onback}>
   <Glyph name="arrowLeft" class="back" />
 </Button>
-<h1>{title}</h1>
+<div>
+  <h1>{title}</h1>
+  {#if note}<p class="numbers">{note}</p>{/if}
+</div>
 {@render children?.()}
 
 <style>
-  h1 {
+  div {
     flex: 1;
     min-width: 0;
+  }
+
+  p {
+    font: var(--small);
+    color: var(--ink-soft);
+  }
+
+  h1 {
     overflow: hidden;
     font: var(--title);
+    line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

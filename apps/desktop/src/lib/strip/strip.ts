@@ -2,9 +2,9 @@
 import { KINDS, type Kind, type KindShare } from "$lib/api/types";
 
 /** Width of the seam between two patches in pixels. */
-export const SEAM = 2;
+export const SEAM = 3;
 /** Anything that is there stays visible and can be clicked. */
-export const NARROWEST = 4;
+export const NARROWEST = 8;
 
 export interface Patch {
   kind: Kind;
