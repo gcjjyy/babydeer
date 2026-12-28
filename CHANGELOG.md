@@ -8,8 +8,8 @@
 - The app, file icons and setup illustration use flat colours and simpler shapes.
 - Install from the [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap)
   with `brew install --cask gcjjyy/tap/babydeer`. If you used the previous tap,
-  quit Baby Deer, run `brew tap gcjjyy/tap`, then
-  `brew reinstall --cask gcjjyy/tap/babydeer`.
+  [move your installation](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기)
+  before running `brew update`.
 - Update packages are signed. This release has no Apple notarization or Windows
   publisher certificate, so the system may ask before first launch.
 
@@ -24,8 +24,8 @@
 - On macOS, use Finder Quick Actions to extract here, choose a destination or
   add a folder only when needed. Press Space to preview local archives.
 - Install the universal app and command with
-  `brew install --cask gcjjyy/babydeer/babydeer` from the
-  [Baby Deer tap](https://github.com/gcjjyy/homebrew-babydeer).
+  `brew install --cask gcjjyy/tap/babydeer` from the
+  [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap).
 - Run `babydeer guide` to get started and `babydeer formats` to see supported
   formats. Update scripts and environment variables to use `babydeer` and
   the `BABYDEER_` prefix.
