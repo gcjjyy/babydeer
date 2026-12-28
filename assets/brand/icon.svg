@@ -1,107 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="A spotted fawn">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2=".25" y2="1">
-      <stop stop-color="#366f8a"/>
-      <stop offset=".55" stop-color="#235078"/>
-      <stop offset="1" stop-color="#142e53"/>
-    </linearGradient>
-    <radialGradient id="glow" cx=".52" cy=".42" r=".65">
-      <stop stop-color="#85e0bc" stop-opacity=".9"/>
-      <stop offset=".7" stop-color="#5cc6bd" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#47b4b4" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ear" x1=".25" y1="0" x2=".7" y2="1">
-      <stop stop-color="#7c3423"/>
-      <stop offset=".17" stop-color="#bf6031"/>
-      <stop offset=".36" stop-color="#f59f4e"/>
-      <stop offset="1" stop-color="#ae4826"/>
-    </linearGradient>
-    <linearGradient id="rose" x1=".05" y1=".15" x2=".8" y2=".8">
-      <stop stop-color="#ffa084"/>
-      <stop offset="1" stop-color="#b84344"/>
-    </linearGradient>
-    <radialGradient id="fur" cx=".43" cy=".14" r=".9">
-      <stop stop-color="#f7aa5a"/>
-      <stop offset=".52" stop-color="#db7e35"/>
-      <stop offset=".91" stop-color="#bf5227"/>
-      <stop offset="1" stop-color="#943b23"/>
-    </radialGradient>
-    <linearGradient id="cream" x1=".35" y1=".3" x2=".55" y2="1">
-      <stop stop-color="#fff8dc"/>
-      <stop offset=".73" stop-color="#ffe7b7"/>
-      <stop offset="1" stop-color="#f1bc83"/>
-    </linearGradient>
-    <linearGradient id="bridge" x1=".5" y1="0" x2=".5" y2="1">
-      <stop stop-color="#e9883c" stop-opacity="0"/>
-      <stop offset="1" stop-color="#c35e2e"/>
-    </linearGradient>
-    <linearGradient id="ink" x1=".4" y1="0" x2=".6" y2="1">
-      <stop stop-color="#444154"/>
-      <stop offset=".7" stop-color="#211e2a"/>
-      <stop offset="1" stop-color="#181b2c"/>
-    </linearGradient>
-    <linearGradient id="scarf" x1=".2" y1=".15" x2=".55" y2=".95">
-      <stop stop-color="#4289ae"/>
-      <stop offset=".65" stop-color="#285681"/>
-      <stop offset="1" stop-color="#19375e"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1=".2" x2="1" y2=".9">
-      <stop stop-color="#fff49f"/>
-      <stop offset=".4" stop-color="#ffdc62"/>
-      <stop offset="1" stop-color="#ea8728"/>
-    </linearGradient>
-    <g id="leftEar">
-      <path fill="#152a41" opacity=".38" d="M390 487C243 537 125 436 105 310C98 262 107 240 154 231C295 207 396 275 427 407Z"/>
-      <path fill="url(#ear)" stroke="#ffbb78" stroke-width="5" d="M390 469C243 519 125 418 105 292C98 244 107 222 154 213C295 189 396 257 427 389Z"/>
-      <path fill="url(#cream)" d="M353 445C259 467 161 370 150 276Q149 251 176 253C279 255 358 301 353 445Z"/>
-      <path fill="url(#rose)" d="M331 424C249 407 186 335 177 276C260 273 333 322 331 424Z"/>
-      <path fill="#fff3cf" d="M232 411Q197 370 187 331L236 363L221 329L322 394L297 440Z"/>
-    </g>
-    <g id="eye">
-      <path fill="none" stroke="#fff4d9" stroke-linecap="round" stroke-width="19" d="M319 459Q350 430 386 448"/>
-      <ellipse fill="url(#ink)" cx="372" cy="521" rx="46" ry="56" transform="rotate(6 372 521)"/>
+    <g id="ear">
+      <path fill="#db7846" d="M432 423C333 542 167 497 106 322Q88 270 145 263C281 246 385 299 432 423Z"/>
+      <path fill="#fff1d4" d="M363 434C283 474 208 424 163 337Q151 314 176 312C276 304 359 345 363 434Z"/>
+      <path fill="#f5a27c" d="M330 432C297 390 256 372 207 368C242 417 287 436 330 432Z"/>
     </g>
   </defs>
 
-  <rect x="64" y="64" width="896" height="896" rx="204" fill="url(#sky)"/>
-  <rect x="68" y="68" width="888" height="888" rx="200" fill="url(#glow)" stroke="#c7fbff" stroke-opacity=".18" stroke-width="6"/>
-  <use xlink:href="#leftEar"/>
-  <use xlink:href="#leftEar" transform="translate(1024)scale(-1 1)"/>
+  <rect x="64" y="64" width="896" height="896" rx="204" fill="#286366"/>
+  <use xlink:href="#ear"/>
+  <use xlink:href="#ear" transform="translate(1024) scale(-1 1)"/>
 
-  <!-- The pull on the little indigo collar. -->
-  <path fill="#0e1e31" opacity=".4" d="M354 707L670 707L679 807Q516 923 349 807Z"/>
-  <path fill="url(#scarf)" stroke="#78c8cf" stroke-width="6" d="M360 697L664 697Q680 740 675 790Q514 903 349 790Q344 742 360 697Z"/>
-  <path fill="#173557" opacity=".64" d="M348 762Q517 870 676 762L664 693H360Z"/>
-  <path fill="#102344" d="M512 786V843Q557 842 601 827L552 783Z" opacity=".32"/>
-  <path fill="#0e203d" opacity=".6" d="M484 797H540L556 870Q557 887 542 890H482Q467 887 468 870Z"/>
-  <path fill="url(#gold)" fill-rule="evenodd" d="M485 793Q512 783 539 793L553 862Q555 880 538 882H486Q470 880 471 862ZM501 839L498 862H526L523 839Z"/>
-  <rect x="499" y="769" width="26" height="55" rx="12" fill="#fff3a6"/>
+  <!-- Collar and zipper pull -->
+  <path fill="#203844" d="M351 662H673V755C673 860 351 860 351 755Z"/>
+  <path fill="#ffca59" fill-rule="evenodd" d="M490 774H534Q545 774 548 789L562 859Q565 880 544 880H480Q459 880 462 859L476 789Q479 774 490 774ZM493 852H531L527 827H497Z"/>
 
-  <!-- Crown and cheeks. -->
-  <path fill="#111d32" opacity=".35" d="M242 551C251 366 334 280 512 280C690 280 773 366 782 551Q814 633 689 698Q600 803 512 803Q424 803 335 698Q210 633 242 551Z"/>
-  <path fill="url(#fur)" stroke="#ffc37f" stroke-width="5" d="M245 511C260 402 303 300 440 270Q428 242 403 218Q462 212 492 239Q505 207 555 194Q548 216 549 231Q577 209 622 221Q597 242 584 270C721 300 764 402 779 511Q800 616 687 678C628 710 615 796 512 796C409 796 396 710 337 678Q224 616 245 511Z"/>
-  <g fill="#fff6da">
-    <ellipse cx="512" cy="312" rx="19" ry="31"/>
-    <ellipse cx="446" cy="363" rx="18" ry="26" transform="rotate(-26 446 363)"/>
-    <ellipse cx="578" cy="363" rx="18" ry="26" transform="rotate(26 578 363)"/>
+  <!-- Crown and forehead spots -->
+  <path fill="#db7846" d="M234 533C234 393 319 282 452 254Q437 232 412 214C391 198 404 182 428 184Q475 187 506 218Q515 185 563 164C586 154 598 169 587 191Q573 220 572 254C705 282 790 393 790 533Q790 615 688 663Q637 688 617 720Q582 774 512 774Q442 774 407 720Q387 688 336 663Q234 615 234 533Z"/>
+  <g fill="#fff1d4">
+    <ellipse cx="512" cy="315" rx="23" ry="34"/>
+    <ellipse cx="440" cy="365" rx="21" ry="28" transform="rotate(-26 440 365)"/>
+    <ellipse cx="584" cy="365" rx="21" ry="28" transform="rotate(26 584 365)"/>
+    <path d="M234 533C279 582 353 612 405 584C443 565 465 527 512 527C559 527 581 565 619 584C671 612 745 582 790 533Q790 615 688 663Q637 688 617 720Q582 774 512 774Q442 774 407 720Q387 688 336 663Q234 615 234 533Z"/>
   </g>
-  <path fill="url(#bridge)" d="M512 407C525 444 532 502 588 584Q512 612 436 584C492 502 499 444 512 407Z"/>
-  <path fill="url(#cream)" d="M245 511C277 533 314 574 382 588C440 600 462 529 512 529C562 529 584 600 642 588C710 574 747 533 779 511Q800 616 687 678C628 710 615 796 512 796C409 796 396 710 337 678Q224 616 245 511Z"/>
-  <use xlink:href="#eye"/>
-  <use xlink:href="#eye" transform="translate(1024)scale(-1 1)"/>
-  <g fill="#fff">
-    <ellipse cx="359" cy="500" rx="15" ry="16"/>
-    <ellipse cx="639" cy="500" rx="15" ry="16"/>
+  <path fill="none" stroke="#fff1d4" stroke-width="19" stroke-linecap="round" d="M320 435Q344 408 376 415M704 435Q680 408 648 415"/>
+  <g fill="#f5a27c">
+    <ellipse cx="341" cy="624" rx="31" ry="15" transform="rotate(19 341 624)"/>
+    <ellipse cx="683" cy="624" rx="31" ry="15" transform="rotate(-19 683 624)"/>
   </g>
-  <g fill="#ffc670"><circle cx="389" cy="546" r="7"/><circle cx="669" cy="546" r="7"/></g>
-  <g fill="#ee8860" opacity=".56">
-    <ellipse cx="323" cy="615" rx="36" ry="17" transform="rotate(17 323 615)"/>
-    <ellipse cx="701" cy="615" rx="36" ry="17" transform="rotate(-17 701 615)"/>
-  </g>
-  <path fill="#fff8e3" d="M411 675C421 606 467 554 512 554C557 554 603 606 613 675C633 788 391 788 411 675Z"/>
-  <g transform="translate(0 26)">
-    <path fill="none" stroke="#402c30" stroke-width="13" stroke-linecap="round" d="M512 632V662M469 667Q488 686 512 662Q536 686 555 667"/>
-    <path fill="url(#ink)" d="M456 603C465 580 559 580 568 603C579 632 534 658 512 658C490 658 445 632 456 603Z"/>
-    <path fill="#fff" opacity=".45" d="M478 605Q490 596 510 599Q517 602 509 608L484 614Q472 614 478 605Z"/>
+  <g fill="#203844">
+    <ellipse cx="369" cy="501" rx="37" ry="49"/>
+    <ellipse cx="655" cy="501" rx="37" ry="49"/>
+    <path d="M452 617C452 574 572 574 572 617C572 641 533 669 512 669C491 669 452 641 452 617Z"/>
+    <path fill="none" stroke="#203844" stroke-linecap="round" stroke-width="16" d="M512 657V681M466 689Q487 706 512 681Q537 706 558 689"/>
   </g>
 </svg>

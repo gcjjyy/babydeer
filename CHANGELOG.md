@@ -1,5 +1,18 @@
 # Changes
 
+## 0.4.2
+
+- The Finder extraction window now shows file counts and sizes on one row,
+  with remaining time and speed below. It grows to fit longer values and
+  translations, with more room for the current filename.
+- The app, file icons and setup illustration use flat colours and simpler shapes.
+- Install from the [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap)
+  with `brew install --cask gcjjyy/tap/babydeer`. If you used the previous tap,
+  quit Baby Deer, run `brew tap gcjjyy/tap`, then
+  `brew reinstall --cask gcjjyy/tap/babydeer`.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate, so the system may ask before first launch.
+
 ## 0.4.1
 
 - Baby Deer (아기사슴) opens, creates and edits archives on macOS, Windows

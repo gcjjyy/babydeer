@@ -1,44 +1,37 @@
 /**
- * Archive icons use a different coat for each file family. Each keeps the
- * same cream spots, snout and dark eyes as the main application icon.
- * A distinct clasp on the smallest sizes also sets them apart in monochrome.
+ * A coat and a label colour for each family of archives. At small sizes,
+ * a different clasp for each family keeps them distinct in monochrome.
  */
 const DYES = {
-  yellow: { coat: "#f2b84b", shade: "#d99a26", ink: "#25436f", clasp: "M7 12H9V15H7Z" },
+  yellow: { coat: "#f6bd50", ink: "#203844", clasp: "M7 12H9V15H7Z" },
   indigo: {
-    coat: "#3f659f",
-    shade: "#25436f",
-    ink: "#25436f",
+    coat: "#7fa7da",
+    ink: "#285798",
     clasp: "M5 12H7V15H5ZM9 12H11V15H9Z",
   },
   gromwell: {
-    coat: "#ab84f1",
-    shade: "#8a5fd6",
-    ink: "#5a33a3",
+    coat: "#b496dc",
+    ink: "#5f428d",
     clasp: "M3 12H5V15H3ZM7 12H9V15H7ZM11 12H13V15H11Z",
   },
-  persimmon: { coat: "#e07a2c", shade: "#bc5c0a", ink: "#8a4205", clasp: "M5 12H11L8 15Z" },
+  persimmon: { coat: "#db7846", ink: "#8d4024", clasp: "M5 12H11L8 15Z" },
   red: {
-    coat: "#d2566a",
-    shade: "#ad2f46",
-    ink: "#8e1f36",
+    coat: "#e8848a",
+    ink: "#922f43",
     clasp: "M2 12H5V15H2ZM11 12H14V15H11Z",
   },
-  jade: { coat: "#2fae9a", shade: "#1a8475", ink: "#0f5f54", clasp: "M6 12H10V15H6Z" },
+  jade: { coat: "#54b3a3", ink: "#20615d", clasp: "M6 12H10V15H6Z" },
   mugwort: {
-    coat: "#74c881",
-    shade: "#51a860",
-    ink: "#2d6e3a",
+    coat: "#90c179",
+    ink: "#3e6539",
     clasp: "M2 12H7V15H2ZM9 12H14V15H9Z",
   },
   stone: {
-    coat: "#97a0ae",
-    shade: "#717c8d",
-    ink: "#444e5e",
+    coat: "#a1acb6",
+    ink: "#425262",
     clasp: "M2 12H4V15H2ZM12 12H14V15H12Z",
   },
 };
-
 const FAMILIES = {
   yellow: "zip zipx",
   indigo: "7z sfx",
@@ -125,48 +118,44 @@ function word(text, { x, y, width, height, weight }) {
   return path.join("");
 }
 
-/** An archive with its extension on a paper label. */
+/** A fawn with the archive extension on a label. */
 export function badge(name) {
-  const { coat, shade, ink } = dye(name);
-  const box = { x: 32, y: 145, width: 192, height: 77, weight: name.length > 3 ? 13 : 17 };
+  const { coat, ink } = dye(name);
+  const box = { x: 32, y: 149, width: 192, height: 75, weight: name.length > 3 ? 13 : 17 };
   const letters = word(name.toUpperCase(), box);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect x="16" y="66" width="224" height="180" rx="27" fill="#1d2433" opacity=".2"/>
-  <rect x="16" y="57" width="224" height="184" rx="26" fill="${shade}"/>
-  <path fill="#faf9f3" d="M20 121H236V210Q236 234 211 234H45Q20 234 20 210Z"/>
-  <path fill="${coat}" d="M16 129V81Q16 55 42 55H214Q240 55 240 81V129Z"/>
-  <path fill="${shade}" d="M22 55H234Q222 92 195 96L190 129H66L61 96Q34 92 22 55Z"/>
-  <path fill="${coat}" stroke="${shade}" stroke-width="5" d="M62 98Q19 93 10 42Q7 20 31 20Q64 20 89 40L167 40Q192 20 225 20Q249 20 246 42Q237 93 194 98Z"/>
-  <path fill="#fff3d8" d="M29 37Q59 36 78 57L61 78Q32 70 29 37ZM227 37Q197 36 178 57L195 78Q224 70 227 37Z"/>
-  <path fill="${coat}" stroke="${shade}" stroke-width="5" d="M67 111Q54 102 62 80Q72 44 107 32L101 15L122 21L137 7L138 22L154 19L149 32Q184 44 194 80Q202 102 189 111Q163 131 128 130Q93 131 67 111Z"/>
-  <g fill="#faf9f3">
-    <ellipse cx="128" cy="43" rx="6" ry="9"/>
-    <circle cx="111" cy="57" r="6"/><circle cx="145" cy="57" r="6"/>
-    <path d="M62 87Q89 108 112 96Q128 84 144 96Q167 108 194 87C195 118 161 113 151 135H105C95 113 61 118 62 87Z"/>
+  <rect x="16" y="97" width="224" height="146" rx="26" fill="${ink}"/>
+  <path fill="${coat}" d="M87 56Q65 20 20 26Q5 27 10 43Q23 85 69 86ZM169 56Q191 20 236 26Q251 27 246 43Q233 85 187 86Z"/>
+  <path fill="#fff1d4" d="M27 41Q54 40 76 59L61 73Q39 68 27 41ZM229 41Q202 40 180 59L195 73Q217 68 229 41Z"/>
+  <path fill="${coat}" d="M55 90C55 54 82 29 111 26Q108 20 101 16Q94 8 105 8Q118 8 128 17Q135 8 146 6Q154 5 150 12Q146 19 145 26C174 29 201 54 201 90Q169 112 128 112Q87 112 55 90Z"/>
+  <g fill="#fff1d4">
+    <ellipse cx="128" cy="42" rx="6.5" ry="9"/>
+    <circle cx="109" cy="55" r="6"/>
+    <circle cx="147" cy="55" r="6"/>
+    <path d="M55 90Q79 108 106 97Q128 82 150 97Q177 108 201 90C201 110 177 111 159 124Q128 146 97 124C79 111 55 110 55 90Z"/>
   </g>
-  <g fill="#222338">
-    <ellipse cx="93" cy="84" rx="12" ry="16"/>
-    <ellipse cx="163" cy="84" rx="12" ry="16"/>
-    <path d="M111 109Q128 101 145 109Q148 121 128 126Q108 121 111 109Z"/>
+  <g fill="#203844">
+    <ellipse cx="91" cy="81" rx="11" ry="14"/>
+    <ellipse cx="165" cy="81" rx="11" ry="14"/>
+    <path d="M112 109C112 98 144 98 144 109Q144 118 128 122Q112 118 112 109Z"/>
   </g>
-  <circle fill="#fff" cx="89" cy="79" r="4"/><circle fill="#fff" cx="159" cy="79" r="4"/>
-  <path fill="none" stroke="${ink}" stroke-width="${box.weight}" stroke-linecap="round" stroke-linejoin="round" d="${letters}"/>
+  <path fill="none" stroke="#fffaec" stroke-width="${box.weight}" stroke-linecap="round" stroke-linejoin="round" d="${letters}"/>
 </svg>
 `;
 }
 
 /** Below 28 pixels the coat and the clasp replace the extension. */
 export function smallBadge(name) {
-  const { coat, shade, ink, clasp } = dye(name);
+  const { coat, ink, clasp } = dye(name);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <rect fill="${shade}" x="1" y="5" width="14" height="10.5" rx="2"/>
-  <path fill="${coat}" d="M.5 2Q2.5 .75 5.5 3L7 2L8.5 1L9 2L10.5 3Q13.5 .75 15.5 2Q16 5 13 6.5L14 10H2L3 6.5Q0 5 .5 2Z"/>
-  <path fill="#fff3d8" d="M2 3Q4 3 4.5 4L3 5.5ZM14 3Q12 3 11.5 4L13 5.5ZM8 3Q10 5.5 8 5.5Q6 5.5 8 3ZM2 8Q5 10 8 8Q11 10 14 8Q14 10 10 12H6Q2 10 2 8Z"/>
-  <g fill="#222338">
+  <rect fill="${ink}" x="1" y="8" width="14" height="8" rx="2"/>
+  <path fill="${coat}" d="M5.5 3Q3.5 1.5 1 2Q0 2 .5 3.5Q1 6 3 6.5L2.5 8H13.5L13 6.5Q15 6 15.5 3.5Q16 2 15 2Q12.5 1.5 10.5 3L9 2L9.5 1Q9 0 8 1.5Q7 0 6 .5L6.5 2Z"/>
+  <path fill="#fff1d4" d="M2 3Q4 3 4.5 4L3.5 5.5ZM14 3Q12 3 11.5 4L12.5 5.5ZM8 3Q10 5.5 8 5.5Q6 5.5 8 3ZM2.5 8Q5 9 8 7.5Q11 9 13.5 8Q13.5 10 10 11.5H6Q2.5 10 2.5 8Z"/>
+  <g fill="#203844">
     <ellipse cx="5.5" cy="7" rx="1" ry="1.5"/><ellipse cx="10.5" cy="7" rx="1" ry="1.5"/>
     <path d="M6.5 9.5Q8 8.5 9.5 9.5Q9 11 8 11Q7 11 6.5 9.5Z"/>
   </g>
-  <path fill="#fff" d="M2 12H14V14H2Z"/>
+  <path fill="#fff1d4" d="M2 12H14V15H2Z"/>
   <path fill="${ink}" d="${clasp}"/>
 </svg>
 `;

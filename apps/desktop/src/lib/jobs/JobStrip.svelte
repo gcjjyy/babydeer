@@ -10,8 +10,9 @@ Takes the place of strip and legend while a job is running.
 
   interface Props {
     job: JobState;
+    compact?: boolean;
   }
-  let { job }: Props = $props();
+  let { job, compact = false }: Props = $props();
 </script>
 
 <div class="job">
@@ -21,7 +22,7 @@ Takes the place of strip and legend while a job is running.
     paused={job.paused}
     stopped={!job.running && job.result?.outcome !== "done"}
   />
-  <JobProgress {job} />
+  <JobProgress {job} {compact} />
 </div>
 
 <style>
@@ -30,7 +31,8 @@ Takes the place of strip and legend while a job is running.
     flex: none;
     align-content: center;
     gap: 7px;
-    height: 52px;
-    padding-bottom: 6px;
+    min-height: 52px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 3px 6px;
   }
 </style>

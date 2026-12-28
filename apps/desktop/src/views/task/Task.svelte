@@ -31,10 +31,10 @@ went well and nobody is looking, and grows for questions.
   const { backend } = app;
   const runner = new JobRunner(backend);
 
-  /** Title, strip, numbers and doorstep. */
-  const HEIGHT = 168;
-  /** What stays visible above a panel. */
-  const ABOVE = 100;
+  // The strip can grow when a translation or a file count needs another line.
+  const HEADER = 48;
+  const FOOTER = 64;
+  let stripHeight = $state(84);
   /** Long enough to read the result, in milliseconds. */
   const LINGER = 1600;
 
@@ -85,7 +85,7 @@ went well and nobody is looking, and grows for questions.
 
   $effect(() => {
     const needed = panelHeight();
-    void backend.setHeight(needed ? ABOVE + Math.ceil(needed) : HEIGHT);
+    void backend.setHeight(HEADER + stripHeight + Math.max(FOOTER, Math.ceil(needed)));
   });
 
   const done = $derived(job?.result?.outcome === "done");
@@ -114,11 +114,15 @@ went well and nobody is looking, and grows for questions.
 
 <Frame panel={job?.question || runner.trouble ? panel : undefined}>
   {#snippet header()}<h1><LongName {name} /></h1>{/snippet}
-  {#snippet strip()}{#if job}<JobStrip {job} />{/if}{/snippet}
+  {#snippet strip()}
+    <div class="strip" bind:offsetHeight={stripHeight}>
+      {#if job}<JobStrip {job} compact />{/if}
+    </div>
+  {/snippet}
   <div></div>
   {#snippet doorstep()}
     <Doorstep {main}>
-      {#if job}<JobStatus {job} />{/if}
+      {#if job}<JobStatus {job} compact />{/if}
       {#snippet actions()}
         {#if job?.running}
           <JobButtons {job} onsettle={close} />
@@ -131,6 +135,12 @@ went well and nobody is looking, and grows for questions.
 </Frame>
 
 <style>
+  .strip {
+    flex: none;
+    min-height: 84px;
+    padding-bottom: 4px;
+  }
+
   h1 {
     display: flex;
     min-width: 0;

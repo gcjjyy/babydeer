@@ -45,7 +45,7 @@
   <img src="docs/images/create-ko-light.webp" alt="새 압축 파일을 만드는 화면. 왼쪽에는 파일 목록, 오른쪽에는 형식, 압축률, 암호, 나누기 설정이 있어요">
 </picture>
 
-[첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
+[첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [Finder 압축 풀기 창](docs/images/task-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
 
 ## 내려받기
 
@@ -58,11 +58,13 @@
 
 모두 [최신 릴리스 페이지](https://github.com/gcjjyy/babydeer/releases/latest)에 있어요.
 
-Homebrew를 쓰는 맥에서는 [아기사슴 전용 tap](https://github.com/gcjjyy/homebrew-babydeer)으로 앱과 명령줄 프로그램을 함께 설치할 수 있어요.
+Homebrew를 쓰는 맥에서는 [통합 Homebrew tap](https://github.com/gcjjyy/homebrew-tap)으로 앱과 명령줄 프로그램을 함께 설치할 수 있어요.
 
 ```sh
-brew install --cask gcjjyy/babydeer/babydeer
+brew install --cask gcjjyy/tap/babydeer
 ```
+
+기존 개별 탭에서 설치한 경우 [통합 탭 이전 안내](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기)를 한 번 따라 주세요.
 
 아기사슴을 응용 프로그램 폴더에 넣고 아기사슴의 **설정 > 오른쪽 메뉴**에서 메뉴를 켜세요.
 Finder에서 압축 파일을 오른쪽 클릭한 뒤 **빠른 동작**이나 **서비스**를 열어요.
@@ -71,7 +73,7 @@ Finder에서 압축 파일을 오른쪽 클릭한 뒤 **빠른 동작**이나 **
 고를 수 있어요. Finder에서 파일을 선택하고 스페이스 바를 누르면 미리 볼 수 있어요.
 
 터미널에서는 `man babydeer`로 도움말을 열 수 있어요. zsh·bash·fish 자동 완성도 함께 설치돼요.
-Homebrew로 설치했다면 `brew upgrade --cask gcjjyy/babydeer/babydeer`로 업데이트하세요.
+Homebrew로 설치했다면 `brew upgrade --cask gcjjyy/tap/babydeer`로 업데이트하세요.
 
 > **아직 유료 인증서로 서명하지 않아서** 처음 실행할 때 경고가 나와요. 윈도우에서는 *추가 정보*를
 > 누르고 *실행*을 고르세요. (스마트 앱 컨트롤이 켜져 있으면 윈도우가 이런 프로그램을 모두 막아요.)

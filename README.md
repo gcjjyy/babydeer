@@ -46,7 +46,7 @@ and handles ALZip's ALZ and EGG in both directions.
   <img src="docs/images/create-light.webp" alt="Making a new archive: the files on the left, format, compression, password and size of the parts on the right">
 </picture>
 
-[First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [File icons](docs/images/file-icons.webp)
+[First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [Finder extraction window](docs/images/task-light.webp) · [File icons](docs/images/file-icons.webp)
 
 ## Download
 
@@ -59,11 +59,13 @@ and handles ALZip's ALZ and EGG in both directions.
 
 They are on the [page of the latest release](https://github.com/gcjjyy/babydeer/releases/latest).
 
-On macOS, the [Baby Deer Homebrew tap](https://github.com/gcjjyy/homebrew-babydeer) installs both the app and the command.
+On macOS, the [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap) installs both the app and the command.
 
 ```sh
-brew install --cask gcjjyy/babydeer/babydeer
+brew install --cask gcjjyy/tap/babydeer
 ```
+
+If you installed from the previous tap, [switch to the shared tap](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기) once.
 
 For Finder actions, put Baby Deer in Applications and turn on *Settings > Right-click menu*
 in Baby Deer. Right-click an archive in Finder and open *Quick Actions* or *Services*.
@@ -72,7 +74,7 @@ Enable *Extract to…* to choose a destination. Press Space in Finder to preview
 when needed, for example if there are several top-level files.
 
 The cask links `man babydeer` and completions for zsh, bash and fish.
-Use `brew upgrade --cask gcjjyy/babydeer/babydeer` to update a Homebrew installation.
+Use `brew upgrade --cask gcjjyy/tap/babydeer` to update a Homebrew installation.
 
 > **The downloads are not signed with paid certificates yet**, so the system warns you.
 > Windows: *More info*, then *Run anyway*. (Where Smart App Control is switched on, Windows

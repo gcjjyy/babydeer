@@ -34,7 +34,7 @@ use crate::{
 };
 
 pub const TASK_WIDTH: f64 = 480.0;
-const TASK_HEIGHT: f64 = 168.0;
+const TASK_HEIGHT: f64 = 196.0;
 /// Windows opens every selected file with a start of its own. They come this close together.
 const TOGETHER: Duration = Duration::from_millis(250);
 /// For so long, files that arrive are taken for the rest of a selection. Elsewhere, all of

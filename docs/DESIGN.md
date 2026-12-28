@@ -1,7 +1,8 @@
 # Design language
 
 Baby Deer is 아기사슴 in Korean. A spotted fawn appears in the app icon and
-beside the hanok during setup. At small sizes, its ears, forehead spots and
+beside the hanok during setup. Use flat shapes with a terracotta coat, ivory
+muzzle and deep teal background. At small sizes, its ears, forehead spots and
 cream muzzle keep it recognizable. Archive icons show a format label and
 colour so people can tell files apart without relying on colour alone.
 The layout takes two cues from Korean homes.

@@ -33,6 +33,17 @@ const PICTURES: Record<string, [address: string, prepare?: (page: Page) => Promi
     },
   ],
   progress: ["archive=photos&state=working"],
+  task: [
+    "view=task&archive=photos",
+    async (page) => {
+      await page.evaluate(() => (mock.pace.standstill = 0.42));
+      await page.waitForFunction(
+        () =>
+          Number(document.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")) >=
+          41,
+      );
+    },
+  ],
 };
 
 const server = await preview({ preview: { port: 4174, strictPort: true } });
@@ -52,6 +63,7 @@ for (const [language, locale] of Object.entries(LANGUAGES)) {
     });
     for (const [name, [address, prepare]] of Object.entries(PICTURES)) {
       const page = await context.newPage();
+      if (name === "task") await page.setViewportSize({ width: 480, height: 196 });
       await page.goto(`/?${address}&lang=${language}&theme=${theme}`);
       await page.getByRole("main").or(page.locator("#app > *")).first().waitFor();
       await page.waitForTimeout(800);

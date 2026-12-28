@@ -228,11 +228,13 @@ to save them: *Save in the archive*, or *Close*. This is the same for Ctrl+W.
 
 ## Task window
 
-Jobs from the right-click menu run in a small window (480 × 168) without header:
-title, strip, current file, buttons. The title is the name of the archive, with
+Jobs from the right-click menu run in a small window (480 × 196). File count,
+data size and percentage appear below the progress bar. Time left and speed
+have their own line. The window grows to fit wrapped text and questions.
+The bottom bar shows the current file and controls. The title is the name of the archive, with
 "(1 of 3)" if there are several. It never takes the focus. It closes by itself after
 success unless the pointer is inside, at once after *Cancel*, and stays open with an
-explanation after a failure. Panels make it taller.
+explanation after a failure.
 
 ## Setup
 

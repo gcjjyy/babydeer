@@ -14,8 +14,9 @@ out of it.
 
   interface Props {
     job: JobState;
+    compact?: boolean;
   }
-  let { job }: Props = $props();
+  let { job, compact = false }: Props = $props();
 
   const progress = $derived(job.progress);
   const result = $derived(job.result && describeResult(job.request, job.result));
@@ -32,26 +33,28 @@ out of it.
   <dl class="numbers">
     <div class="file">
       <dt>{describeJob(job.request)}</dt>
-      <dd>
+      <dd title={progress?.current ?? undefined}>
         {#if progress?.current}
           <Patch kind={job.kind} />
           <LongName name={fileName(progress.current)} />
         {/if}
       </dd>
     </div>
-    <!-- The label waits for the number; its place is kept. -->
-    <div class="left">
-      {#if job.paused || progress?.remaining != null}
-        <dt>{t("jobs.timeLeft")}</dt>
-        <dd>{job.paused ? t("jobs.paused") : formatRemaining(progress!.remaining!)}</dd>
-      {/if}
-    </div>
-    <div class="speed">
-      {#if progress && !job.paused}
-        <dt>{t("jobs.speed")}</dt>
-        <dd>{formatSpeed(progress.speed)}</dd>
-      {/if}
-    </div>
+    {#if !compact}
+      <!-- The label waits for the number; its place is kept. -->
+      <div class="left">
+        {#if job.paused || progress?.remaining != null}
+          <dt>{t("jobs.timeLeft")}</dt>
+          <dd>{job.paused ? t("jobs.paused") : formatRemaining(progress!.remaining!)}</dd>
+        {/if}
+      </div>
+      <div class="speed">
+        {#if progress && !job.paused}
+          <dt>{t("jobs.speed")}</dt>
+          <dd>{formatSpeed(progress.speed)}</dd>
+        {/if}
+      </div>
+    {/if}
   </dl>
 {/if}
 
