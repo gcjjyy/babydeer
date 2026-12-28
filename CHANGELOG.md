@@ -1,10 +1,10 @@
 # Changes
 
-## 0.4.2
+## 0.4.3
 
 - The Finder extraction window now shows file counts and sizes on one row,
   with remaining time and speed below. It grows to fit longer values and
-  translations, with more room for the current filename.
+  translations, with extra space for the macOS title bar and the current filename.
 - The app, file icons and setup illustration use flat colours and simpler shapes.
 - Install from the [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap)
   with `brew install --cask gcjjyy/tap/babydeer`. If you used the previous tap,

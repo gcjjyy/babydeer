@@ -428,6 +428,31 @@ const systems = {
       (archive) => run("open", ["-a", app, archive]),
       () => run("pkill", ["-f", "Baby Deer.app"]),
     );
+    await step("Korean Finder extraction window", async () => {
+      // Exercise the native title bar and WebKit together. The browser tests only
+      // measure the page. Capture the time and speed while the job is still running.
+      const source = join(work, "photos");
+      const folder = join(work, "progress");
+      const archive = join(folder, "여행 사진.zip");
+      const out = join(folder, "photos");
+      mkdirSync(source);
+      mkdirSync(folder);
+      const count = 25000;
+      const bytes = Buffer.alloc(4096, "Baby Deer");
+      for (let i = 0; i < count; i++) writeFileSync(join(source, `${i}.bin`), bytes);
+      run(babydeer, ["create", archive, source, "--level", "0"]);
+      run(babydeer, ["config", "set", "language", "ko"]);
+      try {
+        run("open", ["-n", "-a", app, "--args", "--shell-verb", "extract-here", archive]);
+        const written = () => (existsSync(out) ? readdirSync(out).length : 0);
+        await until("extraction to start", () => written() >= count / 10);
+        picture("finder-extraction-ko");
+        await until("all files to appear", () => written() === count, 120);
+        assert(readFileSync(join(out, "0.bin")).equals(bytes), "wrong extracted contents");
+      } finally {
+        run(babydeer, ["config", "unset", "language"]);
+      }
+    });
     const services = join(homedir(), "Library/Services");
     if (process.env.RUNNER_ENVIRONMENT === "github-hosted") {
       await step("install Finder Quick Actions", () => {

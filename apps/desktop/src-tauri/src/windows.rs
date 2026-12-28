@@ -392,7 +392,12 @@ fn main_window(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
 /// focus from whatever somebody is doing. Showing a hidden window would do so on Windows
 /// and macOS, so it is visible from the beginning.
 fn task_window(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
-    let window = base(app, label)
+    let builder = base(app, label);
+    // Tauri's default macOS style counts the title bar in the webview height.
+    // Keep the native controls, but reserve the requested height below them.
+    #[cfg(target_os = "macos")]
+    let builder = builder.title_bar_style(tauri::TitleBarStyle::Transparent);
+    let window = builder
         .inner_size(TASK_WIDTH, TASK_HEIGHT)
         .resizable(false)
         .maximizable(false)
