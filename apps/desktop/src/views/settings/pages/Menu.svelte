@@ -2,6 +2,7 @@
   import Checkbox from "$lib/components/Checkbox.svelte";
   import MenuPicture from "$lib/components/MenuPicture.svelte";
   import { t } from "$lib/i18n/index.svelte";
+  import ExtractPresets from "../ExtractPresets.svelte";
   import MenuItems from "../MenuItems.svelte";
   import { hintOf } from "../pages";
   import Group from "../Group.svelte";
@@ -43,7 +44,11 @@
           />
           <div class="pictures">
             <p>{t("settings.menuPicture")}</p>
-            <MenuPicture items={menu.items} of="archive" />
+            <MenuPicture
+              items={menu.items}
+              of="archive"
+              presets={settings.extractPresets.map((preset) => preset.name)}
+            />
             <MenuPicture
               items={menu.items}
               of="files"
@@ -51,6 +56,11 @@
             />
           </div>
         </div>
+      </Setting>
+      <Setting id="menuExtractPresets" layout="below">
+        {#key settings.extractPresets}
+          <ExtractPresets />
+        {/key}
       </Setting>
       {#if settings.presets.length > 0}
         <Setting id="menuPresets" layout="below">

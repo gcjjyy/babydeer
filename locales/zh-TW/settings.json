@@ -68,6 +68,8 @@
   "menuDown": "下移「{name}」",
   "menuMoved": "{name}：第 {position} 項，共 {count} 項",
   "menuPresets": "選單中的預設集",
+  "menuExtractPresets": "解壓縮捷徑",
+  "menuExtractPresetsHint": "捷徑只會儲存在這台電腦上。解壓縮後會保留原始壓縮檔。",
   "menuPicture": "顯示效果",
 
   "extractTo": "解壓縮到",
@@ -175,5 +177,15 @@
   "mount": "以唯讀方式掛載 ISO",
   "mounted": "已以唯讀方式掛載映像。",
   "mountFailed": "無法掛載映像。",
-  "safeFolder": "解壓縮到全新資料夾"
+  "safeFolder": "解壓縮到全新資料夾",
+  "scanSummary": "已掃描 {checked} 個檔案 · 已略過 {skipped} 個",
+  "scanContainer": "僅將壓縮檔本身交給掃描工具。內部檔案可能未經檢查。",
+  "autoPictures": "在以圖片為主的資料夾中自動顯示縮圖",
+  "autoInstallUpdates": "在開始畫面閒置時自動安裝並重新啟動程式",
+  "updateSoon": "將於 {seconds} 秒後安裝 {version} 並重新啟動程式",
+  "accent": "主題色彩",
+  "accent_green": "綠色",
+  "accent_blue": "藍色",
+  "accent_violet": "紫色",
+  "closeWindow": "成功解壓縮後關閉視窗"
 }

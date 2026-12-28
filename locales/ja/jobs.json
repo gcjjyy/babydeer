@@ -134,6 +134,13 @@
   "chooseOtherFolder": "別のフォルダーを選ぶ",
   "repairArchive": "圧縮ファイルを修復",
 
+  "reviewTitle": "{name} のファイルを確認してください",
+  "reviewHint": "プログラムが実行されたり、名前が偽装されていたりする可能性があります。送信者を信頼できる場合のみ開いてください。",
+  "reviewOmit": "該当ファイルを除外",
+  "reviewRestrict": "実行を制限",
+  "reviewExtract": "そのまま展開",
+  "reviewLimit": "新しいフォルダーでプログラムの実行を禁止します。他のアプリからスクリプトを実行することはできます。元の書庫は残ります。",
+
   "conflictTitle": "{name} はすでにここにあります",
   "outputExists": "{name} はすでにあります",
   "outputExistsHint": "サイズは {size}、日時は {date} です。",

@@ -16,7 +16,7 @@ pub struct Promise {
     #[cfg(windows)]
     pub size: Option<u64>,
     #[cfg(windows)]
-    pub read: Box<dyn Fn() -> Option<Vec<u8>> + Send + Sync>,
+    pub read: native::Source,
     #[cfg(target_os = "macos")]
     pub write: Box<dyn Fn(&std::path::Path) -> bool + Send + Sync>,
 }
@@ -38,7 +38,11 @@ pub fn prepare(state: &Window, archive: u64, paths: &[String]) -> Result<bool> {
             #[cfg(windows)]
             size: file.size,
             #[cfg(windows)]
-            read: Box::new(move || desktop.promised_bytes(archive, &file).ok()),
+            read: if file.size.is_some_and(|n| n > 16 << 20) {
+                native::Source::Streaming(std::sync::Arc::new(move || desktop.promised_stream(archive, &file).ok()))
+            } else {
+                native::Source::Buffered(Box::new(move || desktop.promised_bytes(archive, &file).ok()))
+            },
             #[cfg(target_os = "macos")]
             // Finder may request the data after the drag session has ended.
             write: Box::new(move |target| {

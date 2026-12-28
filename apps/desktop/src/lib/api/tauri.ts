@@ -26,6 +26,7 @@ import type {
   SearchResults,
   Settings,
   Startup,
+  UpdateMode,
   SystemChange,
   SystemState,
 } from "./types";
@@ -86,8 +87,8 @@ export class TauriBackend implements Backend {
     return invoke("power", { action });
   }
 
-  checkUpdate(install: boolean): Promise<string | null> {
-    return invoke("check_update", { install });
+  checkUpdate(mode: UpdateMode): Promise<string | null> {
+    return invoke("check_update", { mode });
   }
 
   inspectArchive(archive: number, action: "scan" | "mount"): Promise<void> {
@@ -233,6 +234,10 @@ export class TauriBackend implements Backend {
   }): Promise<string | null> {
     const { title, suggested, format } = options;
     return invoke("choose_save", { title, suggested, format });
+  }
+
+  composeMail(): Promise<void> {
+    return invoke("compose_mail");
   }
 
   reveal(path: string): Promise<void> {

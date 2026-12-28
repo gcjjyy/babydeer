@@ -28,7 +28,7 @@ use typescript::Declarations;
 const TYPES: &str = include_str!("../../../../apps/desktop/src/lib/api/types.ts");
 
 /// Calls of the contract that only the program with the windows can answer.
-const OF_THE_WINDOW: [&str; 18] = [
+const OF_THE_WINDOW: [&str; 19] = [
     "licences",
     "thumbnail",
     "dragOut",
@@ -36,6 +36,7 @@ const OF_THE_WINDOW: [&str; 18] = [
     "chooseFolder",
     "chooseSave",
     "reveal",
+    "composeMail",
     "openUrl",
     "copyText",
     "copiedFiles",
@@ -93,8 +94,8 @@ fn everything_the_window_sends_is_understood() {
         .map(|a| format!("{:?}", from_window::<Answer>(a)))
         .collect();
     // The password is saved or not, there are three ways out of a conflict, and one can
-    // skip the archive or stop.
-    assert_eq!(answers.len(), 2 + 3 + 2, "{answers:?}");
+    // omit suspicious files, restrict execution, extract, skip the archive or stop.
+    assert_eq!(answers.len(), 2 + 3 + 3 + 2, "{answers:?}");
 }
 
 #[test]
@@ -330,14 +331,19 @@ fn everything_the_window_gets_is_in_the_contract() {
             "password": null, "encoding": null, "openFolder": true, "trashArchive": false,
         })
     };
-    let (_, events) = run(&desktop, extract(&archive), &[]);
+    let review = json!({"kind": "review", "action": "extract"});
+    let (_, events) = run(&desktop, extract(&archive), std::slice::from_ref(&review));
     let kinds = checker.events(&events);
+    assert!(kinds.iter().any(|kind| kind == "review"));
     assert_eq!(kinds.last().unwrap(), "finished");
     assert!(kinds.iter().any(|kind| kind == "progress"));
     let (_, events) = run(
         &desktop,
         extract(&archive),
-        &[json!({"kind": "conflict", "action": "skip", "all": true})],
+        &[
+            review,
+            json!({"kind": "conflict", "action": "skip", "all": true}),
+        ],
     );
     assert!(
         checker

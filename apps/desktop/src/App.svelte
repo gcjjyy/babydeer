@@ -39,6 +39,7 @@ in all of them.
   $effect.pre(() => {
     const root = document.documentElement;
     root.lang = language();
+    root.dataset["accent"] = app.settings.accent;
     root.dir = direction(language());
     if (app.settings.theme === "system") delete root.dataset["theme"];
     else root.dataset["theme"] = app.settings.theme;

@@ -164,5 +164,7 @@
   "changePassword": "Ubah kata sandi",
   "removePassword": "Hapus kata sandi",
   "passwordHint": "Semua file dienkripsi ulang, jadi arsip besar butuh waktu cukup lama.",
-  "cannotEditInside": "Arsip yang berada di dalam arsip lain tidak bisa diubah"
+  "cannotEditInside": "Arsip yang berada di dalam arsip lain tidak bisa diubah",
+  "searchHistory": "Cari tugas dan berkas hasil ekstraksi",
+  "historyClipped": "Riwayat ini hanya dapat memuat sebagian nama berkas hasil ekstraksi."
 }

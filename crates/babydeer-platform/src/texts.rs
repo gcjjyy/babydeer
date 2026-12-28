@@ -27,6 +27,7 @@ const ENGLISH: &[(&str, &str)] = &[
     ("extract-smart", "Smart extract"),
     ("extract-folder", "Extract to a new folder"),
     ("extract-to", "Extract to…"),
+    ("extract-preset", "Extract to {name}"),
     ("open", "Open with Baby Deer"),
     ("test", "Test archive"),
     ("convert", "Convert…"),
@@ -95,6 +96,7 @@ impl Texts {
     pub(crate) fn label(&self, command: &MenuCommand) -> String {
         let label = match command {
             MenuCommand::Action(action) => self.get(action.id()).to_owned(),
+            MenuCommand::ExtractPreset(name) => self.get("extract-preset").replace("{name}", name),
             MenuCommand::Preset(name) => self.get("compress-preset").replace("{name}", name),
         };
         // A line break would be a new line in many of the files entries are kept in.

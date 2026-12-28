@@ -17,6 +17,7 @@ use crate::types::{Menu, MenuAction};
 
 pub(crate) const FLAG: &str = "--shell-verb";
 const PRESET: &str = "compress-preset";
+const EXTRACT_PRESET: &str = "extract-preset";
 /// Added by Windows when it starts a program that is a COM server.
 const EMBEDDING: &str = "-Embedding";
 
@@ -26,24 +27,35 @@ pub enum MenuCommand {
     Action(MenuAction),
     /// Compress with the user's preset of this name.
     Preset(String),
+    /// Extract to a folder saved under this name.
+    ExtractPreset(String),
 }
 
 impl MenuCommand {
     /// The entries a menu shall have, those for archives first.
-    pub(crate) fn enabled(menu: &Menu, presets: &[String]) -> Vec<Self> {
+    pub(crate) fn enabled(menu: &Menu, options: &crate::Options) -> Vec<Self> {
         if !menu.installed {
             return Vec::new();
         }
         let actions = menu.items.iter().filter(|item| item.enabled);
         let actions = actions.map(|item| MenuCommand::Action(item.id));
-        let presets = presets.iter().map(|name| MenuCommand::Preset(name.clone()));
-        let mut commands: Vec<Self> = actions.chain(presets).collect();
+        let presets = options.presets.iter().cloned().map(Self::Preset);
+        let extraction = options
+            .extract_presets
+            .iter()
+            .cloned()
+            .map(Self::ExtractPreset);
+        let mut commands: Vec<Self> = actions.chain(extraction).chain(presets).collect();
         commands.sort_by_key(|command| !command.is_for_archives());
         commands
     }
 
     pub fn is_for_archives(&self) -> bool {
-        matches!(self, MenuCommand::Action(action) if action.is_for_archives())
+        match self {
+            Self::Action(action) => action.is_for_archives(),
+            Self::Preset(_) => false,
+            Self::ExtractPreset(_) => true,
+        }
     }
 
     /// The arguments in front of the paths, for [`menu_call`].
@@ -51,6 +63,7 @@ impl MenuCommand {
         match self {
             MenuCommand::Action(action) => vec![FLAG, action.id()],
             MenuCommand::Preset(name) => vec![FLAG, PRESET, name],
+            MenuCommand::ExtractPreset(name) => vec![FLAG, EXTRACT_PRESET, name],
         }
     }
 
@@ -60,6 +73,7 @@ impl MenuCommand {
         match self {
             MenuCommand::Action(action) => action.id(),
             MenuCommand::Preset(_) => PRESET,
+            MenuCommand::ExtractPreset(_) => EXTRACT_PRESET,
         }
     }
 }
@@ -103,6 +117,8 @@ fn read(mut arguments: impl Iterator<Item = OsString>) -> Result<MenuCall> {
     let id = word("the name of a command")?;
     let command = if id == PRESET {
         MenuCommand::Preset(word("the name of a preset")?)
+    } else if id == EXTRACT_PRESET {
+        MenuCommand::ExtractPreset(word("the name of an extraction preset")?)
     } else {
         let unknown = || Error::invalid_argument(format!("there is no menu command {id:?}"));
         MenuCommand::Action(MenuAction::from_id(&id).ok_or_else(unknown)?)
@@ -154,6 +170,7 @@ mod tests {
     fn arguments_come_back() {
         for command in [
             MenuCommand::Action(MenuAction::Compress7z),
+            MenuCommand::ExtractPreset("Trips – 여름".to_owned()),
             MenuCommand::Preset("a \"b\" 100% 메일".to_owned()),
         ] {
             let mut arguments = command.arguments();
@@ -170,10 +187,43 @@ mod tests {
     fn other_arguments_are_left_to_the_program() {
         assert!(call(&[]).is_none());
         assert!(call(&["/a.zip", FLAG]).is_none());
-        for wrong in [&[FLAG][..], &[FLAG, "nonsense"], &[FLAG, PRESET]] {
+        for wrong in [
+            &[FLAG][..],
+            &[FLAG, "nonsense"],
+            &[FLAG, PRESET],
+            &[FLAG, EXTRACT_PRESET],
+        ] {
             let error = call(wrong).unwrap().unwrap_err();
             assert_eq!(error.code(), ErrorCode::InvalidArgument, "{wrong:?}");
         }
+    }
+
+    #[test]
+    fn extraction_presets_are_only_offered_for_archives() {
+        let options = crate::Options {
+            extract_presets: vec!["Trips".into()],
+            presets: vec!["Trips".into()],
+            ..crate::Options::default()
+        };
+        let menu = Menu {
+            installed: true,
+            items: Vec::new(),
+        };
+        let commands = MenuCommand::enabled(&menu, &options);
+        let extract = MenuCommand::ExtractPreset("Trips".into());
+        let compress = MenuCommand::Preset("Trips".into());
+        assert!(extract.is_for_archives() && !compress.is_for_archives());
+        assert_eq!(commands, [extract, compress]);
+        assert!(
+            MenuCommand::enabled(
+                &Menu {
+                    installed: false,
+                    ..menu
+                },
+                &options
+            )
+            .is_empty()
+        );
     }
 
     #[test]

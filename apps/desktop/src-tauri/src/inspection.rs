@@ -151,3 +151,78 @@ fn only_loop_devices_are_mounted() {
     assert_eq!(device("Mapped file /dev/loop2 to /dev/sda."), None);
     assert_eq!(device("Unrecognized output"), None);
 }
+
+#[cfg(windows)]
+#[allow(
+    unsafe_code,
+    reason = "Call Windows AMSI with a live, bounded Rust slice"
+)]
+mod amsi {
+    use windows::{
+        Win32::System::Antimalware::{
+            AMSI_RESULT_BLOCKED_BY_ADMIN_END, AMSI_RESULT_BLOCKED_BY_ADMIN_START,
+            AMSI_RESULT_DETECTED, AmsiInitialize, AmsiScanBuffer, AmsiUninitialize, HAMSICONTEXT,
+        },
+        core::{HSTRING, w},
+    };
+
+    pub struct Scanner(HAMSICONTEXT);
+
+    impl Scanner {
+        pub fn new() -> Option<Self> {
+            // SAFETY: the application name is static and NUL terminated.
+            unsafe { AmsiInitialize(w!("Baby Deer")) }.ok().map(Self)
+        }
+
+        pub fn check(&self, name: &str, data: &[u8]) -> Option<bool> {
+            let name = HSTRING::from(name);
+            let length = u32::try_from(data.len()).ok()?;
+            // SAFETY: the name and byte slice are borrowed for the synchronous
+            // scan. The context lives until the entire archive has been checked.
+            let result =
+                unsafe { AmsiScanBuffer(self.0, data.as_ptr().cast(), length, &name, None) }
+                    .ok()?;
+            Some(
+                result.0 >= AMSI_RESULT_DETECTED.0
+                    || (AMSI_RESULT_BLOCKED_BY_ADMIN_START.0..=AMSI_RESULT_BLOCKED_BY_ADMIN_END.0)
+                        .contains(&result.0),
+            )
+        }
+    }
+
+    impl Drop for Scanner {
+        fn drop(&mut self) {
+            // SAFETY: one successful initialization, released exactly once.
+            unsafe { AmsiUninitialize(self.0) }
+        }
+    }
+}
+
+#[cfg(windows)]
+pub fn scan_members(
+    desktop: &babydeer_app::desktop::Desktop,
+    archive: u64,
+    texts: &babydeer_app::i18n::Texts,
+) -> babydeer_core::Result<Option<String>> {
+    let Some(scanner) = amsi::Scanner::new() else {
+        return Ok(None);
+    };
+    let result = desktop.scan_members(archive, |name, data| scanner.check(name, data))?;
+    if result.checked == 0 {
+        return Ok(None);
+    }
+    let counts = texts.text(
+        "settings.scanSummary",
+        &[
+            ("checked", result.checked.into()),
+            ("skipped", result.skipped.into()),
+        ],
+    );
+    Ok(Some(match result.detection {
+        Some(name) => format!(
+            "{}\n{name}\n\n{counts}",
+            texts.text("settings.detection", &[])
+        ),
+        None => format!("{}\n\n{counts}", texts.text("settings.noDetection", &[])),
+    }))
+}

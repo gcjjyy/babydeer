@@ -90,6 +90,11 @@
             "name": "Deflate (every program)"
           },
           {
+            "id": "zopfli",
+            "levels": true,
+            "name": "Zopfli (Deflate)"
+          },
+          {
             "id": "store",
             "levels": false,
             "name": "Store (no compression)"
@@ -1281,7 +1286,8 @@
     {
       "extensions": [
         "uue",
-        "uu"
+        "uu",
+        "enc"
       ],
       "id": "uu",
       "name": "UUencode",

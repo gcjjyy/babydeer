@@ -111,7 +111,7 @@ fn apply_in(
 }
 
 fn set_menu(registry: &dyn Registry, gui: &Path, menu: &Menu, options: &Options) -> Result<()> {
-    let commands = MenuCommand::enabled(menu, &options.presets);
+    let commands = MenuCommand::enabled(menu, options);
     if commands.is_empty() {
         menu::remove(registry)
     } else {

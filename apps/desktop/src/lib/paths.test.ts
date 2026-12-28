@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { fileName, parentFolder, splitName, stem } from "./paths";
+import { fileName, parentFolder, splitName, stem, visiblePath } from "./paths";
+
+test("a name in the history cannot reverse or hide its extension", () => {
+  expect(visiblePath("사진\u202egpj.exe")).toBe("사진\\u{202e}gpj.exe");
+  expect(visiblePath("旅行\n/🎞️")).toBe("旅行\\u{a}/🎞️");
+});
 
 test("fileName and parentFolder understand both kinds of paths", () => {
   expect(fileName("/home/mina/photos.zip")).toBe("photos.zip");

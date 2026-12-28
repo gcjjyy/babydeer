@@ -164,6 +164,7 @@ fn folders_in(settings: &Settings) -> impl Iterator<Item = &PathBuf> {
             Destination::Folder { path } => Some(path),
             Destination::Beside => None,
         })
+        .chain(settings.extract_presets.iter().map(|preset| &preset.path))
 }
 
 /// All files and folders a job is about.
@@ -252,6 +253,24 @@ mod tests {
             grants.check_job(&serde_json::from_value(request).unwrap())
         };
         assert!(hash("/in/a").is_ok() && hash("/etc/shadow").is_err());
+    }
+
+    #[test]
+    fn extraction_shortcuts_need_a_known_destination() {
+        let grants = Grants::default();
+        let settings: Settings = serde_json::from_value(json!({
+            "extractPresets": [{
+                "name":"Trips", "path":"/photos/trips", "folder":"smart", "conflicts":"ask"
+            }]
+        }))
+        .unwrap();
+        assert!(grants.check_settings(&settings).is_err());
+        grants.chosen(Path::new("/photos/trips"), false);
+        grants.check_settings(&settings).unwrap();
+        let next = Grants::default();
+        next.settings(&settings);
+        next.check(Path::new("/photos/trips/summer")).unwrap();
+        assert!(next.check(Path::new("/photos/private")).is_err());
     }
 
     #[test]

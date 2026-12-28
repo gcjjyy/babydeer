@@ -334,6 +334,14 @@ impl Worker<'_> {
             is_hard_link: false,
             has_name: false,
         };
+        #[cfg(windows)]
+        if self.job.options.deny_execute {
+            draft
+                .place
+                .folder
+                .check_execution_denied(draft.name.as_ref())
+                .at_path(&shown)?;
+        }
         self.mark(&draft.place, &draft.name, &file);
 
         let (bytes, result) = self.copy(data, &file, &shown);
@@ -673,6 +681,29 @@ impl Worker<'_> {
             state.roots.insert(choice.name.clone().into());
         }
         let earlier = state.made.insert(self.job.hash(&entry.path), made);
+        let limit = self.job.options.written_limit;
+        if limit > 0 {
+            if let Some(previous) = &earlier {
+                state.written.remove(&previous.index);
+            }
+            // Keep the first entries in archive order even when several
+            // threads finish out of order. Never hold drafts, links or failures.
+            if done == Done::File
+                && (state.written.len() < limit
+                    || state
+                        .written
+                        .last_key_value()
+                        .is_some_and(|(&last, _)| entry.index < last))
+            {
+                let path = draft.place.path.join(&choice.name);
+                if path.as_os_str().len() <= 4096 {
+                    state.written.insert(entry.index, path);
+                    if state.written.len() > limit {
+                        state.written.pop_last();
+                    }
+                }
+            }
+        }
         let count = match earlier.map(|earlier| earlier.done) {
             Some(Done::File) => Some(&mut state.report.files),
             Some(Done::Link) => Some(&mut state.report.links),

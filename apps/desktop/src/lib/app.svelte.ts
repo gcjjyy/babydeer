@@ -1,7 +1,16 @@
 /** The window: what it shows, the settings, and how to get from one view to another. */
 import { createContext } from "svelte";
 import { ArchiveState } from "../views/archive/state.svelte";
-import type { Backend, FormatInfo, Intent, JobRequest, Settings, Startup } from "./api/types";
+import type {
+  Backend,
+  FormatInfo,
+  Intent,
+  JobRequest,
+  JobResult,
+  Settings,
+  Startup,
+} from "./api/types";
+import { asProblem } from "./api/problem";
 import { setLanguage, t } from "./i18n/index.svelte";
 import { bestLanguage } from "./i18n/language";
 import { languages } from "./i18n/messages";
@@ -101,6 +110,26 @@ export class App {
     if (this.#mayClose()) void this.backend.closeWindow();
   }
 
+  /** Only finish the window the user left idle. Queues and task windows
+   * have their own completion controls. */
+  afterExtraction(view: View, result: JobResult | null): void {
+    if (
+      !this.settings.extract.closeWindow ||
+      result?.outcome !== "done" ||
+      !result.fullyExtracted ||
+      this.view !== view ||
+      this.closing ||
+      isBusy() ||
+      this.unsaved ||
+      this.queue.active ||
+      this.queue.retryCount ||
+      this.queue.waiting.length ||
+      this.#views.some((v) => v.name !== "archive" && v.name !== "start")
+    )
+      return;
+    this.close();
+  }
+
   /** Opens an archive, in a new window if a job is running in this one. */
   openArchive(path: string): void {
     if (isBusy()) return void this.backend.newWindow({ kind: "open", path });
@@ -184,7 +213,19 @@ export class App {
     if ("language" in change) await this.applyLanguage();
     if (change.remember === false) await this.forgetRecent();
     // One after another, so that what was saved later cannot be overtaken by something older.
-    this.#saved = this.#saved.catch(() => {}).then(() => this.backend.saveSettings(this.settings));
+    this.#saved = this.#saved
+      .catch(() => {})
+      .then(async () => {
+        try {
+          await this.backend.saveSettings(this.settings);
+        } catch (error) {
+          // Declining native consent leaves automatic installation disabled.
+          if (this.settings.autoInstallUpdates && asProblem(error).code === "cancelled") {
+            this.settings = { ...this.settings, autoInstallUpdates: false };
+            await this.backend.saveSettings(this.settings);
+          } else throw error;
+        }
+      });
     await this.#saved;
   }
 

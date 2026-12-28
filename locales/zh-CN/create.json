@@ -103,6 +103,11 @@
   "besideFiles": "文件所在位置",
   "besideEach": "各文件所在位置",
   "besideArchives": "各压缩包所在位置",
+  "mailFailed": "无法添加附件。请打开文件夹手动添加。",
+
+  "customName": "自定义名称",
+  "templateHint": "{name} 表示原名称，%Y-%m-%d 表示日期，%H-%M-%S 表示时间。",
+  "templateInvalid": "请使用一次 {name}。检查日期代码，不要包含路径。",
   "name_empty": "请输入名称",
   "name_characters": "名称不能包含 {characters}",
   "name_reserved": "这是系统保留的名称",

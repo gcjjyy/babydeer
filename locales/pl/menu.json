@@ -4,6 +4,7 @@
   "extract-smart": "Wypakuj inteligentnie",
   "extract-folder": "Wypakuj do „{name}”",
   "extract-to": "Wypakuj do…",
+  "extract-preset": "Wypakuj do „{name}”",
   "test": "Testuj archiwum",
   "convert": "Konwertuj…",
   "compress": "Kompresuj…",

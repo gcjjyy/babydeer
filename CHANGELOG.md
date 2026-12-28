@@ -1,5 +1,21 @@
 # Changes
 
+## 1.1.0
+
+- Opt in to automatic installation of signed desktop updates in Settings.
+  The start screen gives you ten seconds to cancel.
+- Review programs and disguised names before extraction. Windows also offers
+  an execution restriction on a new folder, scanning decoded files with AMSI
+  and streaming large files to Explorer.
+- Find extracted files in the job history and save right-click extraction
+  destinations. Choose an accent colour, automatic thumbnails or closing the
+  window after a successful extraction.
+- Preview merged PSD images, choose saved passwords by name, customise archive
+  names and attach new archives to an email draft.
+- ZIP creation supports Zopfli. UUencoded email attachments can use `.enc`.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate. The system may ask for confirmation on first launch.
+
 ## 1.0.0
 
 - The app has a new look: fewer lines, one forest green for everything that

@@ -202,7 +202,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "babydeer-7z"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "aes",
  "babydeer-codecs",
@@ -223,7 +223,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-alz"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-codecs",
  "babydeer-core",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-app"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "apple-native-keyring-store",
  "babydeer-core",
@@ -275,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-cli"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-app",
  "babydeer-core",
@@ -302,7 +302,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-codecs"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "aes",
  "babydeer-core",
@@ -323,7 +323,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-core",
  "crc32fast",
@@ -345,7 +345,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-egg"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-codecs",
  "babydeer-core",
@@ -360,7 +360,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-explorer"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-core",
  "babydeer-formats",
@@ -371,7 +371,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-formats"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-7z",
  "babydeer-alz",
@@ -387,7 +387,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-gui"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "arboard",
  "babydeer-app",
@@ -416,7 +416,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-images"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "aes",
  "babydeer-codecs",
@@ -440,7 +440,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-legacy"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "aes",
  "babydeer-codecs",
@@ -463,7 +463,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-packages"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-codecs",
  "babydeer-core",
@@ -482,7 +482,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-platform"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-core",
  "babydeer-formats",
@@ -504,7 +504,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-rar"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "aes",
  "babydeer-core",
@@ -518,7 +518,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-sfx"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-7z",
  "babydeer-alz",
@@ -534,7 +534,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-unix"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-codecs",
  "babydeer-core",
@@ -550,7 +550,7 @@ dependencies = [
 
 [[package]]
 name = "babydeer-zip"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "babydeer-codecs",
  "babydeer-core",
@@ -562,6 +562,7 @@ dependencies = [
  "ppmd-rust",
  "tempfile",
  "zeroize",
+ "zopfli",
 ]
 
 [[package]]
@@ -6435,6 +6436,18 @@ checksum = "17f93525a9098423fbb5e6106aec63a65c00ef72ead7e25b8c494b68ba6ce66c"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "zopfli"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11"
+dependencies = [
+ "bumpalo",
+ "crc32fast",
+ "log",
+ "simd-adler32",
 ]
 
 [[package]]

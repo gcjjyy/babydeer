@@ -13,6 +13,7 @@
   "extract-smart": "Intelligent entpacken",
   "extract-folder": "In neuen Ordner entpacken",
   "extract-to": "Entpacken nach…",
+  "extract-preset": "Nach „{name}“ entpacken",
   "open": "Mit Baby Deer öffnen",
   "test": "Archiv prüfen",
   "convert": "Umwandeln…",

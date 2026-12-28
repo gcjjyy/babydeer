@@ -13,6 +13,7 @@
   "extract-smart": "智能解压",
   "extract-folder": "解压到新文件夹",
   "extract-to": "解压到…",
+  "extract-preset": "解压到“{name}”",
   "open": "用 Baby Deer 打开",
   "test": "测试压缩包",
   "convert": "转换…",

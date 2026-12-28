@@ -1,15 +1,25 @@
 /** Which files are shown as thumbnails, and how large. */
 import type { Platform, Row } from "$lib/api/types";
 
-/** What every web view can show. */
-const EVERYWHERE = "jpg jpeg jpe jfif png apng gif webp avif bmp ico svg".split(" ");
+/** The backend converts PSD and TIFF thumbnails for the web view. */
+const EVERYWHERE = "jpg jpeg jpe jfif png apng gif webp avif bmp ico svg psd tif tiff".split(" ");
 /** What WebKit can show with the help of macOS. */
-const ON_MAC = "heic heif tif tiff".split(" ");
+const ON_MAC = "heic heif".split(" ");
 
 export function isPicture(row: Row, platform: Platform): boolean {
   if (row.folder || row.kind !== "image") return false;
   const end = row.name.slice(row.name.lastIndexOf(".") + 1).toLowerCase();
   return EVERYWHERE.includes(end) || (platform === "macos" && ON_MAC.includes(end));
+}
+
+/** Ignore incidental icons in small folders. Unsupported formats stay icons. */
+export function mostlyPictures(rows: readonly Row[], platform: Platform): boolean {
+  const threshold = Math.max(3, Math.floor(rows.length / 2) + 1);
+  let pictures = 0;
+  for (const row of rows) {
+    if (isPicture(row, platform) && ++pictures >= threshold) return true;
+  }
+  return false;
 }
 
 /** Sides of the squares, in pixels. */

@@ -4,6 +4,7 @@
   "extract-smart": "Giải nén thông minh",
   "extract-folder": "Giải nén vào “{name}”",
   "extract-to": "Giải nén vào…",
+  "extract-preset": "Giải nén vào “{name}”",
   "test": "Kiểm tra tệp nén",
   "convert": "Chuyển đổi…",
   "compress": "Nén…",

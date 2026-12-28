@@ -4,6 +4,7 @@
   "extract-smart": "Akıllı çıkarma",
   "extract-folder": "“{name}” klasörüne çıkar",
   "extract-to": "Şuraya çıkar…",
+  "extract-preset": "“{name}” konumuna çıkar",
   "test": "Arşivi sına",
   "convert": "Dönüştür…",
   "compress": "Sıkıştır…",

@@ -134,6 +134,13 @@
   "chooseOtherFolder": "Chọn thư mục khác",
   "repairArchive": "Sửa chữa tệp nén",
 
+  "reviewTitle": "Kiểm tra các tệp trong {name}",
+  "reviewHint": "Những tệp này có thể chạy chương trình hoặc có tên gây nhầm lẫn. Chỉ mở khi bạn tin tưởng người gửi.",
+  "reviewOmit": "Bỏ qua tệp đã đánh dấu",
+  "reviewRestrict": "Hạn chế chạy",
+  "reviewExtract": "Vẫn giải nén",
+  "reviewLimit": "Thư mục mới sẽ chặn quyền chạy chương trình. Ứng dụng khác vẫn có thể chạy tập lệnh. Tệp nén gốc được giữ lại.",
+
   "conflictTitle": "Ở đây đã có {name}",
   "outputExists": "{name} đã tồn tại",
   "outputExistsHint": "Kích thước {size}, ngày {date}.",

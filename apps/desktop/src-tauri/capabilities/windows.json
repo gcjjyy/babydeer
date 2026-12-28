@@ -45,6 +45,7 @@
     "allow-choose-folder",
     "allow-choose-save",
     "allow-reveal",
+    "allow-compose-mail",
     "allow-trash",
     "allow-open-url",
     "allow-copy-text",

@@ -68,6 +68,8 @@
   "menuDown": "「{name}」を下へ移動",
   "menuMoved": "{name}：{count}件中{position}番目",
   "menuPresets": "メニューに表示するプリセット",
+  "menuExtractPresets": "展開先のショートカット",
+  "menuExtractPresetsHint": "このコンピューターにだけ保存されます。展開後も元のアーカイブは残ります。",
   "menuPicture": "表示イメージ",
 
   "extractTo": "展開先",
@@ -175,5 +177,15 @@
   "mount": "ISO を読み取り専用でマウント",
   "mounted": "読み取り専用でマウントしました。",
   "mountFailed": "マウントできませんでした。",
-  "safeFolder": "専用の新しいフォルダーに展開"
+  "safeFolder": "専用の新しいフォルダーに展開",
+  "scanSummary": "検査済み {checked} 件 · スキップ {skipped} 件",
+  "scanContainer": "圧縮ファイル自体のみを検査に渡しました。中のファイルは検査されていない場合があります。",
+  "autoPictures": "画像が多いフォルダーは自動でサムネイル表示",
+  "autoInstallUpdates": "開始画面で作業していないときに自動インストールして再起動",
+  "updateSoon": "{seconds} 秒後に {version} をインストールして再起動します",
+  "accent": "アクセントカラー",
+  "accent_green": "緑",
+  "accent_blue": "青",
+  "accent_violet": "紫",
+  "closeWindow": "展開が正常に完了したらウィンドウを閉じる"
 }

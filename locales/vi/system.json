@@ -13,6 +13,7 @@
   "extract-smart": "Giải nén thông minh",
   "extract-folder": "Giải nén vào thư mục mới",
   "extract-to": "Giải nén vào…",
+  "extract-preset": "Giải nén vào “{name}”",
   "open": "Mở bằng Baby Deer",
   "test": "Kiểm tra tệp nén",
   "convert": "Chuyển đổi…",

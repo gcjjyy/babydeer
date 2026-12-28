@@ -480,7 +480,7 @@ impl ZipWriter {
                 "the comment is too long for ZIP",
             ));
         }
-        let packer = Arc::new(Packer::new(method, lock, options));
+        let packer = Arc::new(Packer::new(method, lock, options, ctx));
         Ok(ZipWriter {
             out,
             pool: OrderedPool::new(ctx.threads(), {

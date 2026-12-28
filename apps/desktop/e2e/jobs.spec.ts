@@ -23,6 +23,19 @@ test("extracts, shows the progress and says where the files are", async ({ page 
   await expect(page.getByRole("button", { name: "Extract 1 file" })).toBeVisible();
 });
 
+test("closes after successful extraction only when enabled", async ({ page }) => {
+  const outside = watchOutside(page);
+  await openArchive(page, "photos", "speed=30");
+  await page.keyboard.press("Control+,");
+  await page.getByRole("button", { name: "Extracting", exact: true }).click();
+  await page
+    .getByRole("checkbox", { name: "Close the window after successful extraction" })
+    .check();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByRole("button", { name: "Extract all", exact: true }).click();
+  await expect.poll(() => outside).toContain("close the window");
+});
+
 test("can be paused and cancelled", async ({ page }) => {
   await openArchive(page, "laptop", "speed=0.2");
   await page.getByRole("button", { name: "Extract all" }).click();
@@ -196,4 +209,24 @@ test("closes the window at once if nothing is going on", async ({ page }) => {
   await openArchive(page, "photos");
   await page.evaluate(() => mock.pressClose());
   await expect.poll(() => outside).toEqual(["close the window"]);
+});
+
+test("reviews programs before extracting, cancels by default and can omit them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 640, height: 440 });
+  await openArchive(page, "inner", "speed=1000&platform=windows");
+  await page.keyboard.press("Control+e");
+  await expect(panel(page)).toHaveAccessibleName("Check the files in drivers.zip");
+  await expect(panel(page)).toContainText("Invoice_2021.pdf.exe");
+  await expect(panel(page).getByRole("button", { name: "Cancel" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(status(page, "Cancelled")).toBeVisible();
+
+  await page.keyboard.press("Control+e");
+  await panel(page).getByText("Limit execution").click();
+  await expect(panel(page)).toContainText("Other apps can still run scripts.");
+  await panel(page).getByText("Skip flagged files").click();
+  await panel(page).getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText(/^Extracted 2 files/)).toBeVisible();
 });

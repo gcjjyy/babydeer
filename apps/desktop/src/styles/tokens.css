@@ -79,3 +79,19 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
+
+/* The accent follows the appearance. Keep file kinds, warnings and the fawn
+   recognisable in every palette. */
+:root[data-accent="blue"] {
+  --forest: light-dark(#235e93, #9fcdf8);
+  --main-hover: light-dark(#184977, #b9ddff);
+  --chosen: light-dark(#e2effc, #263d53);
+  --fill: light-dark(rgb(35 94 147 / 9%), rgb(181 211 242 / 9%));
+}
+
+:root[data-accent="violet"] {
+  --forest: light-dark(#664293, #d2b8fa);
+  --main-hover: light-dark(#4d3178, #dfceff);
+  --chosen: light-dark(#eee8fa, #40344e);
+  --fill: light-dark(rgb(102 66 147 / 9%), rgb(220 195 246 / 9%));
+}

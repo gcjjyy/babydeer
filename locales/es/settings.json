@@ -68,6 +68,8 @@
   "menuDown": "Bajar «{name}»",
   "menuMoved": "{name}: posición {position} de {count}",
   "menuPresets": "Ajustes guardados en el menú",
+  "menuExtractPresets": "Accesos directos de extracción",
+  "menuExtractPresetsHint": "Estos accesos solo se guardan en este equipo. Se conserva el archivo original.",
   "menuPicture": "Así se ve",
 
   "extractTo": "Extraer en",
@@ -175,5 +177,15 @@
   "mount": "Montar ISO en modo de solo lectura",
   "mounted": "Imagen montada en modo de solo lectura.",
   "mountFailed": "No se pudo montar la imagen.",
-  "safeFolder": "Extraer en una carpeta nueva"
+  "safeFolder": "Extraer en una carpeta nueva",
+  "scanSummary": "Archivos analizados · {checked}   Omitidos · {skipped}",
+  "scanContainer": "Solo se envió el archivo comprimido al antivirus. Es posible que no se haya analizado su contenido.",
+  "autoPictures": "Mostrar miniaturas automáticamente en carpetas con mayoría de imágenes",
+  "autoInstallUpdates": "Instalar y reiniciar automáticamente si la pantalla de inicio está inactiva",
+  "updateSoon": "Instalación de {version} y reinicio en {seconds} s",
+  "accent": "Color de énfasis",
+  "accent_green": "Verde",
+  "accent_blue": "Azul",
+  "accent_violet": "Violeta",
+  "closeWindow": "Cerrar la ventana al extraer correctamente"
 }

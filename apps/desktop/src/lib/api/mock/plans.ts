@@ -122,22 +122,32 @@ function planExtraction(computer: Computer, request: Request<"extract">): Plan {
     return { files, target, wrap, roots, name: stored.name, around };
   });
 
+  // Exercise the review panel in the nested archive with the disguised invoice.
+  const stepsToRead = parts.flatMap(({ files }) => files);
+  const flags = new Set(stepsToRead.filter((step) => /\.(exe|bat|sys)$/i.test(step.path)));
+  const review = parts.length === 1 && stepsToRead.some((step) => /\.pdf\.exe$/i.test(step.path));
   return {
     ...reading(computer, request.archives, request.password),
-    steps: parts.flatMap(({ files }) => files),
+    steps: stepsToRead,
+    ...(review && { review: { flags, restrict: computer.platform === "windows" } }),
     finish: (done) => {
       const names = new Set(done.map((step) => step.archive));
       const written = parts.filter(({ name }) => names.has(name));
+      const paths: string[] = [];
       for (const { target, wrap, name } of written) {
         if (wrap) computer.files.set(target, { size: null, modified: null });
         for (const step of done.filter((step) => step.archive === name).slice(0, 1000)) {
           const file = { size: step.size, modified: new Date().toISOString() };
-          computer.files.set(computer.join(target, relative(step)), file);
+          const path = computer.join(target, relative(step));
+          computer.files.set(path, file);
+          paths.push(path);
         }
       }
       const places = new Set(written.map(({ target, around }) => (parts[1] ? around : target)));
       return {
         destination: places.size === 1 ? [...places][0]! : null,
+        written: paths,
+        fullyExtracted: done.length > 0 && done.length === stepsToRead.length,
         outputs: written.flatMap(({ target, wrap, roots }) =>
           wrap ? [target] : [...roots].map((root) => computer.join(target, root)),
         ),
@@ -200,7 +210,7 @@ function planCreation(computer: Computer, request: Request<"create">, fail: Fail
           .map((step) => made(fileName(step.path), step.size));
         const stored = store(computer, output.path, options.format, entries);
         stored.password = request.password ?? undefined;
-        stored.hidesNames = options.encryptNames;
+        stored.hidesNames = !!stored.password && options.encryptNames;
         stored.comment = request.comment;
         outputSize += entries.reduce((sum, entry) => sum + entry.size * entry.ratio, 0);
       }
@@ -231,6 +241,7 @@ function planConversion(computer: Computer, request: Request<"convert">): Plan {
         const { newPassword } = request;
         if (newPassword.kind === "keep") stored.password = password;
         if (newPassword.kind === "set") stored.password = newPassword.password;
+        stored.hidesNames = !!stored.password && options.encryptNames;
         outputSize += entries.reduce((sum, entry) => sum + entry.size * entry.ratio, 0);
       }
       const outputs = written.map(({ output }) => output.path);

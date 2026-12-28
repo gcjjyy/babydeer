@@ -50,7 +50,16 @@ export class SettingsState {
 
   /** Settings that fit what is being searched for; null if nothing is. */
   readonly found: Set<SettingId> | null = $derived.by(() =>
-    this.query.trim() === "" ? null : findSettings(this.query, this.app.startup.platform),
+    this.query.trim() === ""
+      ? null
+      : findSettings(
+          this.query,
+          this.app.startup.platform,
+          this.app
+            .format(this.settings.create.format)
+            ?.write?.methods.filter((method) => method.levels)
+            .map((method) => method.name),
+        ),
   );
 
   readonly foundPages: PageId[] = $derived.by(() =>
@@ -76,6 +85,12 @@ export class SettingsState {
 
   create(change: Partial<Settings["create"]>): void {
     this.change({ create: { ...this.settings.create, ...change } });
+  }
+
+  removeExtractPreset(name: string): void {
+    const before = this.#now;
+    this.change({ extractPresets: this.settings.extractPresets.filter((p) => p.name !== name) });
+    this.#before = before;
   }
 
   removePreset(name: string): void {
@@ -155,8 +170,8 @@ export class SettingsState {
     const recommended = this.#system?.recommended;
     switch (page) {
       case "general": {
-        const { language, theme, remember, lowPriority, threads } = defaults;
-        return { language, theme, remember, lowPriority, threads };
+        const { language, theme, accent, autoPictures, remember, lowPriority, threads } = defaults;
+        return { language, theme, accent, autoPictures, remember, lowPriority, threads };
       }
       case "files":
         return {
@@ -164,7 +179,9 @@ export class SettingsState {
           ...(recommended && { system: { associations: recommended.associations } }),
         };
       case "menu":
-        return recommended ? { system: { menu: recommended.menu } } : {};
+        return recommended
+          ? { system: { menu: recommended.menu }, extractPresets: defaults.extractPresets }
+          : {};
       case "extract":
         return {
           extract: { ...defaults.extract, doubleClick: settings.extract.doubleClick },
@@ -176,7 +193,10 @@ export class SettingsState {
       case "terminal":
         return recommended ? { system: { commandLine: recommended.commandLine } } : {};
       case "about":
-        return { checkUpdates: defaults.checkUpdates };
+        return {
+          checkUpdates: defaults.checkUpdates,
+          autoInstallUpdates: defaults.autoInstallUpdates,
+        };
     }
   });
 

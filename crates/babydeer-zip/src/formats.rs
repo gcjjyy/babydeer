@@ -17,6 +17,12 @@ const DEFLATE: MethodInfo = MethodInfo {
     name: "Deflate (every program)",
     levels: true,
 };
+// Zopfli is an alternative encoder for ordinary Deflate streams (method 8).
+const ZOPFLI: MethodInfo = MethodInfo {
+    id: "zopfli",
+    name: "Zopfli (Deflate)",
+    levels: true,
+};
 const STORE: MethodInfo = MethodInfo {
     id: "store",
     name: "Store (no compression)",
@@ -59,6 +65,7 @@ pub(crate) fn method_number(id: &str) -> Option<u16> {
     let numbers = [
         ("store", method::STORE),
         ("deflate", method::DEFLATE),
+        (ZOPFLI.id, method::DEFLATE),
         ("bzip2", method::BZIP2),
         ("lzma", method::LZMA),
         ("zstd", method::ZSTD),
@@ -117,7 +124,10 @@ pub(crate) const FORMATS: &[FormatInfo] = &[
         name: "ZIP",
         extensions: &["zip"],
         mime_types: &["application/zip", "application/x-zip-compressed"],
-        write: Some(ARCHIVE),
+        write: Some(WriteCaps {
+            methods: &[DEFLATE, ZOPFLI, STORE],
+            ..ARCHIVE
+        }),
     },
     FormatInfo {
         id: "zipx",

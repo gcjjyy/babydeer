@@ -68,6 +68,8 @@
   "menuDown": "Chuyển “{name}” xuống",
   "menuMoved": "{name}: vị trí {position} trên {count}",
   "menuPresets": "Mẫu thiết lập trong menu",
+  "menuExtractPresets": "Lối tắt giải nén",
+  "menuExtractPresetsHint": "Các lối tắt chỉ được lưu trên máy tính này. Tệp nén gốc vẫn được giữ lại.",
   "menuPicture": "Menu sẽ trông như thế này",
 
   "extractTo": "Giải nén vào",
@@ -175,5 +177,15 @@
   "mount": "Gắn ISO ở chế độ chỉ đọc",
   "mounted": "Đã gắn ảnh đĩa ở chế độ chỉ đọc.",
   "mountFailed": "Không thể gắn ảnh đĩa.",
-  "safeFolder": "Giải nén vào thư mục mới"
+  "safeFolder": "Giải nén vào thư mục mới",
+  "scanSummary": "Đã quét {checked} tệp · Đã bỏ qua {skipped} tệp",
+  "scanContainer": "Chỉ tệp nén được gửi đến trình quét. Các tệp bên trong có thể chưa được kiểm tra.",
+  "autoPictures": "Tự động hiện ảnh thu nhỏ trong thư mục có phần lớn là ảnh",
+  "autoInstallUpdates": "Tự cài đặt và khởi động lại khi màn hình chính không hoạt động",
+  "updateSoon": "Cài đặt {version} và khởi động lại sau {seconds} giây",
+  "accent": "Màu nhấn",
+  "accent_green": "Xanh lá",
+  "accent_blue": "Xanh dương",
+  "accent_violet": "Tím",
+  "closeWindow": "Đóng cửa sổ khi giải nén thành công"
 }

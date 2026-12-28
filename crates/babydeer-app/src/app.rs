@@ -149,7 +149,10 @@ impl App {
             let presets = settings.presets.iter().filter(|preset| preset.in_menu);
             presets.map(|preset| preset.name.clone()).collect()
         };
-        if old.language != new.language || in_menu(old) != in_menu(new) {
+        if old.language != new.language
+            || in_menu(old) != in_menu(new)
+            || old.extract_presets != new.extract_presets
+        {
             // The settings are saved, whatever the system thinks of the menu.
             let _ = self.refresh_system();
         }
@@ -195,7 +198,7 @@ impl App {
     ) -> Result<PathBuf> {
         let format = self.format(format)?;
         let mut path = names::suggested_output(&self.engine, inputs, format);
-        path = names::dated(&path, format, &settings.create.date_suffix.suffix());
+        path = names::named(&path, format, &names::name_pattern(&settings.create));
         if let Destination::Folder { path: folder } = &settings.create.destination {
             path = folder.join(names::file_name(&path));
         }

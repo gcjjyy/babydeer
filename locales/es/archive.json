@@ -176,5 +176,7 @@
   "changePassword": "Cambiar contraseña",
   "removePassword": "Quitar contraseña",
   "passwordHint": "Todos los archivos se vuelven a cifrar, así que con un archivo comprimido grande tarda un rato.",
-  "cannotEditInside": "Un archivo comprimido que está dentro de otro no se puede modificar"
+  "cannotEditInside": "Un archivo comprimido que está dentro de otro no se puede modificar",
+  "searchHistory": "Buscar tareas y archivos extraídos",
+  "historyClipped": "Solo caben algunos de los nombres de los archivos extraídos en este historial."
 }

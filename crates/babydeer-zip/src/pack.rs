@@ -12,7 +12,7 @@ use babydeer_codecs::{
     winzip_aes::{self, KeySize},
     zipcrypto, zstd,
 };
-use babydeer_core::{Error, Result, writer::CreateOptions};
+use babydeer_core::{Ctx, Error, Result, writer::CreateOptions};
 use bzip2::write::BzEncoder;
 use lzma_rust2::{
     CheckType, DICT_SIZE_MIN, LzmaOptions, LzmaWriter, XzOptions, XzWriter, XzWriterMt,
@@ -39,6 +39,7 @@ pub(crate) struct Packer {
     /// name: some pictures and documents become a good deal smaller.
     pub selective: bool,
     deflate: Arc<Compressors>,
+    zopfli: Option<Ctx>,
 }
 
 /// The content of an entry as it is stored.
@@ -55,6 +56,7 @@ impl Packer {
         method: u16,
         lock: Option<(Scheme, Zeroizing<Vec<u8>>)>,
         options: &CreateOptions,
+        ctx: &Ctx,
     ) -> Self {
         let level = options.level;
         let selective = options.store_incompressible && level <= 6;
@@ -69,6 +71,11 @@ impl Packer {
             lock,
             selective,
             deflate: Arc::new(deflate),
+            zopfli: options
+                .method
+                .as_deref()
+                .filter(|s| s.eq_ignore_ascii_case("zopfli"))
+                .map(|_| ctx.clone()),
         }
     }
 
@@ -107,7 +114,7 @@ impl Packer {
         if method == method::STORE || content.is_empty() {
             return Ok(None);
         }
-        if method == method::DEFLATE {
+        if method == method::DEFLATE && self.zopfli.is_none() {
             // Cut into the same pieces as large files, as each is tested on its own.
             let count = content.len().div_ceil(PIECE_LEN);
             let mut out = Vec::new();
@@ -140,6 +147,15 @@ impl Packer {
         out: W,
     ) -> Result<Encoder<W>> {
         if method == method::DEFLATE {
+            if let Some(ctx) = &self.zopfli {
+                let options = zopfli::Options {
+                    iteration_count: NonZeroU64::new(u64::from(self.level) * 2)
+                        .unwrap_or(NonZeroU64::MIN),
+                    ..Default::default()
+                };
+                let writer = zopfli::DeflateEncoder::new(options, zopfli::BlockType::Dynamic, out);
+                return Ok(Encoder::Zopfli(Box::new(writer), ctx.clone()));
+            }
             let compressors = Arc::clone(&self.deflate);
             let writer = DeflateWriter::with(out, compressors, threads);
             return Ok(Encoder::Deflate(writer));
@@ -204,6 +220,7 @@ impl<W: Write> Write for Cipher<W> {
 pub(crate) enum Encoder<W: Write> {
     Store(W),
     Deflate(DeflateWriter<W>),
+    Zopfli(Box<zopfli::DeflateEncoder<W>>, Ctx),
     Bzip2(BzEncoder<W>),
     Lzma(Box<LzmaWriter<BufWriter<W>>>),
     Xz(Box<XzWriter<W>>),
@@ -274,6 +291,7 @@ impl<W: Write> Encoder<W> {
         Ok(match self {
             Encoder::Store(out) => out,
             Encoder::Deflate(encoder) => encoder.finish()?,
+            Encoder::Zopfli(encoder, _) => encoder.finish()?,
             Encoder::Bzip2(encoder) => encoder.finish()?,
             Encoder::Lzma(encoder) => unbuffered(encoder.finish()?)?,
             Encoder::Xz(encoder) => encoder.finish()?,
@@ -301,6 +319,12 @@ impl<W: Write> Write for Encoder<W> {
         match self {
             Encoder::Store(w) => w.write(buf),
             Encoder::Deflate(w) => w.write(buf),
+            Encoder::Zopfli(w, ctx) => {
+                // Zopfli compresses each write as a block. Bound its working
+                // memory and give cancellation a chance between slow blocks.
+                ctx.check_cancelled()?;
+                w.write(buf.get(..128 << 10).unwrap_or(buf))
+            }
             Encoder::Bzip2(w) => w.write(buf),
             Encoder::Lzma(w) => w.write(buf),
             Encoder::Xz(w) => w.write(buf),

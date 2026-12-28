@@ -176,5 +176,7 @@
   "changePassword": "Change password",
   "removePassword": "Remove password",
   "passwordHint": "All files are encrypted again, so a large archive takes a while.",
-  "cannotEditInside": "An archive inside another one cannot be changed"
+  "cannotEditInside": "An archive inside another one cannot be changed",
+  "searchHistory": "Search jobs and extracted files",
+  "historyClipped": "Only some extracted file names fit in this history."
 }

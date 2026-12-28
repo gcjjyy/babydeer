@@ -166,6 +166,13 @@
   "chooseOtherFolder": "Elegir otra carpeta",
   "repairArchive": "Reparar archivo comprimido",
 
+  "reviewTitle": "Revisa los archivos de {name}",
+  "reviewHint": "Estos archivos podrían ejecutar programas o tener nombres engañosos. Ábrelos solo si confías en el remitente.",
+  "reviewOmit": "Omitir marcados",
+  "reviewRestrict": "Limitar ejecución",
+  "reviewExtract": "Extraer igualmente",
+  "reviewLimit": "Se impedirá ejecutar programas en una carpeta nueva. Otras aplicaciones aún podrán ejecutar scripts. Se conservará el archivo original.",
+
   "conflictTitle": "{name} ya existe aquí",
   "outputExists": "{name} ya existe",
   "outputExistsHint": "Tamaño: {size}. Fecha: {date}.",

@@ -21,7 +21,12 @@ use babydeer_core::{Entry, Error, ErrorCode, Result, ResultExt};
 use serde::Serialize;
 
 use super::{Desktop, Host, archives::Loaded, is_archive_name, last_part, locked};
-use crate::{jobs::as_error, kinds::Kind, nested::Stamp, select::clean_path};
+use crate::{
+    jobs::as_error,
+    kinds::{Kind, is_program},
+    nested::Stamp,
+    select::clean_path,
+};
 
 /// How often files are looked at. Two looks have to show the same, because programs
 /// take a moment to write a file.
@@ -46,30 +51,6 @@ pub enum Opened {
         #[serde(rename = "type")]
         type_name: Option<String>,
     },
-}
-
-/// Files of these types may do something when they are opened, besides those that are
-/// programs by their kind.
-const SCRIPTS: &str = "ahk action appinstaller applescript application appref-ms appx bash bat chm \
-                       cmd command cpl csh desktop diagcab fish flatpakref gadget hta inf iqy jar \
-                       jnlp js jse ksh library-ms lnk mpkg msc msix msixbundle msp mst oxt pif pkg \
-                       pl ps1 ps1xml psc1 psm1 py pyw pyz rb reg scf scpt scptd scr sct search-ms \
-                       searchconnector-ms settingcontent-ms sh shb shs slk terminal tool url vb \
-                       vbe vbs website workflow ws wsc wsf wsh xbap xll zsh";
-
-/// Whether opening a file means that something in it is carried out.
-fn is_program(entry: &Entry) -> bool {
-    let name = last_part(&entry.path);
-    let extension = name.rsplit_once('.').map_or("", |(_, extension)| extension);
-    let is_script = |script: &str| script.eq_ignore_ascii_case(extension);
-    match Kind::of(name) {
-        Kind::Program => true,
-        _ if SCRIPTS.split_whitespace().any(is_script) => true,
-        // Programs for Linux and macOS often have no extension, or something like "tool-1.2",
-        // but a permission.
-        Kind::Other => entry.meta.unix_mode.is_some_and(|mode| mode & 0o111 != 0),
-        _ => false,
-    }
 }
 
 /// Opening files with other programs, and dragging them out of the window.
@@ -142,9 +123,8 @@ impl Desktop {
             return Ok(Vec::new());
         }
         let mut budget = control.limits.max_total_bytes.unwrap_or(u64::MAX);
-        if memory {
-            budget = budget.min(32 << 20);
-        }
+        let mut small_budget = 32u64 << 20;
+        let mut streams = false;
         let mut files = Vec::new();
         let mut names = std::collections::HashSet::new();
         for path in paths {
@@ -154,6 +134,19 @@ impl Desktop {
             let Some(size) = file.size else {
                 return Ok(Vec::new());
             };
+            if memory {
+                if size > 16 << 20 {
+                    // Authenticated entries must be verified before delivery.
+                    if size > i64::MAX as u64 || file.encrypted || is_program(&file) {
+                        return Ok(Vec::new());
+                    }
+                    streams = true;
+                } else if let Some(left) = small_budget.checked_sub(size) {
+                    small_budget = left;
+                } else {
+                    return Ok(Vec::new());
+                }
+            }
             let name = file.name();
             let platform = if memory {
                 Platform::Windows
@@ -161,7 +154,6 @@ impl Desktop {
                 Platform::MacOs
             };
             if size > budget
-                || (memory && size > 16 << 20)
                 || name.is_empty()
                 || name.contains(['/', '\\', ':'])
                 || name.chars().any(char::is_control)
@@ -173,6 +165,13 @@ impl Desktop {
             }
             budget -= size;
             files.push(file);
+        }
+        if streams
+            && !archive.read(&self.shared.app, &control, |a| {
+                Ok(a.reader().fork().is_some())
+            })?
+        {
+            return Ok(Vec::new());
         }
         Ok(files)
     }

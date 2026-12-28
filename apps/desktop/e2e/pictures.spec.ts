@@ -133,3 +133,22 @@ test("the keyboard stays with the files, whatever shows them", async ({ page }) 
   await expect(fileList(page)).toBeFocused();
   await expect(selectedRows(page)).toHaveCount(1);
 });
+
+test("can switch to thumbnails on entry and keeps a manual choice while searching", async ({
+  page,
+}) => {
+  await openArchive(page, "photos");
+  await page.keyboard.press("Control+,");
+  await page.getByRole("checkbox", { name: /Show thumbnails automatically/ }).check();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(fileList(page)).toBeFocused();
+  await page.keyboard.type("day 1");
+  await page.keyboard.press("Enter");
+  await expect(tiles(page)).toBeFocused();
+  await pick(page, "List");
+  await page.keyboard.press("Control+f");
+  await page.keyboard.type("IMG");
+  await page.keyboard.press("Escape");
+  await expect(fileList(page)).toBeVisible();
+  await expect(tiles(page)).toHaveCount(0);
+});

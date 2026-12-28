@@ -13,6 +13,7 @@
   "extract-smart": "Розумне розпакування",
   "extract-folder": "Видобути в нову папку",
   "extract-to": "Видобути в…",
+  "extract-preset": "Розпакувати в «{name}»",
   "open": "Відкрити в Baby Deer",
   "test": "Перевірити архів",
   "convert": "Перетворити…",

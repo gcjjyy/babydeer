@@ -149,6 +149,26 @@ pub async fn ready(window: WebviewWindow) -> Reply<()> {
 pub async fn save_settings(window: WebviewWindow, settings: Settings) -> Reply<()> {
     with_window(&window, move |state, window| {
         grants(window).check_settings(&settings)?;
+        // A page cannot silently turn a manual update into an unattended restart.
+        if settings.auto_install_updates && settings.check_updates {
+            let previous = state.desktop.app().settings().0;
+            if !(previous.auto_install_updates && previous.check_updates) {
+                let texts = windows::texts(state.desktop.app());
+                let confirmed = window
+                    .dialog()
+                    .message(texts.text("settings.autoInstallUpdates", &[]))
+                    .title("Baby Deer")
+                    .buttons(MessageDialogButtons::OkCancelCustom(
+                        texts.text("common.yes", &[]),
+                        texts.text("common.cancel", &[]),
+                    ))
+                    .parent(window)
+                    .blocking_show();
+                if !confirmed {
+                    return Err(Error::cancelled());
+                }
+            }
+        }
         state.desktop.save_settings(&settings)?;
         windows::set_theme(window.app_handle(), settings.theme);
         Ok(())
@@ -202,11 +222,56 @@ pub async fn power(window: WebviewWindow, action: crate::power::Power) -> Reply<
     .await
 }
 
-/// The web view never selects an endpoint, package or signing key. Check again when
-/// installing so the confirmation always names the exact release being downloaded.
+#[derive(Clone, Copy, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum UpdateMode {
+    Check,
+    Install,
+    Prepare,
+    Apply,
+    Discard,
+}
+
+pub struct StagedUpdate {
+    update: tauri_plugin_updater::Update,
+    bytes: Vec<u8>,
+    ready: std::time::Instant,
+}
+
+/// The web view never selects the endpoint, package, version or signing key.
+/// A staged package belongs to one window and is consumed once.
 #[tauri::command]
-pub async fn check_update(window: WebviewWindow, install: bool) -> Reply<Option<String>> {
+pub async fn check_update(window: WebviewWindow, mode: UpdateMode) -> Reply<Option<String>> {
     use tauri_plugin_updater::UpdaterExt;
+    let state = windows::of(&window).ok_or_else(|| Problem::from(Error::cancelled()))?;
+    let staged = || {
+        state
+            .update
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    };
+    if mode == UpdateMode::Discard {
+        staged().take();
+        return Ok(None);
+    }
+    let automatic = matches!(mode, UpdateMode::Prepare | UpdateMode::Apply);
+    let allowed = || windows::all(window.app_handle()).automatic_update_allowed(window.label());
+    if mode == UpdateMode::Prepare && !allowed() {
+        return Ok(None);
+    }
+    if mode == UpdateMode::Apply {
+        let reserved = SystemAction::reserve().map_err(Problem::from)?;
+        let package = staged()
+            .take()
+            .ok_or_else(|| Problem::from(Error::cancelled()))?;
+        if package.ready.elapsed() < Duration::from_secs(10)
+            || !allowed()
+            || !window.is_focused().unwrap_or(false)
+        {
+            return Err(Error::cancelled().into());
+        }
+        return install_verified(window, reserved, package.update, package.bytes, true).await;
+    }
     let updater = window
         .app_handle()
         .updater_builder()
@@ -216,7 +281,7 @@ pub async fn check_update(window: WebviewWindow, install: bool) -> Reply<Option<
     let Some(mut update) = updater.check().await.map_err(problem)? else {
         return Ok(None);
     };
-    if !install {
+    if mode == UpdateMode::Check {
         return Ok(Some(update.version));
     }
     let reserved = SystemAction::reserve().map_err(Problem::from)?;
@@ -225,32 +290,58 @@ pub async fn check_update(window: WebviewWindow, install: bool) -> Reply<Option<
         return Err(problem("unexpected update location"));
     }
     let version = update.version.clone();
-    let confirmed = with_window(&window, move |state, window| {
-        let texts = windows::texts(state.desktop.app());
-        if windows::all(window.app_handle()).has_unfinished_work() {
-            return Err(Error::cancelled());
-        }
-        Ok(window
-            .dialog()
-            .message(texts.text("settings.updateConfirm", &[("version", version.into())]))
-            .title("Baby Deer")
-            .buttons(MessageDialogButtons::OkCancelCustom(
-                texts.text("common.yes", &[]),
-                texts.text("common.cancel", &[]),
-            ))
-            .parent(window)
-            .blocking_show())
-    })
-    .await?;
+    let confirmed = automatic
+        || with_window(&window, move |state, window| {
+            let texts = windows::texts(state.desktop.app());
+            if windows::all(window.app_handle()).has_unfinished_work() {
+                return Err(Error::cancelled());
+            }
+            Ok(window
+                .dialog()
+                .message(texts.text("settings.updateConfirm", &[("version", version.into())]))
+                .title("Baby Deer")
+                .buttons(MessageDialogButtons::OkCancelCustom(
+                    texts.text("common.yes", &[]),
+                    texts.text("common.cancel", &[]),
+                ))
+                .parent(window)
+                .blocking_show())
+        })
+        .await?;
     if !confirmed {
         return Ok(Some(update.version));
     }
     update.timeout = Some(Duration::from_secs(600));
     // download() verifies the package signature and the signed version before returning.
     let bytes = update.download(|_, _| {}, || {}).await.map_err(problem)?;
+    if automatic {
+        if !allowed() {
+            return Ok(None);
+        }
+        let version = update.version.clone();
+        *staged() = Some(StagedUpdate {
+            update,
+            bytes,
+            ready: std::time::Instant::now(),
+        });
+        return Ok(Some(version));
+    }
+    install_verified(window, reserved, update, bytes, false).await
+}
+
+async fn install_verified(
+    window: WebviewWindow,
+    reserved: SystemAction,
+    update: tauri_plugin_updater::Update,
+    bytes: Vec<u8>,
+    automatic: bool,
+) -> Reply<Option<String>> {
     tauri::async_runtime::spawn_blocking(move || {
         let _idle = reserved.commit().map_err(Problem::from)?;
-        if windows::of(&window).is_none() || windows::all(window.app_handle()).has_unfinished_work()
+        if windows::of(&window).is_none()
+            || windows::all(window.app_handle()).has_unfinished_work()
+            || (automatic
+                && !windows::all(window.app_handle()).automatic_update_allowed(window.label()))
         {
             return Err(problem("work in progress"));
         }
@@ -319,10 +410,27 @@ pub async fn inspect_archive(
             .parent(window)
             .blocking_show();
         if confirmed && state.desktop.inspection_path(archive, mount)? == path {
-            let report = action.run(&path);
+            let _work = begin_work()?;
+            let fallback = || texts.text(action.run(&path), &[]);
+            #[cfg(windows)]
+            let report = if !mount {
+                crate::inspection::scan_members(&state.desktop, archive, &texts)?.unwrap_or_else(
+                    || {
+                        format!(
+                            "{}\n\n{}",
+                            fallback(),
+                            texts.text("settings.scanContainer", &[])
+                        )
+                    },
+                )
+            } else {
+                fallback()
+            };
+            #[cfg(not(windows))]
+            let report = fallback();
             window
                 .dialog()
-                .message(texts.text(report, &[]))
+                .message(report)
                 .title(texts.text(action.label(), &[]))
                 .parent(window)
                 .blocking_show();
@@ -592,7 +700,26 @@ pub async fn start(
         state.touch();
         grants(window).check_job(&request)?;
         let window = window.clone();
+        let can_attach = matches!(
+            request,
+            JobRequest::Create { .. } | JobRequest::Convert { .. }
+        );
+        let owner = Arc::downgrade(state);
         state.desktop.start(request, move |event| {
+            if let JobEvent::Finished { result } = &event
+                && let Some(owner) = owner.upgrade()
+            {
+                let attachments =
+                    if can_attach && result.outcome == babydeer_app::desktop::Outcome::Done {
+                        crate::mail::Attachments::of(&result.outputs)
+                    } else {
+                        None
+                    };
+                *owner
+                    .attachments
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner) = attachments;
+            }
             show_progress(&window, &event);
             // It fails if the window is gone.
             let _ = events.send(event);
@@ -751,6 +878,50 @@ pub async fn reveal(window: WebviewWindow, path: String) -> Reply<()> {
         // For an archive in another one, show that one.
         let shown = path.ancestors().find(|path| path.exists());
         host::reveal(shown.unwrap_or(&path))
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn compose_mail(window: WebviewWindow) -> Reply<()> {
+    with_window(&window, move |state, window| {
+        let _work = begin_work()?;
+        // The page cannot provide paths, recipients or message contents.
+        let latest = || {
+            state
+                .attachments
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .clone()
+        };
+        let attachments =
+            latest().ok_or_else(|| Error::invalid_argument("no new archive to attach"))?;
+        let files = attachments.paths();
+        grants(window).check_all(&files)?;
+        let texts = windows::texts(state.desktop.app());
+        let confirmed = window
+            .dialog()
+            .message(format!(
+                "{}\n\n{}",
+                texts.text("common.composeMail", &[]),
+                all_texts(&files).join("\n")
+            ))
+            .title("Baby Deer")
+            .buttons(MessageDialogButtons::OkCancelCustom(
+                texts.text("common.composeMail", &[]),
+                texts.text("common.cancel", &[]),
+            ))
+            .parent(window)
+            .blocking_show();
+        if confirmed {
+            if latest().as_ref() != Some(&attachments)
+                || crate::mail::Attachments::of(&files).as_ref() != Some(&attachments)
+            {
+                return Err(Error::invalid_argument("the archive changed"));
+            }
+            crate::mail::compose(window, files)?;
+        }
+        Ok(())
     })
     .await
 }

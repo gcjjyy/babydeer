@@ -13,6 +13,7 @@
   "extract-smart": "おまかせ展開",
   "extract-folder": "新しいフォルダーに展開",
   "extract-to": "展開先を指定…",
+  "extract-preset": "「{name}」に展開",
   "open": "Baby Deerで開く",
   "test": "圧縮ファイルを検査",
   "convert": "変換…",

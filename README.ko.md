@@ -67,6 +67,11 @@ brew install --cask gcjjyy/tap/babydeer
 
 모두 [최신 릴리스 페이지](https://github.com/gcjjyy/babydeer/releases/latest)에 있어요.
 
+**자동 업데이트**를 쓰려면 **설정 > 정보**에서 시작할 때 업데이트 확인을 켜고,
+그 아래의 자동 설치도 켜세요. 둘 다 처음에는 꺼져 있어요. 시작 화면에서 새 버전의
+서명을 확인한 뒤 10초 동안 취소할 수 있어요. 작업을 시작하거나 다른 화면으로
+이동하면 설치를 미뤄요. 설치할 때 운영체제에서 권한을 요청할 수 있어요.
+
 맥에서는 `brew install --cask gcjjyy/tap/babydeer`로 [통합 Homebrew tap](https://github.com/gcjjyy/homebrew-tap)에서
 앱과 명령줄 프로그램을 함께 설치할 수 있어요.
 
@@ -97,7 +102,7 @@ Homebrew로 설치했다면 `brew upgrade --cask gcjjyy/tap/babydeer`로 업데�
 | 윈도우 | CAB(만들기와 열기) | MSI, WIM, SWM, ESD, CHM, 옛 오피스 파일 |
 | 디스크 이미지 | **ISO**(만들기와 열기) | UDF, 고정·동적 VHD, 단일 트랙 LCD, CUE·CCD·MDS가 딸린 BIN, NRG, ISZ, DAA, **DMG**, FAT·exFAT·HFS+·APFS 이미지, SquashFS, AppImage, snap |
 | 오래됐거나 드문 형식 | LZH, ZPAQ | ARJ, ACE, ARC, PAK, ZOO, BH, PEA, HA |
-| 낱개 파일 | | UUE, XXE, Base64, MIME 메일의 첨부 파일, yEnc, BinHex, AES Crypt로 암호화한 파일 |
+| 낱개 파일 | | UUE(UU 인코딩한 `.enc` 첨부 파일 포함), XXE, Base64, MIME 메일의 첨부 파일, yEnc, BinHex, AES Crypt로 암호화한 파일 |
 
 암호(AES, LEA, 옛 방식인 ZipCrypto), 나눠 압축한 파일, 스스로 풀리는 실행 파일도 그 기능이 있는
 형식이라면 모두 열 수 있어요. ZIP, 7z, EGG, ALZ는 압축 프로그램 없이도 풀리는

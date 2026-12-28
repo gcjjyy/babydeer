@@ -72,10 +72,15 @@ from the next entry.
 
 **Archive tools.** In the overflow menu, *Extract to a fresh folder* keeps the
 source, renames the output folder on collisions and leaves the result closed.
-*Scan for viruses* sends the single archive on disk to Microsoft Defender on Windows
-or a locally installed ClamAV on macOS and Linux. It never passes an archive password
-to the scanner. A clean result cannot rule out threats in encrypted or skipped
-entries. For local ISO images, *Mount ISO read-only* opens the operating system's
+*Scan for viruses* asks for confirmation. On Windows, Baby Deer can unlock a
+local archive and scan its contents in memory with the system's AMSI provider.
+It reports checked and skipped entries and stops at the first detection. The
+limits are 4096 files, 16 MiB per file and 512 MiB overall, subject to extraction
+limits. If no file can be scanned this way, it asks Defender to scan the archive
+and labels that result separately. On macOS and Linux it uses a local ClamAV
+installation to scan the archive. Passwords stay in Baby Deer. Treat skipped
+files as unchecked even when the scanner reports no detections.
+For local ISO images, *Mount ISO read-only* opens the operating system's
 mount tool after confirmation. On Linux this requires UDisks.
 
 **Path.** Breadcrumb from the archive's name to the current folder; every part is
@@ -89,9 +94,11 @@ smoothly. Selection works as in a file manager: click, Ctrl/⌘ click, Shift cli
 arrow keys, Shift+arrows, Ctrl+A, typing letters jumps to a name. Enter opens a
 folder or file, Backspace goes up, Delete removes, F2 renames in place. Dragging
 rows out of the window extracts them there. Finder asks for regular files at
-drop time. Explorer can receive file streams up to 16 MiB each and 32 MiB in total
-when the archive has no download mark. Other selections, including folders and
-duplicate names, use a private staging folder. Right click opens the actions menu.
+drop time. Explorer can request up to 256 regular files from an archive without
+a download mark. Small files are buffered up to 16 MiB each and 32 MiB in total.
+Larger files stream in blocks when the reader supports independent decoding.
+Encrypted or executable large files, folders, duplicate names and other unsupported
+selections use a private staging folder. Right click opens the actions menu.
 
 **Folders.** A tree of all folders can be shown at the left (F8, remembered). It is
 off at first, since the breadcrumb and the list are enough for most archives. The
@@ -99,10 +106,12 @@ arrow keys move through it and unfold it; the list follows as soon as they rest,
 Enter goes on in the list. Its folders take what is dropped on them.
 
 **Pictures.** A folder with pictures can be shown as a grid of thumbnails instead of
-a list; the switch is next to the legend and only there if the folder has any. It is
-never switched on by itself. Ctrl+wheel and Ctrl+plus/minus change the size, which is
+a list. The switch is next to the legend. *General* has an option to switch
+automatically in folders where at least three pictures form a majority.
+Ctrl+wheel and Ctrl+plus/minus change the size, which is
 remembered; Ctrl+0 brings back the usual one. Thumbnails are made while scrolling, for
-what is visible, and only from formats the web view can show. Everything else is
+what is visible. The app also makes thumbnails for TIFF and the merged image
+of an 8-bit RGB or grayscale PSD up to 16 megapixels. Everything else is
 an icon on an area as large as a photo, in a light shade of the colour of its kind, so
 that the grid has no holes. Selection and keys are the same as in the list.
 
@@ -152,13 +161,16 @@ the choices. Below 760 px the files are above the choices, and both scroll toget
 * **Format** as tiles, each with a few plain words: ZIP "Opens everywhere", 7z
   "Smallest", EGG and ALZ "For ALZip", TAR.GZ "For Linux", and a menu with the others.
 * **Compression**: store, fast, normal, smallest.
-* **Password**: off, or a field with *Show*, a strength hint, and *Hide file names*
-  where the format can do it.
+* **Password** offers a field with *Show* and a strength hint, or a saved
+  password by name. Only the name and identifier reach the page when choosing
+  a saved password. *Hide file names* starts enabled where supported.
 * **Split**: no, 10 MB, 25 MB (e-mail), 100 MB, 700 MB, 4 GB (FAT32), other size.
 * **More options** unfolds method, solid block, settings of the format (such as the
   size of the dictionary, with a sentence each), comment, files to leave out, test
   afterwards, and delete the originals. While it is folded, a line next to it says what
   is different from usual in there.
+* ZIP offers Zopfli under *More options*. It takes longer to encode and
+  produces an ordinary Deflate stream.
 * **One archive per file** is offered if there are several files or folders.
 * **Self-extracting program** (ZIP, 7z, EGG and ALZ) unfolds title, message, folder to extract
   to and a program to run afterwards, and says that virus scanners are suspicious of
@@ -175,7 +187,10 @@ preset can be shown in the right-click menu.
 Doorstep: name and folder of the new archive, both editable, and *Compress*.
 If the archive exists: "photos.zip already exists" with *Replace* and *Keep both*.
 Afterwards the view stays; whoever changes a choice begins another archive with the
-same files.
+same files. After a successful creation or conversion, the mail action offers to
+attach the new archives in a draft in the system mail app. A native dialog lists
+the paths first. The limit is 32 files and 4096 bytes of path text together.
+Sending the draft is up to the user.
 
 ## Convert
 
@@ -199,6 +214,10 @@ add files. Reorder pending items before starting. The queue processes one source
 a time and estimates the remaining duration from completed jobs. Retry skips
 successful jobs and selects just the failed entries when their names and destination
 are known. History stays in the window, holds up to 100 results and excludes passwords.
+Search by archive or extracted path, including names changed on collision. The
+file manager can reveal individual results. Up to 4096 paths per extraction
+and 10,000 paths or one million characters per window are retained, with a
+notice when clipped. Clearing recent archives or disabling history clears this list.
 
 Sleep and shutdown require selection, an uninterrupted successful queue, a countdown
 and confirmation in a system dialog. Cancel the countdown to leave the computer on.
@@ -209,6 +228,15 @@ A progress bar replaces the strip. Below it are the file count, amount of data
 and percentage. A moving marker means the total is unknown. It stops when paused
 or when reduced motion is enabled. The current file retains its coloured square.
 Only successful jobs reach 100%.
+
+**Review before extracting.** Desktop extraction checks the selected entries
+for programs, scripts and deceptive names before writing anything. This includes
+queue and right-click jobs. Cancel is focused first. The choices apply to the
+current archive only. Skip flagged files when there are other files to extract,
+or explicitly extract everything. Windows also offers a fresh folder with an
+inherited permission denying file execution. The operation checks that the deny
+rule takes effect before filling each file. Other programs can still interpret scripts.
+Both skipping and limiting execution keep the source archive.
 
 **Conflict panel.** "report.docx already exists here." Both files side by side with
 size and date, the newer date marked in words. *Keep both* (main button),
@@ -274,14 +302,28 @@ be reset on its own, and that can be undone.
 
 | Page | Settings |
 |---|---|
-| General | language, light or dark, remember opened archives, low priority while working, number of threads, save all settings to a file and load them, repeat the setup |
+| General | language, light or dark, accent colour, automatic thumbnails, remember opened archives, low priority while working, number of threads, save all settings to a file and load them, repeat the setup |
 | File types | the types in groups with the program that opens each now; what a double click does |
 | Right-click menu | on or off, which items in which order, presets as items, a live picture of the menu |
-| Extracting | destination, new folder, existing files, open the folder afterwards, move the archive to the trash, system files and patterns to leave out, encoding of old names, maximum entries and unpacked MiB |
-| Compressing | format, compression, method, split, folder for new archives, system files and patterns to leave out, links, test afterwards, presets, optional date or date and time in suggested names |
+| Extracting | destination, new folder, existing files, open the folder afterwards, close the idle window after a clean extraction, move the archive to the trash, system files and patterns to leave out, encoding of old names, maximum entries and unpacked MiB |
+| Compressing | format, compression, method, split, folder for new archives, system files and patterns to leave out, links, test afterwards, presets, date, date and time, or a custom [naming pattern](CLI.md#config) with a preview |
 | Passwords | saved passwords: add, rename, remove; try them automatically |
 | Command line and AI | the `babydeer` command in every terminal, and a text to copy that tells AI assistants to use it |
-| About | version, licences, website, manual or opt-in GitHub update checks |
+| About | version, licences, website, manual or startup GitHub update checks, optional automatic installation |
+
+### Updates
+
+Under *Settings > About*, enable startup checks to reveal the separate
+automatic installation switch. Both are off initially. Enabling automatic
+installation asks for native confirmation once. Importing settings cannot
+turn it on. Manual installation still asks about each release.
+
+On startup with just the home window open, the app downloads the release and
+verifies its signature and version before offering a ten-second countdown.
+Cancel, switch away or start working to defer installation. Before restarting,
+the app checks for other windows, jobs, file transfers and unsaved changes.
+The system installer may ask for permission. The command line never runs
+startup checks.
 
 ### Right-click menu
 
@@ -290,7 +332,12 @@ New menus offer *Extract here* and *Smart extract*. Both extract beside the arch
 *Smart extract* adds a folder named after the archive when there are several top-level
 items. To always add that folder, enable *Extract to ‘Holiday’* in the menu settings.
 
-Enable *Extract to…* to choose a folder immediately. Windows 11's top-level
+Enable *Extract to…* to choose a folder immediately. Named extraction presets
+use a folder chosen on this computer, with their own folder and conflict choices.
+If the destination is missing, the app asks for a folder. These actions keep
+the archive and never overwrite files automatically.
+
+Windows 11's top-level
 Explorer menu requires a signed installation with a trusted package identity.
 The classic menu is available through *Show more options*.
 

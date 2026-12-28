@@ -274,6 +274,8 @@ impl Listener for Reporter {
                 retry,
             } => self.ask_password(archive, entry.as_deref(), *retry),
             Question::Conflict { existing, incoming } => self.ask_conflict(existing, incoming),
+            // Only desktop extraction requests ask for this.
+            Question::Review { .. } => Answer::Cancel,
         }
     }
 }

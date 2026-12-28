@@ -68,6 +68,8 @@
   "menuDown": "Aşağı taşı: {name}",
   "menuMoved": "{name}: {position} / {count}",
   "menuPresets": "Menüdeki ön ayarlar",
+  "menuExtractPresets": "Çıkarma kısayolları",
+  "menuExtractPresetsHint": "Bu kısayollar yalnızca bu bilgisayara kaydedilir. Kaynak arşiv korunur.",
   "menuPicture": "Böyle görünür",
 
   "extractTo": "Çıkarılacak yer",
@@ -175,5 +177,15 @@
   "mount": "ISO’yu salt okunur bağla",
   "mounted": "Görüntü salt okunur bağlandı.",
   "mountFailed": "Görüntü bağlanamadı.",
-  "safeFolder": "Yeni bir klasöre çıkar"
+  "safeFolder": "Yeni bir klasöre çıkar",
+  "scanSummary": "Taranan dosyalar · {checked}   Atlanan · {skipped}",
+  "scanContainer": "Tarayıcıya yalnızca arşiv gönderildi. İçindeki dosyalar taranmamış olabilir.",
+  "autoPictures": "Çoğunlukla resim içeren klasörlerde küçük resimleri otomatik göster",
+  "autoInstallUpdates": "Başlangıç ekranı boştayken otomatik yükle ve yeniden başlat",
+  "updateSoon": "{seconds} sn sonra {version} yüklenip yeniden başlatılacak",
+  "accent": "Vurgu rengi",
+  "accent_green": "Yeşil",
+  "accent_blue": "Mavi",
+  "accent_violet": "Mor",
+  "closeWindow": "Çıkarma başarılı olduğunda pencereyi kapat"
 }

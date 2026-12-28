@@ -4,6 +4,7 @@
   "extract-smart": "智慧解壓縮",
   "extract-folder": "解壓縮到「{name}」",
   "extract-to": "解壓縮到…",
+  "extract-preset": "解壓縮到「{name}」",
   "test": "測試壓縮檔",
   "convert": "轉換…",
   "compress": "壓縮…",

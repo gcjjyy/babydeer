@@ -235,6 +235,35 @@ impl NewFolders {
         Err(no_free_name(&dest.shown))
     }
 
+    /// Apply an inheritable denial only to an empty, randomly named folder
+    /// we just created. Publish it without replacing anything and confirm the
+    /// destination is still that same folder before allowing extraction.
+    #[cfg(windows)]
+    pub fn restricted(&mut self, dest: &Home, name: &str) -> Result<Home> {
+        let temporary = crate::fsutil::temp_name();
+        let parent = &dest.top.folder;
+        parent
+            .make_folder(temporary.as_ref(), Access::Usual)
+            .at_path(&dest.shown)?;
+        let path = dest.real.join(&temporary);
+        self.add(path.clone());
+        let id = {
+            let folder = Folder::open(&path).at_path(&dest.shown)?;
+            folder.deny_execution().at_path(&dest.shown)?;
+            folder.id()
+        };
+        let chosen = dest
+            .take_first_free(numbered_names(name, true), &dest.top, &temporary)?
+            .ok_or_else(|| no_free_name(&dest.shown))?;
+        self.made.pop();
+        let home = dest.child(&chosen)?;
+        if home.top.folder.id() != id {
+            return Err(in_the_way(&home.shown));
+        }
+        self.add(home.real.clone());
+        Ok(home)
+    }
+
     /// There is something in them now, or they are what the user wanted.
     pub fn keep(&mut self) {
         self.made.clear();

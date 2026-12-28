@@ -103,6 +103,11 @@
   "besideFiles": "파일과 같은 폴더",
   "besideEach": "각 파일 옆",
   "besideArchives": "각 압축 파일 옆",
+  "mailFailed": "파일을 첨부하지 못했어요. 폴더를 열어 직접 첨부해 주세요.",
+
+  "customName": "이름 규칙 직접 정하기",
+  "templateHint": "{name}은 원래 이름, %Y-%m-%d는 날짜, %H-%M-%S는 시간이에요.",
+  "templateInvalid": "{name}을 한 번만 넣고 날짜와 시간 표기를 확인해 주세요. 폴더 경로는 넣을 수 없어요.",
   "name_empty": "이름을 입력하세요",
   "name_characters": "이름에는 {characters} 문자를 쓸 수 없어요",
   "name_reserved": "시스템에서 쓰는 이름이에요",

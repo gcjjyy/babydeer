@@ -176,5 +176,7 @@
   "changePassword": "Passwort ändern",
   "removePassword": "Passwort entfernen",
   "passwordHint": "Alle Dateien werden neu verschlüsselt. Bei einem großen Archiv dauert das eine Weile.",
-  "cannotEditInside": "Ein Archiv innerhalb eines anderen kann nicht geändert werden"
+  "cannotEditInside": "Ein Archiv innerhalb eines anderen kann nicht geändert werden",
+  "searchHistory": "Aufträge und entpackte Dateien suchen",
+  "historyClipped": "Nur ein Teil der entpackten Dateinamen passt in diesen Verlauf."
 }

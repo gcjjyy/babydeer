@@ -164,5 +164,7 @@
   "changePassword": "Đổi mật khẩu",
   "removePassword": "Gỡ mật khẩu",
   "passwordHint": "Mọi tệp sẽ được mã hóa lại, nên tệp nén lớn sẽ mất một lúc.",
-  "cannotEditInside": "Không thể thay đổi tệp nén nằm bên trong tệp nén khác"
+  "cannotEditInside": "Không thể thay đổi tệp nén nằm bên trong tệp nén khác",
+  "searchHistory": "Tìm tác vụ và tệp đã giải nén",
+  "historyClipped": "Lịch sử chỉ lưu được một phần tên các tệp đã giải nén."
 }

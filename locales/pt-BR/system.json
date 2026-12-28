@@ -13,6 +13,7 @@
   "extract-smart": "Extração inteligente",
   "extract-folder": "Extrair para uma nova pasta",
   "extract-to": "Extrair para…",
+  "extract-preset": "Extrair em “{name}”",
   "open": "Abrir com o Baby Deer",
   "test": "Testar arquivo compactado",
   "convert": "Converter…",

@@ -25,6 +25,7 @@ flate2.workspace = true
 lzma-rust2.workspace = true
 ppmd-rust.workspace = true
 zeroize.workspace = true
+zopfli.workspace = true
 
 [dev-dependencies]
 babydeer-core = { workspace = true, features = ["testing"] }

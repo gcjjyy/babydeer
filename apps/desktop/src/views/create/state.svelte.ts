@@ -45,6 +45,8 @@ export class CreateState {
   /** Size of the parts as it is being typed; null if one of the usual sizes was chosen. */
   ownSize: string | null = $state(null);
   password = $state("");
+  savedPassword: { id: string; name: string } | null = $state.raw(null);
+  loadingPasswords = $state(false);
   /** What becomes of the password of a converted archive. */
   newPassword: "keep" | "none" | "set" = $state("keep");
   comment = $state("");
@@ -129,6 +131,16 @@ export class CreateState {
     return this.format.write!.ciphers.length > 0;
   }
 
+  get hasPassword(): boolean {
+    return this.savedPassword !== null || this.password !== "";
+  }
+
+  selectPassword(saved: { id: string; name: string } | null): void {
+    this.runner.settle();
+    this.password = "";
+    this.savedPassword = saved;
+  }
+
   get extension(): string {
     return this.program ? "exe" : this.format.extensions[0]!;
   }
@@ -158,12 +170,13 @@ export class CreateState {
 
   readonly ready: boolean = $derived.by(() => {
     const passwordMissing =
-      this.converting && this.canEncrypt && this.newPassword === "set" && this.password === "";
+      this.converting && this.canEncrypt && this.newPassword === "set" && !this.hasPassword;
     const sizeMissing = this.ownSize !== null && parseSize(this.ownSize) === null;
     return (
       this.#items.length > 0 &&
       this.nameProblem === null &&
       !this.tooMany &&
+      !this.loadingPasswords &&
       !passwordMissing &&
       !(sizeMissing && this.format.write!.volumes && !this.program)
     );
@@ -269,7 +282,9 @@ export class CreateState {
   request(): JobRequest {
     const archives = this.#items.map((item) => item.path);
     const folder = this.destination.kind === "folder" ? this.destination.path : null;
-    const password = this.canEncrypt && this.password !== "" ? this.password : null;
+    const savedPassword = this.canEncrypt ? (this.savedPassword?.id ?? null) : null;
+    const password =
+      this.canEncrypt && !savedPassword && this.password !== "" ? this.password : null;
     const options = this.fitted;
     if (this.converting) {
       const kind = this.canEncrypt ? this.newPassword : "none";
@@ -279,7 +294,12 @@ export class CreateState {
         destination: folder,
         options,
         password: null,
-        newPassword: kind === "set" ? { kind, password: password ?? "" } : { kind },
+        newPassword:
+          kind !== "set"
+            ? { kind }
+            : savedPassword
+              ? { kind: "saved", id: savedPassword }
+              : { kind, password: password ?? "" },
         conflicts: "ask",
       };
     }
@@ -291,6 +311,7 @@ export class CreateState {
       each: this.each,
       options,
       password,
+      savedPassword,
       comment: this.format.write!.comment && this.comment.trim() ? this.comment : null,
       exclude: parsePatterns(this.exclude),
       selfExtracting: this.program,

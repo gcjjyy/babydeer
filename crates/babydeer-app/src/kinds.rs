@@ -75,12 +75,6 @@ impl Kind {
 
     /// The kind of a file with this name or path.
     pub fn of(path: &str) -> Kind {
-        static KINDS: LazyLock<HashMap<&str, Kind>> = LazyLock::new(|| {
-            EXTENSIONS
-                .iter()
-                .flat_map(|(kind, list)| list.split(' ').map(|extension| (extension, *kind)))
-                .collect()
-        });
         let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
         let Some((stem, extension)) = name.rsplit_once('.') else {
             return Kind::Other;
@@ -88,6 +82,16 @@ impl Kind {
         if stem.is_empty() {
             return Kind::Other;
         }
+        Kind::from_extension(extension)
+    }
+
+    fn from_extension(extension: &str) -> Kind {
+        static KINDS: LazyLock<HashMap<&str, Kind>> = LazyLock::new(|| {
+            EXTENSIONS
+                .iter()
+                .flat_map(|(kind, list)| list.split(' ').map(|extension| (extension, *kind)))
+                .collect()
+        });
         let extension = extension.to_ascii_lowercase();
         KINDS
             .get(extension.as_str())
@@ -108,6 +112,75 @@ impl Kind {
             Kind::Other => "kinds.other",
         }
     }
+}
+
+/// Files of these types may do something when they are opened, besides those that are
+/// programs by their kind.
+const SCRIPTS: &str = "ahk action appinstaller applescript application appref-ms appx bash bat chm \
+                       cmd command cpl csh desktop diagcab fish flatpakref gadget hta inf iqy jar \
+                       jnlp js jse ksh library-ms lnk mpkg msc msix msixbundle msp mst oxt pif pkg \
+                       pl ps1 ps1xml psc1 psm1 py pyw pyz rb reg scf scpt scptd scr sct search-ms \
+                       searchconnector-ms settingcontent-ms sh shb shs slk terminal tool url vb \
+                       vbe vbs website workflow ws wsc wsf wsh xbap xll zsh";
+
+/// Whether opening a file means that something in it is carried out.
+pub(crate) fn is_program(entry: &babydeer_core::Entry) -> bool {
+    let name = entry
+        .path
+        .rsplit(['/', '\\'])
+        .next()
+        .unwrap_or_default()
+        .trim_end_matches([' ', '.']);
+    let extension = name.rsplit_once('.').map_or("", |(_, extension)| extension);
+    static SCRIPTS_SET: LazyLock<std::collections::HashSet<&str>> =
+        LazyLock::new(|| SCRIPTS.split_whitespace().collect());
+    // A name such as ".exe" has no stem, but can still run on Windows.
+    match Kind::from_extension(extension) {
+        Kind::Program => true,
+        _ if SCRIPTS_SET.contains(extension.to_ascii_lowercase().as_str()) => true,
+        // Programs for Linux and macOS often have no extension, or something like "tool-1.2",
+        // but a permission.
+        Kind::Other => entry.meta.unix_mode.is_some_and(|mode| mode & 0o111 != 0),
+        _ => false,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Risk {
+    Disguised,
+    Program,
+}
+
+/// Warn about disguised names even if the final extension looks harmless.
+/// Generic binary data and object files may be worth asking about when
+/// opening them directly, but rarely when simply unpacking them.
+pub(crate) fn risk(entry: &babydeer_core::Entry) -> Option<Risk> {
+    let mut previous = None;
+    if entry
+        .path
+        .chars()
+        .any(|c| babydeer_core::display::is_hidden(previous.replace(c), c))
+    {
+        return Some(Risk::Disguised);
+    }
+    if !is_program(entry) {
+        return None;
+    }
+    let Some((stem, ext)) = entry.path.rsplit_once('.') else {
+        return Some(Risk::Program);
+    };
+    if matches!(
+        Kind::of(stem),
+        Kind::Image | Kind::Document | Kind::Audio | Kind::Video | Kind::Archive
+    ) {
+        return Some(Risk::Disguised);
+    }
+    let object = matches!(
+        ext.to_ascii_lowercase().as_str(),
+        "bin" | "a" | "o" | "lib" | "class" | "pyc"
+    );
+    let executable = entry.meta.unix_mode.is_some_and(|mode| mode & 0o111 != 0);
+    (!object || executable).then_some(Risk::Program)
 }
 
 #[cfg(test)]

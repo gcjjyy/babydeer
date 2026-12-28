@@ -5,11 +5,13 @@ format does not have are not there, but what was chosen comes back with one that
 -->
 <script lang="ts">
   import Glyph from "$lib/components/Glyph.svelte";
+  import { asProblem, explain } from "$lib/api/problem";
   import Button from "$lib/components/Button.svelte";
   import Checkbox from "$lib/components/Checkbox.svelte";
   import Choice from "$lib/components/Choice.svelte";
   import FormRow from "$lib/components/FormRow.svelte";
   import PasswordField from "$lib/components/PasswordField.svelte";
+  import { showContextMenu } from "$lib/components/popup.svelte";
   import { t, type Key } from "$lib/i18n/index.svelte";
   import FormatChoice from "./FormatChoice.svelte";
   import MoreOptions from "./MoreOptions.svelte";
@@ -33,11 +35,42 @@ format does not have are not there, but what was chosen comes back with one that
   const compresses = $derived(write.methods.some((method) => method.levels));
   const encrypting = $derived(
     create.converting
-      ? create.newPassword === "keep" || (create.newPassword === "set" && create.password !== "")
-      : create.password !== "",
+      ? create.newPassword === "keep" || (create.newPassword === "set" && create.hasPassword)
+      : create.hasPassword,
   );
 
   const passwordHint = $derived(hintFor(create.password, write.asciiPasswords));
+  let passwordNotice = $state("");
+
+  // A locked keyring can prompt for access. Ask only on a user gesture.
+  async function savedPasswords(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+    if (create.loadingPasswords) return;
+    const button = event.currentTarget;
+    passwordNotice = "";
+    create.loadingPasswords = true;
+    try {
+      const saved = await create.app.backend.passwords();
+      if (!button.isConnected) return;
+      if (!saved.length) {
+        passwordNotice = t("settings.savedNone");
+        return;
+      }
+      showContextMenu(
+        event,
+        saved.map((item) => ({
+          label: item.name,
+          radio: true,
+          checked: create.savedPassword?.id === item.id,
+          action: () => create.selectPassword(item),
+        })),
+        { label: t("settings.saved"), below: button },
+      );
+    } catch (error) {
+      passwordNotice = explain(asProblem(error));
+    } finally {
+      create.loadingPasswords = false;
+    }
+  }
 
   /** What is set behind "More options", so that nothing happens unexpectedly. */
   const hidden = $derived.by(() => {
@@ -122,14 +155,40 @@ format does not have are not there, but what was chosen comes back with one that
           />
         {/if}
         {#if !create.converting || create.newPassword === "set"}
-          <PasswordField
-            label={t(create.converting ? "create.newPassword" : "create.password")}
-            hideLabel
-            placeholder={t(create.converting ? "create.passwordMissing" : "create.noPassword")}
-            autocomplete="new-password"
-            bind:value={create.password}
-            hint={passwordHint && t(passwordHint)}
-          />
+          <div class="password">
+            {#if create.savedPassword}
+              <div class="saved">
+                <span dir="auto" title={create.savedPassword.name}>
+                  {create.savedPassword.name}
+                </span>
+                <Button
+                  look="quiet"
+                  label={t("common.clear")}
+                  onclick={() => create.selectPassword(null)}
+                >
+                  <Glyph name="close" />
+                </Button>
+              </div>
+            {:else}
+              <PasswordField
+                label={t(create.converting ? "create.newPassword" : "create.password")}
+                hideLabel
+                placeholder={t(create.converting ? "create.passwordMissing" : "create.noPassword")}
+                autocomplete="new-password"
+                bind:value={create.password}
+                hint={passwordHint && t(passwordHint)}
+              />
+            {/if}
+            <Button
+              label={t("settings.saved")}
+              aria-haspopup="menu"
+              aria-busy={create.loadingPasswords}
+              onclick={savedPasswords}
+            >
+              <Glyph name="key" />
+            </Button>
+          </div>
+          {#if passwordNotice}<p role="status">{passwordNotice}</p>{/if}
         {/if}
         {#if write.encryptNames && encrypting}
           <Checkbox
@@ -245,8 +304,30 @@ format does not have are not there, but what was chosen comes back with one that
 
   .stack {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: 8px;
+  }
+
+  .password,
+  .saved {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .saved {
+    align-items: center;
+    padding-inline-start: 10px;
+    border-radius: var(--round);
+    background: var(--chosen);
+  }
+
+  .saved span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .stack > :global(.field),

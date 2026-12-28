@@ -98,14 +98,14 @@ impl App {
     /// Create one archive, or one for each input. In the second case the items of
     /// the report are the inputs, otherwise the only one is the archive.
     pub fn create(&self, request: &CreateRequest, control: &Control) -> Report<Created> {
-        self.create_dated(request, control, crate::settings::DateSuffix::None)
+        self.create_named(request, control, "{name}")
     }
 
-    pub(crate) fn create_dated(
+    pub(crate) fn create_named(
         &self,
         request: &CreateRequest,
         control: &Control,
-        date: crate::settings::DateSuffix,
+        pattern: &str,
     ) -> Report<Created> {
         let run = Run::new(self, control);
         let format = self.format(&request.options.format).ok();
@@ -121,11 +121,10 @@ impl App {
         };
         let outputs =
             names::outputs_for_each(&self.engine, &request.inputs, format, output.as_deref());
-        let suffix = date.suffix();
         let mut outputs = outputs.iter();
         run.each(&request.inputs, |input| {
             let output = outputs.next().ok_or_else(|| Error::internal("no name"))?;
-            let output = fitting_name(request, names::dated(output, format, &suffix));
+            let output = fitting_name(request, names::named(output, format, pattern));
             run.create(request, &[input.to_path_buf()], &output)
         })
     }

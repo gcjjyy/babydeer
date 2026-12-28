@@ -7,6 +7,7 @@
  * possibilities.
  */
 import { version } from "../../../../package.json";
+import { previewName } from "../../../views/create/nameTemplate";
 import { bestLanguage } from "../../i18n/language";
 import { languages } from "../../i18n/messages";
 import { Slices } from "../../list/slices";
@@ -31,6 +32,7 @@ import type {
   SearchResults,
   Settings,
   Startup,
+  UpdateMode,
   SystemChange,
   SystemState,
 } from "../types";
@@ -91,8 +93,8 @@ export class MockBackend implements Backend {
   #system: SystemState;
   #recent: Recent[];
   #passwords = [
-    { id: "1", name: "Contracts.zip" },
-    { id: "2", name: "Home office" },
+    { id: "1", name: "Contracts.zip", password: "moon" },
+    { id: "2", name: "Home office", password: "sun" },
   ];
   /** Files copied in the file manager. */
   #copied: string[];
@@ -201,6 +203,7 @@ export class MockBackend implements Backend {
           each: false,
           options: create,
           password: null,
+          savedPassword: null,
           comment: null,
           exclude: create.exclude,
           selfExtracting: null,
@@ -253,7 +256,7 @@ export class MockBackend implements Backend {
     note(`power ${action}`);
   }
 
-  async checkUpdate(_install: boolean): Promise<string | null> {
+  async checkUpdate(_mode: UpdateMode): Promise<string | null> {
     return null;
   }
 
@@ -274,7 +277,12 @@ export class MockBackend implements Backend {
     if (this.#fail.has("settings")) {
       throw problem("invalid_argument", "expected `=` at line 3 column 9", path);
     }
-    this.#settings = { ...SETTINGS, setupDone: true, theme: "dark" };
+    this.#settings = {
+      ...SETTINGS,
+      extractPresets: this.#settings.extractPresets,
+      setupDone: true,
+      theme: "dark",
+    };
     return this.#settings;
   }
 
@@ -480,16 +488,14 @@ export class MockBackend implements Backend {
     const folder = destination.kind === "folder" ? destination.path : parentFolder(first);
     const name = inputs.length === 1 ? stem(fileName(first)) : fileName(parentFolder(first));
     const extension = FORMATS.find((f) => f.id === format)?.extensions[0] ?? format;
-    const { dateSuffix } = this.#settings.create;
-    const now = new Date();
-    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString();
-    const stamp = local
-      .slice(0, dateSuffix === "date" ? 10 : 19)
-      .replace("T", "_")
-      .replaceAll(":", "-");
-    return computer.freeFile(
-      computer.join(folder, `${name}${dateSuffix === "none" ? "" : "_" + stamp}.${extension}`),
-    );
+    const { dateSuffix, nameTemplate } = this.#settings.create;
+    const pattern = {
+      none: "{name}",
+      date: "{name}_%Y-%m-%d",
+      datetime: "{name}_%Y-%m-%d_%H-%M-%S",
+      custom: nameTemplate,
+    }[dateSuffix];
+    return computer.freeFile(computer.join(folder, `${previewName(pattern, name)}.${extension}`));
   }
 
   async suggestDestination(archive: string): Promise<string> {
@@ -501,6 +507,19 @@ export class MockBackend implements Backend {
 
   async start(request: JobRequest, onEvent: (event: JobEvent) => void): Promise<Job> {
     this.requests.push(request);
+    const saved = (id: string) => {
+      const found = this.#passwords.find((item) => item.id === id);
+      if (!found?.password) throw problem("password_required", "missing saved password");
+      return found.password;
+    };
+    if (request.kind === "create" && request.savedPassword) {
+      request = { ...request, password: saved(request.savedPassword) };
+    } else if (request.kind === "convert" && request.newPassword.kind === "saved") {
+      request = {
+        ...request,
+        newPassword: { kind: "set", password: saved(request.newPassword.id) },
+      };
+    }
     const opened = (id: number) => this.#get(id).stored;
     const job = new MockJob(plan(this.computer, opened, request, this.#fail), this.pace, onEvent);
     if (request.kind === "copy") {
@@ -533,6 +552,10 @@ export class MockBackend implements Backend {
     return options.suggested;
   }
 
+  async composeMail(): Promise<void> {
+    note("open a mail composer");
+  }
+
   async reveal(path: string): Promise<void> {
     note(`show ${path} in the file manager`);
   }
@@ -557,15 +580,17 @@ export class MockBackend implements Backend {
   }
 
   async passwords(): Promise<{ id: string; name: string }[]> {
-    return this.#passwords;
+    return this.#passwords.map(({ id, name }) => ({ id, name }));
   }
 
-  async addPassword(name: string): Promise<void> {
-    this.#passwords = [...this.#passwords, { id: String(Date.now()), name }];
+  async addPassword(name: string, password: string): Promise<void> {
+    this.#passwords = [...this.#passwords, { id: String(Date.now()), name, password }];
   }
 
   async renamePassword(id: string, name: string): Promise<void> {
-    this.#passwords = this.#passwords.map((entry) => (entry.id === id ? { id, name } : entry));
+    this.#passwords = this.#passwords.map((entry) =>
+      entry.id === id ? { ...entry, name } : entry,
+    );
   }
 
   async removePassword(id: string): Promise<void> {

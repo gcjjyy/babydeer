@@ -12,6 +12,8 @@ const result = (outcome: JobResult["outcome"]): JobResult => ({
   bytes: 600,
   destination: null,
   outputs: [],
+  written: [],
+  fullyExtracted: false,
   outputSize: null,
   seconds: 10,
   hashes: [],
@@ -197,4 +199,35 @@ test("a rejected start is recorded once and a successful retry clears that reque
   expect(await finished).toBe(true);
   expect(queue.retryCount).toBe(0);
   expect(queue.stats).toMatchObject({ done: 1, failed: 1 });
+});
+
+test("searches committed files across jobs without keeping request paths or secrets", async () => {
+  const { queue, runs, forget } = windowJobs();
+  queue.add("extract", ["/private/a.zip", "/private/b.zip"], SETTINGS);
+  const finished = queue.run();
+  runs[0]!.end({ ...result("done"), files: 1, written: ["/out/Photos/IMG (2).jpg"] });
+  await expect.poll(() => runs.length).toBe(2);
+  runs[1]!.end({ ...result("incomplete"), files: 1, written: ["/out/보고서.txt"] });
+  await finished;
+  expect(queue.matching(" imG ").map((item) => item.paths)).toEqual([["/out/Photos/IMG (2).jpg"]]);
+  expect(queue.matching("보고서".normalize("NFD"))[0]?.entry.name).toBe("b.zip");
+  expect(queue.matching("a.zip")[0]?.entry.name).toBe("a.zip");
+  expect(queue.matching("private")).toEqual([]);
+  forget();
+  expect(queue.matching("img")).toEqual([]);
+});
+
+test("keeps a bounded list of recent file names and marks incomplete history", async () => {
+  const { queue, runs } = windowJobs();
+  queue.add("extract", ["/a.zip"], SETTINGS);
+  const finished = queue.run();
+  const written = Array.from({ length: 20000 }, (_, i) => `/out/${i}.txt`);
+  runs[0]!.end({ ...result("done"), files: written.length, written });
+  await finished;
+  const paths = queue.matching(".txt").at(0)?.paths;
+  expect(paths?.length).toBeGreaterThan(0);
+  expect(paths?.length).toBeLessThan(written.length);
+  expect(queue.truncated).toBe(true);
+  queue.clearHistory();
+  expect(queue.truncated).toBe(false);
 });

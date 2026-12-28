@@ -5,7 +5,7 @@ members = ["crates/*", "apps/desktop/src-tauri"]
 default-members = ["crates/*"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -102,6 +102,7 @@ xxhash-rust = { version = "0.8", features = ["xxh3"] }
 zbus = "6.9"
 zbus-secret-service-keyring-store = { version = "2", features = ["crypto-rust"] }
 zeroize = { version = "1.9", features = ["derive"] }
+zopfli = { version = "0.8.4", default-features = false, features = ["std"] }
 # The only C code in the program: the reference implementation of Zstandard.
 zstd = { version = "0.14.6", default-features = false, features = ["zstdmt"] }
 # Functions of macOS and Windows, in the same versions as in Tauri.

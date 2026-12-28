@@ -27,7 +27,11 @@ Fixes are made for the latest release.
   them as a command-line argument.
 * Update checks are off by default. Only the desktop updater contacts GitHub on
   request or when enabled. It sends no archives or file names. It verifies the pinned
-  public key and signed version before installing with native confirmation.
+  public key and signed version before installing. Manual installation asks for
+  native confirmation. Automatic installation requires a separate opt-in with
+  native confirmation in the app, or explicit configuration on the command line.
+  An imported settings file cannot grant this permission. The start screen offers
+  ten seconds to cancel, and the app checks again for unfinished work before restarting.
 
 Anything that breaks one of these promises is a security problem. So is a crash
 caused by an archive, even if nothing worse seems possible.

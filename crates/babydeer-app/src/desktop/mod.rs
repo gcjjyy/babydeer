@@ -30,6 +30,9 @@ mod media;
 mod outside;
 mod request;
 mod run;
+mod scan;
+mod stream;
+pub use scan::ScanReport;
 
 use std::{
     collections::{HashMap, HashSet},

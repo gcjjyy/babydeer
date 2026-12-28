@@ -47,6 +47,12 @@ use windows::{
 };
 
 use crate::promises::Promise;
+mod stream;
+
+pub enum Source {
+    Buffered(Box<dyn Fn() -> Option<Vec<u8>> + Send + Sync>),
+    Streaming(stream::Open),
+}
 
 const FILE_LIMIT: u64 = 16 << 20;
 const TOTAL_LIMIT: u64 = 32 << 20;
@@ -61,7 +67,7 @@ pub fn start(files: Vec<Promise>, done: Sender<Result<(), String>>) -> Result<()
 fn drag(files: Vec<Promise>) -> ComResult<()> {
     let failed = Arc::new(AtomicBool::new(false));
     let data: IDataObject = Files::new(files, failed.clone())?.into();
-    let source: IDropSource = Source.into();
+    let source: IDropSource = DropSource.into();
     let mut effect = DROPEFFECT::default();
     // SAFETY: Tauri's UI thread is an STA. This extra initialization is
     // balanced on this thread even if the operation is cancelled or fails.
@@ -78,9 +84,9 @@ fn drag(files: Vec<Promise>) -> ComResult<()> {
 }
 
 #[implement(IDropSource)]
-struct Source;
+struct DropSource;
 
-impl IDropSource_Impl for Source_Impl {
+impl IDropSource_Impl for DropSource_Impl {
     fn QueryContinueDrag(&self, escape: BOOL, keys: MODIFIERKEYS_FLAGS) -> HRESULT {
         if escape.as_bool() {
             DRAGDROP_S_CANCEL
@@ -111,12 +117,13 @@ fn descriptors(files: &[Promise]) -> ComResult<Vec<FILEDESCRIPTORW>> {
         {
             return Err(E_INVALIDARG.into());
         }
-        let size = file
-            .size
-            .filter(|size| *size <= FILE_LIMIT)
-            .ok_or(E_INVALIDARG)?;
-        total = total.checked_add(size).ok_or(E_INVALIDARG)?;
-        if total > TOTAL_LIMIT {
+        let size = file.size.ok_or(E_INVALIDARG)?;
+        if matches!(file.read, Source::Buffered(_)) {
+            total = total.checked_add(size).ok_or(E_INVALIDARG)?;
+            if size > FILE_LIMIT || total > TOTAL_LIMIT {
+                return Err(E_INVALIDARG.into());
+            }
+        } else if size > i64::MAX as u64 {
             return Err(E_INVALIDARG.into());
         }
 
@@ -131,6 +138,7 @@ fn descriptors(files: &[Promise]) -> ComResult<Vec<FILEDESCRIPTORW>> {
         entries.push(FILEDESCRIPTORW {
             dwFlags: (FD_FILESIZE.0 | FD_UNICODE.0) as u32,
             nFileSizeLow: size as u32,
+            nFileSizeHigh: (size >> 32) as u32,
             cFileName: name,
             ..Default::default()
         });
@@ -214,13 +222,21 @@ impl Files {
 
     fn stream(&self, index: i32) -> ComResult<STGMEDIUM> {
         let file = self.files.get(index as usize).ok_or(DV_E_LINDEX)?;
-        let Some(bytes) = (file.read)().filter(|data| Some(data.len() as u64) == file.size) else {
-            self.failed.store(true, Ordering::Relaxed);
-            return Err(STG_E_READFAULT.into());
+        let stream = match &file.read {
+            Source::Streaming(open) => stream::new(
+                open.clone(),
+                file.size.ok_or(E_INVALIDARG)?,
+                self.failed.clone(),
+            ),
+            Source::Buffered(read) => {
+                let Some(bytes) = read().filter(|data| Some(data.len() as u64) == file.size) else {
+                    self.failed.store(true, Ordering::Relaxed);
+                    return Err(STG_E_READFAULT.into());
+                };
+                // SAFETY: the descriptor caps the size. The shell copies the slice.
+                unsafe { SHCreateMemStream(Some(&bytes)) }.ok_or(E_OUTOFMEMORY)?
+            }
         };
-        // SAFETY: the size was checked above against the capped descriptor.
-        // The shell copies the slice into its own stream before returning.
-        let stream = unsafe { SHCreateMemStream(Some(&bytes)) }.ok_or(E_OUTOFMEMORY)?;
         Ok(STGMEDIUM {
             tymed: TYMED_ISTREAM.0 as u32,
             u: STGMEDIUM_0 {
@@ -313,7 +329,7 @@ mod tests {
         Promise {
             name: name.into(),
             size: Some(2),
-            read: Box::new(|| Some(vec![1, 2])),
+            read: Source::Buffered(Box::new(|| Some(vec![1, 2]))),
         }
     }
 
@@ -324,7 +340,12 @@ mod tests {
         assert!(descriptors(&[file("a"), file("A")]).is_err());
         let mut big = file("a");
         big.size = Some(FILE_LIMIT + 1);
-        assert!(descriptors(&[big]).is_err());
+        assert!(descriptors(std::slice::from_ref(&big)).is_err());
+        big.size = Some((5u64 << 30) + 7);
+        big.read = Source::Streaming(Arc::new(|| None));
+        let descriptor = descriptors(&[big]).unwrap().remove(0);
+        let words = (descriptor.nFileSizeHigh, descriptor.nFileSizeLow);
+        assert_eq!(words, (1, (1 << 30) + 7));
     }
 
     #[test]
@@ -332,10 +353,10 @@ mod tests {
         let read = Arc::new(AtomicBool::new(false));
         let flag = read.clone();
         let mut one = file("a");
-        one.read = Box::new(move || {
+        one.read = Source::Buffered(Box::new(move || {
             flag.store(true, Ordering::Relaxed);
             Some(vec![1, 2])
-        });
+        }));
         let mut short = file("b");
         short.size = Some(3);
         let failed = Arc::new(AtomicBool::default());

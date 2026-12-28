@@ -58,6 +58,27 @@
       onchange={(theme) => model.change({ theme })}
     />
   </Setting>
+  <Setting id="accent">
+    <Select
+      label={t("settings.accent")}
+      hideLabel
+      options={(["green", "blue", "violet"] as const).map((accent) => ({
+        value: accent,
+        label: t(`settings.accent_${accent}`),
+      }))}
+      value={settings.accent}
+      onchange={(accent) => model.change({ accent })}
+    />
+  </Setting>
+  <Setting id="autoPictures" layout="own">
+    <Checkbox
+      look="setting"
+      checked={settings.autoPictures}
+      onchange={(autoPictures) => model.change({ autoPictures })}
+    >
+      {t("settings.autoPictures")}
+    </Checkbox>
+  </Setting>
 </Group>
 <Group>
   <Setting id="remember" layout="own">

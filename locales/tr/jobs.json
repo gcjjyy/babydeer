@@ -175,6 +175,13 @@
   "chooseOtherFolder": "Başka klasör seç",
   "repairArchive": "Arşivi onar",
 
+  "reviewTitle": "{name} içindeki dosyaları denetleyin",
+  "reviewHint": "Bu dosyalar program çalıştırabilir veya yanıltıcı adlara sahip olabilir. Yalnızca gönderene güveniyorsanız açın.",
+  "reviewOmit": "İşaretlileri atla",
+  "reviewRestrict": "Çalıştırmayı sınırla",
+  "reviewExtract": "Yine de çıkar",
+  "reviewLimit": "Yeni klasörde program çalıştırma izni engellenir. Diğer uygulamalar betikleri çalıştırmaya devam edebilir. Asıl arşiv korunur.",
+
   "conflictTitle": "{name} burada zaten var",
   "outputExists": "{name} zaten var",
   "outputExistsHint": "Boyut: {size}, tarih: {date}.",

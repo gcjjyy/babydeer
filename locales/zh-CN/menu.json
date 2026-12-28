@@ -4,6 +4,7 @@
   "extract-smart": "智能解压",
   "extract-folder": "解压到“{name}”",
   "extract-to": "解压到…",
+  "extract-preset": "解压到“{name}”",
   "test": "测试压缩包",
   "convert": "转换…",
   "compress": "压缩…",

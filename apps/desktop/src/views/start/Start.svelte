@@ -7,7 +7,7 @@ was opened lately.
   import Glyph from "$lib/components/Glyph.svelte";
   import { onMount, untrack, type Snippet } from "svelte";
   import { asProblem } from "$lib/api/problem";
-  import type { Problem, Recent } from "$lib/api/types";
+  import type { JobRequest, Problem, Recent } from "$lib/api/types";
   import { getApp } from "$lib/app.svelte";
   import Button from "$lib/components/Button.svelte";
   import Doorstep from "$lib/components/Doorstep.svelte";
@@ -89,7 +89,13 @@ was opened lately.
     undecided = [];
     const { settings } = app;
     const name = archives.length === 1 ? fileName(archives[0]!) : t("common.appName");
-    await runner.run(extractAll(settings, archives, destination), name);
+    await runExtraction(extractAll(settings, archives, destination), name);
+  }
+
+  async function runExtraction(request: JobRequest, name: string) {
+    const view = app.view;
+    const result = await runner.run(request, name);
+    if (!runner.job?.stopping && !problem) app.afterExtraction(view, result);
   }
 
   async function extractElsewhere(archives: string[], fromShell = false) {
@@ -125,7 +131,7 @@ was opened lately.
   {:else}
     <JobPanel
       {runner}
-      retry={() => job && runner.run(job.request, job.name)}
+      retry={() => job && runExtraction(job.request, job.name)}
       elsewhere={() => extractElsewhere(again)}
     />
   {/if}
@@ -216,7 +222,7 @@ was opened lately.
       </div>
       <div class="fawn"><Fawn mood={dragged ? "curious" : "calm"} /></div>
     </div>
-    {#if !runner.running && !undecided.length && !extractTo && !mixed}{@render updates()}{/if}
+    {#if !runner.running && !undecided.length && !extractTo && !mixed && !dragged && !problem && !runner.trouble}{@render updates()}{/if}
     {#if recent.length > 0}
       <section>
         <h2>{t("start.recent")}</h2>

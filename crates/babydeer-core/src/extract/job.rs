@@ -48,6 +48,8 @@ pub struct State {
     pub settled: u64,
     /// Names of new files and folders at the top.
     pub roots: BTreeSet<PathBuf>,
+    /// Relative to the final destination. Staging may still change this root.
+    pub written: BTreeMap<usize, PathBuf>,
     /// Everything made so far, with a hash of its name on the disk.
     pub ours: HashMap<FileId, u64>,
     /// What was made for which entry, by a hash of the name in the archive.

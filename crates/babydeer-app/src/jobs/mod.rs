@@ -82,6 +82,14 @@ pub enum Question {
         /// The previous password was wrong.
         retry: bool,
     },
+    /// Review suspicious names once per archive, before creating any output.
+    Review {
+        archive: String,
+        entries: Vec<String>,
+        count: usize,
+        other: bool,
+        restrict: bool,
+    },
     /// Something is in the way.
     Conflict {
         existing: FileFacts,
@@ -124,6 +132,9 @@ pub enum Answer {
         /// Do the same about all other files.
         all: bool,
     },
+    Review {
+        action: ReviewAction,
+    },
     /// Leave this archive or file out and go on with the next one.
     Skip,
     /// Stop the whole job.
@@ -141,6 +152,14 @@ pub enum ConflictAction {
     Rename,
     Overwrite,
     Skip,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum ReviewAction {
+    Extract,
+    Omit,
+    Restrict,
 }
 
 /// How to run a job, and how to influence it while it runs.

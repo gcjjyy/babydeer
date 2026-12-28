@@ -68,10 +68,13 @@ pub struct Window {
     /// Entries are being dragged out. Until that ends, whatever is dragged over the window
     /// comes from there.
     pub dragging: AtomicBool,
+    /// A verified download waiting for the start screen countdown.
+    pub update: Mutex<Option<crate::commands::StagedUpdate>>,
     /// What was unpacked for that.
     #[cfg(any(windows, target_os = "macos"))]
     pub promised: Mutex<Vec<crate::promises::Promise>>,
     dragged: Mutex<Vec<PathBuf>>,
+    pub attachments: Mutex<Option<crate::mail::Attachments>>,
 }
 
 struct Page {
@@ -162,6 +165,20 @@ impl Windows {
 
     pub fn get(&self, label: &str) -> Option<Arc<Window>> {
         locked(&self.open).get(label).cloned()
+    }
+
+    pub fn automatic_update_allowed(&self, label: &str) -> bool {
+        let settings = self.app().settings().0;
+        if !settings.check_updates || !settings.auto_install_updates {
+            return false;
+        }
+        let open = locked(&self.open);
+        open.len() == 1
+            && open.get(label).is_some_and(|window| {
+                window.unused.load(Ordering::Acquire)
+                    && !window.dragging.load(Ordering::Acquire)
+                    && !window.desktop.has_unfinished_work()
+            })
     }
 
     pub fn has_unfinished_work(&self) -> bool {
@@ -332,9 +349,11 @@ pub fn open(app: &AppHandle, intent: Intent) -> Option<String> {
             waiting: Vec::new(),
         }),
         dragging: AtomicBool::new(false),
+        update: Mutex::default(),
         #[cfg(any(windows, target_os = "macos"))]
         promised: Mutex::default(),
         dragged: Mutex::default(),
+        attachments: Mutex::default(),
     };
     // The page may ask for it before the function that creates the window returns.
     locked(&windows.open).insert(label.clone(), Arc::new(state));

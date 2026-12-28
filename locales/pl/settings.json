@@ -68,6 +68,8 @@
   "menuDown": "Przesuń „{name}” w dół",
   "menuMoved": "{name}: {position} z {count}",
   "menuPresets": "Profile w menu",
+  "menuExtractPresets": "Skróty wypakowywania",
+  "menuExtractPresetsHint": "Skróty są zapisywane tylko na tym komputerze. Oryginalne archiwum pozostaje na miejscu.",
   "menuPicture": "Tak to wygląda",
 
   "extractTo": "Wypakuj do",
@@ -175,5 +177,15 @@
   "mount": "Zamontuj ISO tylko do odczytu",
   "mounted": "Obraz zamontowano tylko do odczytu.",
   "mountFailed": "Nie udało się zamontować obrazu.",
-  "safeFolder": "Rozpakuj do nowego folderu"
+  "safeFolder": "Rozpakuj do nowego folderu",
+  "scanSummary": "Sprawdzono · {checked}   Pominięto · {skipped}",
+  "scanContainer": "Do skanera przekazano tylko archiwum. Pliki w środku mogą nie być sprawdzone.",
+  "autoPictures": "Automatycznie pokazuj miniatury w folderach z przewagą obrazów",
+  "autoInstallUpdates": "Instaluj i uruchamiaj ponownie automatycznie podczas bezczynności na ekranie startowym",
+  "updateSoon": "Instalacja {version} i ponowne uruchomienie za {seconds} s",
+  "accent": "Kolor akcentu",
+  "accent_green": "Zielony",
+  "accent_blue": "Niebieski",
+  "accent_violet": "Fioletowy",
+  "closeWindow": "Zamknij okno po pomyślnym rozpakowaniu"
 }

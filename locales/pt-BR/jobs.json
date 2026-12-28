@@ -166,6 +166,13 @@
   "chooseOtherFolder": "Escolher outra pasta",
   "repairArchive": "Reparar arquivo compactado",
 
+  "reviewTitle": "Confira os arquivos em {name}",
+  "reviewHint": "Esses arquivos podem executar programas ou ter nomes enganosos. Abra-os apenas se confiar no remetente.",
+  "reviewOmit": "Pular arquivos marcados",
+  "reviewRestrict": "Limitar execução",
+  "reviewExtract": "Extrair mesmo assim",
+  "reviewLimit": "Uma nova pasta impedirá a execução de programas. Outros aplicativos ainda poderão executar scripts. O arquivo original será mantido.",
+
   "conflictTitle": "{name} já existe aqui",
   "outputExists": "{name} já existe",
   "outputExistsHint": "Tamanho: {size}. Data: {date}.",

@@ -1,5 +1,14 @@
 /** Paths on disk, with "/" or "\", and inside archives, always with "/". */
 
+/** Bidi overrides and line breaks must never disguise a name in the history.
+ * Keep the actual path intact for the file manager. */
+export function visiblePath(text: string): string {
+  return text.replace(
+    /[\p{Cc}\p{Bidi_Control}\p{Zl}\p{Zp}]/gu,
+    (c) => "\\u{" + c.codePointAt(0)!.toString(16) + "}",
+  );
+}
+
 /** Last component: "/home/mina/a.zip" → "a.zip". */
 export function fileName(path: string): string {
   const trimmed = path.replace(/[\\/]+$/, "");

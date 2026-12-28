@@ -25,6 +25,8 @@ export interface Lock {
 
 export interface Plan {
   steps: Step[];
+  /** The nested archive fixture includes a disguised invoice. */
+  review?: { flags: Set<Step>; restrict: boolean };
   /** The progress names the archive, because there are several. */
   several?: boolean;
   /** Archives that need a password, by their names. */
@@ -117,6 +119,8 @@ export class MockJob implements Job {
       bytes: done.reduce((sum, step) => sum + step.size, 0),
       destination: null,
       outputs: [],
+      written: [],
+      fullyExtracted: false,
       outputSize: null,
       seconds: this.#doneBytes / this.#speed,
       hashes: [],
@@ -128,7 +132,24 @@ export class MockJob implements Job {
     try {
       let forAll: Answer | null = null;
       const leftOut = new Set<string>();
+      const { review } = this.plan;
+      let omitted: Set<Step> | undefined;
+      if (review) {
+        const disguised = (step: Step) => Number(/\.pdf\.exe$/i.test(step.path));
+        const flagged = [...review.flags].sort((a, b) => disguised(b) - disguised(a));
+        const response = await this.#ask({
+          kind: "review",
+          archive: flagged[0]!.archive,
+          count: flagged.length,
+          entries: flagged.slice(0, 3).map((step) => step.path),
+          other: flagged.length < this.plan.steps.length,
+          restrict: review.restrict,
+        });
+        if (response.kind !== "review") throw new Cancelled();
+        if (response.action === "omit") omitted = review.flags;
+      }
       for (const step of this.plan.steps) {
+        if (omitted?.has(step)) continue;
         if (leftOut.has(step.archive)) continue;
         if (!(await this.#unlock(step.archive))) {
           leftOut.add(step.archive);

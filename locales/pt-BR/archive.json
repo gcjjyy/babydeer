@@ -176,5 +176,7 @@
   "changePassword": "Alterar senha",
   "removePassword": "Remover senha",
   "passwordHint": "Todos os arquivos são criptografados de novo, então um arquivo compactado grande demora um pouco.",
-  "cannotEditInside": "Um arquivo compactado que está dentro de outro não pode ser alterado"
+  "cannotEditInside": "Um arquivo compactado que está dentro de outro não pode ser alterado",
+  "searchHistory": "Pesquisar tarefas e arquivos extraídos",
+  "historyClipped": "Só alguns nomes de arquivos extraídos cabem neste histórico."
 }

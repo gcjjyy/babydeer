@@ -16,6 +16,7 @@ mod inspection;
 mod instance;
 #[cfg(target_os = "macos")]
 mod mac_drag;
+mod mail;
 mod media;
 #[cfg(target_os = "macos")]
 mod menu;
@@ -118,6 +119,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             commands::choose_folder,
             commands::choose_save,
             commands::reveal,
+            commands::compose_mail,
             commands::trash,
             commands::open_url,
             commands::copy_text,

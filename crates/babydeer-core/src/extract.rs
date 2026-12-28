@@ -154,6 +154,9 @@ pub enum SymlinkPolicy {
 #[derive(Debug, Clone)]
 pub struct ExtractOptions {
     pub dest: PathBuf,
+    /// Include up to this many regular files in the report for the window's
+    /// history. Paths longer than 4096 bytes are omitted to bound its size.
+    pub written_limit: usize,
     pub selection: Selection,
     pub folder: FolderMode,
     pub conflicts: ConflictPolicy,
@@ -182,12 +185,17 @@ pub struct ExtractOptions {
     /// Flush each file to disk before giving it its final name. Use this when
     /// the caller intends to discard the original archive after extraction.
     pub sync_files: bool,
+    /// Require a fresh directory that denies FILE_EXECUTE on the files below
+    /// it. This does not stop an interpreter from reading a script.
+    #[cfg(windows)]
+    pub deny_execute: bool,
 }
 
 impl ExtractOptions {
     pub fn new(dest: impl Into<PathBuf>) -> Self {
         ExtractOptions {
             dest: dest.into(),
+            written_limit: 0,
             selection: Selection::All,
             folder: FolderMode::default(),
             conflicts: ConflictPolicy::default(),
@@ -202,6 +210,8 @@ impl ExtractOptions {
             skip_junk: false,
             propagate_origin: true,
             sync_files: false,
+            #[cfg(windows)]
+            deny_execute: false,
         }
     }
 }
@@ -234,6 +244,9 @@ pub struct ExtractReport {
     pub dest: PathBuf,
     /// Top-level files and folders that now exist because of the extraction.
     pub roots: Vec<PathBuf>,
+    /// Final paths, in archive order, when requested by the caller.
+    #[serde(skip)]
+    pub written: Vec<PathBuf>,
     /// Files written, including copies of others.
     pub files: u64,
     pub directories: u64,
@@ -343,6 +356,16 @@ impl Archive {
     /// operation has to end early, the report tells what has been done until
     /// then, and why it ended. An `Err` means that nothing has been done.
     pub fn extract(&mut self, options: &ExtractOptions, ctx: &Ctx) -> Result<ExtractReport> {
+        #[cfg(windows)]
+        if options.deny_execute
+            && (options.folder != FolderMode::Always
+                || !makes_new_folder(options)
+                || options.symlinks != SymlinkPolicy::Skip)
+        {
+            return Err(Error::invalid_argument(
+                "execution restrictions require a fresh folder and no symbolic links",
+            ));
+        }
         self.passwords.begin_operation();
         let ctx = &ctx.stoppable();
         let mut is_known = self.reader.is_listed();
@@ -651,6 +674,12 @@ impl Archive {
         report.junk = selected - wanted;
         report.unreached = is_listed.then(|| wanted.saturating_sub(state.settled));
         report.roots = state.roots.iter().map(|name| dest.join(name)).collect();
+        report.written = state
+            .written
+            .into_values()
+            .map(|path| dest.join(path))
+            .filter(|path| path.as_os_str().len() <= 4096)
+            .collect();
         report.dest = dest;
         report.failures.sort_by_key(|failure| failure.index);
         match report.stopped_by.take_if(|_| is_empty && is_untouched) {
@@ -790,6 +819,8 @@ fn open_layout(
     options: &ExtractOptions,
 ) -> Result<Home> {
     match &layout.folder {
+        #[cfg(windows)]
+        Some(name) if options.deny_execute => new_folders.restricted(&dest, name),
         Some(name) => new_folders.open_in(&dest, name, makes_new_folder(options)),
         None => Ok(dest),
     }

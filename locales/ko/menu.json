@@ -4,6 +4,7 @@
   "extract-smart": "알아서 풀기",
   "extract-folder": "‘{name}’ 폴더에 풀기",
   "extract-to": "다른 폴더에 풀기…",
+  "extract-preset": "‘{name}’에 압축 풀기",
   "test": "압축 파일 검사",
   "convert": "다른 형식으로 변환…",
   "compress": "압축하기…",

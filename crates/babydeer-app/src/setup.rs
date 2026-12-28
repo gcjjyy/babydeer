@@ -667,6 +667,11 @@ impl App {
                 texts.has(&key).then(|| texts.text(&key, &[]))
             }),
             presets: presets.map(|preset| preset.name.clone()).collect(),
+            extract_presets: settings
+                .extract_presets
+                .iter()
+                .map(|p| p.name.clone())
+                .collect(),
         }
     }
 
@@ -955,6 +960,22 @@ mod tests {
         assert_eq!(options.texts.get("extract-here"), "여기에 풀기");
         assert_eq!(options.texts.get("extract-smart"), "알아서 풀기");
         assert_eq!(options.texts.get("compress-preset"), "압축: {name}");
+        let old = app.settings().0;
+        let mut shortcuts = old.clone();
+        shortcuts
+            .extract_presets
+            .push(crate::settings::ExtractPreset {
+                name: "도서".into(),
+                path: dir.path().join("books"),
+                folder: crate::options::FolderMode::Always,
+                conflicts: crate::options::ConflictPolicy::Ask,
+            });
+        app.save_settings(&old, &shortcuts).unwrap();
+        assert_eq!(pretended.options().extract_presets, ["도서"]);
+        assert_eq!(
+            pretended.options().texts.get("extract-preset"),
+            "‘{name}’에 압축 풀기"
+        );
         assert!(app.refresh_system().unwrap());
     }
 }

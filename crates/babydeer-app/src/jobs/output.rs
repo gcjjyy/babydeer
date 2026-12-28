@@ -50,7 +50,7 @@ impl Decider {
                 Some(action)
             }
             Answer::Skip => Some(ConflictAction::Skip),
-            Answer::Password { .. } | Answer::Cancel => {
+            Answer::Password { .. } | Answer::Review { .. } | Answer::Cancel => {
                 self.cancel.cancel();
                 None
             }

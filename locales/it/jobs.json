@@ -166,6 +166,13 @@
   "chooseOtherFolder": "Scegli un’altra cartella",
   "repairArchive": "Ripara archivio",
 
+  "reviewTitle": "Controlla i file in {name}",
+  "reviewHint": "Questi file possono avviare programmi o avere nomi ingannevoli. Aprili solo se ti fidi del mittente.",
+  "reviewOmit": "Salta i file segnalati",
+  "reviewRestrict": "Limita esecuzione",
+  "reviewExtract": "Estrai comunque",
+  "reviewLimit": "L’esecuzione di programmi sarà vietata in una nuova cartella. Altre app potranno ancora eseguire script. L’archivio originale verrà conservato.",
+
   "conflictTitle": "{name} esiste già qui",
   "outputExists": "{name} esiste già",
   "outputExistsHint": "Dimensione: {size}, data: {date}.",

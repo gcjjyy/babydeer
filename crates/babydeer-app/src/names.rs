@@ -8,6 +8,44 @@ use std::{
 
 use babydeer_core::{Engine, format::FormatInfo, output::Output};
 
+use crate::settings::{CreateSettings, DateSuffix};
+
+/// Only a file name can be suggested. In particular, never interpret a path,
+/// an alternate data stream or a strftime directive that inserts a newline.
+pub(crate) fn valid_template(pattern: &str) -> bool {
+    let Some((before, after)) = pattern.split_once("{name}") else {
+        return false;
+    };
+    if pattern.chars().count() > 128 || pattern.trim() != pattern {
+        return false;
+    }
+    for part in [before, after] {
+        let mut chars = part.chars();
+        while let Some(c) = chars.next() {
+            if c.is_control() || "<>:\"/\\|?*{}".contains(c) {
+                return false;
+            }
+            if c == '%' && !chars.next().is_some_and(|c| "YymdHMS%".contains(c)) {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+/// Resolve the local time once for all the files in a job. Source names may
+/// contain '%' themselves and never participate in formatting.
+pub(crate) fn name_pattern(settings: &CreateSettings) -> String {
+    let pattern = match settings.date_suffix {
+        DateSuffix::None => return "{name}".into(),
+        DateSuffix::Date => "{name}_%Y-%m-%d",
+        DateSuffix::DateTime => "{name}_%Y-%m-%d_%H-%M-%S",
+        DateSuffix::Custom if valid_template(&settings.name_template) => &settings.name_template,
+        DateSuffix::Custom => return "{name}".into(),
+    };
+    jiff::ZonedDateTime::now().strftime(pattern).to_string()
+}
+
 /// Whether something would be in the way of a new archive, which may consist of
 /// several files with names of their own.
 pub(crate) fn is_taken(engine: &Engine, path: &Path, format: &FormatInfo, split: bool) -> bool {
@@ -101,11 +139,13 @@ pub(crate) fn suggested_output(
     folder.join(format!("{name}.{}", extension(format)))
 }
 
-/// Insert a safe, local timestamp before the entire archive extension.
-pub(crate) fn dated(path: &Path, format: &FormatInfo, suffix: &str) -> PathBuf {
+/// Preserve the entire archive extension, including compound ones.
+pub(crate) fn named(path: &Path, format: &FormatInfo, pattern: &str) -> PathBuf {
     let ext = format!(".{}", extension(format));
     match file_name(path).strip_suffix(&ext) {
-        Some(stem) if !suffix.is_empty() => path.with_file_name(format!("{stem}{suffix}{ext}")),
+        Some(stem) if pattern != "{name}" => {
+            path.with_file_name(pattern.replacen("{name}", stem, 1) + &ext)
+        }
         _ => path.to_owned(),
     }
 }

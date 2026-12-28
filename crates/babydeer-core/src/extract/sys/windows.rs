@@ -146,6 +146,59 @@ impl Folder {
         fs::create_dir(self.path_of(name)?)
     }
 
+    /// Only files inherit the deny ACE. Applying X to directories too would
+    /// deny traversal. Never pass archive names to a shell.
+    /// https://learn.microsoft.com/windows-server/administration/windows-commands/icacls
+    /// https://learn.microsoft.com/windows/win32/secauthz/ace-inheritance-rules
+    pub fn deny_execution(&self) -> io::Result<()> {
+        use std::{
+            os::windows::process::CommandExt,
+            process::{Command, Stdio},
+        };
+        // Hold it without delete sharing, even when open_real had to fall
+        // back to a metadata-only handle. Never follow a substituted link.
+        let held = itself()
+            .read(true)
+            .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+            .open(&self.path)?;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+        let metadata = held.metadata()?;
+        if FileId::of(&held)? != self.id
+            || !metadata.is_dir()
+            || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+            || fs::read_dir(&self.path)?.next().is_some()
+        {
+            return Err(io::ErrorKind::PermissionDenied.into());
+        }
+        let root = std::env::var_os("SystemRoot").ok_or(io::ErrorKind::NotFound)?;
+        let system = Path::new(&root).join("System32");
+        let status = Command::new(system.join("icacls.exe"))
+            .current_dir(&system)
+            .creation_flags(0x08000000)
+            .arg(&self.path)
+            .args(["/deny", "*S-1-1-0:(OI)(IO)(X)", "/L", "/Q"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err(io::ErrorKind::PermissionDenied.into())
+        }
+    }
+
+    /// An ACL operation can appear to succeed on a filesystem that ignores
+    /// it. Check each empty draft with this user's token before writing data.
+    pub fn check_execution_denied(&self, name: &OsStr) -> io::Result<()> {
+        const FILE_EXECUTE: u32 = 0x20;
+        match itself().access_mode(FILE_EXECUTE).open(self.path_of(name)?) {
+            Err(e) if e.raw_os_error() == Some(ERROR_ACCESS_DENIED) => Ok(()),
+            Err(e) => Err(e),
+            Ok(_) => Err(io::ErrorKind::PermissionDenied.into()),
+        }
+    }
+
     /// Create a file for writing.
     pub fn make_file(&self, name: &OsStr, access: Access) -> io::Result<File> {
         File::options()

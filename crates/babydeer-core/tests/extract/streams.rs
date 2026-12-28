@@ -227,3 +227,21 @@ fn a_stream_follows_the_options() {
     script.open().extract(&options, &threads(1)).unwrap();
     assert_eq!(names(place.path()), [".DS_Store", "._a", "a"]);
 }
+
+#[test]
+fn recorded_paths_follow_the_moves_out_of_staging() {
+    let place = tempfile::tempdir().unwrap();
+    let dest = place.path();
+    fs::create_dir(dest.join("sample")).unwrap();
+    fs::write(dest.join("a"), "mine").unwrap();
+    let options = ExtractOptions {
+        written_limit: 10,
+        ..ExtractOptions::new(dest)
+    };
+    for (name, expected) in [("sample/book/b", "sample (2)/book/b"), ("a", "a (2)")] {
+        let script = Script::new([file(name, "new")]).streaming();
+        let report = script.open().extract(&options, &threads(1)).unwrap();
+        assert_eq!(report.written, [dest.join(expected)]);
+        assert_eq!(text(&report.written[0]), "new");
+    }
+}

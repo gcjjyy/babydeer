@@ -19,6 +19,7 @@ test("compresses dropped files after nothing but Enter", async ({ page }) => {
   await page.evaluate(() => mock.drag("drop", mock.samples()));
   await expect(name(page)).toBeFocused();
   await expect(name(page)).toHaveValue("Documents");
+  const outside = watchOutside(page);
   const request = await requestOf(page, () => page.keyboard.press("Enter"));
   expect(request).toMatchObject({
     kind: "create",
@@ -28,7 +29,10 @@ test("compresses dropped files after nothing but Enter", async ({ page }) => {
   });
   await expect(page.getByRole("progressbar", { name: "Compressing" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText(/^Compressed \d+ files/);
-  const outside = watchOutside(page);
+  expect(outside).toEqual([]);
+  await main(page, "Attach to a new e-mail").click();
+  expect(outside).toEqual(["open a mail composer"]);
+  outside.length = 0;
   await main(page, "Show in folder").click();
   expect(outside).toEqual(["show /home/mina/Documents/Documents.zip in the file manager"]);
   // Another choice is the beginning of another archive.
@@ -49,7 +53,7 @@ test("keeps the name that was typed and what was chosen", async ({ page }) => {
   await expect(page.getByLabel("Password", { exact: true })).toHaveValue(
     "four lamps under the bridge",
   );
-  await page.getByLabel("Hide the file names, too").check();
+  await expect(page.getByLabel("Hide the file names, too")).toBeChecked();
   await page.getByRole("button", { name: /^Split/ }).click();
   await page.getByRole("option", { name: "100 MB" }).click();
   const request = await requestOf(page, () => main(page, "Compress").click());
@@ -58,6 +62,34 @@ test("keeps the name that was typed and what was chosen", async ({ page }) => {
     password: "four lamps under the bridge",
     options: { format: "7z", encryptNames: true, volumeSize: 100 * 1024 ** 2 },
   });
+});
+
+test("uses a saved password by name and lets the user opt out of hiding names", async ({
+  page,
+}) => {
+  await page.goto("/?view=create");
+  await page.getByText("7z", { exact: true }).click();
+  await page.getByLabel("Password", { exact: true }).fill("discard this");
+  await main(page, "Saved passwords").click();
+  await page.getByRole("menuitemradio", { name: "Home office" }).click();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Home office", { exact: true })).toBeVisible();
+  const hide = page.getByLabel("Hide the file names, too");
+  await expect(hide).toBeChecked();
+  await main(page, "Clear").click();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveValue("");
+  await expect(hide).toHaveCount(0);
+  await main(page, "Saved passwords").click();
+  await page.getByRole("menuitemradio", { name: "Home office" }).click();
+  await hide.uncheck();
+  const request = await requestOf(page, () => main(page, "Compress").click());
+  expect(request).toMatchObject({
+    password: null,
+    savedPassword: "2",
+    options: { format: "7z", encryptNames: false },
+  });
+  expect(JSON.stringify(request)).not.toContain("discard this");
+  expect(JSON.stringify(request)).not.toContain("sun");
 });
 
 test("explains the expert options of every format", async ({ page }) => {

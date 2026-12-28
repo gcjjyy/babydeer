@@ -103,6 +103,11 @@
   "besideFiles": "Di samping file",
   "besideEach": "Di samping tiap file",
   "besideArchives": "Di samping tiap arsip",
+  "mailFailed": "Gagal melampirkan berkas. Buka folder dan lampirkan secara manual.",
+
+  "customName": "Nama khusus",
+  "templateHint": "Gunakan {name} untuk nama asli, %Y-%m-%d untuk tanggal dan %H-%M-%S untuk waktu.",
+  "templateInvalid": "Gunakan {name} satu kali. Periksa kode tanggal dan hapus jalur.",
   "name_empty": "Masukkan nama",
   "name_characters": "Nama tidak boleh berisi {characters}",
   "name_reserved": "Nama ini dipakai oleh sistem",

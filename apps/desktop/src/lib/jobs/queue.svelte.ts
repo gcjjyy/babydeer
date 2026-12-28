@@ -15,7 +15,7 @@ interface Waiting {
   request: Extract<JobRequest, { kind: Operation }>;
 }
 
-/** No job handles, passwords, comments, raw errors or lists of entries in history. */
+/** In memory only. Never keep job handles, passwords, requests or raw errors. */
 interface History {
   name: string;
   action: Key;
@@ -24,12 +24,38 @@ interface History {
   outcome: JobResult["outcome"];
   problem: string | null;
   output: string | null;
+  /** Paths actually written by an extraction, including renamed files. */
+  written: readonly string[];
+  truncated: boolean;
   files: number;
   bytes: number;
   seconds: number;
 }
 
 const HISTORY_LIMIT = 100;
+const PATH_LIMIT = 10_000;
+const TEXT_LIMIT = 1024 * 1024;
+
+/** Recent paths take precedence. Keep the job summaries even after their lists expire. */
+function bounded(items: readonly History[]): History[] {
+  let room = PATH_LIMIT;
+  let characters = TEXT_LIMIT;
+  return items.slice(0, HISTORY_LIMIT).map((item) => {
+    let kept = 0;
+    for (const path of item.written) {
+      if (!room || characters < path.length) break;
+      room--;
+      characters -= path.length;
+      kept++;
+    }
+    if (kept === item.written.length) return item;
+    return { ...item, written: item.written.slice(0, kept), truncated: true };
+  });
+}
+
+function normalized(text: string) {
+  return text.normalize("NFC").toLowerCase().replaceAll("\\", "/");
+}
 
 /** One item per source so a retry never repeats successful jobs. The queue
  * keeps originals, asks before replacing a file and asks for passwords at run time. */
@@ -54,6 +80,7 @@ function prepare(
         each: true,
         options,
         password: null,
+        savedPassword: null,
         comment: null,
         exclude: settings.create.exclude,
         selfExtracting: null,
@@ -120,6 +147,7 @@ export class JobQueue {
     onJobFinished(backend, (job, result) => {
       if (!this.remember()) return;
       const { outcome, files, bytes, seconds } = result;
+      const written = job.request.kind === "extract" ? result.written : [];
       const entry: History = {
         name: job.name,
         action: jobLabel(job.request),
@@ -131,8 +159,23 @@ export class JobQueue {
         seconds,
         problem: result.problems[0]?.code ?? result.error?.code ?? null,
         output: result.outputs[0] ?? null,
+        written,
+        truncated: written.length > 0 && written.length < files,
       };
-      this.history = [entry, ...this.history.slice(0, HISTORY_LIMIT - 1)];
+      this.history = bounded([entry, ...this.history]);
+    });
+  }
+
+  readonly truncated = $derived(this.history.some((entry) => entry.truncated));
+
+  matching(query: string) {
+    const text = normalized(query.trim());
+    return this.history.flatMap((entry) => {
+      if (!text) return [{ entry, paths: entry.written }];
+      const paths = entry.written.filter((path) => normalized(path).includes(text));
+      if (paths.length) return [{ entry, paths }];
+      if (normalized(entry.name).includes(text)) return [{ entry, paths: entry.written }];
+      return [];
     });
   }
 

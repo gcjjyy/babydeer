@@ -155,5 +155,7 @@ test("starts a program only after saying what it is", async ({ page }) => {
 
   await page.keyboard.press("Enter");
   await panel(page).getByRole("button", { name: "Extract everything" }).click();
+  await panel(page).getByText("Extract anyway").click();
+  await panel(page).getByRole("button", { name: "Continue" }).click();
   await expect(page.getByText(/^Extracted 7 files/)).toBeVisible();
 });

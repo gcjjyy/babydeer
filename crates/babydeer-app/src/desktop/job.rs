@@ -60,6 +60,10 @@ pub struct JobResult {
     /// Files or folders created, for "Show in folder".
     #[serde(with = "crate::paths")]
     pub outputs: Vec<PathBuf>,
+    /// Final file paths for this window's extraction history only.
+    #[serde(with = "crate::paths")]
+    pub written: Vec<PathBuf>,
+    pub fully_extracted: bool,
     /// Size of the created archive.
     pub output_size: Option<u64>,
     pub seconds: f64,
@@ -93,6 +97,8 @@ impl JobResult {
             bytes: 0,
             destination: None,
             outputs: Vec::new(),
+            written: Vec::new(),
+            fully_extracted: false,
             output_size: None,
             seconds: 0.0,
             hashes: Vec::new(),
@@ -120,6 +126,8 @@ impl<T: Work> From<&Report<T>> for JobResult {
             bytes: report.bytes(),
             destination: None,
             outputs: report.outputs(),
+            written: Vec::new(),
+            fully_extracted: false,
             output_size: report.output_size(),
             seconds: report.seconds,
             hashes: Vec::new(),
@@ -274,6 +282,22 @@ impl<F: Fn(JobEvent) + Send + Sync> Listener for Events<F> {
                 archive: visible(archive).into_owned(),
                 entry: shown(entry),
                 retry: *retry,
+            },
+            Question::Review {
+                archive,
+                entries,
+                count,
+                other,
+                restrict,
+            } => Question::Review {
+                archive: visible(archive).into_owned(),
+                entries: entries
+                    .iter()
+                    .map(|name| visible(name).into_owned())
+                    .collect(),
+                count: *count,
+                other: *other,
+                restrict: *restrict,
             },
             Question::Conflict { existing, incoming } => Question::Conflict {
                 existing: facts(existing),

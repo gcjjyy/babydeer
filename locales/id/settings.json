@@ -68,6 +68,8 @@
   "menuDown": "Turunkan “{name}”",
   "menuMoved": "{name}: {position} dari {count}",
   "menuPresets": "Prasetel di menu",
+  "menuExtractPresets": "Pintasan ekstraksi",
+  "menuExtractPresetsHint": "Pintasan ini hanya disimpan di komputer ini. Arsip asli tetap disimpan.",
   "menuPicture": "Beginilah tampilannya",
 
   "extractTo": "Ekstrak ke",
@@ -175,5 +177,15 @@
   "mount": "Kaitkan ISO hanya baca",
   "mounted": "Citra dikaitkan hanya baca.",
   "mountFailed": "Citra tidak dapat dikaitkan.",
-  "safeFolder": "Ekstrak ke folder baru"
+  "safeFolder": "Ekstrak ke folder baru",
+  "scanSummary": "Berkas dipindai · {checked}   Dilewati · {skipped}",
+  "scanContainer": "Hanya arsip yang diteruskan ke pemindai. Berkas di dalamnya mungkin belum diperiksa.",
+  "autoPictures": "Tampilkan gambar mini secara otomatis di folder yang sebagian besar berisi gambar",
+  "autoInstallUpdates": "Pasang dan mulai ulang otomatis saat layar awal tidak digunakan",
+  "updateSoon": "Memasang {version} dan memulai ulang dalam {seconds} dtk",
+  "accent": "Warna aksen",
+  "accent_green": "Hijau",
+  "accent_blue": "Biru",
+  "accent_violet": "Ungu",
+  "closeWindow": "Tutup jendela setelah ekstraksi berhasil"
 }

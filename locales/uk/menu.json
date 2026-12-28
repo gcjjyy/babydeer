@@ -4,6 +4,7 @@
   "extract-smart": "Розумне розпакування",
   "extract-folder": "Видобути в «{name}»",
   "extract-to": "Видобути в…",
+  "extract-preset": "Розпакувати в «{name}»",
   "test": "Перевірити архів",
   "convert": "Перетворити…",
   "compress": "Стиснути…",

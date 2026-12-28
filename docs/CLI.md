@@ -216,7 +216,7 @@ together with `--json`, `-v` or `--delete-source`.
 |---|---|
 | `-f`, `--format <ID>` | Format, if the extension does not say it. See `babydeer formats` |
 | `-l`, `--level <0-9>` | 0 stores without compression, 1 is fastest, 9 smallest. Default 5 |
-| `-m`, `--method <ID>` | Compression method, e.g. `zstd` for ZIPX |
+| `-m`, `--method <ID>` | Compression method, e.g. `zstd` for ZIPX or `zopfli` for slower, compatible ZIP Deflate compression |
 | `--encryption <ID>` | Cipher, e.g. `aes256`. Used together with a password |
 | `--encrypt-names` | Hide the file names as well (7z) |
 | `-v`, `--volume <SIZE>` | Split into parts of this size, at least 64 KB. An archive that fits into one part is not split |
@@ -345,10 +345,29 @@ desktop app, so that a script does the same on every computer: `babydeer create`
 never moves the originals to the trash because of a setting.
 
 The desktop keys `extract.maxFiles` and `extract.maxMib` take whole numbers.
-Zero restores the engine default. `create.dateSuffix` accepts `none`, `date`
-or `datetime` for suggested names. `checkUpdates` defaults to false and only
-affects startup checks in the desktop app. For example, to cap desktop expansion
-at 2 GiB, run `babydeer config set extract.maxMib 2048`.
+Zero restores the engine default. `create.dateSuffix` accepts `none`, `date`,
+`datetime` or `custom` for suggested names. With `custom`, set `create.nameTemplate`
+to a file name without a path or archive extension, for example
+`backup_%Y%m%d_{name}_%H%M%S`. Include `{name}` once. Local time codes are
+`%Y` (year), `%y` (two-digit year), `%m` (month), `%d` (day), `%H`, `%M` and
+`%S` (hour, minute and second). Use `%%` for a percent sign. The limit is 128
+characters. The desktop defaults to hiding names when creating a password-protected
+archive in a format that supports it. The command still uses `--encrypt-names`.
+
+To cap desktop expansion at 2 GiB, run `babydeer config set extract.maxMib 2048`.
+The following preferences also apply to the desktop app only.
+
+| Key | Meaning |
+|---|---|
+| `accent` | `green` (default), `blue` or `violet` |
+| `autoPictures` | Start in thumbnail view for folders with a majority of pictures, at least three |
+| `extract.closeWindow` | Close an idle window after successful extraction without warnings or skipped files |
+| `extractPresets` | Up to 12 local right-click actions. Each has a unique `name` of up to 48 characters, an absolute `path`, `folder` (`smart`, `always` or `never`) and `conflicts` (`ask`, `rename` or `skip`). Settings transfer leaves them on this machine. |
+| `checkUpdates` | Check GitHub for a newer version on startup |
+| `autoInstallUpdates` | With `checkUpdates` enabled, download and verify the release and install after ten idle seconds on the start screen |
+
+All four switches in this table default to false. The CLI itself does not check
+for or install updates.
 
 ### password
 

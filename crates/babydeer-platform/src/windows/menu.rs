@@ -63,7 +63,8 @@ pub fn class_id(command: &MenuCommand) -> u128 {
             MenuAction::Checksums => 0x0b,
             MenuAction::ExtractSmart => 0x0c,
         },
-        MenuCommand::Preset(name) => return class_id_of_preset(name),
+        MenuCommand::Preset(name) => return class_id_of_preset("BabyDeer preset ", name),
+        MenuCommand::ExtractPreset(name) => return class_id_of_preset("BabyDeer extract ", name),
     };
     FIRST | number
 }
@@ -71,10 +72,10 @@ pub fn class_id(command: &MenuCommand) -> u128 {
 /// Each preset needs a class of its own, which can only be made from its name. This
 /// is the hash function FNV-1a with the bits that mark an id made in a way of its
 /// own (RFC 9562, version 8).
-fn class_id_of_preset(name: &str) -> u128 {
+fn class_id_of_preset(prefix: &str, name: &str) -> u128 {
     const START: u128 = 0x6c62272e07bb014262b821756295c58d;
     const PRIME: u128 = 0x0000000001000000000000000000013b;
-    let bytes = "BabyDeer preset ".bytes().chain(name.bytes());
+    let bytes = prefix.bytes().chain(name.bytes());
     let hash = bytes.fold(START, |hash, byte| {
         (hash ^ u128::from(byte)).wrapping_mul(PRIME)
     });
@@ -329,6 +330,10 @@ mod tests {
         let here = class_id(&MenuCommand::Action(MenuAction::ExtractHere));
         assert_eq!(braced(here), "{05C5A6C4-6BA2-4467-96A1-507BC8286511}");
         // Entries that are registered must keep working after an update.
+        assert_ne!(
+            class_id(&MenuCommand::ExtractPreset("For mail".to_owned())),
+            class_id(&MenuCommand::Preset("For mail".to_owned()))
+        );
         let mail = braced(class_id(&MenuCommand::Preset("For mail".to_owned())));
         assert_eq!((&mail[15..16], mail.len()), ("8", 38));
         assert!("89AB".contains(&mail[20..21]), "{mail}");

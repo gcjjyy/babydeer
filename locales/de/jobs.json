@@ -175,6 +175,13 @@
   "chooseOtherFolder": "Anderen Ordner wählen",
   "repairArchive": "Archiv reparieren",
 
+  "reviewTitle": "Dateien in {name} prüfen",
+  "reviewHint": "Diese Dateien können Programme starten oder irreführende Namen haben. Öffnen Sie sie nur, wenn Sie dem Absender vertrauen.",
+  "reviewOmit": "Markierte auslassen",
+  "reviewRestrict": "Ausführung einschränken",
+  "reviewExtract": "Trotzdem entpacken",
+  "reviewLimit": "In einem neuen Ordner wird das Ausführen von Programmen verweigert. Andere Apps können weiterhin Skripte ausführen. Das Archiv bleibt erhalten.",
+
   "conflictTitle": "{name} ist hier bereits vorhanden",
   "outputExists": "{name} ist bereits vorhanden",
   "outputExistsHint": "Größe: {size}, Stand: {date}.",

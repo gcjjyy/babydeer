@@ -32,18 +32,33 @@ pub struct Settings {
     /// Language code, or `None` for the language of the system.
     pub language: Option<String>,
     pub theme: Theme,
+    pub accent: Accent,
     /// Remember recently opened archives.
     pub remember: bool,
+    /// Use the thumbnail grid when most entries are pictures.
+    pub auto_pictures: bool,
     pub check_updates: bool,
+    /// Only the desktop start screen may automatically install a verified release.
+    pub auto_install_updates: bool,
     pub extract: ExtractSettings,
     pub create: CreateSettings,
     pub presets: Vec<Preset>,
+    pub extract_presets: Vec<ExtractPreset>,
     /// Try saved passwords before asking for one.
     pub use_saved_passwords: bool,
     /// 0 means one per processor.
     pub threads: u32,
     /// Leave the processor to other programs while working.
     pub low_priority: bool,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Accent {
+    #[default]
+    Green,
+    Blue,
+    Violet,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -66,6 +81,8 @@ pub struct ExtractSettings {
     pub destination: Destination,
     /// Show the folder in the file manager afterwards.
     pub open_folder: bool,
+    /// Close an idle desktop window after extraction succeeds.
+    pub close_window: bool,
     /// Move the archive to the trash if everything was extracted.
     pub trash_archive: bool,
     /// Leave out `__MACOSX`, `.DS_Store` and the like.
@@ -97,17 +114,7 @@ pub enum DateSuffix {
     None,
     Date,
     DateTime,
-}
-
-impl DateSuffix {
-    pub(crate) fn suffix(self) -> String {
-        let pattern = match self {
-            Self::None => return String::new(),
-            Self::Date => "_%Y-%m-%d",
-            Self::DateTime => "_%Y-%m-%d_%H-%M-%S",
-        };
-        jiff::ZonedDateTime::now().strftime(pattern).to_string()
-    }
+    Custom,
 }
 
 /// Where extracted files and new archives go.
@@ -144,6 +151,17 @@ pub struct CreateSettings {
     /// Pack what symbolic links lead to instead of the links.
     pub follow_links: bool,
     pub date_suffix: DateSuffix,
+    pub name_template: String,
+}
+
+/// Local right-click shortcuts. The menu carries only the name of the preset.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExtractPreset {
+    pub name: String,
+    #[serde(with = "crate::paths")]
+    pub path: PathBuf,
+    pub folder: FolderMode,
+    pub conflicts: ConflictPolicy,
 }
 
 /// Options for new archives under a name.
@@ -163,11 +181,15 @@ impl Default for Settings {
             setup_done: false,
             language: None,
             theme: Theme::default(),
+            accent: Accent::default(),
             remember: true,
+            auto_pictures: false,
             check_updates: false,
+            auto_install_updates: false,
             extract: ExtractSettings::default(),
             create: CreateSettings::default(),
             presets: Vec::new(),
+            extract_presets: Vec::new(),
             use_saved_passwords: true,
             threads: 0,
             low_priority: false,
@@ -184,6 +206,7 @@ impl Default for ExtractSettings {
             conflicts: ConflictPolicy::default(),
             destination: Destination::default(),
             open_folder: false,
+            close_window: false,
             trash_archive: false,
             skip_junk: true,
             exclude: Vec::new(),
@@ -196,17 +219,24 @@ impl Default for ExtractSettings {
 impl Default for CreateSettings {
     fn default() -> Self {
         CreateSettings {
-            options: CreateOptions::default(),
+            // The desktop filters this preference by the format and whether a
+            // password was provided. The command line still requires an opt-in.
+            options: CreateOptions {
+                encrypt_names: true,
+                ..CreateOptions::default()
+            },
             skip_junk: true,
             exclude: Vec::new(),
             destination: Destination::default(),
             date_suffix: DateSuffix::None,
+            name_template: "%Y-%m-%d_{name}".into(),
             follow_links: false,
         }
     }
 }
 
 const SETUP_DONE: &str = "setupDone";
+const EXTRACT_PRESETS: &str = "extractPresets";
 const DESTINATIONS: [&str; 2] = ["extract.destination", "create.destination"];
 const EXTRA: &str = "create.extra";
 
@@ -273,6 +303,7 @@ impl Settings {
         let mut all = self.to_value();
         // It says something about this computer only.
         remove(&mut all, SETUP_DONE);
+        remove(&mut all, EXTRACT_PRESETS);
         JsonFile::new(path.to_path_buf()).write(&all)
     }
 
@@ -289,12 +320,16 @@ impl Settings {
                 .map_err(|e| Error::invalid_argument(format!("this is no JSON: {e}")))?;
             let mut settings = Settings {
                 setup_done: self.setup_done,
+                // Never install or redirect one-click shortcuts from an imported file.
+                extract_presets: self.extract_presets.clone(),
                 ..Settings::default()
             };
             let known = settings.to_map();
             let mut found = BTreeMap::new();
             flatten("", stored, &mut found);
-            found.retain(|key, _| known.contains_key(key) && key != SETUP_DONE);
+            found.retain(|key, _| {
+                known.contains_key(key) && key != SETUP_DONE && key != EXTRACT_PRESETS
+            });
             if found.is_empty() {
                 let message = "there are no settings of Baby Deer in this file";
                 return Err(Error::invalid_argument(message));
@@ -302,6 +337,10 @@ impl Settings {
             for (key, value) in found {
                 settings = settings.with(&key, value)?;
             }
+            // Importing another computer's preferences cannot grant permission
+            // to install software automatically.
+            settings.auto_install_updates &=
+                self.auto_install_updates && self.check_updates && settings.check_updates;
             Ok(settings)
         };
         read().map_err(|e: Error| e.with_path(path))
@@ -353,12 +392,58 @@ impl Settings {
             return Err(invalid_value("threads", "at most 1024 are possible"));
         }
         check_options("create", &self.create.options)?;
+        if !crate::names::valid_template(&self.create.name_template) {
+            return Err(invalid_value(
+                "create.nameTemplate",
+                "use {name} once, optionally with %Y, %y, %m, %d, %H, %M, %S or %% and no path",
+            ));
+        }
         let patterns = [
             ("extract.exclude", &self.extract.exclude),
             ("create.exclude", &self.create.exclude),
         ];
         for (key, patterns) in patterns {
             Patterns::new(patterns).map_err(|e| invalid_value(key, e.message()))?;
+        }
+        if self.extract_presets.len() > 12 {
+            return Err(invalid_value(
+                EXTRACT_PRESETS,
+                "at most 12 shortcuts are possible",
+            ));
+        }
+        for (i, preset) in self.extract_presets.iter().enumerate() {
+            let name = preset.name.trim();
+            if name.is_empty()
+                || name != preset.name
+                || name.chars().count() > 48
+                || babydeer_core::display::visible(name) != name
+                || self.extract_presets.iter().take(i).any(|p| p.name == name)
+            {
+                return Err(invalid_value(
+                    EXTRACT_PRESETS,
+                    "use a unique, visible name up to 48 characters long",
+                ));
+            }
+            if !preset.path.is_absolute()
+                || preset
+                    .path
+                    .components()
+                    .any(|part| part == std::path::Component::ParentDir)
+            {
+                return Err(invalid_value(
+                    EXTRACT_PRESETS,
+                    "use the full path of a folder",
+                ));
+            }
+            if !matches!(
+                preset.conflicts,
+                ConflictPolicy::Ask | ConflictPolicy::Rename | ConflictPolicy::Skip
+            ) {
+                return Err(invalid_value(
+                    EXTRACT_PRESETS,
+                    "expected ask, rename or skip",
+                ));
+            }
         }
         for (i, preset) in self.presets.iter().enumerate() {
             if preset.name.trim().is_empty() {
@@ -618,6 +703,22 @@ mod tests {
     }
 
     #[test]
+    fn imported_settings_cannot_enable_unattended_installs() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("settings.json");
+        let enabled = Settings {
+            check_updates: true,
+            auto_install_updates: true,
+            ..Settings::default()
+        };
+        enabled.export(&path).unwrap();
+        let imported = Settings::default().import(&path).unwrap();
+        assert!(imported.check_updates);
+        assert!(!imported.auto_install_updates);
+        assert!(enabled.import(&path).unwrap().auto_install_updates);
+    }
+
+    #[test]
     fn json_has_the_form_the_desktop_app_expects() {
         let value = Settings::default().to_value();
         assert_eq!(
@@ -626,8 +727,11 @@ mod tests {
                 "setupDone": false,
                 "language": null,
                 "theme": "system",
+                "accent": "green",
                 "checkUpdates": false,
+                "autoInstallUpdates": false,
                 "remember": true,
+                "autoPictures": false,
                 "extract": {
                     "folder": "smart",
                     "conflicts": "ask",
@@ -635,6 +739,7 @@ mod tests {
                     "maxMib": 0,
                     "maxFiles": 0,
                     "openFolder": false,
+                    "closeWindow": false,
                     "trashArchive": false,
                     "skipJunk": true,
                     "exclude": [],
@@ -646,7 +751,7 @@ mod tests {
                     "level": 5,
                     "method": null,
                     "cipher": null,
-                    "encryptNames": false,
+                    "encryptNames": true,
                     "solid": null,
                     "volumeSize": null,
                     "extra": {},
@@ -656,9 +761,11 @@ mod tests {
                     "exclude": [],
                     "destination": {"kind": "beside"},
                     "dateSuffix": "none",
+                    "nameTemplate": "%Y-%m-%d_{name}",
                     "followLinks": false,
                 },
                 "presets": [],
+                "extractPresets": [],
                 "useSavedPasswords": true,
                 "threads": 0,
                 "lowPriority": false,
@@ -695,6 +802,9 @@ mod tests {
             ("create.exclude", "", json!([])),
             ("threads", "auto", json!(0)),
             ("theme", "dark", json!("dark")),
+            ("accent", "blue", json!("blue")),
+            ("extract.closeWindow", "yes", json!(true)),
+            ("autoPictures", "yes", json!(true)),
             ("language", "ko", json!("ko")),
             (
                 "extract.destination",
@@ -800,6 +910,44 @@ mod tests {
         assert_eq!(settings.create.options.level, 5);
         // Nobody asked to change the file.
         assert!(dir.path().join("config.json").exists());
+    }
+
+    #[test]
+    fn extraction_shortcuts_are_local_and_never_overwrite_automatically() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("settings.json");
+        let mut settings = Settings {
+            extract_presets: vec![ExtractPreset {
+                name: "Books".into(),
+                path: dir.path().join("books"),
+                folder: FolderMode::Always,
+                conflicts: ConflictPolicy::Rename,
+            }],
+            ..Settings::default()
+        };
+        settings.check().unwrap();
+        settings.export(&path).unwrap();
+        let exported = fs::read_to_string(&path).unwrap();
+        assert!(!exported.contains(EXTRACT_PRESETS));
+        let mut foreign = json!(settings);
+        foreign["extractPresets"][0]["path"] = json!(dir.path().join("other"));
+        fs::write(&path, foreign.to_string()).unwrap();
+        assert_eq!(
+            settings.import(&path).unwrap().extract_presets,
+            settings.extract_presets
+        );
+        assert!(
+            Settings::default()
+                .import(&path)
+                .unwrap()
+                .extract_presets
+                .is_empty()
+        );
+        settings.extract_presets[0].conflicts = ConflictPolicy::Overwrite;
+        assert!(settings.check().is_err());
+        settings.extract_presets[0].conflicts = ConflictPolicy::Ask;
+        settings.extract_presets[0].path = "relative".into();
+        assert!(settings.check().is_err());
     }
 
     #[test]

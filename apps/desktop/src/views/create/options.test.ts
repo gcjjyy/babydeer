@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { FORMATS, SETTINGS } from "$lib/api/mock/system";
+import { previewName, validTemplate } from "./nameTemplate";
 import {
   allPresets,
   areSame,
@@ -15,6 +16,18 @@ import {
 const format = (id: string) => FORMATS.find((f) => f.id === id)!;
 const usual = optionsOf(SETTINGS.create);
 const MB = 1024 ** 2;
+
+test("only one name is inserted and the source name is never interpreted", () => {
+  const date = new Date(2026, 0, 2, 3, 4, 5);
+  const pattern = "%Y%m%d-{name}-%H%M%S-%%";
+  expect(validTemplate(pattern)).toBe(true);
+  expect(previewName(pattern, "%Y{name}", date)).toBe("20260102-%Y{name}-030405-%");
+  for (const text of ["../{name}", "X:\\{name}", "{name}{name}", "%Y", "{name}%n", "{name}%"]) {
+    expect(validTemplate(text), text).toBe(false);
+  }
+  expect(usual).not.toHaveProperty("nameTemplate");
+  expect(usual).not.toHaveProperty("dateSuffix");
+});
 
 describe("a format takes only what it has", () => {
   const everything = {

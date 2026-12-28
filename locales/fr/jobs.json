@@ -166,6 +166,13 @@
   "chooseOtherFolder": "Choisir un autre dossier",
   "repairArchive": "Réparer l’archive",
 
+  "reviewTitle": "Vérifiez les fichiers de {name}",
+  "reviewHint": "Ces fichiers peuvent exécuter des programmes ou avoir des noms trompeurs. Ouvrez-les uniquement si vous faites confiance à l’expéditeur.",
+  "reviewOmit": "Ignorer les fichiers signalés",
+  "reviewRestrict": "Limiter l’exécution",
+  "reviewExtract": "Extraire quand même",
+  "reviewLimit": "Un nouveau dossier bloquera l’exécution des programmes. D’autres applications pourront encore exécuter des scripts. L’archive est conservée.",
+
   "conflictTitle": "{name} existe déjà ici",
   "outputExists": "{name} existe déjà",
   "outputExistsHint": "Taille : {size}, date : {date}.",

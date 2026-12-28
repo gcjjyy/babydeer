@@ -238,6 +238,13 @@
   "chooseOtherFolder": "Wybierz inny folder",
   "repairArchive": "Napraw archiwum",
 
+  "reviewTitle": "Sprawdź pliki w {name}",
+  "reviewHint": "Te pliki mogą uruchamiać programy lub mieć mylące nazwy. Otwieraj je tylko wtedy, gdy ufasz nadawcy.",
+  "reviewOmit": "Pomiń oznaczone pliki",
+  "reviewRestrict": "Ogranicz uruchamianie",
+  "reviewExtract": "Mimo to wypakuj",
+  "reviewLimit": "W nowym folderze uruchamianie programów będzie zabronione. Inne aplikacje nadal mogą uruchamiać skrypty. Oryginalne archiwum zostanie zachowane.",
+
   "conflictTitle": "{name} już tu istnieje",
   "outputExists": "{name} już istnieje",
   "outputExistsHint": "Rozmiar: {size}, data: {date}.",

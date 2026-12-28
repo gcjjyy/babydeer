@@ -121,6 +121,7 @@ fn everything(types: &[&str]) -> SystemChange {
 
 fn apply(programs: &Programs, types: &[&str]) -> SystemState {
     let options = Options {
+        extract_presets: Vec::new(),
         texts: Texts::from_lookup(|key| (key == "extract-here").then(|| "여기에 풀기".to_owned())),
         presets: vec!["100% \"mail\" & $HOME's".to_owned()],
     };

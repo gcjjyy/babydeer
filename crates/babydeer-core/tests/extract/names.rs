@@ -341,3 +341,36 @@ fn an_empty_destination_is_the_current_folder() {
     assert!(status.success());
     assert_eq!(names(dir.path()), ["sample", "sample/a", "sample/b"]);
 }
+
+#[test]
+fn written_file_history_tracks_only_final_names_and_respects_the_limit() {
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path();
+    fs::write(dest.join("photos"), "mine").unwrap();
+    fs::write(dest.join("x.txt"), "mine").unwrap();
+    let items = [
+        file("photos/trip.jpg", "image"),
+        file("../outside", "unsafe"),
+        file("x.txt", "new"),
+        file("y.txt", "other"),
+    ];
+    let options = ExtractOptions {
+        written_limit: 2,
+        ..plain(dest)
+    };
+    let report = archive(items).extract(&options, &threads(4)).unwrap();
+    assert_eq!(report.files, 3);
+    assert_eq!(
+        report.written,
+        [dest.join("photos (2)/trip.jpg"), dest.join("x (2).txt")]
+    );
+    assert!(report.written.iter().all(|file| file.is_file()));
+    let options = ExtractOptions {
+        conflicts: ConflictPolicy::Skip,
+        written_limit: 2,
+        ..plain(dest)
+    };
+    let items = [file("x.txt", "omitted"), file("new.txt", "kept")];
+    assert_eq!(run(items, &options).written, [dest.join("new.txt")]);
+    assert!(run([file("z.txt", "z")], &plain(dest)).written.is_empty());
+}

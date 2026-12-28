@@ -1,7 +1,7 @@
 # Design language
 
-Calm, clean and a little cute. Surfaces are quiet and have few lines; one green does the
-work; the fawn gives it its character.
+Calm, clean and a little cute. Surfaces have few lines. A single accent marks actions
+and the fawn gives the app its character.
 
 ## The fawn (아기사슴)
 
@@ -46,9 +46,13 @@ Most tasks need no dialog at all.
 
 The fawn has the same coat by day and by night: `#cf9264`, with `#f3a998` for its cheeks.
 
-Areas differ by their background, not by lines around them. Only text fields have an
-outline. What is selected has a pale green background; a ring is for the keyboard focus
-and for the chosen one of several tiles.
+Green is the default accent. The blue and violet options change the forest,
+main hover, selection and fill tokens together in both themes. The meadow,
+file kinds and warnings keep their usual colours.
+
+Backgrounds separate areas. Only text fields have an outline. Selection has
+a pale tint of the accent colour. A ring marks keyboard focus and the chosen
+tile in a group.
 
 ### Kinds of files
 

@@ -195,6 +195,8 @@ const NOTHING: JobResult = {
   bytes: 0,
   destination: null,
   outputs: [],
+  written: [],
+  fullyExtracted: false,
   outputSize: null,
   seconds: 0,
   hashes: [],

@@ -14,7 +14,8 @@ use babydeer_core::{
 use serde::Serialize;
 
 use super::{
-    Access, ConflictAction, Control, FileFacts, Question, Report, Run, Stop, Work,
+    Access, Answer, ConflictAction, Control, FileFacts, Question, Report, ReviewAction, Run, Stop,
+    Work,
     access::How,
     output::{Decider, already_exists},
 };
@@ -47,6 +48,8 @@ pub struct ExtractRequest {
     pub keep_broken: bool,
     /// Move archives to the trash that were extracted completely.
     pub trash_archive: bool,
+    /// Ask before writing programs or suspicious names from desktop extraction jobs.
+    pub review: bool,
     /// Only find out what would happen.
     pub dry_run: bool,
 }
@@ -75,6 +78,8 @@ pub struct Extracted {
     pub unreached: Option<u64>,
     /// The archive is in the trash now.
     pub trashed: bool,
+    /// All requested files were extracted without skipping a conflict or review.
+    pub fully_extracted: bool,
     /// What would be written, if that is all the request wanted to know.
     pub plan: Vec<PlannedFile>,
 }
@@ -115,20 +120,43 @@ impl Work for Extracted {
 impl App {
     /// Extract archives one after the other.
     pub fn extract(&self, request: &ExtractRequest, control: &Control) -> Report<Extracted> {
+        self.extract_with_paths(request, control, 0).0
+    }
+
+    /// Bound the history across the whole request, including a batch of archives.
+    pub(crate) fn extract_with_paths(
+        &self,
+        request: &ExtractRequest,
+        control: &Control,
+        limit: usize,
+    ) -> (Report<Extracted>, Vec<PathBuf>) {
         let run = Run::new(self, control);
-        run.each(&request.archives, |path| run.extract(request, path))
+        let mut written = Vec::new();
+        let report = run.each(&request.archives, |path| {
+            let remaining = limit.saturating_sub(written.len());
+            run.extract(request, path, remaining, &mut written)
+        });
+        (report, written)
     }
 }
 
 impl Run<'_> {
-    fn extract(&self, request: &ExtractRequest, path: &Path) -> Result<Extracted, Stop> {
+    fn extract(
+        &self,
+        request: &ExtractRequest,
+        path: &Path,
+        written_limit: usize,
+        written: &mut Vec<PathBuf>,
+    ) -> Result<Extracted, Stop> {
         let requested = request.destination.clone();
         let requested = requested.unwrap_or_else(|| folder_of(path));
         let policy = self.conflict_policy(request.conflicts);
         let filter = &request.filter;
         // Streams can be extracted while finding out what is in them, but not if
         // something depends on it.
-        let defer_listing = filter.is_all()
+        let review = request.review && !request.dry_run;
+        let defer_listing = !review
+            && filter.is_all()
             && self.control.limits.max_entries == babydeer_core::Limits::default().max_entries
             && !request.dry_run
             && (policy.is_some() || is_empty_or_missing(&requested));
@@ -140,11 +168,20 @@ impl Run<'_> {
         let mut opened = self.open(&request.access, path, how, &self.opening())?;
         let listed = opened.archive.reader().is_listed();
         let mut complete = filter.is_all();
+        let mut action = ReviewAction::Extract;
+        if review && !listed {
+            return Err(
+                Error::unsupported_operation("could not review entries before extraction").into(),
+            );
+        }
         let selection = if listed {
-            let wanted = filter.select(&opened.archive)?;
+            let mut wanted = filter.select(&opened.archive)?;
             if wanted.is_empty() && !filter.is_all() {
                 let e = Error::new(ErrorCode::NotFound, "nothing in the archive matches");
                 return Err(Stop::LeftOut(e.with_path(path)));
+            }
+            if review {
+                action = self.review(path, opened.archive.entries(), &mut wanted)?;
             }
             let selection = self.unlock(&mut opened, &request.access, wanted.clone())?;
             complete &= selection == wanted;
@@ -158,6 +195,7 @@ impl Run<'_> {
         };
 
         let mut options = ExtractOptions {
+            written_limit,
             selection,
             folder: request.folder.into(),
             conflicts: policy.clone().unwrap_or(extract::ConflictPolicy::Fail),
@@ -170,6 +208,13 @@ impl Run<'_> {
             sync_files: request.trash_archive && complete,
             ..ExtractOptions::new(&requested)
         };
+        #[cfg(windows)]
+        if action == ReviewAction::Restrict {
+            options.folder = extract::FolderMode::Always;
+            options.conflicts = extract::ConflictPolicy::Rename;
+            options.symlinks = SymlinkPolicy::Skip;
+            options.deny_execute = true;
+        }
         let format = opened.archive.format().id.to_owned();
         if request.dry_run {
             // With this policy the plan would show the names of new folders.
@@ -194,12 +239,13 @@ impl Run<'_> {
         // Windows cannot move files that are open.
         drop(opened);
 
-        // A stream can only tell us about omitted system files after extraction.
-        complete &= report.is_complete()
+        let fully_extracted = action == ReviewAction::Extract
+            && report.is_complete()
             && report.skipped == 0
-            && report.junk == 0
             && self.tracker.took_everything();
-        let trashed = request.trash_archive && {
+        // A stream can only tell us about omitted system files after extraction.
+        complete &= fully_extracted && report.junk == 0;
+        let trashed = request.trash_archive && action == ReviewAction::Extract && {
             if is_inside {
                 complete = false;
                 self.warn("archive_kept", "it is part of another archive", Some(path));
@@ -221,6 +267,7 @@ impl Run<'_> {
             };
             complete && self.trash(&files, "archive_kept")
         };
+        written.extend(report.written);
         Ok(Extracted {
             format,
             outputs: if report.dest == requested || report.roots.is_empty() {
@@ -239,8 +286,82 @@ impl Run<'_> {
             stopped_by: report.stopped_by,
             unreached: report.unreached,
             trashed,
+            fully_extracted,
             plan: Vec::new(),
         })
+    }
+
+    /// Decide once for this archive, using the same entry indices as the extractor.
+    /// Bound the examples sent to the window even for archives with millions of entries.
+    fn review(
+        &self,
+        path: &Path,
+        entries: &[babydeer_core::Entry],
+        wanted: &mut Selection,
+    ) -> Result<ReviewAction> {
+        use crate::kinds::risk;
+
+        let mut examples = Vec::new();
+        let mut other = false;
+        let mut count = 0;
+        for entry in entries {
+            if !self.control.cancel.may_proceed() {
+                return Err(Error::cancelled());
+            }
+            if !wanted.contains(entry.index) || entry.is_dir() {
+                continue;
+            }
+            if let Some(reason) = risk(entry) {
+                count += 1;
+                // Keep disguised names visible even when a bundle starts with
+                // a long list of otherwise ordinary programs.
+                let position = examples.partition_point(|(r, _)| *r <= reason);
+                if position < 3 {
+                    examples.insert(position, (reason, entry.path.as_str()));
+                    examples.truncate(3);
+                }
+            } else {
+                other = true;
+            }
+        }
+        if count == 0 {
+            return Ok(ReviewAction::Extract);
+        }
+        let question = Question::Review {
+            archive: crate::names::file_name(path),
+            entries: examples
+                .into_iter()
+                .map(|(_, name)| {
+                    // A hostile name may be much longer than any filesystem allows.
+                    let start = name.ceil_char_boundary(name.len().saturating_sub(512));
+                    let tail = name.get(start..).unwrap_or_default();
+                    if start == 0 {
+                        tail.to_owned()
+                    } else {
+                        format!("…{tail}")
+                    }
+                })
+                .collect(),
+            count,
+            other,
+            restrict: cfg!(windows),
+        };
+        let Answer::Review { action } = self.control.listener.ask(&question) else {
+            return Err(Error::cancelled());
+        };
+        match action {
+            ReviewAction::Extract => {}
+            ReviewAction::Restrict if cfg!(windows) => {}
+            ReviewAction::Omit if other => {
+                *wanted = entries
+                    .iter()
+                    .filter(|e| wanted.contains(e.index) && (e.is_dir() || risk(e).is_none()))
+                    .map(|e| e.index)
+                    .collect();
+            }
+            _ => return Err(Error::cancelled()),
+        }
+        Ok(action)
     }
 
     /// In the engine's terms. `None` means to fail before anything is written.

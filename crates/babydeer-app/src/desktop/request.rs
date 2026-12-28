@@ -53,6 +53,8 @@ pub enum JobRequest {
         options: CreateOptions,
         #[serde(with = "secret")]
         password: Option<Password>,
+        /// Only a keyring entry name crosses the window boundary.
+        saved_password: Option<String>,
         comment: Option<String>,
         exclude: Vec<String>,
         self_extracting: Option<SelfExtractor>,
@@ -109,6 +111,9 @@ pub enum JobRequest {
 pub enum PasswordChoice {
     Keep,
     None,
+    Saved {
+        id: String,
+    },
     Set {
         #[serde(with = "secret")]
         password: Option<Password>,

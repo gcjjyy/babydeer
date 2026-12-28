@@ -990,3 +990,25 @@ fn editing_keeps_foreign_entries() {
         assert_eq!(after, before, "{name}");
     }
 }
+
+#[test]
+fn zopfli_writes_ordinary_deflate() {
+    let place = tempfile::tempdir().unwrap();
+    let path = place.path().join("small.zip");
+    let options = CreateOptions {
+        method: Some("zopfli".into()),
+        level: 1,
+        ..Default::default()
+    };
+    let original = b"hello world\n".repeat(500);
+    create(
+        &path,
+        &options,
+        &Ctx::default(),
+        vec![file("note", original.clone())],
+    )
+    .unwrap();
+    let (entry, bytes) = unpack(&path, None).remove(0);
+    assert_eq!(entry.method.as_deref(), Some("Deflate"));
+    assert_eq!(bytes, original);
+}

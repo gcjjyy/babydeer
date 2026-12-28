@@ -4,6 +4,7 @@
   "extract-smart": "Extracción inteligente",
   "extract-folder": "Extraer en «{name}»",
   "extract-to": "Extraer en…",
+  "extract-preset": "Extraer en «{name}»",
   "test": "Comprobar archivo comprimido",
   "convert": "Convertir…",
   "compress": "Comprimir…",

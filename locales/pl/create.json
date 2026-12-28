@@ -108,6 +108,11 @@
   "besideFiles": "Obok plików",
   "besideEach": "Obok każdego pliku",
   "besideArchives": "Obok każdego archiwum",
+  "mailFailed": "Nie udało się dołączyć plików. Otwórz folder i dodaj je ręcznie.",
+
+  "customName": "Własna nazwa",
+  "templateHint": "{name} oznacza oryginalną nazwę, %Y-%m-%d datę, a %H-%M-%S godzinę.",
+  "templateInvalid": "Użyj {name} dokładnie raz. Sprawdź kody daty i pomiń ścieżki.",
   "name_empty": "Wpisz nazwę",
   "name_characters": "Nazwa nie może zawierać znaków {characters}",
   "name_reserved": "Ta nazwa jest zarezerwowana przez system",

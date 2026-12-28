@@ -68,6 +68,8 @@
   "menuDown": "Sposta «{name}» in giù",
   "menuMoved": "{name}: {position} di {count}",
   "menuPresets": "Preimpostazioni nel menu",
+  "menuExtractPresets": "Scorciatoie per l’estrazione",
+  "menuExtractPresetsHint": "Queste scorciatoie restano su questo computer. L’archivio originale viene conservato.",
   "menuPicture": "Ecco come appare",
 
   "extractTo": "Estrai in",
@@ -175,5 +177,15 @@
   "mount": "Monta ISO in sola lettura",
   "mounted": "Immagine montata in sola lettura.",
   "mountFailed": "Impossibile montare l’immagine.",
-  "safeFolder": "Estrai in una nuova cartella"
+  "safeFolder": "Estrai in una nuova cartella",
+  "scanSummary": "File analizzati · {checked}   Ignorati · {skipped}",
+  "scanContainer": "Solo l’archivio è stato inviato all’antivirus. I file al suo interno potrebbero non essere stati analizzati.",
+  "autoPictures": "Mostra automaticamente le miniature nelle cartelle con prevalenza di immagini",
+  "autoInstallUpdates": "Installa e riavvia automaticamente quando la schermata iniziale è inattiva",
+  "updateSoon": "Installazione di {version} e riavvio tra {seconds} s",
+  "accent": "Colore principale",
+  "accent_green": "Verde",
+  "accent_blue": "Blu",
+  "accent_violet": "Viola",
+  "closeWindow": "Chiudi la finestra dopo l’estrazione riuscita"
 }

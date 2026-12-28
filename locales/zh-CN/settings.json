@@ -68,6 +68,8 @@
   "menuDown": "下移“{name}”",
   "menuMoved": "{name}：第 {position} 项，共 {count} 项",
   "menuPresets": "菜单中的预设",
+  "menuExtractPresets": "解压快捷方式",
+  "menuExtractPresetsHint": "快捷方式仅保存在此计算机上。解压后保留原压缩包。",
   "menuPicture": "显示效果",
 
   "extractTo": "解压到",
@@ -175,5 +177,15 @@
   "mount": "以只读方式挂载 ISO",
   "mounted": "已以只读方式挂载映像。",
   "mountFailed": "无法挂载映像。",
-  "safeFolder": "解压到全新文件夹"
+  "safeFolder": "解压到全新文件夹",
+  "scanSummary": "已检查 {checked} 个文件 · 已跳过 {skipped} 个",
+  "scanContainer": "仅将压缩包本身交给了扫描工具。包内文件可能未经检查。",
+  "autoPictures": "在以图片为主的文件夹中自动显示缩略图",
+  "autoInstallUpdates": "开始界面空闲时自动安装并重启应用",
+  "updateSoon": "将在 {seconds} 秒后安装 {version} 并重启应用",
+  "accent": "主题色",
+  "accent_green": "绿色",
+  "accent_blue": "蓝色",
+  "accent_violet": "紫色",
+  "closeWindow": "成功解压后关闭窗口"
 }

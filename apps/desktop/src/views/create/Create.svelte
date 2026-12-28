@@ -52,6 +52,22 @@ files and presses Enter gets a sensible archive; everything else is optional.
   let dragged: number | null = $state(null);
 
   const job = $derived(runner.job);
+  let composing = $state(false);
+  let mailFailed = $state(false);
+
+  async function composeMail() {
+    if (composing) return;
+    const result = job?.result;
+    composing = true;
+    mailFailed = false;
+    try {
+      await app.backend.composeMail();
+    } catch {
+      if (result === job?.result) mailFailed = true;
+    } finally {
+      composing = false;
+    }
+  }
 
   onMount(async () => {
     await create.add(inputs);
@@ -78,6 +94,7 @@ files and presses Enter gets a sensible archive; everything else is optional.
   });
 
   async function start() {
+    mailFailed = false;
     saving = false;
     const result = await create.start();
     if (result?.outcome === "cancelled") runner.settle();
@@ -206,7 +223,11 @@ files and presses Enter gets a sensible archive; everything else is optional.
   {#snippet doorstep()}
     <Doorstep {main} submit={!job || !mainActionOf(job, app.backend)}>
       {#if job}
-        <JobStatus {job} />
+        {#if mailFailed}
+          <span role="alert">{t("create.mailFailed")}</span>
+        {:else}
+          <JobStatus {job} />
+        {/if}
       {:else}
         {#if !create.several}
           <NameField {create} bind:input={name} />
@@ -233,6 +254,16 @@ files and presses Enter gets a sensible archive; everything else is optional.
         />
       {/if}
       {#snippet actions()}
+        {#if job?.result?.outcome === "done" && job.result.outputs.length > 0 && job.result.outputs.length <= 32}
+          <Button
+            look="quiet"
+            label={t("common.composeMail")}
+            onclick={composeMail}
+            disabled={composing}
+          >
+            <Glyph name="mail" />
+          </Button>
+        {/if}
         {#if job}<JobButtons {job} onsettle={() => runner.settle()} />{/if}
       {/snippet}
     </Doorstep>

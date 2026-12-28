@@ -6,6 +6,7 @@ Whatever a running job wants to know before it goes on.
   import type { JobState } from "$lib/jobs/job.svelte";
   import { fileName } from "$lib/paths";
   import ConflictPanel from "./ConflictPanel.svelte";
+  import ReviewPanel from "./ReviewPanel.svelte";
   import PasswordPanel from "./PasswordPanel.svelte";
 
   interface Props {
@@ -20,6 +21,8 @@ Whatever a running job wants to know before it goes on.
 {#if question?.kind === "conflict"}
   <!-- One panel per file, so that the choice for the last one is not repeated by accident. -->
   {#key question}<ConflictPanel {job} {question} />{/key}
+{:else if question?.kind === "review"}
+  {#key question}<ReviewPanel {job} {question} />{/key}
 {:else if question?.kind === "password"}
   <!-- Another archive starts with an empty field. -->
   {#key question.archive}

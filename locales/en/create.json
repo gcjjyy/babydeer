@@ -103,6 +103,11 @@
   "besideFiles": "Next to the files",
   "besideEach": "Next to each file",
   "besideArchives": "Next to each archive",
+  "mailFailed": "Could not attach the files. Open the folder and attach them manually.",
+
+  "customName": "Custom name",
+  "templateHint": "Use {name} for the original name, %Y-%m-%d for the date and %H-%M-%S for the time.",
+  "templateInvalid": "Use {name} once. Check the date codes and leave out paths.",
   "name_empty": "Enter a name",
   "name_characters": "A name cannot contain {characters}",
   "name_reserved": "The system uses this name itself",

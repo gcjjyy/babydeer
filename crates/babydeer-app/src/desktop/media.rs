@@ -6,6 +6,7 @@
 //! longer side in pixels. Everything is percent-encoded, slashes may be.
 
 mod documents;
+mod psd;
 
 use std::{
     collections::{BTreeMap, HashMap, VecDeque},
@@ -103,6 +104,7 @@ fn media_type(name: &str) -> Option<(Kind, &'static str)> {
         "bmp" => (Kind::Image, "image/bmp"),
         "ico" => (Kind::Image, "image/x-icon"),
         "svg" => (Kind::Image, "image/svg+xml"),
+        "psd" => (Kind::Image, "image/vnd.adobe.photoshop"),
         "tif" | "tiff" => (Kind::Image, "image/tiff"),
         "heic" | "heif" if cfg!(target_os = "macos") => (Kind::Image, "image/heic"),
         "mp3" => (kind, "audio/mpeg"),
@@ -225,6 +227,9 @@ impl Desktop {
         }
         let url = |size| self.media_url(archive, entry, size);
         Ok(match media {
+            Some((Kind::Image, "image/vnd.adobe.photoshop")) => Preview::Image {
+                url: url(Some(LARGE)),
+            },
             Some((Kind::Image, "image/tiff")) if !cfg!(target_os = "macos") => Preview::Image {
                 url: url(Some(LARGE)),
             },
@@ -434,7 +439,12 @@ impl Desktop {
             return Ok(picture(small.media_type, &small.data));
         }
         let data = self.content(&loaded, &file)?;
-        let small = smaller(&data, size);
+        let small = if media_type == "image/vnd.adobe.photoshop" {
+            let image = psd::composite(&data).ok_or_else(not_found)?;
+            Some(encode_picture(image, size, None, None).ok_or_else(not_found)?)
+        } else {
+            smaller(&data, size)
+        };
         let small = Arc::new(small.unwrap_or_else(|| Small {
             media_type,
             data: data.to_vec(),
@@ -682,7 +692,21 @@ fn smaller(data: &[u8], size: u32) -> Option<Small> {
     // Without it, the colours of most phones would look pale.
     let profile = decoder.icc_profile().ok().flatten();
     let profile = profile.filter(|p| p.get(16..20) == Some(&b"RGB "[..]));
-    let mut picture = DynamicImage::from_decoder(decoder).ok()?;
+    encode_picture(
+        DynamicImage::from_decoder(decoder).ok()?,
+        size,
+        orientation,
+        profile,
+    )
+}
+
+fn encode_picture(
+    mut picture: DynamicImage,
+    size: u32,
+    orientation: Option<image::metadata::Orientation>,
+    profile: Option<Vec<u8>>,
+) -> Option<Small> {
+    let (width, height) = (picture.width(), picture.height());
     if width.max(height) > size {
         picture = picture.thumbnail(size, size);
     }

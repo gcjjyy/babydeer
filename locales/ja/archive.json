@@ -164,5 +164,7 @@
   "changePassword": "パスワードを変更",
   "removePassword": "パスワードを解除",
   "passwordHint": "すべてのファイルを暗号化し直すため、大きい圧縮ファイルは時間がかかります。",
-  "cannotEditInside": "圧縮ファイルの中にある圧縮ファイルは変更できません"
+  "cannotEditInside": "圧縮ファイルの中にある圧縮ファイルは変更できません",
+  "searchHistory": "作業と展開したファイルを検索",
+  "historyClipped": "履歴の上限に達したため、展開したファイル名の一部のみを表示しています。"
 }

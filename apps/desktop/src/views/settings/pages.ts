@@ -3,14 +3,25 @@ import type { Platform } from "$lib/api/types";
 import { t, type Key } from "$lib/i18n/index.svelte";
 
 export const PAGES = {
-  general: ["language", "theme", "remember", "lowPriority", "threads", "transfer", "setup"],
+  general: [
+    "language",
+    "theme",
+    "accent",
+    "autoPictures",
+    "remember",
+    "lowPriority",
+    "threads",
+    "transfer",
+    "setup",
+  ],
   files: ["doubleClick", "types"],
-  menu: ["menu", "menuItems", "menuPresets"],
+  menu: ["menu", "menuItems", "menuExtractPresets", "menuPresets"],
   extract: [
     "extractTo",
     "folder",
     "conflicts",
     "openFolder",
+    "closeWindow",
     "trashArchive",
     "extractJunk",
     "extractExclude",
@@ -65,12 +76,18 @@ function optional(name: string): string | null {
  * The settings that have to do with all words of a text. Besides their label and hint
  * they have words somebody else might call them.
  */
-export function findSettings(query: string, platform?: Platform): Set<SettingId> {
+export function findSettings(
+  query: string,
+  platform?: Platform,
+  methods?: string[],
+): Set<SettingId> {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   const found = PAGE_IDS.flatMap((page) =>
     (PAGES[page] as readonly SettingId[]).filter((id) => {
       const known = [
         t(`settings.${id}`),
+        id === "updates" ? t("settings.autoInstallUpdates") : null,
+        id === "method" ? methods?.join(" ") : null,
         hintOf(id, platform),
         optional(`${id}Words`) ?? optional(`${SHARED[id]}Words`),
         t(`settings.page_${page}`),

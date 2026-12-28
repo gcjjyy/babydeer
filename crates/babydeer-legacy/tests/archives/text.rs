@@ -31,6 +31,27 @@ fn files_in_texts_are_found() {
 }
 
 #[test]
+fn enc_needs_uuencoded_data() {
+    let mut archive = open(fixture("text/several.uu"), "letter.ENC", false).unwrap();
+    assert_eq!(archive.format().id, "uu");
+    assert_eq!(
+        helpers::contents(&mut archive),
+        [
+            ("folder/noise.bin".into(), NOISE.1, NOISE.2),
+            (RUNS.0.into(), RUNS.1, RUNS.2),
+        ]
+    );
+    for data in [
+        b"Salted__\0\xff\x01\x02".as_slice(),
+        b"QUJD\n",
+        b"begin 644 lines later\nwith the work\n",
+    ] {
+        let failure = open(data.to_vec(), "other.enc", false).unwrap_err();
+        assert_eq!(failure.code(), ErrorCode::UnknownFormat);
+    }
+}
+
+#[test]
 fn messages_are_taken_apart() {
     let mut archive = helpers::open_fixture("text/mail.mim");
     let all = read_all(&mut archive);

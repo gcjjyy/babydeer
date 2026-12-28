@@ -123,7 +123,7 @@ impl PasswordProvider for Asker {
                 self.replies().leave_out = true;
                 None
             }
-            Answer::Cancel => {
+            Answer::Cancel | Answer::Review { .. } => {
                 self.cancel.cancel();
                 None
             }

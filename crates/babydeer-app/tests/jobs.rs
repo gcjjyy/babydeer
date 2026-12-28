@@ -216,7 +216,7 @@ fn passwords_are_asked_for_once_and_remembered() {
         .iter()
         .map(|q| match q {
             Question::Password { archive, retry, .. } => (archive.as_str(), *retry),
-            Question::Conflict { .. } => panic!("wrong question"),
+            Question::Conflict { .. } | Question::Review { .. } => panic!("wrong question"),
         })
         .collect();
     assert_eq!(retries, [("a.tbox", false), ("a.tbox", true)]);

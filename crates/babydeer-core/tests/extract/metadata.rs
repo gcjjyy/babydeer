@@ -189,3 +189,42 @@ fn windows_attributes_are_restored() {
         assert_eq!(at("folder/x"), 0);
     }
 }
+
+#[cfg(windows)]
+#[test]
+fn deny_execution_only_in_new_folders_including_nested_files() {
+    use babydeer_core::extract::{ExtractOptions, FolderMode, SymlinkPolicy};
+    use std::os::windows::fs::OpenOptionsExt;
+
+    let place = tempfile::tempdir().unwrap();
+    let options = ExtractOptions {
+        deny_execute: true,
+        folder: FolderMode::Always,
+        symlinks: SymlinkPolicy::Skip,
+        ..plain(place.path())
+    };
+    let files = || [file("setup.exe", "first"), file("sub/tool.exe", "second")];
+    let ordinary = run(
+        files(),
+        &ExtractOptions {
+            deny_execute: false,
+            ..options.clone()
+        },
+    );
+    let restricted = run(files(), &options);
+    assert!(restricted.is_complete(), "{restricted:?}");
+    assert_ne!(ordinary.dest, restricted.dest);
+    for name in ["setup.exe", "sub/tool.exe"] {
+        let executable = |path| fs::File::options().access_mode(0x20).open(path);
+        assert!(executable(ordinary.dest.join(name)).is_ok());
+        let path = restricted.dest.join(name);
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            fs::read(ordinary.dest.join(name)).unwrap()
+        );
+        assert_eq!(
+            executable(path).unwrap_err().kind(),
+            std::io::ErrorKind::PermissionDenied
+        );
+    }
+}

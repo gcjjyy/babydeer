@@ -68,6 +68,8 @@
   "menuDown": "Mover “{name}” para baixo",
   "menuMoved": "{name}: posição {position} de {count}",
   "menuPresets": "Predefinições no menu",
+  "menuExtractPresets": "Atalhos de extração",
+  "menuExtractPresetsHint": "Estes atalhos ficam apenas neste computador. O arquivo original é mantido.",
   "menuPicture": "Fica assim",
 
   "extractTo": "Extrair para",
@@ -175,5 +177,15 @@
   "mount": "Montar ISO somente para leitura",
   "mounted": "Imagem montada somente para leitura.",
   "mountFailed": "Não foi possível montar a imagem.",
-  "safeFolder": "Extrair em uma nova pasta"
+  "safeFolder": "Extrair em uma nova pasta",
+  "scanSummary": "Arquivos verificados · {checked}   Ignorados · {skipped}",
+  "scanContainer": "Só o arquivo compactado foi enviado ao antivírus. O conteúdo pode não ter sido verificado.",
+  "autoPictures": "Mostrar miniaturas automaticamente em pastas com mais imagens do que outros arquivos",
+  "autoInstallUpdates": "Instalar e reiniciar automaticamente quando a tela inicial estiver ociosa",
+  "updateSoon": "Instalação de {version} e reinício em {seconds} s",
+  "accent": "Cor de destaque",
+  "accent_green": "Verde",
+  "accent_blue": "Azul",
+  "accent_violet": "Violeta",
+  "closeWindow": "Fechar a janela após extrair com sucesso"
 }

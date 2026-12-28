@@ -5,6 +5,7 @@
   import FolderField from "$lib/components/FolderField.svelte";
   import Select from "$lib/components/Select.svelte";
   import { t } from "$lib/i18n/index.svelte";
+  import { previewName, validTemplate } from "../../create/nameTemplate";
   import { EFFORTS, effortOf, levelOf, parsePatterns, parseSize } from "../../create/options";
   import SplitChoice from "../../create/SplitChoice.svelte";
   import { hintOf } from "../pages";
@@ -19,6 +20,18 @@
   const formats = app.startup.formats.filter((format) => format.write);
   const write = $derived(app.format(create.format)?.write);
   const methods = $derived(write?.methods.filter((method) => method.levels) ?? []);
+
+  let draft: string | null = $state(null);
+  const pattern = $derived(draft ?? create.nameTemplate);
+  const valid = $derived(validTemplate(pattern));
+
+  function updateTemplate(value: string) {
+    draft = value;
+    if (validTemplate(value)) {
+      model.create({ nameTemplate: value });
+      draft = null;
+    }
+  }
 
   /** Another size of the parts while it is being typed. */
   let ownSize: string | null = $state(null);
@@ -80,7 +93,7 @@
   {/if}
 </Group>
 <Group>
-  <Setting id="dateSuffix">
+  <Setting id="dateSuffix" layout={create.dateSuffix === "custom" ? "below" : "beside"}>
     <Select
       label={t("settings.dateSuffix")}
       hideLabel
@@ -88,10 +101,31 @@
         { value: "none", label: "archive" },
         { value: "date", label: "archive_2026-12-27" },
         { value: "datetime", label: "archive_2026-12-27_15-30-00" },
+        { value: "custom", label: t("create.customName") },
       ]}
       value={create.dateSuffix}
-      onchange={(dateSuffix) => model.create({ dateSuffix })}
+      onchange={(dateSuffix) => {
+        draft = null;
+        model.create({ dateSuffix });
+      }}
     />
+    {#if create.dateSuffix === "custom"}
+      <div class="template">
+        <Field
+          label={t("create.customName")}
+          hideLabel
+          value={pattern}
+          oninput={(event) => updateTemplate(event.currentTarget.value)}
+          hint={t("create.templateHint", { name: "{name}" })}
+          error={valid ? null : t("create.templateInvalid", { name: "{name}" })}
+        />
+        {#if valid}
+          <p dir="auto">
+            {previewName(pattern, "archive")}.{app.format(create.format)?.extensions[0]}
+          </p>
+        {/if}
+      </div>
+    {/if}
   </Setting>
   <Setting id="saveTo">
     <FolderField
@@ -185,6 +219,16 @@
 </Group>
 
 <style>
+  .template {
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .template p {
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
   p {
     color: var(--ink-soft);
   }

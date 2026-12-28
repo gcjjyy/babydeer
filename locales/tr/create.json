@@ -103,6 +103,11 @@
   "besideFiles": "Dosyaların yanı",
   "besideEach": "Her dosyanın yanı",
   "besideArchives": "Her arşivin yanı",
+  "mailFailed": "Dosyalar eklenemedi. Klasörü açıp dosyaları elle ekleyin.",
+
+  "customName": "Özel ad",
+  "templateHint": "Özgün ad için {name}, tarih için %Y-%m-%d ve saat için %H-%M-%S kullanın.",
+  "templateInvalid": "{name} ifadesini bir kez kullanın. Tarih kodlarını kontrol edin ve yolları kaldırın.",
   "name_empty": "Bir ad girin",
   "name_characters": "Adda şu karakterler bulunamaz: {characters}",
   "name_reserved": "Bu adı sistem kendisi kullanıyor",

@@ -19,7 +19,8 @@ export function effortOf(level: number): Effort {
 
 /** Without the settings that are only made once for all archives. */
 export function optionsOf(create: Settings["create"]): CreateOptions {
-  const { skipJunk, exclude, destination, followLinks, ...options } = create;
+  const { skipJunk, exclude, destination, followLinks, dateSuffix, nameTemplate, ...options } =
+    create;
   return options;
 }
 

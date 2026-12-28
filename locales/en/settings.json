@@ -68,6 +68,8 @@
   "menuDown": "Move ‘{name}’ down",
   "menuMoved": "{name}: {position} of {count}",
   "menuPresets": "Presets in the menu",
+  "menuExtractPresets": "Extraction shortcuts",
+  "menuExtractPresetsHint": "These shortcuts stay on this computer. The original archive is kept.",
   "menuPicture": "This is how it looks",
 
   "extractTo": "Extract to",
@@ -175,5 +177,15 @@
   "mount": "Mount ISO read-only",
   "mounted": "Image mounted read-only.",
   "mountFailed": "Could not mount the image.",
-  "safeFolder": "Extract to a fresh folder"
+  "safeFolder": "Extract to a fresh folder",
+  "scanSummary": "Files scanned · {checked}   Skipped · {skipped}",
+  "scanContainer": "Only the archive itself was sent to the scanner. Files inside may be unchecked.",
+  "autoPictures": "Show thumbnails automatically in folders with mostly pictures",
+  "autoInstallUpdates": "Install automatically and restart when the start screen is idle",
+  "updateSoon": "Installing {version} and restarting in {seconds}s",
+  "accent": "Accent color",
+  "accent_green": "Green",
+  "accent_blue": "Blue",
+  "accent_violet": "Violet",
+  "closeWindow": "Close the window after successful extraction"
 }

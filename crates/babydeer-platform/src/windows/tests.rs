@@ -326,6 +326,7 @@ fn a_moved_program_is_noticed_and_repaired() {
     assert_eq!((ours(&state), state.menu.installed), (vec![], false));
     assert!(!state.needs_confirmation, "this is about the other one");
     let options = Options {
+        extract_presets: vec!["For friends".to_owned()],
         texts: Texts::from_lookup(|key| (key == "archive").then(|| "{name} 압축 파일".to_owned())),
         presets: vec!["For friends".to_owned()],
     };
@@ -340,9 +341,15 @@ fn a_moved_program_is_noticed_and_repaired() {
     let lines = servers
         .iter()
         .filter_map(|id| registry.text(&format!(r"Software\Classes\CLSID\{id}\LocalServer32"), ""));
-    let presets: Vec<String> = lines.filter(|line| line.contains("preset")).collect();
-    let line = r#""C:\new\babydeer-gui.exe" --shell-verb compress-preset "For friends""#;
-    assert_eq!(presets, [line]);
+    let mut presets: Vec<String> = lines.filter(|line| line.contains("preset")).collect();
+    presets.sort();
+    assert_eq!(
+        presets,
+        [
+            r#""C:\new\babydeer-gui.exe" --shell-verb compress-preset "For friends""#,
+            r#""C:\new\babydeer-gui.exe" --shell-verb extract-preset "For friends""#,
+        ]
+    );
     let changes = registry.changes.get();
     assert!(refresh_in(&registry, &new, &options).unwrap());
     assert_eq!(registry.changes.get(), changes, "nothing is new");

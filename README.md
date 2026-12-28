@@ -68,6 +68,11 @@ For Windows, Linux and the disk image for macOS, see [Download](#download).
 
 They are on the [page of the latest release](https://github.com/gcjjyy/babydeer/releases/latest).
 
+For **automatic updates**, enable startup checks and automatic installation under
+*Settings > About*. Both start off. After verifying a signed release, the start
+screen gives you ten seconds to cancel. Starting work or leaving the screen
+defers installation. The operating system may ask for permission.
+
 On macOS, `brew install --cask gcjjyy/tap/babydeer` installs both the app and the command from the
 [shared Homebrew tap](https://github.com/gcjjyy/homebrew-tap).
 
@@ -98,7 +103,7 @@ Use `brew upgrade --cask gcjjyy/tap/babydeer` to update a Homebrew installation.
 | Windows | CAB (create and open) | MSI, WIM, SWM, ESD, CHM, old Office files |
 | Disc images | **ISO** (create and open) | UDF, fixed and dynamic VHD, single-track LCD, BIN with CUE, CCD or MDS, NRG, ISZ, DAA; **DMG**; images with FAT, exFAT, HFS+ or APFS; SquashFS, AppImage, snap |
 | Older and rare ones | LZH, ZPAQ | ARJ, ACE, ARC, PAK, ZOO, BH, PEA, HA |
-| Single files | | UUE, XXE, Base64, attachments of MIME mails, yEnc, BinHex; files encrypted by AES Crypt |
+| Single files | | UUE (including UUencoded `.enc` attachments), XXE, Base64, attachments of MIME mails, yEnc, BinHex; files encrypted by AES Crypt |
 
 Passwords (AES, LEA and the old ZipCrypto), split archives and programs that extract
 themselves work with every format that has them. A ZIP, 7z, EGG or ALZ archive can also become a

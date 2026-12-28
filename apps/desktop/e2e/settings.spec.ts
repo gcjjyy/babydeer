@@ -140,6 +140,23 @@ test("tells AI assistants about the command", async ({ page }) => {
   expect(outside[0]).toContain("babydeer guide");
 });
 
+test("previews custom names and saves only valid templates", async ({ page }) => {
+  await page.goto("/?view=settings&page=create");
+  await choose(page, "Date in archive name", "Custom name");
+  const pattern = page.getByRole("textbox", { name: "Custom name" });
+  await pattern.fill("Work-{name}_%Y");
+  await expect(page.getByText(/^Work-archive_\d{4}\.zip$/)).toBeVisible();
+  await pattern.fill("../{name}");
+  await expect(pattern).toHaveAttribute("aria-invalid", "true");
+  await expect
+    .poll(() => settings(page))
+    .toMatchObject({
+      create: { dateSuffix: "custom", nameTemplate: "Work-{name}_%Y" },
+    });
+  await button(page, "Reset this page").click();
+  await expect(pattern).toHaveCount(0);
+});
+
 test("archive limits, dated names and opt-in updates can be reset", async ({ page }) => {
   await page.goto("/?view=settings&page=extract");
   const count = page.getByLabel("Maximum entries per archive");
@@ -163,6 +180,104 @@ test("archive limits, dated names and opt-in updates can be reset", async ({ pag
   await expect(page.getByText("Baby Deer is up to date.")).toBeVisible();
   await updates.check();
   await expect.poll(() => settings(page)).toMatchObject({ checkUpdates: true });
+  const install = page.getByRole("checkbox", { name: /Install automatically/ });
+  await expect(install).not.toBeChecked();
+  await install.check();
+  await expect.poll(() => settings(page)).toMatchObject({ autoInstallUpdates: true });
+  await updates.uncheck();
+  await expect(install).not.toBeVisible();
+  await expect
+    .poll(() => settings(page))
+    .toMatchObject({ checkUpdates: false, autoInstallUpdates: false });
+  await updates.check();
   await button(page, "Reset this page").click();
   await expect(updates).not.toBeChecked();
+});
+
+test("applies the accent in both themes and restores green on reset", async ({ page }) => {
+  await page.goto("/?view=settings");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-accent", "green");
+  await choose(page, "Accent color", "Blue");
+  await expect(root).toHaveAttribute("data-accent", "blue");
+  await choose(page, "Appearance", "Dark");
+  await expect(root).toHaveAttribute("data-accent", "blue");
+  await choose(page, "Accent color", "Violet");
+  await expect(root).toHaveAttribute("data-accent", "violet");
+  await button(page, "Reset this page").click();
+  await expect(root).toHaveAttribute("data-accent", "green");
+});
+
+test("a verified update offers ten seconds to cancel on the start screen", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 440 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "mock", {
+      configurable: true,
+      set(backend: typeof mock) {
+        Object.defineProperty(window, "mock", { value: backend, configurable: true });
+        const startup = backend.startup.bind(backend);
+        backend.startup = async () => {
+          const data = await startup();
+          data.settings.checkUpdates = data.settings.autoInstallUpdates = true;
+          return data;
+        };
+        backend.checkUpdate = async (mode) => {
+          document.documentElement.dataset["updates"] =
+            (document.documentElement.dataset["updates"] ?? "") + mode + " ";
+          return "2.0.0";
+        };
+      },
+    });
+  });
+  await page.goto("/?view=start");
+  await expect(
+    page.getByText("Installing 2.0.0 and restarting in", { exact: false }),
+  ).toBeVisible();
+  await button(page, "Cancel").click();
+  await expect(button(page, "Install version 2.0.0")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-updates", "prepare discard ");
+});
+
+test("adds, edits and removes a local extraction shortcut in the menu", async ({ page }) => {
+  await page.goto("/?view=settings&page=menu&speed=20");
+  await page.getByRole("checkbox", { name: "Baby Deer in the right-click menu" }).check();
+  await button(page, "Add folder").click();
+  const name = page.getByRole("textbox", { name: "Name", exact: true });
+  await expect(name).toHaveValue("Travel");
+  await name.fill("Trips");
+  await choose(page, "New folder", "Always");
+  await choose(page, "If a file already exists", "Keep both");
+  await button(page, "Save preset").click();
+  const preset = {
+    name: "Trips",
+    path: "/home/mina/Documents/Travel",
+    folder: "always",
+    conflicts: "rename",
+  };
+  await expect.poll(async () => (await settings(page)).extractPresets).toEqual([preset]);
+  await expect(page.getByText("Extract to Trips", { exact: true })).toHaveCount(1);
+  await button(page, "Add folder").click();
+  await name.fill("Trips");
+  await expect(button(page, "Save preset")).toBeDisabled();
+  await button(page, "Cancel").click();
+  await button(page, "Change").click();
+  await name.fill("Summer");
+  await name.press("Enter");
+  await expect
+    .poll(async () => (await settings(page)).extractPresets)
+    .toEqual([{ ...preset, name: "Summer" }]);
+  await button(page, "Remove").click();
+  await expect.poll(async () => (await settings(page)).extractPresets).toEqual([]);
+  await button(page, "Undo").click();
+  await expect(page.getByText("Extract to Summer", { exact: true })).toHaveCount(1);
+});
+
+test("finds and selects a ZIP encoder from the engine's method list", async ({ page }) => {
+  await page.goto("/?view=settings");
+  await page.getByRole("searchbox").fill("zopfli");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("Compressing");
+  await choose(page, "Method", "Zopfli (Deflate)");
+  await expect
+    .poll(() => settings(page))
+    .toMatchObject({ create: { format: "zip", method: "zopfli" } });
 });

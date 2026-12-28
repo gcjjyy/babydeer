@@ -176,5 +176,7 @@
   "changePassword": "Cambia password",
   "removePassword": "Rimuovi password",
   "passwordHint": "Tutti i file vengono crittografati di nuovo: per un archivio grande ci vuole un po’.",
-  "cannotEditInside": "Un archivio contenuto in un altro non si può modificare"
+  "cannotEditInside": "Un archivio contenuto in un altro non si può modificare",
+  "searchHistory": "Cerca attività e file estratti",
+  "historyClipped": "La cronologia può contenere solo una parte dei nomi dei file estratti."
 }

@@ -176,5 +176,7 @@
   "changePassword": "Changer le mot de passe",
   "removePassword": "Retirer le mot de passe",
   "passwordHint": "Tous les fichiers sont à nouveau chiffrés : pour une grande archive, cela prend du temps.",
-  "cannotEditInside": "Une archive contenue dans une autre ne peut pas être modifiée"
+  "cannotEditInside": "Une archive contenue dans une autre ne peut pas être modifiée",
+  "searchHistory": "Rechercher des tâches et des fichiers extraits",
+  "historyClipped": "L’historique ne peut contenir qu’une partie des noms des fichiers extraits."
 }

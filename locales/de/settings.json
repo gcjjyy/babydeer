@@ -68,6 +68,8 @@
   "menuDown": "„{name}“ nach unten",
   "menuMoved": "{name}: {position} von {count}",
   "menuPresets": "Vorlagen im Menü",
+  "menuExtractPresets": "Zielordner zum Entpacken",
+  "menuExtractPresetsHint": "Diese Einträge gelten nur auf diesem Computer. Das Archiv bleibt erhalten.",
   "menuPicture": "So sieht es aus",
 
   "extractTo": "Entpacken nach",
@@ -175,5 +177,15 @@
   "mount": "ISO schreibgeschützt einbinden",
   "mounted": "Abbild schreibgeschützt eingebunden.",
   "mountFailed": "Abbild konnte nicht eingebunden werden.",
-  "safeFolder": "In einen neuen, separaten Ordner entpacken"
+  "safeFolder": "In einen neuen, separaten Ordner entpacken",
+  "scanSummary": "Geprüft · {checked}   Übersprungen · {skipped}",
+  "scanContainer": "Nur das Archiv selbst wurde an den Scanner übergeben. Die enthaltenen Dateien sind möglicherweise ungeprüft.",
+  "autoPictures": "In Ordnern mit überwiegend Bildern automatisch Miniaturansichten anzeigen",
+  "autoInstallUpdates": "Bei Inaktivität auf der Startseite automatisch installieren und neu starten",
+  "updateSoon": "Version {version} wird in {seconds} s installiert, danach erfolgt ein Neustart",
+  "accent": "Akzentfarbe",
+  "accent_green": "Grün",
+  "accent_blue": "Blau",
+  "accent_violet": "Violett",
+  "closeWindow": "Fenster nach erfolgreichem Entpacken schließen"
 }

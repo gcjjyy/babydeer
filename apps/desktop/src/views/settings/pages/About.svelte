@@ -32,10 +32,21 @@
     <Checkbox
       look="setting"
       checked={model.settings.checkUpdates}
-      onchange={(checkUpdates) => model.change({ checkUpdates })}
+      onchange={(checkUpdates) => model.change({ checkUpdates, autoInstallUpdates: false })}
     >
       {t("settings.updates")}
     </Checkbox>
+    {#if model.settings.checkUpdates}
+      <div class="automatic">
+        <Checkbox
+          look="setting"
+          checked={model.settings.autoInstallUpdates}
+          onchange={(autoInstallUpdates) => model.change({ autoInstallUpdates })}
+        >
+          {t("settings.autoInstallUpdates")}
+        </Checkbox>
+      </div>
+    {/if}
     <Updates app={model.app} manual />
   </Setting>
 </Group>
@@ -47,6 +58,9 @@
 </Group>
 
 <style>
+  .automatic {
+    margin-block-start: 10px;
+  }
   .about {
     display: flex;
     align-items: center;

@@ -30,6 +30,8 @@ const result = (more: Partial<JobResult>): JobResult => ({
   bytes: 5 * 1024 ** 2,
   destination: "/home/mina/Downloads",
   outputs: [],
+  written: [],
+  fullyExtracted: false,
   outputSize: null,
   seconds: 2,
   hashes: [],

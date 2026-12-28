@@ -207,3 +207,28 @@ test("requests sleep from the mock once, only after the full countdown", async (
   await expect(button(page, /^After success/)).toHaveAccessibleName(/Do nothing/);
   expect(notes.filter((note) => note === "power sleep")).toHaveLength(1);
 });
+
+test("searches extracted files across jobs and reveals the actual output path", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 640, height: 440 });
+  const outside = watchOutside(page);
+  await openQueue(page);
+  await drop(page, "photos", "source");
+  await button(page, "Start queue").click();
+  await expect(history(page)).toHaveCount(2);
+  const search = page.getByRole("searchbox", { name: "Search jobs and extracted files" });
+  await search.fill("img_2031");
+  await expect(history(page)).toHaveCount(1);
+  await expect(history(page)).toContainText("IMG_2031.jpg");
+  await history(page).getByRole("button", { name: "Show in folder" }).last().click();
+  await expect
+    .poll(() => outside)
+    .toContainEqual(expect.stringMatching(/Day 1 Seongsan\/IMG_2031.jpg in the file manager$/));
+  await search.fill("not present");
+  await expect(page.getByText("Nothing found")).toBeVisible();
+  await search.press("Escape");
+  await expect(history(page)).toHaveCount(2);
+  await button(page, "Clear history").click();
+  await expect(search).toHaveCount(0);
+});

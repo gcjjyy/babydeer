@@ -32,7 +32,9 @@ How the right-click menu of the system will look, for files or for an archive.
         const extension = { "compress-zip": ".zip", "compress-7z": ".7z" }[id as string] ?? "";
         return t(`menu.${id}`, { name: name + extension });
       }),
-    ...(of === "files" ? presets.map((name) => t("menu.compress-preset", { name })) : []),
+    ...presets.map((name) =>
+      t(of === "files" ? "menu.compress-preset" : "menu.extract-preset", { name }),
+    ),
   ]);
 </script>
 

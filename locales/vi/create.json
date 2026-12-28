@@ -103,6 +103,11 @@
   "besideFiles": "Cạnh các tệp",
   "besideEach": "Cạnh từng tệp",
   "besideArchives": "Cạnh từng tệp nén",
+  "mailFailed": "Không thể đính kèm tệp. Hãy mở thư mục và đính kèm theo cách thủ công.",
+
+  "customName": "Tên tùy chỉnh",
+  "templateHint": "Dùng {name} cho tên gốc, %Y-%m-%d cho ngày và %H-%M-%S cho giờ.",
+  "templateInvalid": "Dùng {name} đúng một lần. Kiểm tra mã ngày và bỏ đường dẫn.",
   "name_empty": "Hãy nhập tên",
   "name_characters": "Tên không được chứa {characters}",
   "name_reserved": "Tên này được hệ thống dùng riêng",

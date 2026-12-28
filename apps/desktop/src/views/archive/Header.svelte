@@ -50,6 +50,10 @@
   let inspecting = $state(false);
   async function inspect(action: "scan" | "mount") {
     if (inspecting || !archive.archive) return;
+    if (action === "scan" && app.startup.platform === "windows" && !archive.unlocked) {
+      archive.askPassword(() => inspect(action));
+      return;
+    }
     inspecting = true;
     try {
       await app.backend.inspectArchive(archive.archive.id, action);

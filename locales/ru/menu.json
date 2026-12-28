@@ -4,6 +4,7 @@
   "extract-smart": "Умная распаковка",
   "extract-folder": "Извлечь в «{name}»",
   "extract-to": "Извлечь в…",
+  "extract-preset": "Распаковать в «{name}»",
   "test": "Проверить архив",
   "convert": "Преобразовать…",
   "compress": "Сжать…",

@@ -103,6 +103,11 @@
   "besideFiles": "ファイルと同じ場所",
   "besideEach": "各ファイルと同じ場所",
   "besideArchives": "各圧縮ファイルと同じ場所",
+  "mailFailed": "添付できませんでした。フォルダーを開いて手動で添付してください。",
+
+  "customName": "名前をカスタマイズ",
+  "templateHint": "{name} は元の名前、%Y-%m-%d は日付、%H-%M-%S は時刻です。",
+  "templateInvalid": "{name} を1回だけ入れてください。日時の指定を確認し、パスは省いてください。",
   "name_empty": "名前を入力してください",
   "name_characters": "名前に {characters} は使えません",
   "name_reserved": "この名前はシステムで使われています",

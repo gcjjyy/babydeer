@@ -136,6 +136,17 @@ impl Desktop {
         };
         let action = match command {
             MenuCommand::Action(action) => action,
+            MenuCommand::ExtractPreset(name) => {
+                let preset = settings.extract_presets.iter().find(|p| p.name == name);
+                // A removed shortcut or disconnected drive calls for a fresh choice.
+                let Some(preset) = preset.filter(|p| p.path.is_dir()) else {
+                    return Intent::ExtractTo { archives: paths };
+                };
+                let mut options = settings.extract;
+                options.conflicts = preset.conflicts;
+                options.trash_archive = false;
+                return extract_to(paths, Some(preset.path.clone()), preset.folder, &options);
+            }
             MenuCommand::Preset(name) => {
                 let preset = settings.presets.iter().find(|preset| preset.name == name);
                 return match preset {
@@ -204,6 +215,7 @@ impl Desktop {
             each,
             options: options.fitted_to(format),
             password: None,
+            saved_password: None,
             comment: None,
             exclude: settings.create.exclude.clone(),
             self_extracting: None,
@@ -224,18 +236,23 @@ fn extract(archives: Vec<PathBuf>, settings: &Settings) -> Intent {
         Destination::Beside => None,
         Destination::Folder { path } => Some(path.clone()),
     };
-    extract_to(archives, destination, settings.extract.folder, settings)
+    extract_to(
+        archives,
+        destination,
+        settings.extract.folder,
+        &settings.extract,
+    )
 }
 
 fn extract_beside(archives: Vec<PathBuf>, folder: FolderMode, settings: &Settings) -> Intent {
-    extract_to(archives, None, folder, settings)
+    extract_to(archives, None, folder, &settings.extract)
 }
 
 fn extract_to(
     archives: Vec<PathBuf>,
     destination: Option<PathBuf>,
     folder: FolderMode,
-    settings: &Settings,
+    settings: &crate::settings::ExtractSettings,
 ) -> Intent {
     task(JobRequest::Extract {
         archives,
@@ -243,11 +260,11 @@ fn extract_to(
         base: None,
         destination,
         folder,
-        conflicts: settings.extract.conflicts,
+        conflicts: settings.conflicts,
         password: None,
         encoding: None,
-        open_folder: settings.extract.open_folder,
-        trash_archive: settings.extract.trash_archive,
+        open_folder: settings.open_folder,
+        trash_archive: settings.trash_archive,
     })
 }
 

@@ -13,6 +13,7 @@
   "extract-smart": "Smart extract",
   "extract-folder": "Extract to a new folder",
   "extract-to": "Extract to…",
+  "extract-preset": "Extract to {name}",
   "open": "Open with Baby Deer",
   "test": "Test archive",
   "convert": "Convert…",

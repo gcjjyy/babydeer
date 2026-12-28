@@ -164,5 +164,7 @@
   "changePassword": "更改密码",
   "removePassword": "移除密码",
   "passwordHint": "所有文件都要重新加密，压缩包较大时需要一些时间。",
-  "cannotEditInside": "无法修改嵌套在另一个压缩包里的压缩包"
+  "cannotEditInside": "无法修改嵌套在另一个压缩包里的压缩包",
+  "searchHistory": "搜索任务和已解压的文件",
+  "historyClipped": "历史记录容量有限，只显示部分已解压的文件名。"
 }

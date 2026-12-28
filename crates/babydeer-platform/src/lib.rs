@@ -59,6 +59,8 @@ pub struct Options {
     pub texts: Texts,
     /// Names of presets which have an entry of their own in the menu.
     pub presets: Vec<String>,
+    /// Names only. A shell command never needs the destination path.
+    pub extract_presets: Vec<String>,
 }
 
 /// The result of [`apply_with`].

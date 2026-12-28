@@ -176,5 +176,7 @@
   "changePassword": "Parolayı değiştir",
   "removePassword": "Parolayı kaldır",
   "passwordHint": "Tüm dosyalar yeniden şifrelenir; büyük arşivlerde bu biraz sürer.",
-  "cannotEditInside": "Başka bir arşivin içindeki arşiv değiştirilemez"
+  "cannotEditInside": "Başka bir arşivin içindeki arşiv değiştirilemez",
+  "searchHistory": "İşleri ve çıkarılan dosyaları ara",
+  "historyClipped": "Bu geçmişe çıkarılan dosya adlarının yalnızca bir kısmı sığdı."
 }

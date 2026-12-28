@@ -205,5 +205,7 @@
   "changePassword": "Zmień hasło",
   "removePassword": "Usuń hasło",
   "passwordHint": "Wszystkie pliki zostaną zaszyfrowane od nowa, więc przy dużym archiwum chwilę to potrwa.",
-  "cannotEditInside": "Nie można zmieniać archiwum znajdującego się w innym archiwum"
+  "cannotEditInside": "Nie można zmieniać archiwum znajdującego się w innym archiwum",
+  "searchHistory": "Szukaj zadań i rozpakowanych plików",
+  "historyClipped": "W historii mieści się tylko część nazw rozpakowanych plików."
 }

@@ -19,7 +19,7 @@
 //! with one of them.
 //!
 //! Sources: POSIX (uuencode), <http://www.yenc.org/yenc-draft.1.3.txt>, RFC 1741 (BinHex),
-//! RFC 2045 to 2047 and 2231 (MIME).
+//! RFC 2045 to 2047 and 2231 (MIME), <https://file.org/extension/enc> (UU alias).
 
 mod binhex;
 mod decode;
@@ -70,7 +70,12 @@ const fn format(
 }
 
 static FORMATS: [FormatInfo; 5] = [
-    format("uu", "UUencode", &["uue", "uu"], &["text/x-uuencode"]),
+    format(
+        "uu",
+        "UUencode",
+        &["uue", "uu", "enc"],
+        &["text/x-uuencode"],
+    ),
     format(
         "xx",
         "XXencode",
@@ -106,6 +111,13 @@ impl FormatHandler for Text {
     }
 
     fn probe(&self, probe: &Probe<'_>) -> Option<(&'static FormatInfo, Confidence)> {
+        // .enc is also used for unrelated encrypted files. Keep the normal
+        // first-line detection and only look past a greeting for UU data.
+        if probe.has_extension(&["enc"]) {
+            let found = recognise(probe.head, true, false)
+                .or_else(|| recognise(probe.head, false, false).filter(|&f| f == UU))?;
+            return Some((found, Confidence::STRONG));
+        }
         let mut formats = FORMATS.iter();
         let Some(named) = formats.find(|format| probe.has_extension(format.extensions)) else {
             let found = recognise(probe.head, true, false)?;

@@ -103,6 +103,11 @@
   "besideFiles": "檔案所在位置",
   "besideEach": "各檔案所在位置",
   "besideArchives": "各壓縮檔所在位置",
+  "mailFailed": "無法加入附件。請開啟資料夾手動加入。",
+
+  "customName": "自訂名稱",
+  "templateHint": "{name} 表示原始名稱，%Y-%m-%d 表示日期，%H-%M-%S 表示時間。",
+  "templateInvalid": "請使用一次 {name}。檢查日期代碼，不要包含路徑。",
   "name_empty": "請輸入名稱",
   "name_characters": "名稱不能包含 {characters}",
   "name_reserved": "這是系統保留的名稱",

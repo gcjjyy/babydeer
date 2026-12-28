@@ -63,6 +63,15 @@
       {t("settings.openFolder")}
     </Checkbox>
   </Setting>
+  <Setting id="closeWindow" layout="own">
+    <Checkbox
+      look="setting"
+      checked={extract.closeWindow}
+      onchange={(closeWindow) => model.extract({ closeWindow })}
+    >
+      {t("settings.closeWindow")}
+    </Checkbox>
+  </Setting>
   <Setting id="trashArchive" layout="own">
     <Checkbox
       look="setting"

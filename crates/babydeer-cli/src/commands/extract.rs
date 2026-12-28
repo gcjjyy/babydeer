@@ -203,6 +203,7 @@ impl Extract {
             },
             keep_broken: self.keep_broken,
             trash_archive: self.delete_archive,
+            review: false,
             dry_run: self.dry_run,
         };
         Ok((request, given, inputs))

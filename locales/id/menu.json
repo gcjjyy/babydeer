@@ -4,6 +4,7 @@
   "extract-smart": "Ekstrak otomatis",
   "extract-folder": "Ekstrak ke “{name}”",
   "extract-to": "Ekstrak ke…",
+  "extract-preset": "Ekstrak ke {name}",
   "test": "Uji arsip",
   "convert": "Konversi…",
   "compress": "Kompres…",

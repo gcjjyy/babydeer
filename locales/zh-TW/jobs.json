@@ -134,6 +134,13 @@
   "chooseOtherFolder": "選擇其他資料夾",
   "repairArchive": "修復壓縮檔",
 
+  "reviewTitle": "請檢查 {name} 中的檔案",
+  "reviewHint": "這些檔案可能執行程式或使用誤導性的名稱。請只在信任寄件者時開啟。",
+  "reviewOmit": "略過可疑檔案",
+  "reviewRestrict": "限制執行",
+  "reviewExtract": "仍要解壓縮",
+  "reviewLimit": "解壓縮到禁止執行程式的新資料夾。其他應用程式仍可執行指令碼。保留原始壓縮檔。",
+
   "conflictTitle": "這裡已有「{name}」",
   "outputExists": "「{name}」已經存在",
   "outputExistsHint": "大小為 {size}，日期為 {date}。",

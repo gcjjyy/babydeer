@@ -106,6 +106,11 @@
   "besideFiles": "Neben den Dateien",
   "besideEach": "Neben jeder Datei",
   "besideArchives": "Neben jedem Archiv",
+  "mailFailed": "Anhängen fehlgeschlagen. Bitte die Dateien aus dem Ordner manuell anhängen.",
+
+  "customName": "Eigener Name",
+  "templateHint": "{name} steht für den ursprünglichen Namen, %Y-%m-%d für das Datum und %H-%M-%S für die Uhrzeit.",
+  "templateInvalid": "Verwenden Sie {name} genau einmal. Prüfen Sie die Datumsangaben und lassen Sie Pfade weg.",
   "name_empty": "Geben Sie einen Namen ein",
   "name_characters": "Ein Name darf diese Zeichen nicht enthalten: {characters}",
   "name_reserved": "Diesen Namen verwendet das System selbst",

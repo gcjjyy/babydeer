@@ -121,6 +121,9 @@ impl Job<'_> {
         }
         let mut state = self.lock();
         state.roots = [new.into()].into();
+        for path in state.written.values_mut() {
+            *path = new.into();
+        }
         for made in state.made.values_mut() {
             made.name = Some(new.to_owned());
         }
@@ -129,6 +132,11 @@ impl Job<'_> {
     /// The only folder at the top has become the destination.
     fn enter_root(&self, root: &str) {
         let mut state = self.lock();
+        for path in state.written.values_mut() {
+            if let Ok(inside) = path.strip_prefix(root) {
+                *path = inside.to_owned();
+            }
+        }
         let folders = std::mem::take(&mut state.folders);
         for (path, folder) in folders {
             match path.strip_prefix(root) {

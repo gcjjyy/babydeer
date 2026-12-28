@@ -164,5 +164,7 @@
   "changePassword": "變更密碼",
   "removePassword": "移除密碼",
   "passwordHint": "所有檔案都會重新加密，因此大型壓縮檔需要一點時間。",
-  "cannotEditInside": "壓縮檔裡面的壓縮檔無法修改"
+  "cannotEditInside": "壓縮檔裡面的壓縮檔無法修改",
+  "searchHistory": "搜尋工作和已解壓縮的檔案",
+  "historyClipped": "歷史記錄容量有限，只顯示部分已解壓縮的檔名。"
 }

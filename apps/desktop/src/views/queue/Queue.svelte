@@ -6,7 +6,7 @@ The next job starts only when the preceding one has finished writing.
 <script lang="ts">
   import Glyph from "$lib/components/Glyph.svelte";
   import { onDestroy } from "svelte";
-  import { asProblem, headline } from "$lib/api/problem";
+  import { asProblem } from "$lib/api/problem";
   import type { Problem } from "$lib/api/types";
   import { getApp } from "$lib/app.svelte";
   import Button from "$lib/components/Button.svelte";
@@ -16,10 +16,11 @@ The next job starts only when the preceding one has finished writing.
   import LongName from "$lib/components/LongName.svelte";
   import Panel from "$lib/components/Panel.svelte";
   import ProgressBar from "$lib/components/ProgressBar.svelte";
+  import SearchField from "$lib/components/SearchField.svelte";
+  import HistoryItem from "./HistoryItem.svelte";
   import Select from "$lib/components/Select.svelte";
   import { tooltip } from "$lib/components/tips.svelte";
   import {
-    formatDate,
     formatDuration,
     formatNumber,
     formatPercent,
@@ -55,6 +56,8 @@ The next job starts only when the preceding one has finished writing.
   let format = $state(app.settings.create.format);
   const job = $derived(queue.active);
   const { stats } = $derived(queue);
+  let query = $state("");
+  const matches = $derived(queue.matching(query));
   const writing = $derived(action === "create" || action === "convert");
   const selected = $derived(formats.find((f) => f.id === format) ?? formats[0]);
   const locked = $derived(seconds > 0 || dialog);
@@ -321,7 +324,21 @@ The next job starts only when the preceding one has finished writing.
     {#if queue.history.length}
       <div class="history">
         <h2>{t("jobs.history")}</h2>
-        <Button look="quiet" disabled={!!job} onclick={() => queue.clearHistory()}>
+        <div class="search">
+          <SearchField
+            label={t("archive.searchHistory")}
+            value={query}
+            oninput={(value) => (query = value)}
+          />
+        </div>
+        <Button
+          look="quiet"
+          disabled={!!job}
+          onclick={() => {
+            query = "";
+            queue.clearHistory();
+          }}
+        >
           {t("jobs.historyClear")}
         </Button>
       </div>
@@ -336,42 +353,19 @@ The next job starts only when the preceding one has finished writing.
           })}
         </span>
       </div>
+      {#if queue.truncated}
+        <p class="notice">{t("archive.historyClipped")}</p>
+      {/if}
       <ul aria-label={t("jobs.history")}>
-        {#each queue.history as entry (entry)}
-          <li>
-            <div class="name">
-              <LongName name={entry.name} />
-              <small>{t(entry.action, { count: entry.count })} · {formatDate(entry.ended)}</small>
-            </div>
-            <div class={["outcome", { failed: entry.outcome !== "done" }]}>
-              {t(
-                entry.outcome === "done"
-                  ? "jobs.done"
-                  : entry.outcome === "cancelled"
-                    ? "jobs.cancelled"
-                    : "jobs.failed",
-              )}
-              <small>
-                {#if entry.problem}
-                  {headline({ code: entry.problem, message: "", path: null })}
-                {:else}
-                  {t("jobs.sizeAndTime", {
-                    size: formatSize(entry.bytes),
-                    time: formatDuration(entry.seconds),
-                  })}
-                {/if}
-              </small>
-            </div>
-            {#if entry.output}
-              <Button
-                look="quiet"
-                label={t("jobs.showInFolder")}
-                onclick={() => entry.output && backend.reveal(entry.output)}
-              >
-                <Glyph name="openFolder" />
-              </Button>
-            {/if}
-          </li>
+        {#each matches as { entry, paths } (entry)}
+          <HistoryItem
+            {entry}
+            {paths}
+            searching={!!query.trim()}
+            onerror={(error) => (problem = asProblem(error))}
+          />
+        {:else}
+          <li class="empty">{t("archive.nothingFound")}</li>
         {/each}
       </ul>
     {/if}
@@ -482,6 +476,7 @@ The next job starts only when the preceding one has finished writing.
     background: var(--paper);
   }
   .history {
+    flex-wrap: wrap;
     padding: 16px var(--margin) 0;
   }
   small {
@@ -492,9 +487,15 @@ The next job starts only when the preceding one has finished writing.
     font: var(--small);
     color: var(--ink-soft);
   }
-  .outcome {
-    width: 36%;
-    font-weight: 500;
+  .search {
+    flex: 1 1 210px;
+    min-width: 120px;
+    max-width: 300px;
+  }
+  .notice {
+    font: var(--small);
+    color: var(--ink-soft);
+    padding: 4px var(--margin) 8px;
   }
   .failed {
     color: var(--safflower);

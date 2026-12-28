@@ -17,7 +17,7 @@ import { ListModel } from "$lib/list/model.svelte";
 import { fileName, folderOnDisk, parentFolder, stem } from "$lib/paths";
 import type { Destination } from "$lib/places";
 import { RowOrder, type Column, type Sort } from "./order";
-import { isPicture } from "./pictures";
+import { isPicture, mostlyPictures } from "./pictures";
 import { active, bounds, emptyFilters, type Filters } from "./filters";
 
 /** What rises from the doorstep. Questions of a running job have priority. */
@@ -72,6 +72,7 @@ export class ArchiveState {
   loading = $state(false);
   /** Files are shown as thumbnails wherever there are pictures among them. */
   asPictures = $state(false);
+  #viewFolder: string | null = null;
   readonly hasPictures = $derived.by(() => {
     const { platform } = this.app.startup;
     return this.list.items.some((row) => isPicture(row, platform));
@@ -366,6 +367,16 @@ export class ArchiveState {
       this.next = next;
       this.skipped = skipped;
       const selected = more ? new Set(this.list.selection) : null;
+      // A manual view change survives edits, sorting and searches in this folder.
+      if (
+        this.app.settings.autoPictures &&
+        !stay &&
+        !this.searching &&
+        this.#viewFolder !== this.folder
+      ) {
+        this.asPictures = mostlyPictures(rows, this.app.startup.platform);
+        this.#viewFolder = this.folder;
+      }
       this.list.show(rows, positions, { stay });
       if (selected?.size) this.list.selectWhere((row) => selected.has(row));
       select?.(this.list);
@@ -471,7 +482,8 @@ export class ArchiveState {
     if (!this.canExtract) return;
     const rows = this.wanted?.rows ?? [];
     const { openFolder, trashArchive, conflicts } = this.app.settings.extract;
-    await this.#run({
+    const view = this.app.view;
+    const result = await this.#run({
       kind: "extract",
       archives: [this.path],
       entries: rows.length > 0 ? rows.map((row) => row.path) : null,
@@ -484,6 +496,15 @@ export class ArchiveState {
       openFolder: !isolate && openFolder,
       trashArchive: !isolate && trashArchive && rows.length === 0 && !this.isInside,
     });
+    if (
+      !this.#closed &&
+      !this.panel &&
+      !this.renaming &&
+      !this.job?.stopping &&
+      this.job?.result === result
+    ) {
+      this.app.afterExtraction(view, result);
+    }
   }
 
   /** Whatever is selected, all files of the archive. */

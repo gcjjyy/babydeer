@@ -91,6 +91,7 @@ impl Runner<'_> {
                     folder,
                     conflicts,
                     trash_archive,
+                    review: true,
                     archives,
                     ..ExtractRequest::default()
                 };
@@ -106,11 +107,19 @@ impl Runner<'_> {
                 each,
                 options,
                 password,
+                saved_password,
                 comment,
                 exclude,
                 self_extracting,
                 conflicts,
             } => {
+                let password = match (password, saved_password) {
+                    (typed, None) => typed,
+                    (None, Some(id)) => Some(self.saved_password(&id)?),
+                    (Some(_), Some(_)) => {
+                        return Err(Error::invalid_argument("choose a single password"));
+                    }
+                };
                 let output = match output {
                     None if !each => Some(self.app.suggest_output(
                         &inputs,
@@ -131,10 +140,10 @@ impl Runner<'_> {
                     self_extracting,
                     dry_run: false,
                 };
-                let report = self.app.create_dated(
+                let report = self.app.create_named(
                     &request,
                     &self.control,
-                    self.settings.create.date_suffix,
+                    &names::name_pattern(&self.settings.create),
                 );
                 for created in report.items.iter().filter_map(|i| i.result.as_ref().ok()) {
                     if let Some(archive) = created.outputs.first() {
@@ -184,6 +193,7 @@ impl Runner<'_> {
                     options,
                     password: match new_password {
                         PasswordChoice::Keep => NewPassword::Keep,
+                        PasswordChoice::Saved { id } => NewPassword::Set(self.saved_password(&id)?),
                         PasswordChoice::None | PasswordChoice::Set { password: None } => {
                             NewPassword::Remove
                         }
@@ -251,6 +261,22 @@ impl Runner<'_> {
         }
     }
 
+    /// The saved entry might have been deleted since the user selected it.
+    /// In that case stop before making any output.
+    fn saved_password(&self, id: &str) -> Result<Password> {
+        let name = crate::passwords::check_name(id)?;
+        self.app
+            .vault
+            .get(name)?
+            .filter(|pw| !pw.is_empty())
+            .ok_or_else(|| {
+                Error::new(
+                    ErrorCode::PasswordRequired,
+                    "the saved password is no longer available",
+                )
+            })
+    }
+
     fn access(&self, password: Option<Password>, encoding: Option<String>) -> Access {
         Access {
             passwords: password.into_iter().collect(),
@@ -280,7 +306,8 @@ impl Runner<'_> {
 
     fn extract(&self, request: &ExtractRequest) -> JobResult {
         let _closed = request.trash_archive.then(|| self.lend(&request.archives));
-        let report = self.app.extract(request, &self.control);
+        let limit = if self.settings.remember { 4096 } else { 0 };
+        let (report, written) = self.app.extract_with_paths(request, &self.control, limit);
         for item in &report.items {
             if let Ok(done) = &item.result
                 && !done.trashed
@@ -290,6 +317,13 @@ impl Runner<'_> {
         }
         JobResult {
             destination: destination_of(&report),
+            written,
+            fully_extracted: report.files() > 0
+                && report.warnings().next().is_none()
+                && report
+                    .items
+                    .iter()
+                    .all(|item| item.result.as_ref().is_ok_and(|done| done.fully_extracted)),
             ..JobResult::from(&report)
         }
     }
@@ -601,6 +635,8 @@ impl JobResult {
             bytes: self.bytes.saturating_add(next.bytes),
             destination: next.destination,
             outputs,
+            written: Vec::new(),
+            fully_extracted: false,
             output_size: None,
             seconds: self.seconds + next.seconds,
             hashes: Vec::new(),

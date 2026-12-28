@@ -141,7 +141,7 @@ fn apply_in(
     let app = app.and_then(|app| check_place(app).map(|()| app));
     // An app that was just copied may still be unknown.
     let _ = app.as_ref().map(|app| mac.read_again(app));
-    let commands = MenuCommand::enabled(&change.menu, &options.presets);
+    let commands = MenuCommand::enabled(&change.menu, options);
     let menu = match &app {
         _ if commands.is_empty() => quick_actions::remove(mac, user),
         Ok(app) => quick_actions::install(mac, user, app, &options.texts, &commands),
@@ -183,7 +183,7 @@ fn refresh_in(mac: &dyn Mac, user: &User, programs: &Programs, options: &Options
         }
         let menu = quick_actions::registered(user);
         if let Some(menu) = menu.filter(|menu| is_free(&menu.program, app)) {
-            let commands = MenuCommand::enabled(&Menu::of(Some(menu)), &options.presets);
+            let commands = MenuCommand::enabled(&Menu::of(Some(menu)), options);
             results.push(
                 check_place(app).and_then(|()| {
                     quick_actions::refresh(mac, user, app, &options.texts, &commands)

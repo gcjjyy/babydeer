@@ -103,6 +103,11 @@
   "besideFiles": "Accanto ai file",
   "besideEach": "Accanto a ogni file",
   "besideArchives": "Accanto a ogni archivio",
+  "mailFailed": "Impossibile allegare i file. Apri la cartella e allegali manualmente.",
+
+  "customName": "Nome personalizzato",
+  "templateHint": "Usa {name} per il nome originale, %Y-%m-%d per la data e %H-%M-%S per l’ora.",
+  "templateInvalid": "Usa {name} una sola volta. Controlla i codici della data e ometti i percorsi.",
   "name_empty": "Inserisci un nome",
   "name_characters": "Un nome non può contenere {characters}",
   "name_reserved": "Questo nome è riservato al sistema",

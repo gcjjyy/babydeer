@@ -134,6 +134,13 @@
   "chooseOtherFolder": "Pilih folder lain",
   "repairArchive": "Perbaiki arsip",
 
+  "reviewTitle": "Periksa berkas di {name}",
+  "reviewHint": "Berkas ini dapat menjalankan program atau memiliki nama yang menyesatkan. Buka hanya jika Anda memercayai pengirimnya.",
+  "reviewOmit": "Lewati yang ditandai",
+  "reviewRestrict": "Batasi eksekusi",
+  "reviewExtract": "Tetap ekstrak",
+  "reviewLimit": "Program tidak diizinkan berjalan di folder baru. Aplikasi lain masih dapat menjalankan skrip. Arsip asli tetap disimpan.",
+
   "conflictTitle": "{name} sudah ada di sini",
   "outputExists": "{name} sudah ada",
   "outputExistsHint": "Ukurannya {size}, bertanggal {date}.",

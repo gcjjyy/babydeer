@@ -133,15 +133,19 @@ export interface Settings {
   /** Language code, or null for the language of the system. */
   language: string | null;
   theme: "system" | "light" | "dark";
-  /** Remember recently opened archives. */
+  accent: "green" | "blue" | "violet";
   checkUpdates: boolean;
+  autoInstallUpdates: boolean;
+  /** Remember recently opened archives and this window’s extraction history. */
   remember: boolean;
+  autoPictures: boolean;
   extract: {
     folder: FolderMode;
     conflicts: ConflictPolicy;
     /** Where to extract to: next to the archive, or a fixed folder. */
     destination: { kind: "beside" } | { kind: "folder"; path: string };
     openFolder: boolean;
+    closeWindow: boolean;
     maxFiles: number;
     maxMib: number;
     trashArchive: boolean;
@@ -157,11 +161,13 @@ export interface Settings {
     exclude: string[];
     /** Where new archives go: next to the files, or a fixed folder. */
     destination: { kind: "beside" } | { kind: "folder"; path: string };
+    dateSuffix: "none" | "date" | "datetime" | "custom";
+    nameTemplate: string;
     /** Pack what symbolic links lead to instead of the links. */
-    dateSuffix: "none" | "date" | "datetime";
     followLinks: boolean;
   };
   presets: Preset[];
+  extractPresets: ExtractPreset[];
   useSavedPasswords: boolean;
   /** 0 = automatic. */
   threads: number;
@@ -182,6 +188,13 @@ export interface CreateOptions {
   extra: Record<string, string>;
   test: boolean;
   trashSource: boolean;
+}
+
+export interface ExtractPreset {
+  name: string;
+  path: string;
+  folder: FolderMode;
+  conflicts: "ask" | "rename" | "skip";
 }
 
 export interface Preset {
@@ -397,6 +410,7 @@ export type JobRequest =
       each: boolean;
       options: CreateOptions;
       password: string | null;
+      savedPassword: string | null;
       comment: string | null;
       exclude: string[];
       /** Makes an .exe instead of a plain archive. */
@@ -413,7 +427,11 @@ export type JobRequest =
       options: CreateOptions;
       password: string | null;
       /** `keep` takes the password of the original. */
-      newPassword: { kind: "keep" } | { kind: "none" } | { kind: "set"; password: string };
+      newPassword:
+        | { kind: "keep" }
+        | { kind: "none" }
+        | { kind: "set"; password: string }
+        | { kind: "saved"; id: string };
       conflicts: ConflictPolicy;
     }
   | { kind: "repair"; archive: string }
@@ -468,6 +486,14 @@ export type JobEvent =
 
 export type Question =
   | {
+      kind: "review";
+      archive: string;
+      entries: string[];
+      count: number;
+      other: boolean;
+      restrict: boolean;
+    }
+  | {
       kind: "password";
       archive: string;
       entry: string | null;
@@ -481,6 +507,7 @@ export type Question =
     };
 
 export type Answer =
+  | { kind: "review"; action: "extract" | "omit" | "restrict" }
   | { kind: "password"; password: string; save: boolean }
   | { kind: "conflict"; action: "rename" | "overwrite" | "skip"; all: boolean }
   /** Leave this archive out and go on with the next one. */
@@ -500,6 +527,9 @@ export interface JobResult {
   destination: string | null;
   /** Files or folders created, for "Show in folder". */
   outputs: string[];
+  /** Actual file names on disk after extraction, for this window's history. */
+  written: string[];
+  fullyExtracted: boolean;
   /** Size of the created archive. */
   outputSize: number | null;
   seconds: number;
@@ -557,6 +587,8 @@ export interface DropEvent {
   y: number;
 }
 
+export type UpdateMode = "check" | "install" | "prepare" | "apply" | "discard";
+
 /** All methods reject with a `Problem`. */
 export interface Backend {
   startup(): Promise<Startup>;
@@ -567,7 +599,7 @@ export interface Backend {
   changeSystem(change: SystemChange): Promise<SystemState>;
   openSystemSettings(): Promise<void>;
   power(action: "sleep" | "shutdown"): Promise<void>;
-  checkUpdate(install: boolean): Promise<string | null>;
+  checkUpdate(mode: UpdateMode): Promise<string | null>;
   inspectArchive(archive: number, action: "scan" | "mount"): Promise<void>;
   /** Writes the settings to a file. Passwords are not among them. */
   exportSettings(path: string): Promise<void>;
@@ -621,6 +653,8 @@ export interface Backend {
   }): Promise<string | null>;
   /** Show a file in Explorer, Finder or the file manager. */
   reveal(path: string): Promise<void>;
+  /** Ask to attach the most recently created archives to a new message. */
+  composeMail(): Promise<void>;
   /** Moves files to the trash. */
   trash(paths: string[]): Promise<void>;
   openUrl(url: string): Promise<void>;

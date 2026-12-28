@@ -612,6 +612,39 @@ fn what_a_window_opens_for() {
             archives: vec![a.clone()]
         }
     );
+    let books = place.path("books");
+    fs::create_dir(&books).unwrap();
+    change_settings(&desktop, |settings| {
+        settings.extract.trash_archive = true;
+        settings.extract.conflicts = ConflictPolicy::Overwrite;
+        settings
+            .extract_presets
+            .push(babydeer_app::settings::ExtractPreset {
+                name: "Books".into(),
+                path: books.clone(),
+                folder: FolderMode::Always,
+                conflicts: ConflictPolicy::Rename,
+            });
+    });
+    let JobRequest::Extract {
+        archives,
+        destination,
+        folder,
+        conflicts,
+        trash_archive,
+        ..
+    } = request(menu(&["extract-preset", "Books"]))
+    else {
+        panic!("missing extraction target")
+    };
+    assert_eq!(archives, std::slice::from_ref(&a));
+    assert_eq!(destination, Some(books.clone()));
+    assert_eq!(folder, FolderMode::Always);
+    assert_eq!(conflicts, ConflictPolicy::Rename);
+    assert!(!trash_archive);
+    assert_eq!(menu(&["extract-preset", "Gone"]), menu(&["extract-to"]));
+    fs::remove_dir(&books).unwrap();
+    assert_eq!(menu(&["extract-preset", "Books"]), menu(&["extract-to"]));
     assert_eq!(menu(&["open"]), open);
     assert_eq!(
         menu(&["convert"]),
@@ -740,6 +773,10 @@ fn several_archives_go_to_a_common_folder() {
     let result = done(&desktop, request);
     assert_eq!(result.destination, Some(place.path("")));
     assert_eq!(result.outputs, [place.path("a"), place.path("only.txt")]);
+    assert_eq!(
+        result.written,
+        [place.path("a/1"), place.path("a/2"), place.path("only.txt")]
+    );
     assert_eq!(host.opened(), [place.path("")]);
 
     // A folder of its own is opened, a single file is shown among the others.
@@ -752,6 +789,15 @@ fn several_archives_go_to_a_common_folder() {
     request["openFolder"] = json!(true);
     done(&desktop, request);
     assert_eq!(*host.revealed.lock().unwrap(), [place.path("out/only.txt")]);
+    change_settings(&desktop, |settings| settings.remember = false);
+    let forgotten = done(&desktop, extract(&[&b], Some(&place.path("private"))));
+    assert!(forgotten.written.is_empty());
+    assert!(forgotten.fully_extracted);
+    let mut skip = extract(&[&b], Some(&place.path("private")));
+    skip["conflicts"] = json!("skip");
+    let skipped = done(&desktop, skip);
+    assert!(!skipped.fully_extracted);
+    assert_eq!(forgotten.files, 1);
 }
 
 #[test]
@@ -824,6 +870,98 @@ fn testing_converting_and_repairing() {
 }
 
 #[test]
+fn chosen_saved_password_is_applied_by_the_desktop() {
+    let place = Place::with_all_formats();
+    let (desktop, _) = desktop(&place.app);
+    change_settings(&desktop, |s| s.use_saved_passwords = false);
+    let input = place.write("record.txt", "data");
+    let output = place.path("protected.7z");
+    let mut request = create(&[&input], &output, "7z", None);
+    request["options"]["encryptNames"] = json!(Settings::default().create.options.encrypt_names);
+    request["savedPassword"] = json!("Work");
+
+    // A stale selection must never produce a plain archive.
+    let (result, _) = run(&desktop, request.clone(), &[]);
+    assert_eq!(result.outcome, Outcome::Failed);
+    assert!(!output.exists());
+    desktop.add_password("Work", "office password").unwrap();
+    let mut ambiguous = request.clone();
+    ambiguous["password"] = json!("typed");
+    assert_eq!(run(&desktop, ambiguous, &[]).0.outcome, Outcome::Failed);
+    assert!(!output.exists());
+
+    done(&desktop, request);
+    let stranger = place_desktop(&place);
+    assert_eq!(
+        try_open(&stranger, &output, None).unwrap_err().code(),
+        ErrorCode::PasswordRequired
+    );
+    let opened = try_open(&stranger, &output, Some("office password")).unwrap();
+    assert!(opened.details.names_encrypted);
+    assert_eq!(names(&stranger, opened.id, ""), ["record.txt"]);
+}
+
+#[test]
+fn templates_name_suggestions_shell_and_individual_archives() {
+    let place = Place::with_all_formats();
+    let (desktop, _) = desktop(&place.app);
+    let path = place.write("한글%Y.txt", "test");
+    let mut settings = desktop.app().settings().0;
+    settings
+        .set("create.nameTemplate", "backup-{name}-%Y%m%d")
+        .unwrap();
+    settings.set("create.dateSuffix", "custom").unwrap();
+    desktop.save_settings(&settings).unwrap();
+    let suggested = desktop
+        .suggest_output(std::slice::from_ref(&path), "tar.gz")
+        .unwrap();
+    let name = suggested.file_name().unwrap().to_str().unwrap();
+    let date = name
+        .strip_prefix("backup-한글%Y-")
+        .unwrap()
+        .strip_suffix(".tar.gz")
+        .unwrap();
+    assert_eq!(date.len(), 8);
+    assert!(date.bytes().all(|b| b.is_ascii_digit()));
+
+    settings
+        .set("create.nameTemplate", "backup-{name}")
+        .unwrap();
+    desktop.save_settings(&settings).unwrap();
+    let intent = desktop.intent(
+        [
+            OsString::from("--shell-verb"),
+            "compress-zip".into(),
+            path.clone().into(),
+        ],
+        &place.path(""),
+    );
+    let Intent::Task { request } = intent else {
+        panic!("expected a shell task")
+    };
+    let JobRequest::Create { output, .. } = *request else {
+        panic!("expected a creation")
+    };
+    assert_eq!(output.unwrap(), place.path("backup-한글%Y.zip"));
+    let mut request = create(&[&path], &place.path("each"), "zip", None);
+    request["each"] = json!(true);
+    assert_eq!(
+        done(&desktop, request).outputs,
+        [place.path("each/backup-한글%Y.zip")]
+    );
+    for bad in [
+        "%Y",
+        "../{name}",
+        "C:\\path-{name}",
+        "{name}%n",
+        "{name}{name}",
+        "{name}%",
+    ] {
+        assert!(settings.set("create.nameTemplate", bad).is_err(), "{bad}");
+    }
+}
+
+#[test]
 fn desktop_limits_and_date_suffix_follow_the_settings() {
     use babydeer_app::settings::DateSuffix;
     let place = Place::new();
@@ -888,4 +1026,148 @@ fn file_promises_wait_for_a_drop_and_never_replace_a_target() {
     assert_eq!(place.read("a (2).txt"), "kept");
     desktop.close(id);
     assert!(desktop.promised_bytes(id, file).is_err());
+}
+
+#[test]
+fn review_selected_files_before_extracting_anything() {
+    let place = Place::new();
+    let (desktop, _host) = desktop(&place.app);
+    let archive = place.archive(
+        "mail.tbox",
+        &[
+            ("readme.txt", "welcome"),
+            ("notes/run.ps1", "script"),
+            ("other.lnk", "shortcut"),
+            ("report.pdf.EXE", "program"),
+            ("a\u{202e}b.txt", "hidden"),
+        ],
+    );
+    let out = place.path("out");
+    let mut request = extract(&[&archive], Some(&out));
+    request["trashArchive"] = json!(true);
+    let (cancelled, events) = run(&desktop, request.clone(), &[json!({"kind":"cancel"})]);
+    assert_eq!(cancelled.outcome, Outcome::Cancelled);
+    assert!(!out.exists());
+    let question = events
+        .iter()
+        .find_map(|event| match event {
+            JobEvent::Question { question, .. } => Some(json!(question)),
+            _ => None,
+        })
+        .unwrap();
+    assert_eq!(question["kind"], "review");
+    assert_eq!(question["archive"], "mail.tbox");
+    assert_eq!(question["count"], 4);
+    assert_eq!(
+        question["entries"],
+        json!(["report.pdf.EXE", r"a\u{202e}b.txt", "notes/run.ps1"])
+    );
+    assert_eq!(question["other"], true);
+
+    let (filtered, _) = run(
+        &desktop,
+        request.clone(),
+        &[json!({"kind":"review","action":"omit"})],
+    );
+    assert_eq!(filtered.outcome, Outcome::Done);
+    assert_eq!(filtered.files, 1);
+    assert!(!filtered.fully_extracted);
+    assert_eq!(place.read("out/readme.txt"), "welcome");
+    assert!(archive.exists());
+
+    request["entries"] = json!(["readme.txt"]);
+    assert_eq!(done(&desktop, request.clone()).files, 1);
+    request["entries"] = json!(["notes"]);
+    let (confirmed, _) = run(
+        &desktop,
+        request,
+        &[json!({"kind":"review","action":"extract"})],
+    );
+    assert_eq!(confirmed.outcome, Outcome::Done);
+    assert_eq!(place.read("out/notes/run.ps1"), "script");
+}
+
+#[test]
+fn a_review_answer_never_carries_over_to_the_next_archive() {
+    let place = Place::new();
+    let (desktop, _host) = desktop(&place.app);
+    let one = place.archive("one.tbox", &[("first.cmd", "script")]);
+    let two = place.archive("two.tbox", &[(".EXE", "program")]);
+    let three = place.archive("three.tbox", &[("readme.txt", "safe")]);
+    let out = place.path("out");
+    let (result, _) = run(
+        &desktop,
+        extract(&[&one, &two, &three], Some(&out)),
+        &[
+            json!({"kind":"review","action":"extract"}),
+            json!({"kind":"cancel"}),
+        ],
+    );
+    assert_eq!(result.outcome, Outcome::Cancelled);
+    assert_eq!(place.read("out/first.cmd"), "script");
+    assert!(!out.join(".EXE").exists());
+    assert!(!out.join("readme.txt").exists());
+}
+
+#[test]
+fn scans_count_skips_and_stop_on_detection() {
+    let place = Place::new();
+    let (desktop, _host) = desktop(&place.app);
+    let path = place.archive(
+        "scan.tbox",
+        &[("empty", ""), ("inner/a", "one"), ("b", "two")],
+    );
+    let id = open(&desktop, &path).id;
+    let mut seen = vec![];
+    let report = desktop
+        .scan_members(id, |name, data| {
+            seen.push(data.to_vec());
+            Some(name == "inner/a")
+        })
+        .unwrap();
+    assert_eq!(seen, [b"one"]);
+    assert_eq!(report.detection.as_deref(), Some("inner/a"));
+    assert_eq!((report.checked, report.skipped), (1, 2));
+    let missing = desktop.scan_members(id, |_, _| None).unwrap();
+    assert_eq!((missing.checked, missing.skipped), (0, 3));
+    desktop.close(id);
+    assert!(desktop.scan_members(id, |_, _| Some(false)).is_err());
+}
+
+#[test]
+fn large_file_drag_streams_past_the_in_memory_limit() {
+    use std::io::{Read, Seek, SeekFrom, Write};
+    let place = Place::with_all_formats();
+    let (desktop, _) = desktop(&place.app);
+    let data = "large".repeat(3_500_000);
+    let source = place.write("a.txt", &data);
+    let path = place.path("large.zip");
+    let mut request = create(&[&source], &path, "zip", None);
+    request["options"]["method"] = json!("store");
+    done(&desktop, request);
+    let id = open(&desktop, &path).id;
+    let files = desktop.promised_files(id, &["a.txt".into()], true).unwrap();
+    let file = files.first().unwrap();
+    assert!(desktop.promised_bytes(id, file).is_err());
+    let mut stream = desktop.promised_stream(id, file).unwrap();
+    let mut output = String::new();
+    stream.read_to_string(&mut output).unwrap();
+    assert!(data == output);
+    let mut changed = file.clone();
+    changed.size = Some(1);
+    assert!(desktop.promised_stream(id, &changed).is_err());
+    desktop.close(id);
+    assert!(desktop.promised_stream(id, file).is_err());
+
+    // A bad checksum must fail the transfer before the advertised length.
+    let mut zip = fs::OpenOptions::new().write(true).open(&path).unwrap();
+    zip.seek(SeekFrom::Start(1 << 20)).unwrap();
+    zip.write_all(b"!").unwrap();
+    drop(zip);
+    let id = open(&desktop, &path).id;
+    let files = desktop.promised_files(id, &["a.txt".into()], true).unwrap();
+    let mut stream = desktop.promised_stream(id, files.first().unwrap()).unwrap();
+    let mut bytes = Vec::new();
+    assert!(stream.read_to_end(&mut bytes).is_err());
+    assert!(bytes.len() < data.len());
 }

@@ -4,6 +4,7 @@
   "extract-smart": "おまかせ展開",
   "extract-folder": "「{name}」に展開",
   "extract-to": "展開先を指定…",
+  "extract-preset": "「{name}」に展開",
   "test": "圧縮ファイルを検査",
   "convert": "変換…",
   "compress": "圧縮…",

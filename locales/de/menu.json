@@ -4,6 +4,7 @@
   "extract-smart": "Intelligent entpacken",
   "extract-folder": "Nach „{name}“ entpacken",
   "extract-to": "Entpacken nach…",
+  "extract-preset": "Nach „{name}“ entpacken",
   "test": "Archiv prüfen",
   "convert": "Umwandeln…",
   "compress": "Komprimieren…",
