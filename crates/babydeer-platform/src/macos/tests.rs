@@ -407,6 +407,24 @@ fn finder_recognises_declared_types_and_refresh_restores_missing_services() {
 }
 
 #[test]
+fn refresh_does_not_bring_back_a_menu_that_is_removed_meanwhile() {
+    let computer = Computer::new();
+    computer.apply(&[]);
+    let services = computer.user.home.join("Library/Services");
+    assert!(!files::entries(&services).is_empty());
+    *computer.mac.removed_meanwhile.borrow_mut() = Some(services.clone());
+    refresh_in(
+        &computer.mac,
+        &computer.user,
+        &computer.programs,
+        &Options::default(),
+    )
+    .unwrap();
+    assert!(computer.mac.removed_meanwhile.borrow().is_none());
+    assert!(!services.exists());
+}
+
+#[test]
 fn an_old_finder_menu_keeps_smart_extraction_only_until_disabled() {
     let computer = Computer::new();
     computer.apply(&[]);

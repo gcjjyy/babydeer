@@ -11,6 +11,8 @@
 - The start screen has one large place to drop files, with the recent archives
   below. The list of an archive has more room, and settings are grouped.
 - The app, the archive formats and self-extracting programs have new icons.
+- On macOS, the Finder menu no longer comes back if it is removed while the app
+  is starting.
 - Update packages are signed. This release has no Apple notarization or Windows
   publisher certificate, so the system may ask before first launch.
 

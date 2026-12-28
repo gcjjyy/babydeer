@@ -186,7 +186,7 @@ fn refresh_in(mac: &dyn Mac, user: &User, programs: &Programs, options: &Options
             let commands = MenuCommand::enabled(&Menu::of(Some(menu)), &options.presets);
             results.push(
                 check_place(app).and_then(|()| {
-                    quick_actions::install(mac, user, app, &options.texts, &commands)
+                    quick_actions::refresh(mac, user, app, &options.texts, &commands)
                 }),
             );
         }

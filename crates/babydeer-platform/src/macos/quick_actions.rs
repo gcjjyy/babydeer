@@ -134,6 +134,34 @@ pub fn install(
     texts: &Texts,
     commands: &[MenuCommand],
 ) -> Result<()> {
+    let wanted = wanted(mac, user, app, texts, commands);
+    replace(mac, app, &installed(user), &wanted)
+}
+
+/// Like `install`, unless the menu is not there any more. Asking the system about types
+/// takes a while, and somebody may remove the menu in the meantime.
+pub fn refresh(
+    mac: &dyn Mac,
+    user: &User,
+    app: &Path,
+    texts: &Texts,
+    commands: &[MenuCommand],
+) -> Result<()> {
+    let wanted = wanted(mac, user, app, texts, commands);
+    let before = installed(user);
+    if before.is_empty() {
+        return Ok(());
+    }
+    replace(mac, app, &before, &wanted)
+}
+
+fn wanted(
+    mac: &dyn Mac,
+    user: &User,
+    app: &Path,
+    texts: &Texts,
+    commands: &[MenuCommand],
+) -> Vec<QuickAction> {
     let types = TYPES.iter().filter(|t| t.is_in_menu(System::Macos));
     let mut archives = BTreeSet::new();
     for ty in types {
@@ -156,13 +184,20 @@ pub fn install(
             workflow: WORKFLOW.replace("@COMMAND@", &escape(&command_line(app, command))),
         }
     };
-    let wanted: Vec<QuickAction> = commands.iter().enumerate().map(quick_action).collect();
-    let before = installed(user);
+    commands.iter().enumerate().map(quick_action).collect()
+}
+
+fn replace(
+    mac: &dyn Mac,
+    app: &Path,
+    before: &[QuickAction],
+    wanted: &[QuickAction],
+) -> Result<()> {
     let is_same = |(a, b): (&QuickAction, &QuickAction)| {
         a.path == b.path && a.info == b.info && a.workflow == b.workflow
     };
     let labels: Vec<String> = wanted.iter().map(QuickAction::label).collect();
-    if before.len() == wanted.len() && before.iter().zip(&wanted).all(is_same) {
+    if before.len() == wanted.len() && before.iter().zip(wanted).all(is_same) {
         // Service preferences can disappear separately from the files.
         if mac.switch_on(&labels) {
             mac.update_menu();

@@ -60,6 +60,8 @@ pub mod pretended {
         /// Labels that are switched on.
         pub switches: RefCell<BTreeSet<String>>,
         pub updates: Cell<usize>,
+        /// A folder that somebody else removes while the system is asked about types.
+        pub removed_meanwhile: RefCell<Option<PathBuf>>,
     }
 
     impl Mac for Pretended {
@@ -108,6 +110,9 @@ pub mod pretended {
         }
 
         fn types_of(&self, extension: &str) -> Vec<String> {
+            if let Some(folder) = self.removed_meanwhile.take() {
+                std::fs::remove_dir_all(folder).unwrap();
+            }
             vec![format!("test.{extension}"), format!("other.{extension}")]
         }
 
