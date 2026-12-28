@@ -339,7 +339,7 @@ impl Worker<'_> {
             draft
                 .place
                 .folder
-                .check_execution_denied(draft.name.as_ref())
+                .restrict_draft(draft.name.as_ref(), draft.id)
                 .at_path(&shown)?;
         }
         self.mark(&draft.place, &draft.name, &file);

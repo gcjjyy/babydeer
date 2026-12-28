@@ -41,6 +41,7 @@ const FILE_SHARE_WRITE: u32 = 2;
 const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
 /// Open a link itself, not what it leads to.
 const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 
 const READ_ONLY: u32 = 0x01;
 const HIDDEN: u32 = 0x02;
@@ -151,17 +152,12 @@ impl Folder {
     /// https://learn.microsoft.com/windows-server/administration/windows-commands/icacls
     /// https://learn.microsoft.com/windows/win32/secauthz/ace-inheritance-rules
     pub fn deny_execution(&self) -> io::Result<()> {
-        use std::{
-            os::windows::process::CommandExt,
-            process::{Command, Stdio},
-        };
         // Hold it without delete sharing, even when open_real had to fall
         // back to a metadata-only handle. Never follow a substituted link.
         let held = itself()
             .read(true)
             .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
             .open(&self.path)?;
-        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
         let metadata = held.metadata()?;
         if FileId::of(&held)? != self.id
             || !metadata.is_dir()
@@ -170,13 +166,21 @@ impl Folder {
         {
             return Err(io::ErrorKind::PermissionDenied.into());
         }
+        Self::deny(&self.path, "*S-1-1-0:(OI)(IO)(X)")
+    }
+
+    fn deny(path: &Path, rule: &str) -> io::Result<()> {
+        use std::{
+            os::windows::process::CommandExt,
+            process::{Command, Stdio},
+        };
         let root = std::env::var_os("SystemRoot").ok_or(io::ErrorKind::NotFound)?;
         let system = Path::new(&root).join("System32");
         let status = Command::new(system.join("icacls.exe"))
             .current_dir(&system)
             .creation_flags(0x08000000)
-            .arg(&self.path)
-            .args(["/deny", "*S-1-1-0:(OI)(IO)(X)", "/L", "/Q"])
+            .arg(path)
+            .args(["/deny", rule, "/L", "/Q"])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -190,13 +194,43 @@ impl Folder {
 
     /// An ACL operation can appear to succeed on a filesystem that ignores
     /// it. Check each empty draft with this user's token before writing data.
-    pub fn check_execution_denied(&self, name: &OsStr) -> io::Result<()> {
+    pub fn restrict_draft(&self, name: &OsStr, id: FileId) -> io::Result<()> {
         const FILE_EXECUTE: u32 = 0x20;
-        match itself().access_mode(FILE_EXECUTE).open(self.path_of(name)?) {
-            Err(e) if e.raw_os_error() == Some(ERROR_ACCESS_DENIED) => Ok(()),
+        let path = self.path_of(name)?;
+        // Test an ordinary file open, without backup privileges.
+        let denied = || match File::options()
+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+            .access_mode(FILE_EXECUTE)
+            .open(&path)
+        {
+            Err(e) if e.raw_os_error() == Some(ERROR_ACCESS_DENIED) => Ok(true),
             Err(e) => Err(e),
-            Ok(_) => Err(io::ErrorKind::PermissionDenied.into()),
+            Ok(_) => Ok(false),
+        };
+        if denied()? {
+            return Ok(());
         }
+        // If the denial did not take effect through inheritance, apply it
+        // directly. Pin the empty draft and refuse links or substitutions.
+        let held = File::options()
+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+            .access_mode(FILE_READ_ATTRIBUTES)
+            .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
+            .open(&path)?;
+        let meta = held.metadata()?;
+        if FileId::of(&held)? != id
+            || !meta.is_file()
+            || meta.len() != 0
+            || meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+            || winapi_util::file::information(&held)?.number_of_links() != 1
+        {
+            return Err(io::ErrorKind::PermissionDenied.into());
+        }
+        Self::deny(&path, "*S-1-1-0:(X)")?;
+        if !denied()? {
+            return Err(io::ErrorKind::PermissionDenied.into());
+        }
+        Ok(())
     }
 
     /// Create a file for writing.

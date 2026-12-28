@@ -105,6 +105,33 @@ mod tests {
         file.write_all(content.as_bytes()).unwrap();
     }
 
+    #[cfg(windows)]
+    #[test]
+    fn restrict_only_the_new_draft_without_inherited_denial() {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        let (dir, folder) = temp();
+        let mut draft = folder.make_file(name("draft"), Access::Usual).unwrap();
+        let id = FileId::of(&draft).unwrap();
+        let other = folder.make_file(name("other"), Access::Usual).unwrap();
+        let executable = |file: &str| {
+            fs::File::options()
+                .access_mode(0x20)
+                .open(dir.path().join(file))
+        };
+        assert!(executable("draft").is_ok());
+        assert!(folder.restrict_draft(name("other"), id).is_err());
+        assert!(executable("other").is_ok());
+        folder.restrict_draft(name("draft"), id).unwrap();
+        draft.write_all(b"data").unwrap();
+        assert_eq!(
+            executable("draft").unwrap_err().kind(),
+            io::ErrorKind::PermissionDenied
+        );
+        assert!(executable("other").is_ok());
+        drop(other);
+    }
+
     /// `None` where links cannot be created: on Windows without a privilege.
     fn link(folder: &Folder, at: &str, target: &str, to_folder: bool) -> Option<()> {
         match folder.make_link(name(at), target, to_folder) {
