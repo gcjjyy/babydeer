@@ -18,6 +18,7 @@
 **맥에서는 [Homebrew](https://brew.sh/ko/)로 바로 설치할 수 있어요.**
 
 ```sh
+brew tap gcjjyy/tap
 brew install --cask gcjjyy/tap/babydeer
 ```
 

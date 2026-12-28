@@ -18,6 +18,7 @@ and handles ALZip's ALZ and EGG in both directions.
 **Install on macOS with [Homebrew](https://brew.sh):**
 
 ```sh
+brew tap gcjjyy/tap
 brew install --cask gcjjyy/tap/babydeer
 ```
 
