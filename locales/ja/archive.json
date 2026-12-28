@@ -1,0 +1,168 @@
+{
+  "opening": "開いています…",
+  "namesHidden": "ファイル名も暗号化されています。ロックを解除すると表示されます。",
+  "openAnother": "別の圧縮ファイルを開く",
+
+  "filters": "検索条件",
+  "contains": "ファイルの内容",
+  "minSize": "最小サイズ",
+  "maxSize": "最大サイズ",
+  "modifiedFrom": "更新日（開始）",
+  "modifiedTo": "更新日（終了）",
+  "moreResults": "結果をさらに表示",
+  "searchSkipped": "スキップしたファイル: {count} 件",
+  "previewClipped": "ファイルの先頭だけを表示しています。",
+  "previewText": "テキストプレビュー",
+  "sizeUnit": "サイズの単位",
+  "search": "検索",
+  "add": "追加",
+  "addFiles": "ファイルを追加",
+  "addFolder": "フォルダーを追加",
+  "createFolder": "新しいフォルダー",
+  "newFolderName": "新しいフォルダー",
+
+  "preview": "プレビュー",
+  "test": "検査",
+  "convert": "変換",
+  "repair": "修復",
+  "information": "情報",
+  "comment": "コメント",
+  "encoding": "ファイル名の文字コード",
+  "trash": "圧縮ファイルを削除",
+
+  "files": "ファイル一覧",
+  "actions": "操作",
+  "columns": "列",
+  "name": "名前",
+  "folder": "フォルダー",
+  "size": "サイズ",
+  "packedSize": "圧縮後",
+  "packedShare": "{size}（{share}）",
+  "modified": "更新日時",
+  "kind": "種類",
+  "method": "圧縮方式",
+  "checksum": "チェックサム",
+  "linkTarget": "リンク先",
+  "format": "形式",
+  "fileCount": "ファイル数",
+  "folderCount": "フォルダー数",
+  "encryption": "暗号化",
+  "notEncrypted": "なし",
+  "contentEncrypted": "内容のみ（名前は除く）",
+  "namesEncrypted": "内容と名前",
+  "solid": "ソリッド圧縮",
+  "encodingName": "ファイル名",
+  "volumes": "分割数",
+
+  "found": {
+    "other": "「{query}」の検索結果：{count}件"
+  },
+  "foundOfKind": {
+    "other": "{kind}：「{query}」の検索結果 {count}件"
+  },
+  "allOfKind": {
+    "other": "{kind}：圧縮ファイル全体で{count}個"
+  },
+  "where": "検索する範囲",
+  "wholeArchive": "圧縮ファイル全体",
+  "showAll": "すべてのファイルを表示",
+  "nothingFound": "見つかりませんでした",
+  "nothingFoundHint": "名前の一部だけで検索できます。*.jpg のように、* はどんな文字にも一致します。",
+  "emptyArchive": "この圧縮ファイルは空です",
+  "emptyFolder": "このフォルダーは空です",
+  "emptyHint": "ここにファイルをドロップすると追加できます。",
+
+  "open": "開く",
+  "showInItsFolder": "入っているフォルダーを表示",
+  "rename": "名前を変更",
+  "delete": "削除",
+  "newName": "新しい名前",
+  "name_empty": "名前を入力してください",
+  "name_slash": "名前に / や \\ は使えません",
+  "name_reserved": "この名前はシステムで使われています",
+  "name_taken": "同じ名前がすでにあります",
+
+  "extractTo": "展開先",
+  "chooseDestination": "展開先",
+  "besideArchive": "圧縮ファイルと同じ場所",
+  "newFolder": "新しいフォルダー",
+  "noFolder": "作らない",
+  "folder_smart": "必要な場合",
+  "folder_smart_note": "1つのフォルダーにまとまっていなければ作成",
+  "folder_always": "常に",
+  "folder_always_note": "圧縮ファイルと同じ名前で作成",
+  "folder_never": "作らない",
+  "folder_never_note": "ファイルを展開先に直接入れる",
+  "extractAll": "すべて展開",
+  "extractFiles": {
+    "other": "{count}個のファイルを展開"
+  },
+  "extractFolders": {
+    "other": "{count}個のフォルダーを展開"
+  },
+
+  "dropFiles": {
+    "other": "{count}個のファイルを {folder} に追加"
+  },
+  "dropArchives": {
+    "other": "{count}個の圧縮ファイルを開くか、この中に追加"
+  },
+  "cannotEdit": "この種類の圧縮ファイルは変更できません",
+  "droppedQuestion": {
+    "other": "{count}個の圧縮ファイルを開きますか、この中に追加しますか？"
+  },
+  "droppedHint": "追加すると、ファイルは {folder} に入ります。",
+  "openDropped": "開く",
+  "isProgram": "{name} はプログラムです",
+  "isKind": "{type}（末尾が {end}）",
+  "isDisguised": "名前は文書のように見えますが、末尾は {end} です。よく使われる偽装の手口です。",
+  "programHint": "入手元を信頼できる場合にのみ起動してください。ほとんどのプログラムは周りのファイルも必要なので、先にすべて展開することをおすすめします。",
+  "extractEverything": "すべて展開",
+  "runAnyway": "このまま実行",
+
+  "namesReadAs": "ファイル名は {encoding} として読み込みました。",
+  "change": "変更",
+  "encodingQuestion": "正しく読めるのはどの行ですか？",
+  "otherEncoding": "ほかの文字コード",
+  "entryChanged": "{name} が別のアプリで変更されました。",
+  "entriesChanged": {
+    "other": "{count}個のファイルが別のアプリで変更されました。"
+  },
+  "saveEntry": "圧縮ファイルに保存",
+
+  "deleteFile": "{name} を削除しますか？",
+  "deleteFolder": "フォルダー {name} を削除しますか？",
+  "deleteMany": {
+    "other": "{count}個の項目を削除しますか？"
+  },
+  "deleteForever": "圧縮ファイルから削除したものは元に戻せません。",
+  "deleteFiles": {
+    "other": "{count}個のファイルを削除"
+  },
+  "trashQuestion": "{name} を削除しますか？",
+  "trashHint": "圧縮ファイルはごみ箱に移動します。ごみ箱から元に戻せます。",
+  "trashConfirm": "ごみ箱に移動",
+  "saveComment": "コメントを保存",
+
+  "preview_too-big": "ファイルが大きすぎるためプレビューできません。ダブルクリックすると開きます。",
+  "preview_unknown-type": "この種類のファイルはプレビューできません。",
+  "preview_encrypted": "内容が暗号化されているため、プレビューできません。",
+  "preview_solid": "このファイルより前をすべて展開する必要があるため、プレビューには時間がかかります。ダブルクリックすると開きます。",
+  "folders": "フォルダー",
+  "showFolders": "フォルダーを表示",
+  "view": "表示",
+  "asList": "一覧",
+  "asPictures": "サムネイル",
+  "copy": "コピー",
+  "copyNames": { "other": "名前をコピー" },
+  "namesCopied": {
+    "other": "{count}件の名前をコピーしました"
+  },
+  "paste": "コピーしたファイルを貼り付け",
+  "nothingToPaste": "コピーしたファイルはまだありません",
+  "setPassword": "パスワードを設定",
+  "changePassword": "パスワードを変更",
+  "removePassword": "パスワードを解除",
+  "passwordHint": "すべてのファイルを暗号化し直すため、大きい圧縮ファイルは時間がかかります。",
+  "cannotEditInside": "圧縮ファイルの中にある圧縮ファイルは変更できません"
+}

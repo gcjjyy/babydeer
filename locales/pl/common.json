@@ -1,0 +1,56 @@
+{
+  "appName": "Baby Deer",
+  "home": "Start",
+  "back": "Wstecz",
+  "settings": "Ustawienia",
+  "more": "Więcej czynności",
+  "openArchive": "Otwórz archiwum",
+  "compressFiles": "Kompresuj pliki",
+  "close": "Zamknij",
+  "cancel": "Anuluj",
+  "dismiss": "Odrzuć",
+  "clear": "Wyczyść",
+  "show": "Pokaż",
+  "hide": "Ukryj",
+  "play": "Odtwórz",
+  "pause": "Wstrzymaj",
+  "position": "Pozycja",
+  "yes": "Tak",
+  "no": "Nie",
+  "files": {
+    "one": "{count} plik",
+    "few": "{count} pliki",
+    "many": "{count} plików",
+    "other": "{count} pliku"
+  },
+  "archives": {
+    "one": "{count} archiwum",
+    "few": "{count} archiwa",
+    "many": "{count} archiwów",
+    "other": "{count} archiwum"
+  },
+  "folders": {
+    "one": "{count} folder",
+    "few": "{count} foldery",
+    "many": "{count} folderów",
+    "other": "{count} folderu"
+  },
+  "filesAndSize": "{files}, {size}",
+  "selected": {
+    "one": "Zaznaczono: {count}",
+    "few": "Zaznaczono: {count}",
+    "many": "Zaznaczono: {count}",
+    "other": "Zaznaczono: {count}"
+  },
+  "kindsInside": "Co jest w środku",
+  "kindCount": "{kind}: {files}",
+  "kindSummary": "{kind}: {files}, {size}",
+  "encrypted": "Zaszyfrowane",
+  "location": "Bieżący folder",
+  "foldersBetween": "Foldery pośrednie",
+  "downloads": "Pobrane",
+  "documents": "Dokumenty",
+  "desktop": "Pulpit",
+  "usedLately": "Ostatnio używane",
+  "otherFolder": "Inny folder…"
+}

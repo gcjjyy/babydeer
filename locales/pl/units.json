@@ -1,0 +1,51 @@
+{
+  "bytes": "{value} B",
+  "kilobytes": "{value} KB",
+  "megabytes": "{value} MB",
+  "gigabytes": "{value} GB",
+  "terabytes": "{value} TB",
+  "petabytes": "{value} PB",
+  "perSecond": "{size}/s",
+  "seconds": {
+    "one": "{count} sekunda",
+    "few": "{count} sekundy",
+    "many": "{count} sekund",
+    "other": "{count} sekundy"
+  },
+  "minutes": {
+    "one": "{count} minuta",
+    "few": "{count} minuty",
+    "many": "{count} minut",
+    "other": "{count} minuty"
+  },
+  "fullHours": {
+    "one": "{count} godzina",
+    "few": "{count} godziny",
+    "many": "{count} godzin",
+    "other": "{count} godziny"
+  },
+  "hours": {
+    "one": "{count} godz. {minutes} min",
+    "few": "{count} godz. {minutes} min",
+    "many": "{count} godz. {minutes} min",
+    "other": "{count} godz. {minutes} min"
+  },
+  "secondsLeft": {
+    "one": "Pozostała {count} sekunda",
+    "few": "Pozostały {count} sekundy",
+    "many": "Pozostało {count} sekund",
+    "other": "Pozostało {count} sekundy"
+  },
+  "minutesLeft": {
+    "one": "Pozostała {count} minuta",
+    "few": "Pozostały {count} minuty",
+    "many": "Pozostało {count} minut",
+    "other": "Pozostało {count} minuty"
+  },
+  "hoursLeft": {
+    "one": "Pozostało: {count} godz. {minutes} min",
+    "few": "Pozostało: {count} godz. {minutes} min",
+    "many": "Pozostało: {count} godz. {minutes} min",
+    "other": "Pozostało: {count} godz. {minutes} min"
+  }
+}

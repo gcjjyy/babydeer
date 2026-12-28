@@ -1,0 +1,27 @@
+{
+  "welcome": "圧縮ファイルをドロップすると開き、ほかのファイルをドロップすると圧縮します。",
+  "recent": "最近開いたファイル",
+  "missing": "見つかりません",
+
+  "openOne": "{name} を開く",
+  "openMany": {
+    "other": "{count}個の圧縮ファイルを開く"
+  },
+  "compressOne": "{name} を圧縮",
+  "compressMany": {
+    "other": "{count}個のファイルを圧縮"
+  },
+
+  "bothQuestion": "圧縮ファイルを開きますか、すべてを圧縮しますか？",
+  "bothHint": {
+    "other": "{count}個のファイルのうち{archives}個が圧縮ファイルです。"
+  },
+  "archivesQuestion": {
+    "other": "{count}個の圧縮ファイルをどうしますか？"
+  },
+  "moreArchives": { "other": "ほか{count}件" },
+  "besideEach": "各圧縮ファイルと同じ場所",
+  "extractAll": "すべて展開",
+  "convertAll": "すべて変換",
+  "openEach": "別々に開く"
+}

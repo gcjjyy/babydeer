@@ -1,0 +1,180 @@
+{
+  "opening": "Apertura…",
+  "namesHidden": "Anche i nomi dei file sono crittografati: si vedranno dopo lo sblocco.",
+  "openAnother": "Apri un altro archivio",
+
+  "filters": "Filtri di ricerca",
+  "contains": "Contiene testo",
+  "minSize": "Dimensione min.",
+  "maxSize": "Dimensione max.",
+  "modifiedFrom": "Modificato dal",
+  "modifiedTo": "Modificato fino al",
+  "moreResults": "Altri risultati",
+  "searchSkipped": "File ignorati: {count}",
+  "previewClipped": "Viene mostrato solo l’inizio del file.",
+  "previewText": "Anteprima del testo",
+  "sizeUnit": "Unità di misura",
+  "search": "Cerca",
+  "add": "Aggiungi",
+  "addFiles": "Aggiungi file",
+  "addFolder": "Aggiungi cartella",
+  "createFolder": "Nuova cartella",
+  "newFolderName": "Nuova cartella",
+
+  "preview": "Anteprima",
+  "test": "Verifica",
+  "convert": "Converti",
+  "repair": "Ripara",
+  "information": "Informazioni",
+  "comment": "Commento",
+  "encoding": "Codifica dei nomi dei file",
+  "trash": "Elimina archivio",
+
+  "files": "File",
+  "actions": "Azioni",
+  "columns": "Colonne",
+  "name": "Nome",
+  "folder": "Cartella",
+  "size": "Dimensione",
+  "packedSize": "Compresso",
+  "packedShare": "{size} ({share})",
+  "modified": "Ultima modifica",
+  "kind": "Tipo",
+  "method": "Metodo",
+  "checksum": "Checksum",
+  "linkTarget": "Collegamento a",
+  "format": "Formato",
+  "fileCount": "File",
+  "folderCount": "Cartelle",
+  "encryption": "Crittografia",
+  "notEncrypted": "Nessuna",
+  "contentEncrypted": "Il contenuto, ma non i nomi",
+  "namesEncrypted": "Contenuto e nomi",
+  "solid": "Blocco solido",
+  "encodingName": "Nomi dei file",
+  "volumes": "Parti",
+
+  "found": {
+    "one": "{count} risultato per «{query}»",
+    "other": "{count} risultati per «{query}»"
+  },
+  "foundOfKind": {
+    "one": "{kind}: {count} risultato per «{query}»",
+    "other": "{kind}: {count} risultati per «{query}»"
+  },
+  "allOfKind": {
+    "one": "{kind}: {count} file in tutto l’archivio",
+    "other": "{kind}: {count} file in tutto l’archivio"
+  },
+  "where": "Dove cercare",
+  "wholeArchive": "Tutto l’archivio",
+  "showAll": "Mostra tutti i file",
+  "nothingFound": "Nessun risultato",
+  "nothingFoundHint": "Basta una parte del nome. L’asterisco * sta per qualsiasi carattere, come in *.jpg.",
+  "emptyArchive": "Questo archivio è vuoto",
+  "emptyFolder": "Questa cartella è vuota",
+  "emptyHint": "Trascina qui i file per aggiungerli.",
+
+  "open": "Apri",
+  "showInItsFolder": "Mostra nella sua cartella",
+  "rename": "Rinomina",
+  "delete": "Elimina",
+  "newName": "Nuovo nome",
+  "name_empty": "Inserisci un nome",
+  "name_slash": "Un nome non può contenere / o \\",
+  "name_reserved": "Questo nome è riservato al sistema",
+  "name_taken": "Questo nome è già in uso qui",
+
+  "extractTo": "Estrai in",
+  "chooseDestination": "Estrai in",
+  "besideArchive": "Accanto all’archivio",
+  "newFolder": "Nuova cartella",
+  "noFolder": "Nessuna",
+  "folder_smart": "Se serve",
+  "folder_smart_note": "Tranne quando i file sono già in un’unica cartella",
+  "folder_always": "Sempre",
+  "folder_always_note": "Con il nome dell’archivio",
+  "folder_never": "Mai",
+  "folder_never_note": "I file finiscono direttamente nella destinazione",
+  "extractAll": "Estrai tutto",
+  "extractFiles": {
+    "one": "Estrai {count} file",
+    "other": "Estrai {count} file"
+  },
+  "extractFolders": {
+    "one": "Estrai {count} cartella",
+    "other": "Estrai {count} cartelle"
+  },
+
+  "dropFiles": {
+    "one": "Aggiungi {count} file a {folder}",
+    "other": "Aggiungi {count} file a {folder}"
+  },
+  "dropArchives": {
+    "one": "Apri l’archivio o aggiungilo a questo",
+    "other": "Apri {count} archivi o aggiungili a questo"
+  },
+  "cannotEdit": "Questo tipo di archivio non si può modificare",
+  "droppedQuestion": {
+    "one": "Aprire l’archivio o aggiungerlo a questo?",
+    "other": "Aprire i {count} archivi o aggiungerli a questo?"
+  },
+  "droppedHint": "Aggiungendo, i file vengono messi in {folder}.",
+  "openDropped": "Apri",
+  "isProgram": "{name} è un programma",
+  "isKind": "{type}, con estensione {end}",
+  "isDisguised": "Il nome sembra quello di un documento, ma finisce in {end}. È un trucco diffuso.",
+  "programHint": "Avvialo solo se ti fidi della sua provenienza. La maggior parte dei programmi ha bisogno anche dei file che ha accanto: meglio prima estrarre tutto.",
+  "extractEverything": "Estrai tutto",
+  "runAnyway": "Esegui comunque",
+
+  "namesReadAs": "Codifica usata per i nomi dei file: {encoding}.",
+  "change": "Cambia",
+  "encodingQuestion": "Quale riga è leggibile?",
+  "otherEncoding": "Altra codifica",
+  "entryChanged": "{name} è stato modificato in un altro programma.",
+  "entriesChanged": {
+    "one": "{count} file è stato modificato in un altro programma.",
+    "other": "{count} file sono stati modificati in altri programmi."
+  },
+  "saveEntry": "Salva nell’archivio",
+
+  "deleteFile": "Eliminare {name}?",
+  "deleteFolder": "Eliminare la cartella {name}?",
+  "deleteMany": {
+    "one": "Eliminare {count} elemento?",
+    "other": "Eliminare {count} elementi?"
+  },
+  "deleteForever": "Ciò che si elimina da un archivio non si può recuperare.",
+  "deleteFiles": {
+    "one": "Elimina {count} file",
+    "other": "Elimina {count} file"
+  },
+  "trashQuestion": "Eliminare {name}?",
+  "trashHint": "L’archivio viene spostato nel cestino, da dove si può recuperare.",
+  "trashConfirm": "Sposta nel cestino",
+  "saveComment": "Salva commento",
+
+  "preview_too-big": "Questo file è troppo grande per un’anteprima. Si apre con un doppio clic.",
+  "preview_unknown-type": "Non c’è anteprima per questo tipo di file.",
+  "preview_encrypted": "Il contenuto è crittografato, quindi non c’è anteprima.",
+  "preview_solid": "L’anteprima richiederebbe molto tempo, perché bisogna decomprimere tutto ciò che precede questo file. Si apre con un doppio clic.",
+  "folders": "Cartelle",
+  "showFolders": "Mostra cartelle",
+  "view": "Vista",
+  "asList": "Elenco",
+  "asPictures": "Miniature",
+  "copy": "Copia",
+  "copyNames": { "one": "Copia nome", "other": "Copia nomi" },
+  "namesCopied": {
+    "one": "{count} nome copiato",
+    "other": "{count} nomi copiati"
+  },
+  "paste": "Incolla i file copiati",
+  "nothingToPaste": "Non è ancora stato copiato nessun file",
+  "setPassword": "Imposta password",
+  "changePassword": "Cambia password",
+  "removePassword": "Rimuovi password",
+  "passwordHint": "Tutti i file vengono crittografati di nuovo: per un archivio grande ci vuole un po’.",
+  "cannotEditInside": "Un archivio contenuto in un altro non si può modificare"
+}

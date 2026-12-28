@@ -1,0 +1,27 @@
+{
+  "welcome": "Jatuhkan arsip untuk membukanya, atau file apa pun untuk mengompresnya.",
+  "recent": "Baru dibuka",
+  "missing": "sudah tidak ada",
+
+  "openOne": "Buka {name}",
+  "openMany": {
+    "other": "Buka {count} arsip"
+  },
+  "compressOne": "Kompres {name}",
+  "compressMany": {
+    "other": "Kompres {count} file"
+  },
+
+  "bothQuestion": "Buka arsipnya, atau kompres semuanya?",
+  "bothHint": {
+    "other": "{archives} dari {count} file tersebut adalah arsip."
+  },
+  "archivesQuestion": {
+    "other": "Apa yang akan dilakukan dengan {count} arsip ini?"
+  },
+  "moreArchives": { "other": "dan {count} lagi" },
+  "besideEach": "Di samping tiap arsip",
+  "extractAll": "Ekstrak semua",
+  "convertAll": "Konversi semua",
+  "openEach": "Buka satu per satu"
+}

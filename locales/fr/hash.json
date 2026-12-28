@@ -1,0 +1,35 @@
+{
+  "title": "Sommes de contrôle",
+  "titleOf": "Sommes de contrôle de {name}",
+  "files": "Fichiers et leurs sommes de contrôle",
+  "file": "Fichier",
+  "result": "Résultat",
+  "algorithms": "Types de sommes de contrôle",
+  "algorithm_sha256": "La plus courante",
+  "algorithm_sha512": "Plus longue, pour les très prudents",
+  "algorithm_sha1": "Ancienne, ne protège pas des falsifications",
+  "algorithm_md5": "Ancienne, ne protège pas des falsifications",
+  "algorithm_crc32": "Détecte les erreurs, pas les falsifications",
+  "algorithm_blake3": "Moderne et très rapide",
+  "algorithm_sha3-256": "Le successeur de SHA-256",
+  "algorithm_xxh3": "Détecte les erreurs, pas les falsifications",
+
+  "compare": "Comparer avec",
+  "comparePlaceholder": "Collez une somme de contrôle, par exemple celle de la page de téléchargement",
+  "notChecksum": "Ce n’est pas une somme de contrôle",
+  "same": "Identique à {name}",
+  "sameOne": "Le fichier correspond à la somme de contrôle",
+  "none": "Aucun fichier n’a cette somme de contrôle",
+  "matches": "Correspond",
+
+  "copyValue": "Copier la somme de contrôle {algorithm}",
+  "copyAll": "Tout copier",
+  "copied": "Copié",
+  "unreadable": "Illisible",
+
+  "unchanged": "Conforme",
+  "different": "Différent",
+  "missing": "Manquant",
+  "empty": "Déposez des fichiers ici pour calculer leurs sommes de contrôle",
+  "emptyHint": "Une liste de sommes de contrôle, comme SHA256SUMS, permet de vérifier tous les fichiers qu’elle cite."
+}

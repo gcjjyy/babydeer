@@ -1,0 +1,44 @@
+{
+  "welcome": "Перетягніть сюди архів, щоб відкрити його, або будь-які файли, щоб їх стиснути.",
+  "recent": "Нещодавно відкриті",
+  "missing": "уже немає на місці",
+
+  "openOne": "Відкрити {name}",
+  "openMany": {
+    "one": "Відкрити {count} архів",
+    "few": "Відкрити {count} архіви",
+    "many": "Відкрити {count} архівів",
+    "other": "Відкрити {count} архіву"
+  },
+  "compressOne": "Стиснути {name}",
+  "compressMany": {
+    "one": "Стиснути {count} файл",
+    "few": "Стиснути {count} файли",
+    "many": "Стиснути {count} файлів",
+    "other": "Стиснути {count} файлу"
+  },
+
+  "bothQuestion": "Відкрити архіви чи стиснути все?",
+  "bothHint": {
+    "one": "Із {count} файлу архівів: {archives}.",
+    "few": "Із {count} файлів архівів: {archives}.",
+    "many": "Із {count} файлів архівів: {archives}.",
+    "other": "Із {count} файлу архівів: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Що зробити з {count} архівом?",
+    "few": "Що зробити з {count} архівами?",
+    "many": "Що зробити з {count} архівами?",
+    "other": "Що зробити з {count} архівами?"
+  },
+  "moreArchives": {
+    "one": "і ще {count}",
+    "few": "і ще {count}",
+    "many": "і ще {count}",
+    "other": "і ще {count}"
+  },
+  "besideEach": "Поруч із кожним архівом",
+  "extractAll": "Видобути все",
+  "convertAll": "Перетворити все",
+  "openEach": "Відкрити окремо"
+}

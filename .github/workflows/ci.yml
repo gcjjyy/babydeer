@@ -1,0 +1,181 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x64, runner: ubuntu-24.04 }
+          - { name: Linux ARM64, runner: ubuntu-24.04-arm }
+          - { name: Windows x64, runner: windows-latest }
+          - { name: macOS ARM64, runner: macos-latest }
+          # Where changing the program for a file type does not ask the user yet.
+          - { name: macOS 15 x64, runner: macos-15-intel }
+    defaults:
+      run:
+        # PowerShell would only notice failures of the last command.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev librsvg2-dev build-essential pkg-config file \
+            desktop-file-utils libglib2.0-bin shared-mime-info xdg-utils
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install # the one of rust-toolchain.toml
+          rustc --version
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Formatting
+        if: matrix.runner == 'ubuntu-24.04'
+        run: cargo fmt --all --check
+
+      # The tests on Windows then also make self-extracting archives, see docs/SFX.md.
+      - name: Build the program for self-extracting archives
+        if: runner.os == 'Windows'
+        env:
+          TARGET: i686-pc-windows-msvc
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          rustup target add "$TARGET"
+          cargo build --package babydeer-sfx --profile sfx --target "$TARGET" --locked
+          program=$(cygpath -m "$PWD/target/$TARGET/sfx/babydeer-sfx.exe")
+          ls -l "$program"
+          echo "BABYDEER_SFX_STUB=$program" >> "$GITHUB_ENV"
+
+      - name: Lints
+        if: matrix.runner != 'macos-15-intel' # the code is the same as on ARM64
+        run: |
+          cargo clippy --all-targets --all-features --locked -- -D warnings
+          cargo clippy --package babydeer-gui --all-targets --locked -- -D warnings
+
+      - name: Tests
+        if: "!cancelled()" # also after a complaint about the style
+        timeout-minutes: 45
+        run: |
+          cargo test --all-features --locked --no-fail-fast
+          cargo test --package babydeer-gui --locked
+
+      # This changes file types, menus and PATH of the user, which is fine on a machine
+      # that is thrown away afterwards.
+      - name: Register Baby Deer with the system and remove it again
+        env:
+          BABYDEER_SYSTEM_TESTS: "1"
+        run: cargo test --package babydeer-platform --test system --locked
+
+  oldest-rust:
+    name: Oldest supported Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the version named in Cargo.toml
+        run: |
+          version=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+          rustup toolchain install "$version" --profile minimal
+          echo "RUSTUP_TOOLCHAIN=$version" >> "$GITHUB_ENV" # instead of rust-toolchain.toml
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo check --package babydeer-cli --locked
+
+  interface:
+    name: Interface
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - run: npm ci
+      - run: npx prettier --check .
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Main flows in a browser
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: interface-test-results
+          path: apps/desktop/test-results
+
+  application:
+    name: Application
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev librsvg2-dev build-essential pkg-config file \
+            webkit2gtk-driver xvfb xauth dbus-x11 openbox xdotool python3-gi gir1.2-gtk-3.0 \
+            fonts-noto-cjk
+      - name: Install Rust
+        run: rustup toolchain install # the one of rust-toolchain.toml
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build
+        run: |
+          (cd apps/desktop && npm ci && npm run build -- --mode app)
+          cargo build --locked --package babydeer-gui --features custom-protocol
+          cargo build --locked --package babydeer-cli
+      - name: Use it
+        run: >-
+          bash apps/desktop/app-test/run.sh target/debug/babydeer-gui target/debug/babydeer
+          app-test-pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: application-pictures
+          path: app-test-pictures

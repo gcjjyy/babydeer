@@ -1,0 +1,168 @@
+{
+  "opening": "Đang mở…",
+  "namesHidden": "Tên tệp cũng được mã hóa: bạn sẽ thấy sau khi mở khóa.",
+  "openAnother": "Mở tệp nén khác",
+
+  "filters": "Bộ lọc tìm kiếm",
+  "contains": "Có chứa văn bản",
+  "minSize": "Cỡ tối thiểu",
+  "maxSize": "Cỡ tối đa",
+  "modifiedFrom": "Ngày sửa từ",
+  "modifiedTo": "Ngày sửa đến",
+  "moreResults": "Xem thêm kết quả",
+  "searchSkipped": "Tệp đã bỏ qua: {count}",
+  "previewClipped": "Chỉ hiển thị phần đầu của tệp.",
+  "previewText": "Xem trước văn bản",
+  "sizeUnit": "Đơn vị kích thước",
+  "search": "Tìm kiếm",
+  "add": "Thêm",
+  "addFiles": "Thêm tệp",
+  "addFolder": "Thêm thư mục",
+  "createFolder": "Thư mục mới",
+  "newFolderName": "Thư mục mới",
+
+  "preview": "Xem trước",
+  "test": "Kiểm tra",
+  "convert": "Chuyển đổi",
+  "repair": "Sửa chữa",
+  "information": "Thông tin",
+  "comment": "Ghi chú",
+  "encoding": "Bảng mã tên tệp",
+  "trash": "Xóa tệp nén",
+
+  "files": "Danh sách tệp",
+  "actions": "Thao tác",
+  "columns": "Cột",
+  "name": "Tên",
+  "folder": "Thư mục",
+  "size": "Kích thước",
+  "packedSize": "Sau nén",
+  "packedShare": "{size} ({share})",
+  "modified": "Ngày sửa",
+  "kind": "Loại",
+  "method": "Kiểu nén",
+  "checksum": "Mã kiểm tra",
+  "linkTarget": "Liên kết đến",
+  "format": "Định dạng",
+  "fileCount": "Số tệp",
+  "folderCount": "Số thư mục",
+  "encryption": "Mã hóa",
+  "notEncrypted": "Không",
+  "contentEncrypted": "Nội dung, không gồm tên",
+  "namesEncrypted": "Nội dung và tên",
+  "solid": "Nén khối liền",
+  "encodingName": "Tên tệp",
+  "volumes": "Số phần",
+
+  "found": {
+    "other": "{count} kết quả cho “{query}”"
+  },
+  "foundOfKind": {
+    "other": "{kind}: {count} kết quả cho “{query}”"
+  },
+  "allOfKind": {
+    "other": "{kind}: {count} tệp trong toàn bộ tệp nén"
+  },
+  "where": "Phạm vi tìm kiếm",
+  "wholeArchive": "Toàn bộ tệp nén",
+  "showAll": "Hiện tất cả tệp",
+  "nothingFound": "Không tìm thấy gì",
+  "nothingFoundHint": "Chỉ cần nhập một phần của tên. Dấu * thay cho ký tự bất kỳ, ví dụ *.jpg.",
+  "emptyArchive": "Tệp nén này trống",
+  "emptyFolder": "Thư mục này trống",
+  "emptyHint": "Thả tệp vào đây để thêm.",
+
+  "open": "Mở",
+  "showInItsFolder": "Hiện trong thư mục chứa",
+  "rename": "Đổi tên",
+  "delete": "Xóa",
+  "newName": "Tên mới",
+  "name_empty": "Hãy nhập tên",
+  "name_slash": "Tên không được chứa / hoặc \\",
+  "name_reserved": "Tên này được hệ thống dùng riêng",
+  "name_taken": "Đã có mục khác mang tên này",
+
+  "extractTo": "Giải nén vào",
+  "chooseDestination": "Giải nén vào",
+  "besideArchive": "Cạnh tệp nén",
+  "newFolder": "Thư mục mới",
+  "noFolder": "Không tạo",
+  "folder_smart": "Khi cần",
+  "folder_smart_note": "Trừ khi các tệp đã nằm gọn trong một thư mục",
+  "folder_always": "Luôn tạo",
+  "folder_always_note": "Đặt theo tên tệp nén",
+  "folder_never": "Không tạo",
+  "folder_never_note": "Các tệp vào thẳng nơi đã chọn",
+  "extractAll": "Giải nén tất cả",
+  "extractFiles": {
+    "other": "Giải nén {count} tệp"
+  },
+  "extractFolders": {
+    "other": "Giải nén {count} thư mục"
+  },
+
+  "dropFiles": {
+    "other": "Thêm {count} tệp vào {folder}"
+  },
+  "dropArchives": {
+    "other": "Mở {count} tệp nén, hoặc thêm vào tệp nén này"
+  },
+  "cannotEdit": "Không thể thay đổi loại tệp nén này",
+  "droppedQuestion": {
+    "other": "Mở {count} tệp nén, hay thêm vào tệp nén này?"
+  },
+  "droppedHint": "Nếu thêm, các tệp sẽ được đặt vào {folder}.",
+  "openDropped": "Mở",
+  "isProgram": "{name} là một chương trình",
+  "isKind": "{type}, có đuôi {end}",
+  "isDisguised": "Tên trông giống tài liệu nhưng lại có đuôi {end}. Đây là mánh lừa thường gặp.",
+  "programHint": "Chỉ chạy nếu bạn tin tưởng nguồn gốc của nó. Phần lớn chương trình còn cần các tệp đi kèm, nên tốt hơn hãy giải nén tất cả trước.",
+  "extractEverything": "Giải nén tất cả",
+  "runAnyway": "Vẫn chạy",
+
+  "namesReadAs": "Tên tệp được đọc theo bảng mã {encoding}.",
+  "change": "Đổi",
+  "encodingQuestion": "Bạn đọc được dòng nào?",
+  "otherEncoding": "Bảng mã khác",
+  "entryChanged": "{name} đã được sửa trong chương trình khác.",
+  "entriesChanged": {
+    "other": "{count} tệp đã được sửa trong chương trình khác."
+  },
+  "saveEntry": "Lưu vào tệp nén",
+
+  "deleteFile": "Xóa {name}?",
+  "deleteFolder": "Xóa thư mục {name}?",
+  "deleteMany": {
+    "other": "Xóa {count} mục?"
+  },
+  "deleteForever": "Những gì đã xóa khỏi tệp nén thì không thể lấy lại.",
+  "deleteFiles": {
+    "other": "Xóa {count} tệp"
+  },
+  "trashQuestion": "Xóa {name}?",
+  "trashHint": "Tệp nén được chuyển vào thùng rác, bạn có thể lấy lại từ đó.",
+  "trashConfirm": "Chuyển vào thùng rác",
+  "saveComment": "Lưu ghi chú",
+
+  "preview_too-big": "Tệp này quá lớn để xem trước. Nhấp đúp để mở.",
+  "preview_unknown-type": "Không thể xem trước loại tệp này.",
+  "preview_encrypted": "Nội dung đã được mã hóa nên không thể xem trước.",
+  "preview_solid": "Xem trước sẽ mất nhiều thời gian vì phải giải nén mọi thứ nằm trước tệp này. Nhấp đúp để mở.",
+  "folders": "Thư mục",
+  "showFolders": "Hiện thư mục",
+  "view": "Hiển thị",
+  "asList": "Danh sách",
+  "asPictures": "Hình ảnh",
+  "copy": "Sao chép",
+  "copyNames": { "other": "Sao chép tên" },
+  "namesCopied": {
+    "other": "Đã sao chép {count} tên"
+  },
+  "paste": "Dán tệp đã sao chép",
+  "nothingToPaste": "Chưa sao chép tệp nào",
+  "setPassword": "Đặt mật khẩu",
+  "changePassword": "Đổi mật khẩu",
+  "removePassword": "Gỡ mật khẩu",
+  "passwordHint": "Mọi tệp sẽ được mã hóa lại, nên tệp nén lớn sẽ mất một lúc.",
+  "cannotEditInside": "Không thể thay đổi tệp nén nằm bên trong tệp nén khác"
+}

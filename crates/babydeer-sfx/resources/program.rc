@@ -1,0 +1,28 @@
+#pragma code_page(65001)
+
+1 ICON "@FOLDER@/program.ico"
+1 24 "@FOLDER@/program.manifest"
+
+1 VERSIONINFO
+FILEVERSION @NUMBERS@
+PRODUCTVERSION @NUMBERS@
+FILEOS 0x40004L
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "Self-extracting archive"
+      VALUE "FileVersion", "@VERSION@"
+      VALUE "InternalName", "babydeer-sfx"
+      VALUE "ProductName", "Baby Deer"
+      VALUE "ProductVersion", "@VERSION@"
+      VALUE "Comments", "https://github.com/gcjjyy/babydeer"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

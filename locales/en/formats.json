@@ -1,0 +1,19 @@
+{
+  "automatic": "Automatic",
+  "dictionary": "Dictionary",
+  "dictionaryHint": "How far back repetitions are found. A larger one can make big archives smaller, but extracting them needs more memory.",
+  "code-page": "Encoding of names",
+  "code-pageHint": "For old programs that do not know Unicode. Automatic fits the language of the system.",
+  "posix": "Keep owner and permissions",
+  "posixHint": "Only for Linux and macOS. Bandizip cannot open such archives.",
+  "label": "Name of the disc",
+  "labelHint": "At most 32 characters. Windows shows only the first 16.",
+  "names": "Encoding of names",
+  "namesHint": "For old programs that do not know Unicode. New ones show the names correctly in any case.",
+  "precise-times": "Keep fractions of a second",
+  "precise-timesHint": "The times of the files are stored more exactly. The archive becomes slightly larger.",
+  "solid": "Size of a block",
+  "solidHint": "How much is compressed together. Larger blocks make the archive smaller, but it takes longer to get out a single file.",
+  "split": "Names of the parts",
+  "splitHint": "Usually .z01, .z02 and so on, with .zip at the end. With “pieces”, they are .zip.001, .zip.002 and so on, which can be joined without a ZIP program."
+}

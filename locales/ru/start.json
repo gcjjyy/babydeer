@@ -1,0 +1,44 @@
+{
+  "welcome": "Перетащите сюда архив, чтобы открыть его, или любые файлы, чтобы их сжать.",
+  "recent": "Недавно открытые",
+  "missing": "уже нет на месте",
+
+  "openOne": "Открыть {name}",
+  "openMany": {
+    "one": "Открыть {count} архив",
+    "few": "Открыть {count} архива",
+    "many": "Открыть {count} архивов",
+    "other": "Открыть {count} архива"
+  },
+  "compressOne": "Сжать {name}",
+  "compressMany": {
+    "one": "Сжать {count} файл",
+    "few": "Сжать {count} файла",
+    "many": "Сжать {count} файлов",
+    "other": "Сжать {count} файла"
+  },
+
+  "bothQuestion": "Открыть архивы или сжать всё?",
+  "bothHint": {
+    "one": "Из {count} файла архивов: {archives}.",
+    "few": "Из {count} файлов архивов: {archives}.",
+    "many": "Из {count} файлов архивов: {archives}.",
+    "other": "Из {count} файла архивов: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Что сделать с {count} архивом?",
+    "few": "Что сделать с {count} архивами?",
+    "many": "Что сделать с {count} архивами?",
+    "other": "Что сделать с {count} архивами?"
+  },
+  "moreArchives": {
+    "one": "и ещё {count}",
+    "few": "и ещё {count}",
+    "many": "и ещё {count}",
+    "other": "и ещё {count}"
+  },
+  "besideEach": "Рядом с каждым архивом",
+  "extractAll": "Извлечь всё",
+  "convertAll": "Преобразовать всё",
+  "openEach": "Открыть по отдельности"
+}

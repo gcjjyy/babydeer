@@ -1,0 +1,34 @@
+{
+  "name": "babydeer-desktop",
+  "private": true,
+  "version": "0.4.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "icons": "node icons/make.mjs",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/wanted-sans": "5.2.1",
+    "@tauri-apps/api": "2.13.0",
+    "svelte": "5.63.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@sveltejs/ts-content-mapper": "0.2.2",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@tauri-apps/cli": "2.13.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "4.2.0",
+    "svelte-check": "4.8.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

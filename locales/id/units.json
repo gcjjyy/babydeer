@@ -1,0 +1,24 @@
+{
+  "bytes": "{value} B",
+  "kilobytes": "{value} KB",
+  "megabytes": "{value} MB",
+  "gigabytes": "{value} GB",
+  "terabytes": "{value} TB",
+  "petabytes": "{value} PB",
+  "perSecond": "{size}/dtk",
+  "seconds": { "other": "{count} detik" },
+  "minutes": { "other": "{count} menit" },
+  "fullHours": { "other": "{count} jam" },
+  "hours": {
+    "other": "{count} jam {minutes} mnt"
+  },
+  "secondsLeft": {
+    "other": "sisa {count} detik"
+  },
+  "minutesLeft": {
+    "other": "sisa {count} menit"
+  },
+  "hoursLeft": {
+    "other": "sisa {count} jam {minutes} mnt"
+  }
+}

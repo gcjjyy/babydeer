@@ -1,0 +1,135 @@
+alzip/azo.egg
+1602 4a2ab0d2 2026-07-24T06:02:03 - AZO azo_fix.sys
+alzip/bzip2_big.egg
+8100000 f4710e9f 2026-07-27T03:40:52 - BZip2 huge.txt
+alzip/deflate5.egg
+0 00000000 2026-07-27T03:35:50 - - empty.txt
+95 6a94d1bc 2026-07-27T03:35:50 - Deflate precompressed.gz
+2060 b54ccab2 2026-07-27T03:35:50 - Deflate prog.sys
+4096 1bb92dfc 2026-07-27T03:35:50 - Deflate random.bin
+3150 7a553a9d 2026-07-27T03:35:50 - Deflate text.txt
+alzip/empty_noblock.egg
+0 00000000 2026-07-27T03:35:50 - - empty.txt
+alzip/enc_aes128.egg test1234
+3150 7a553a9d 2026-07-27T03:40:52 - BZip2:AES-128 a.txt
+512 7735137b 2026-07-27T03:40:52 - Deflate:AES-128 b.bin
+alzip/enc_aes256.egg test1234
+3150 7a553a9d 2026-07-27T03:40:52 - BZip2:AES-256 a.txt
+512 7735137b 2026-07-27T03:40:52 - Deflate:AES-256 b.bin
+alzip/enc_lea128.egg test1234
+131 1b239eb9 2026-02-19T04:28:45 - Deflate:LEA-128 hello.txt
+720 33ab076a 2026-02-19T04:28:45 - Deflate:LEA-128 repeated.txt
+72 64205eb3 2026-02-19T04:28:45 - Deflate:LEA-128 뷁테스트.txt
+56 f223d6ec 2026-02-19T04:28:45 - Deflate:LEA-128 한글파일.txt
+20 aab59c3d 2026-02-19T04:28:45 - Deflate:LEA-128 subdir/nested/deep.txt
+28 da872f18 2026-02-19T04:28:45 - Deflate:LEA-128 subdir/inner.txt
+1024 b70b4c26 2026-02-19T04:28:45 - Deflate:LEA-128 binary.bin
+0 00000000 2026-02-19T04:28:45 - - empty.txt
+71 3e3e0f3f 2026-02-19T04:28:45 - Deflate:LEA-128 euckr_content.txt
+alzip/enc_lea256.egg test1234
+71 3e3e0f3f 2026-02-19T04:28:45 - Deflate:LEA-256 euckr_content.txt
+131 1b239eb9 2026-02-19T04:28:45 - Deflate:LEA-256 hello.txt
+720 33ab076a 2026-02-19T04:28:45 - Deflate:LEA-256 repeated.txt
+72 64205eb3 2026-02-19T04:28:45 - Deflate:LEA-256 뷁테스트.txt
+56 f223d6ec 2026-02-19T04:28:45 - Deflate:LEA-256 한글파일.txt
+20 aab59c3d 2026-02-19T04:28:45 - Deflate:LEA-256 subdir/nested/deep.txt
+28 da872f18 2026-02-19T04:28:45 - Deflate:LEA-256 subdir/inner.txt
+1024 b70b4c26 2026-02-19T04:28:45 - Deflate:LEA-256 binary.bin
+0 00000000 2026-02-19T04:28:45 - - empty.txt
+alzip/enc_zip20.egg test1234
+3150 7a553a9d 2026-07-27T03:40:52 - BZip2:ZipCrypto a.txt
+512 7735137b 2026-07-27T03:40:52 - Deflate:ZipCrypto b.bin
+alzip/lzma5.egg
+0 00000000 2026-07-27T03:35:50 - - empty.txt
+95 6a94d1bc 2026-07-27T03:35:50 - LZMA precompressed.gz
+2060 b54ccab2 2026-07-27T03:35:50 - LZMA prog.sys
+4096 1bb92dfc 2026-07-27T03:35:50 - LZMA random.bin
+3150 7a553a9d 2026-07-27T03:35:50 - LZMA text.txt
+alzip/optimal5.egg
+0 00000000 2026-07-27T03:35:50 - - empty.txt
+95 6a94d1bc 2026-07-27T03:35:50 - Store precompressed.gz
+2060 b54ccab2 2026-07-27T03:35:50 - AZO prog.sys
+4096 1bb92dfc 2026-07-27T03:35:50 - Deflate random.bin
+3150 7a553a9d 2026-07-27T03:35:50 - BZip2 text.txt
+alzip/posix.egg
+54 96e10d03 2026-07-26T18:01:25 100660/10121/1023 Deflate notes.txt
+25 6c7b95e7 2026-07-26T18:01:25 100660/10121/1023 Deflate hello.txt
+19 b3010a13 2026-07-26T18:01:25 100660/10121/1023 Deflate mydir/inner.txt
+alzip/solid.egg
+1 e8b7be43 2026-07-27T01:41:27 - Deflate a
+0 00000000 2026-07-27T01:41:27 - - empty.txt
+45 eb50cc6a 2026-07-27T01:41:27 - Deflate hello.txt
+2200 cc0c6d8d 2026-07-27T01:41:27 - Deflate lorem.txt
+4096 b4c1d904 2026-07-27T01:41:27 - Deflate random.bin
+alzip/store5.egg
+0 00000000 2026-07-27T03:35:50 - - empty.txt
+95 6a94d1bc 2026-07-27T03:35:50 - Store precompressed.gz
+2060 b54ccab2 2026-07-27T03:35:50 - Store prog.sys
+4096 1bb92dfc 2026-07-27T03:35:50 - Store random.bin
+3150 7a553a9d 2026-07-27T03:35:50 - Store text.txt
+synthetic/areacode_cp932.egg
+38 ad8d4cbf 2024-02-29T13:37:42 - Deflate 小さい.txt
+synthetic/areacode_cp949.egg
+38 ad8d4cbf 2024-02-29T13:37:42 - Deflate 소나무.txt
+synthetic/comments.egg
+2 ddeaa107 2024-02-29T13:37:42 - Store a.txt
+synthetic/dummy_prefix.vol1.egg
+3 eb8eba67 2024-02-29T13:37:42 - Store x.txt
+synthetic/empty_archive.egg
+synthetic/enc_aes256_cp949_password.egg 비밀번호
+12 94809f99 2024-02-29T13:37:42 - Store:AES-256 hello.txt
+synthetic/enc_aes256_lzma.egg test1234
+12 94809f99 2024-02-29T13:37:42 - LZMA:AES-256 hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - LZMA:AES-256 dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - LZMA:AES-256 한글 폴더/안녕.txt
+synthetic/enc_aes256_multiblock.egg test1234
+7918 3b8eb34e 2024-02-29T13:37:42 - Deflate:Store:BZip2:AES-256 mixed.bin
+synthetic/enc_aes256_size_quirk.egg test1234
+12 94809f99 2024-02-29T13:37:42 - Store:AES-256 hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - Deflate:AES-256 dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - Deflate:AES-256 한글 폴더/안녕.txt
+synthetic/enc_lea128.egg test1234
+12 94809f99 2024-02-29T13:37:42 - Store:LEA-128 hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - Deflate:LEA-128 dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - Deflate:LEA-128 한글 폴더/안녕.txt
+synthetic/enc_lea256.egg test1234
+12 94809f99 2024-02-29T13:37:42 - Store:LEA-256 hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - Deflate:LEA-256 dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - Deflate:LEA-256 한글 폴더/안녕.txt
+synthetic/enc_zipcrypto_lzma.egg test1234
+12 94809f99 2024-02-29T13:37:42 - LZMA:ZipCrypto hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - LZMA:ZipCrypto dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - LZMA:ZipCrypto 한글 폴더/안녕.txt
+synthetic/enc_zipcrypto_multiblock.egg test1234
+7918 3b8eb34e 2024-02-29T13:37:42 - Deflate:Store:BZip2:ZipCrypto mixed.bin
+synthetic/foreign_shapes.egg
+6600 6dbf6bee 2024-02-29T13:37:42 - Deflate dir/lorem.txt
+0 00000000 2024-02-29T13:37:42 - Store zero.bin
+0 00000000 2024-02-29T13:37:42 d - sub dir
+synthetic/lzma_with_eos.egg
+12 94809f99 2024-02-29T13:37:42 - LZMA hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - LZMA dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - LZMA 한글 폴더/안녕.txt
+0 00000000 2024-02-29T13:37:42 - - empty.bin
+0 00000000 2024-02-29T13:37:42 d - empty_dir
+synthetic/multiblock_mixed_methods.egg
+7918 3b8eb34e 2024-02-29T13:37:42 - Deflate:Store:BZip2 mixed.bin
+synthetic/posix_info.egg
+18 e9da3a2f 2024-02-29T13:37:42 100755/1000/1000 Deflate run.sh
+synthetic/skip_prefix.vol1.egg
+3 eb8eba67 2024-02-29T13:37:42 - Store x.txt
+synthetic/solid_lzma_with_eos.egg
+12 94809f99 2024-02-29T13:37:42 - LZMA hello.txt
+6600 6dbf6bee 2024-02-29T13:37:42 - LZMA dir/lorem.txt
+38 ad8d4cbf 2024-02-29T13:37:42 - LZMA 한글 폴더/안녕.txt
+0 00000000 2024-02-29T13:37:42 - - empty.bin
+0 00000000 2024-02-29T13:37:42 d - empty_dir
+synthetic/split_dummy.vol1.egg
+332 6ea21d73 2024-02-29T13:37:42 - Store a.bin
+7 060fc07e 2024-02-29T13:37:42 - Store second.txt
+synthetic/split_dummy_in_extras.vol1.egg
+354 9d39c206 2024-02-29T13:37:42 - Store a.bin
+7 060fc07e 2024-02-29T13:37:42 - Store second.txt
+synthetic/split_store.vol1.egg
+1280 74be6d9a 2024-02-29T13:37:42 - Store random.bin
+12 94809f99 2024-02-29T13:37:42 - Store hello.txt

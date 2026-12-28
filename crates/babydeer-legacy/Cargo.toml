@@ -1,0 +1,35 @@
+[package]
+name = "babydeer-legacy"
+description = "LZH, ARJ, ACE, ZPAQ and other historic formats"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes.workspace = true
+cbc.workspace = true
+babydeer-codecs.workspace = true
+babydeer-core.workspace = true
+crc32fast.workspace = true
+ctr.workspace = true
+flate2.workspace = true
+hmac.workspace = true
+jiff.workspace = true
+md-5.workspace = true
+pbkdf2.workspace = true
+scrypt.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+babydeer-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

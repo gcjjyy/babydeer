@@ -1,0 +1,180 @@
+{
+  "opening": "Abrindo…",
+  "namesHidden": "Os nomes dos arquivos também estão criptografados: você pode vê-los depois de desbloquear.",
+  "openAnother": "Abrir outro arquivo compactado",
+
+  "filters": "Filtros de pesquisa",
+  "contains": "Contém texto",
+  "minSize": "Tamanho mínimo",
+  "maxSize": "Tamanho máximo",
+  "modifiedFrom": "Alterado de",
+  "modifiedTo": "Alterado até",
+  "moreResults": "Mais resultados",
+  "searchSkipped": "Arquivos ignorados: {count}",
+  "previewClipped": "Apenas o início do arquivo é exibido.",
+  "previewText": "Prévia do texto",
+  "sizeUnit": "Unidade de tamanho",
+  "search": "Pesquisar",
+  "add": "Adicionar",
+  "addFiles": "Adicionar arquivos",
+  "addFolder": "Adicionar pasta",
+  "createFolder": "Nova pasta",
+  "newFolderName": "Nova pasta",
+
+  "preview": "Visualização",
+  "test": "Testar",
+  "convert": "Converter",
+  "repair": "Reparar",
+  "information": "Informações",
+  "comment": "Comentário",
+  "encoding": "Codificação dos nomes",
+  "trash": "Excluir arquivo compactado",
+
+  "files": "Arquivos",
+  "actions": "Ações",
+  "columns": "Colunas",
+  "name": "Nome",
+  "folder": "Pasta",
+  "size": "Tamanho",
+  "packedSize": "Compactado",
+  "packedShare": "{size} ({share})",
+  "modified": "Modificado em",
+  "kind": "Tipo",
+  "method": "Método",
+  "checksum": "Soma de verificação",
+  "linkTarget": "Link para",
+  "format": "Formato",
+  "fileCount": "Arquivos",
+  "folderCount": "Pastas",
+  "encryption": "Criptografia",
+  "notEncrypted": "Nenhuma",
+  "contentEncrypted": "O conteúdo, mas não os nomes",
+  "namesEncrypted": "Conteúdo e nomes",
+  "solid": "Bloco sólido",
+  "encodingName": "Nomes dos arquivos",
+  "volumes": "Partes",
+
+  "found": {
+    "one": "{count} resultado para “{query}”",
+    "other": "{count} resultados para “{query}”"
+  },
+  "foundOfKind": {
+    "one": "{kind}: {count} resultado para “{query}”",
+    "other": "{kind}: {count} resultados para “{query}”"
+  },
+  "allOfKind": {
+    "one": "{kind}: {count} arquivo em todo o arquivo compactado",
+    "other": "{kind}: {count} arquivos em todo o arquivo compactado"
+  },
+  "where": "Onde pesquisar",
+  "wholeArchive": "Arquivo compactado inteiro",
+  "showAll": "Mostrar todos os arquivos",
+  "nothingFound": "Nada encontrado",
+  "nothingFoundHint": "Basta um trecho do nome. O * vale por quaisquer caracteres, como em *.jpg.",
+  "emptyArchive": "Este arquivo compactado está vazio",
+  "emptyFolder": "Esta pasta está vazia",
+  "emptyHint": "Solte arquivos aqui para adicioná-los.",
+
+  "open": "Abrir",
+  "showInItsFolder": "Mostrar na pasta",
+  "rename": "Renomear",
+  "delete": "Excluir",
+  "newName": "Novo nome",
+  "name_empty": "Digite um nome",
+  "name_slash": "O nome não pode conter / nem \\",
+  "name_reserved": "O sistema reserva este nome para si",
+  "name_taken": "Já existe algo com este nome",
+
+  "extractTo": "Extrair para",
+  "chooseDestination": "Extrair para",
+  "besideArchive": "Junto do arquivo compactado",
+  "newFolder": "Nova pasta",
+  "noFolder": "Nenhuma",
+  "folder_smart": "Se necessário",
+  "folder_smart_note": "Se não estiver tudo numa única pasta",
+  "folder_always": "Sempre",
+  "folder_always_note": "Com o nome do arquivo compactado",
+  "folder_never": "Nunca",
+  "folder_never_note": "Os arquivos vão direto para o destino",
+  "extractAll": "Extrair tudo",
+  "extractFiles": {
+    "one": "Extrair {count} arquivo",
+    "other": "Extrair {count} arquivos"
+  },
+  "extractFolders": {
+    "one": "Extrair {count} pasta",
+    "other": "Extrair {count} pastas"
+  },
+
+  "dropFiles": {
+    "one": "Adicionar {count} arquivo em {folder}",
+    "other": "Adicionar {count} arquivos em {folder}"
+  },
+  "dropArchives": {
+    "one": "Abrir o arquivo compactado ou adicioná-lo a este",
+    "other": "Abrir {count} arquivos compactados ou adicioná-los a este"
+  },
+  "cannotEdit": "Este tipo de arquivo compactado não pode ser alterado",
+  "droppedQuestion": {
+    "one": "Abrir o arquivo compactado ou adicioná-lo a este?",
+    "other": "Abrir os {count} arquivos compactados ou adicioná-los a este?"
+  },
+  "droppedHint": "Ao adicionar, os arquivos vão para {folder}.",
+  "openDropped": "Abrir",
+  "isProgram": "{name} é um programa",
+  "isKind": "{type}, com final {end}",
+  "isDisguised": "O nome parece o de um documento, mas termina em {end}. Esse é um truque comum.",
+  "programHint": "Só execute se você confia na origem. A maioria dos programas também precisa dos arquivos que estão junto deles, então é melhor extrair tudo antes.",
+  "extractEverything": "Extrair tudo",
+  "runAnyway": "Executar assim mesmo",
+
+  "namesReadAs": "Os nomes dos arquivos foram lidos como {encoding}.",
+  "change": "Alterar",
+  "encodingQuestion": "Qual linha dá para ler?",
+  "otherEncoding": "Outra codificação",
+  "entryChanged": "{name} foi alterado em outro programa.",
+  "entriesChanged": {
+    "one": "{count} arquivo foi alterado em outro programa.",
+    "other": "{count} arquivos foram alterados em outros programas."
+  },
+  "saveEntry": "Salvar no arquivo compactado",
+
+  "deleteFile": "Excluir {name}?",
+  "deleteFolder": "Excluir a pasta {name}?",
+  "deleteMany": {
+    "one": "Excluir {count} item?",
+    "other": "Excluir {count} itens?"
+  },
+  "deleteForever": "O que é excluído de um arquivo compactado não pode ser recuperado.",
+  "deleteFiles": {
+    "one": "Excluir {count} arquivo",
+    "other": "Excluir {count} arquivos"
+  },
+  "trashQuestion": "Excluir {name}?",
+  "trashHint": "O arquivo compactado vai para a lixeira, de onde você pode recuperá-lo.",
+  "trashConfirm": "Mover para a lixeira",
+  "saveComment": "Salvar comentário",
+
+  "preview_too-big": "Este arquivo é grande demais para visualizar. Um clique duplo abre o arquivo.",
+  "preview_unknown-type": "Não há visualização para este tipo de arquivo.",
+  "preview_encrypted": "O conteúdo está criptografado, então não há visualização.",
+  "preview_solid": "A visualização demoraria, porque tudo o que vem antes deste arquivo precisa ser descompactado. Um clique duplo abre o arquivo.",
+  "folders": "Pastas",
+  "showFolders": "Mostrar pastas",
+  "view": "Exibição",
+  "asList": "Lista",
+  "asPictures": "Imagens",
+  "copy": "Copiar",
+  "copyNames": { "one": "Copiar nome", "other": "Copiar nomes" },
+  "namesCopied": {
+    "one": "{count} nome copiado",
+    "other": "{count} nomes copiados"
+  },
+  "paste": "Colar arquivos copiados",
+  "nothingToPaste": "Nenhum arquivo foi copiado ainda",
+  "setPassword": "Definir senha",
+  "changePassword": "Alterar senha",
+  "removePassword": "Remover senha",
+  "passwordHint": "Todos os arquivos são criptografados de novo, então um arquivo compactado grande demora um pouco.",
+  "cannotEditInside": "Um arquivo compactado que está dentro de outro não pode ser alterado"
+}

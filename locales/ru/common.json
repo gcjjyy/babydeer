@@ -1,0 +1,56 @@
+{
+  "appName": "Baby Deer",
+  "home": "Главная",
+  "back": "Назад",
+  "settings": "Настройки",
+  "more": "Другие действия",
+  "openArchive": "Открыть архив",
+  "compressFiles": "Сжать файлы",
+  "close": "Закрыть",
+  "cancel": "Отмена",
+  "dismiss": "Скрыть",
+  "clear": "Очистить",
+  "show": "Показать",
+  "hide": "Скрыть",
+  "play": "Воспроизвести",
+  "pause": "Пауза",
+  "position": "Позиция",
+  "yes": "Да",
+  "no": "Нет",
+  "files": {
+    "one": "{count} файл",
+    "few": "{count} файла",
+    "many": "{count} файлов",
+    "other": "{count} файла"
+  },
+  "archives": {
+    "one": "{count} архив",
+    "few": "{count} архива",
+    "many": "{count} архивов",
+    "other": "{count} архива"
+  },
+  "folders": {
+    "one": "{count} папка",
+    "few": "{count} папки",
+    "many": "{count} папок",
+    "other": "{count} папки"
+  },
+  "filesAndSize": "{files}, {size}",
+  "selected": {
+    "one": "Выбрано: {count}",
+    "few": "Выбрано: {count}",
+    "many": "Выбрано: {count}",
+    "other": "Выбрано: {count}"
+  },
+  "kindsInside": "Что внутри",
+  "kindCount": "{kind}: {files}",
+  "kindSummary": "{kind}: {files}, {size}",
+  "encrypted": "Зашифровано",
+  "location": "Текущая папка",
+  "foldersBetween": "Промежуточные папки",
+  "downloads": "Загрузки",
+  "documents": "Документы",
+  "desktop": "Рабочий стол",
+  "usedLately": "Недавние",
+  "otherFolder": "Другая папка…"
+}

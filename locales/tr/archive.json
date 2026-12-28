@@ -1,0 +1,180 @@
+{
+  "opening": "Açılıyor…",
+  "namesHidden": "Dosya adları da şifreli: kilidi açtıktan sonra görebilirsiniz.",
+  "openAnother": "Başka bir arşiv aç",
+
+  "filters": "Arama filtreleri",
+  "contains": "İçerdiği metin",
+  "minSize": "En küçük boyut",
+  "maxSize": "En büyük boyut",
+  "modifiedFrom": "Değişiklik başı",
+  "modifiedTo": "Değişiklik sonu",
+  "moreResults": "Daha fazla sonuç",
+  "searchSkipped": "Atlanan dosya: {count}",
+  "previewClipped": "Dosyanın yalnızca başlangıcı gösteriliyor.",
+  "previewText": "Metin önizlemesi",
+  "sizeUnit": "Boyut birimi",
+  "search": "Ara",
+  "add": "Ekle",
+  "addFiles": "Dosya ekle",
+  "addFolder": "Klasör ekle",
+  "createFolder": "Yeni klasör",
+  "newFolderName": "Yeni klasör",
+
+  "preview": "Önizleme",
+  "test": "Sına",
+  "convert": "Dönüştür",
+  "repair": "Onar",
+  "information": "Bilgi",
+  "comment": "Açıklama",
+  "encoding": "Dosya adlarının kodlaması",
+  "trash": "Arşivi sil",
+
+  "files": "Dosyalar",
+  "actions": "İşlemler",
+  "columns": "Sütunlar",
+  "name": "Ad",
+  "folder": "Klasör",
+  "size": "Boyut",
+  "packedSize": "Sıkıştırılmış",
+  "packedShare": "{size} ({share})",
+  "modified": "Değiştirilme",
+  "kind": "Tür",
+  "method": "Yöntem",
+  "checksum": "Sağlama toplamı",
+  "linkTarget": "Bağlantı hedefi",
+  "format": "Biçim",
+  "fileCount": "Dosya sayısı",
+  "folderCount": "Klasör sayısı",
+  "encryption": "Şifreleme",
+  "notEncrypted": "Yok",
+  "contentEncrypted": "İçerik (adlar hariç)",
+  "namesEncrypted": "İçerik ve adlar",
+  "solid": "Katı blok",
+  "encodingName": "Dosya adları",
+  "volumes": "Parçalar",
+
+  "found": {
+    "one": "“{query}” için {count} sonuç",
+    "other": "“{query}” için {count} sonuç"
+  },
+  "foundOfKind": {
+    "one": "{kind}: “{query}” için {count} sonuç",
+    "other": "{kind}: “{query}” için {count} sonuç"
+  },
+  "allOfKind": {
+    "one": "{kind}: tüm arşivde {count} dosya",
+    "other": "{kind}: tüm arşivde {count} dosya"
+  },
+  "where": "Arama yeri",
+  "wholeArchive": "Tüm arşiv",
+  "showAll": "Tüm dosyaları göster",
+  "nothingFound": "Hiçbir şey bulunamadı",
+  "nothingFoundHint": "Adın bir bölümü yeterli. * işareti, *.jpg örneğindeki gibi, herhangi karakterlerin yerine geçer.",
+  "emptyArchive": "Bu arşiv boş",
+  "emptyFolder": "Bu klasör boş",
+  "emptyHint": "Eklemek için dosyaları buraya bırakın.",
+
+  "open": "Aç",
+  "showInItsFolder": "Klasöründe göster",
+  "rename": "Yeniden adlandır",
+  "delete": "Sil",
+  "newName": "Yeni ad",
+  "name_empty": "Bir ad girin",
+  "name_slash": "Adda / veya \\ bulunamaz",
+  "name_reserved": "Bu adı sistem kendisi kullanıyor",
+  "name_taken": "Bu adda bir öğe zaten var",
+
+  "extractTo": "Çıkarılacak yer",
+  "chooseDestination": "Çıkarılacak yer",
+  "besideArchive": "Arşivin yanı",
+  "newFolder": "Yeni klasör",
+  "noFolder": "Yok",
+  "folder_smart": "Gerekirse",
+  "folder_smart_note": "Dosyalar zaten tek bir klasördeyse oluşturulmaz",
+  "folder_always": "Her zaman",
+  "folder_always_note": "Arşivin adıyla",
+  "folder_never": "Asla",
+  "folder_never_note": "Dosyalar doğrudan hedefe çıkarılır",
+  "extractAll": "Tümünü çıkar",
+  "extractFiles": {
+    "one": "{count} dosyayı çıkar",
+    "other": "{count} dosyayı çıkar"
+  },
+  "extractFolders": {
+    "one": "{count} klasörü çıkar",
+    "other": "{count} klasörü çıkar"
+  },
+
+  "dropFiles": {
+    "one": "{folder} içine {count} dosya ekle",
+    "other": "{folder} içine {count} dosya ekle"
+  },
+  "dropArchives": {
+    "one": "Arşivi aç veya buna ekle",
+    "other": "{count} arşivi aç veya buna ekle"
+  },
+  "cannotEdit": "Bu tür arşivler değiştirilemez",
+  "droppedQuestion": {
+    "one": "Arşiv açılsın mı, yoksa buna mı eklensin?",
+    "other": "{count} arşiv açılsın mı, yoksa buna mı eklensin?"
+  },
+  "droppedHint": "Eklerseniz dosyalar {folder} içine konur.",
+  "openDropped": "Aç",
+  "isProgram": "{name} bir program",
+  "isKind": "{type}, uzantısı {end}",
+  "isDisguised": "Adı belgeye benziyor, ama uzantısı {end}. Bu sık kullanılan bir hiledir.",
+  "programHint": "Yalnızca geldiği yere güveniyorsanız çalıştırın. Çoğu program yanındaki dosyalara da ihtiyaç duyar; bu yüzden önce her şeyi çıkarmanız daha iyi olur.",
+  "extractEverything": "Her şeyi çıkar",
+  "runAnyway": "Yine de çalıştır",
+
+  "namesReadAs": "Dosya adlarını okumak için kullanılan kodlama: {encoding}.",
+  "change": "Değiştir",
+  "encodingQuestion": "Hangi satırı okuyabiliyorsunuz?",
+  "otherEncoding": "Başka kodlama",
+  "entryChanged": "{name} başka bir programda değiştirildi.",
+  "entriesChanged": {
+    "one": "{count} dosya başka bir programda değiştirildi.",
+    "other": "{count} dosya başka programlarda değiştirildi."
+  },
+  "saveEntry": "Arşive kaydet",
+
+  "deleteFile": "{name} silinsin mi?",
+  "deleteFolder": "{name} klasörü silinsin mi?",
+  "deleteMany": {
+    "one": "{count} öğe silinsin mi?",
+    "other": "{count} öğe silinsin mi?"
+  },
+  "deleteForever": "Arşivden silinen geri getirilemez.",
+  "deleteFiles": {
+    "one": "{count} dosyayı sil",
+    "other": "{count} dosyayı sil"
+  },
+  "trashQuestion": "{name} silinsin mi?",
+  "trashHint": "Arşiv çöp kutusuna taşınır; oradan geri alabilirsiniz.",
+  "trashConfirm": "Çöp kutusuna taşı",
+  "saveComment": "Açıklamayı kaydet",
+
+  "preview_too-big": "Bu dosya önizleme için çok büyük. Açmak için çift tıklayın.",
+  "preview_unknown-type": "Bu tür dosyalar için önizleme yok.",
+  "preview_encrypted": "İçerik şifreli olduğu için önizleme yok.",
+  "preview_solid": "Bu dosyadan önceki her şeyin çıkarılması gerektiği için önizleme uzun sürer. Dosyayı açmak için çift tıklayın.",
+  "folders": "Klasörler",
+  "showFolders": "Klasörleri göster",
+  "view": "Görünüm",
+  "asList": "Liste",
+  "asPictures": "Resimler",
+  "copy": "Kopyala",
+  "copyNames": { "one": "Adı kopyala", "other": "Adları kopyala" },
+  "namesCopied": {
+    "one": "{count} ad kopyalandı",
+    "other": "{count} ad kopyalandı"
+  },
+  "paste": "Kopyalanan dosyaları yapıştır",
+  "nothingToPaste": "Henüz dosya kopyalanmadı",
+  "setPassword": "Parola koy",
+  "changePassword": "Parolayı değiştir",
+  "removePassword": "Parolayı kaldır",
+  "passwordHint": "Tüm dosyalar yeniden şifrelenir; büyük arşivlerde bu biraz sürer.",
+  "cannotEditInside": "Başka bir arşivin içindeki arşiv değiştirilemez"
+}

@@ -1,0 +1,19 @@
+{
+  "automatic": "Otomatis",
+  "dictionary": "Kamus",
+  "dictionaryHint": "Seberapa jauh ke belakang pengulangan dicari. Kamus lebih besar bisa memperkecil arsip besar, tetapi mengekstraknya butuh lebih banyak memori.",
+  "code-page": "Pengodean nama",
+  "code-pageHint": "Untuk program lama yang tidak mengenal Unicode. Otomatis menyesuaikan dengan bahasa sistem.",
+  "posix": "Pertahankan pemilik dan izin",
+  "posixHint": "Hanya untuk Linux dan macOS. Bandizip tidak bisa membuka arsip seperti ini.",
+  "label": "Nama cakram",
+  "labelHint": "Paling banyak 32 karakter. Windows hanya menampilkan 16 karakter pertama.",
+  "names": "Pengodean nama",
+  "namesHint": "Untuk program lama yang tidak mengenal Unicode. Program baru selalu menampilkan nama dengan benar.",
+  "precise-times": "Simpan pecahan detik",
+  "precise-timesHint": "Waktu file disimpan lebih tepat. Arsip menjadi sedikit lebih besar.",
+  "solid": "Ukuran blok",
+  "solidHint": "Seberapa banyak yang dikompres bersama. Blok yang lebih besar membuat arsip lebih kecil, tetapi mengambil satu file saja jadi lebih lama.",
+  "split": "Nama bagian",
+  "splitHint": "Biasanya .z01, .z02, dan seterusnya, dengan .zip di akhir. Dengan “pieces”, namanya .zip.001, .zip.002, dan seterusnya, yang bisa digabung tanpa program ZIP."
+}

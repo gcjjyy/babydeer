@@ -1,0 +1,106 @@
+# Realistic file names for measuring how often their code page is recognised.
+#
+# [locale code-pages...] starts a language. Its names are separated by "|".
+# None of them was used for making the tables in src/charset/languages.rs.
+
+[ko-KR cp949]
+2023년 연말정산.xlsx|회의록.hwp|이력서_홍길동.docx|여름휴가 사진.jpg|견적서(최종).pdf|가족사진|논문 초안.hwp|사업계획서_v2.pptx|급여명세서 3월.pdf|계약서.pdf|졸업앨범|엄마 생신.mp4|운동회.avi|강의자료 1주차.pdf|기말고사 문제.hwp|새 폴더|바탕화면|내 문서|한글 파일.hwp|영수증.jpg|부동산 계약서 사본.pdf|1학기 성적표.pdf|자기소개서.docx|노래모음|드라마 1화.mp4|애니 자막.smi|게임 세이브|주민등록등본.pdf|여권사진.jpg|통장사본.jpg|공지사항.txt|설명서.pdf|사용방법.txt|읽어주세요.txt|설치파일.exe|백업|음악|동영상|다운로드|제안서 최종 수정본.pptx|프로젝트 일정표.xlsx|인사말.docx|표 1.xls|봄.jpg|강아지.png|홍보물.ai|지도.png|학교 과제.zip|보고서(김철수).hwp|제주도 여행 2019.jpg|결혼식 영상.mp4|회사소개서.pdf|세금계산서.xml|수업자료|할일.txt|비밀번호.txt|택배 송장.pdf|레시피 모음.docx|월별 매출 현황.xlsx|시험지.hwp
+
+[ja-JP cp932 euc-jp]
+会議資料.docx|家族写真.jpg|履歴書.pdf|新しいフォルダー|請求書_2023年4月.pdf|見積書.xlsx|卒業論文.docx|旅行の写真|マニュアル.pdf|説明書.txt|はじめにお読みください.txt|議事録 第3回.docx|企画書（最終版）.pptx|音楽|ゲーム|バックアップ|デスクトップ|運動会.mp4|給与明細.pdf|確定申告書.pdf|レポート.docx|授業ノート.txt|年賀状.png|住所録.xls|京都旅行 2019.jpg|桜.jpg|猫.png|契約書.pdf|アルバム|動画ファイル.mp4|設定.ini|ソースコード|体験版.exe|使い方.txt|資料集.zip|名簿.csv|売上データ.xlsx|テスト結果.txt|プレゼン資料.pptx|領収書.jpg|メモ.txt|予定表.xlsx|連絡先.csv|第1章.txt|おしらせ.pdf|歌詞.txt|漫画 第01巻|画像素材|壁紙.bmp|仕様書.doc|報告書.doc|誕生日会.mov|ダウンロード|証明写真.jpg|時間割.xls|東京駅.jpg|翻訳.txt|原稿.txt|音声データ.wav|地図.png
+
+[zh-CN cp936]
+工作总结.docx|会议纪要.doc|简历.pdf|新建文件夹|毕业论文.docx|家庭照片.jpg|发票.jpg|合同.pdf|说明书.txt|使用说明.txt|安装程序.exe|通讯录.xls|通知.doc|图片|音乐|视频|文档|下载|桌面|备份|测试.txt|源代码.zip|旅游照片 2019.jpg|身份证复印件.jpg|财务报表.xlsx|工资表 3月.xls|课程表.xls|作业.doc|期末考试试卷.doc|歌词.txt|小说全集.txt|电影.mkv|游戏存档|软件|资料.rar|项目计划书.pptx|产品介绍.pdf|用户手册.pdf|会员名单.xlsx|请假条.doc|个人信息.txt|邀请函.docx|北京.jpg|春节晚会.mp4|学习笔记.txt|复习资料.pdf|营业执照.jpg|驾驶证.jpg|房产证.pdf|装修预算.xls|菜谱.doc|数据分析.xlsx|需求文档.docx|数据库设计.doc|自述文件.txt|壁纸.jpg|表情包|第一章.txt|答案.txt|密码.txt
+
+[zh-TW cp950]
+會議記錄.docx|履歷表.pdf|新增資料夾|畢業論文.docx|家庭照片.jpg|發票.jpg|合約書.pdf|使用說明.txt|安裝程式.exe|通訊錄.xls|通知.doc|圖片|音樂|影片|文件|下載|桌面|備份|測試.txt|原始碼.zip|旅遊照片 2019.jpg|身分證影本.jpg|財務報表.xlsx|薪資表 3月.xls|課程表.xls|作業.doc|期末考試卷.doc|歌詞.txt|小說全集.txt|電影.mkv|遊戲存檔|軟體|資料.rar|專案計畫書.pptx|產品介紹.pdf|使用手冊.pdf|會員名單.xlsx|請假單.doc|個人資料.txt|邀請函.docx|台北.jpg|春節晚會.mp4|學習筆記.txt|複習資料.pdf|營業執照.jpg|駕照.jpg|房屋租賃契約.pdf|裝潢預算.xls|食譜.doc|數據分析.xlsx|需求文件.docx|資料庫設計.doc|讀我.txt|桌布.jpg|貼圖|第一章.txt|答案.txt|密碼.txt|報名表.doc|繳費收據.pdf
+
+[ru-RU cp866 windows-1251 koi8-r]
+Отчёт за 2019 год.xls|Договор аренды.doc|Новая папка|Фото с отпуска.jpg|Музыка|Документы|Резюме.docx|Курсовая работа.doc|Счёт на оплату.pdf|Инструкция.txt|Прочти меня.txt|Свадьба.avi|День рождения.mp4|Паспорт.jpg|Реферат по истории.doc|Книги|Рабочий стол|Загрузки|Акт приёма-передачи.doc|Прайс-лист.xls|Заявление.doc|Лекция 1.ppt|Дипломная работа.doc|Список покупок.txt|Пароли.txt|Семья|Кот.jpg|Дача 2020|Смета.xls|Презентация.pptx|Расписание.xls|Ответы.txt|Сочинение.doc|Анкета.doc|Приказ № 15.doc|Билеты.pdf|Фильмы|Игры|Установка.exe|Задание.txt|Контрольная.doc|Моя музыка|Рецепты.doc|Протокол собрания.doc|Справка.pdf|Справочник.xls|Карта.png|Диплом.pdf|Новый год.mp3|Архив|Письмо.doc|Адреса.txt|Словарь.txt|Проект.zip|Чертёж.dwg|Ведомость.xls|Табель.xls|Лето.jpg|Отзыв.txt|Практика.doc
+
+[uk-UA windows-1251 cp866]
+Звіт за рік.xls|Договір оренди.doc|Нова папка|Фото з відпустки.jpg|Музика|Резюме.docx|Курсова робота.doc|Рахунок на оплату.pdf|Інструкція.txt|Весілля.avi|День народження.mp4|Паспорт.jpg|Реферат з історії.doc|Книги|Робочий стіл|Завантаження|Заява.doc|Лекція 1.ppt|Дипломна робота.doc|Список покупок.txt|Паролі.txt|Родина|Кошторис.xls|Презентація.pptx|Розклад.xls|Відповіді.txt|Квитки.pdf|Фільми|Ігри|Завдання.txt|Рецепти.doc|Довідка.pdf|Київ.jpg|Літо.jpg|Їжачок.png|Лист.doc
+
+[bg-BG windows-1251 cp866]
+Отчет за годината.xls|Договор за наем.doc|Нова папка|Снимки от морето.jpg|Музика|Автобиография.docx|Курсова работа.doc|Фактура.pdf|Инструкции.txt|Сватба.avi|Рожден ден.mp4|Лична карта.jpg|Реферат по история.doc|Книги|Документи|Изтегляния|Заявление.doc|Лекция 1.ppt|Дипломна работа.doc|Списък за пазаруване.txt|Пароли.txt|Семейство|Бюджет.xls|Презентация.pptx|Разписание.xls|Отговори.txt|Билети.pdf|Филми|Игри|Задачи.txt|Рецепти.doc|Удостоверение.pdf|София.jpg|Лято.jpg
+
+[sr-RS windows-1251 cp855]
+Годишњи извештај.xls|Уговор о закупу.doc|Нова фасцикла|Слике са мора.jpg|Музика|Биографија.docx|Семинарски рад.doc|Рачун.pdf|Упутство.txt|Свадба.avi|Рођендан.mp4|Лична карта.jpg|Књиге|Документи|Преузимања|Захтев.doc|Предавање 1.ppt|Дипломски рад.doc|Списак за куповину.txt|Лозинке.txt|Породица|Буџет.xls|Презентација.pptx|Распоред часова.xls|Одговори.txt|Карте.pdf|Филмови|Игрице|Домаћи задатак.txt|Рецепти.doc|Потврда.pdf|Београд.jpg|Лето.jpg
+
+[el-GR cp737 windows-1253]
+Νέος φάκελος|Έγγραφα|Φωτογραφίες 2019|Βιογραφικό.doc|Μουσική|Συμβόλαιο.pdf|Τιμολόγιο.pdf|Οδηγίες.txt|Διακοπές.jpg|Γάμος.avi|Εργασία.doc|Αναφορά.docx|Πρόγραμμα.xls|Λογαριασμός ΔΕΗ.pdf|Σημειώσεις.txt|Βιβλία|Ταινίες|Παιχνίδια|Κωδικοί.txt|Αίτηση.doc|Πτυχιακή.pdf|Μάθημα 1.ppt|Χάρτης.png|Συνταγές.doc|Οικογένεια|Ασκήσεις.pdf|Θέματα εξετάσεων.pdf|Πρόσκληση.doc|Αρχεία|Λήψεις|Επιφάνεια εργασίας|Προσφορά.xls|Απαντήσεις.txt|Βάπτιση.jpg|Καλοκαίρι.jpg|Αθήνα.jpg|Τραγούδι.mp3|Ημερολόγιο.xls|Κατάλογος.pdf|Διαβάστε με.txt
+
+[tr-TR cp857 windows-1254]
+Özgeçmiş.doc|Yeni Klasör|Fotoğraflar|Müzik|Sözleşme.pdf|Düğün.avi|Doğum günü.mp4|Öğrenci listesi.xls|Kullanım kılavuzu.pdf|Çalışma programı.xls|İstanbul.jpg|Ödev.doc|Şarkılar|Türkçe.txt|Bütçe.xls|Araç ruhsatı.pdf|Şifreler.txt|Güncel fiyat listesi.xls|Sunum - Değişiklikler.ppt|Ağustos raporu.doc|Masaüstü|Aile fotoğrafı.jpg|Tatil görüntüleri|Fatura - Şubat.pdf|Yıllık rapor.docx|Sınav soruları.pdf|Ders notları.txt|Belgelerim ve dosyalarım|Dilekçe.doc|Kira sözleşmesi.pdf|Tarifler ve öneriler.doc|Başvuru formu.doc|Bilgisayar yedeği|Karadağ gezisi.jpg
+
+[he-IL windows-1255 cp862]
+מסמכים|תמונות מהטיול.jpg|קורות חיים.doc|תיקייה חדשה|מוזיקה|חוזה שכירות.pdf|חשבונית.pdf|הוראות.txt|חתונה.avi|יום הולדת.mp4|תעודת זהות.jpg|עבודת סמינר.doc|ספרים|הורדות|בקשה.doc|מצגת.pptx|רשימת קניות.txt|סיסמאות.txt|משפחה|תקציב.xls|מערכת שעות.xls|תשובות.txt|כרטיסים.pdf|סרטים|משחקים|שיעורי בית.txt|מתכונים.doc|אישור.pdf|ירושלים.jpg|קיץ.jpg|מכתב.doc|סיכום פגישה.docx
+
+[ar-SA windows-1256 cp720]
+المستندات|صور الرحلة.jpg|السيرة الذاتية.doc|مجلد جديد|موسيقى|عقد إيجار.pdf|فاتورة.pdf|تعليمات.txt|حفل زفاف.avi|عيد ميلاد.mp4|بطاقة الهوية.jpg|بحث التخرج.doc|كتب|التنزيلات|طلب إجازة.doc|عرض تقديمي.pptx|قائمة المشتريات.txt|كلمات السر.txt|العائلة|الميزانية.xls|جدول الدروس.xls|الإجابات.txt|تذاكر.pdf|أفلام|ألعاب|واجب منزلي.txt|وصفات.doc|شهادة.pdf|القاهرة.jpg|الصيف.jpg|رسالة.doc|تقرير الاجتماع.docx
+
+[fa-IR windows-1256]
+اسناد|عکس های سفر.jpg|رزومه.doc|پوشه جدید|موسیقی|قرارداد اجاره.pdf|فاکتور فروش.pdf|راهنما.txt|جشن عروسی.avi|تولد.mp4|کارت ملی.jpg|پایان نامه.doc|کتاب ها|دانلودها|درخواست مرخصی.doc|ارائه.pptx|لیست خرید.txt|رمزها.txt|خانواده|بودجه.xls|برنامه کلاسی.xls|پاسخ ها.txt|بلیط.pdf|فیلم|بازی ها|تکالیف.txt|گزارش جلسه.docx|گواهی.pdf|تهران.jpg|تابستان.jpg
+
+[th-TH windows-874]
+เอกสาร|รูปถ่ายครอบครัว.jpg|ประวัติส่วนตัว.doc|โฟลเดอร์ใหม่|เพลง|สัญญาเช่า.pdf|ใบแจ้งหนี้.pdf|คู่มือการใช้งาน.txt|งานแต่งงาน.avi|วันเกิด.mp4|บัตรประชาชน.jpg|วิทยานิพนธ์.doc|หนังสือ|ดาวน์โหลด|ใบลา.doc|งานนำเสนอ.pptx|รายการซื้อของ.txt|รหัสผ่าน.txt|งบประมาณ.xls|ตารางเรียน.xls|คำตอบ.txt|ตั๋วเครื่องบิน.pdf|ภาพยนตร์|เกม|การบ้าน.txt|สูตรอาหาร.doc|ใบรับรอง.pdf|กรุงเทพ.jpg|ทะเล.jpg|รายงานการประชุม.docx
+
+[vi-VN windows-1258]
+Tài liệu.doc|Hình ảnh gia đình.jpg|Sơ yếu lý lịch.doc|Thư mục mới|Âm nhạc|Hợp đồng thuê nhà.pdf|Hóa đơn.pdf|Hướng dẫn sử dụng.txt|Đám cưới.avi|Sinh nhật.mp4|Chứng minh nhân dân.jpg|Luận văn tốt nghiệp.doc|Sách|Tải về|Đơn xin nghỉ phép.doc|Bài thuyết trình.pptx|Danh sách mua sắm.txt|Mật khẩu.txt|Ngân sách.xls|Thời khóa biểu.xls|Đáp án.txt|Vé máy bay.pdf|Phim|Trò chơi|Bài tập về nhà.txt|Công thức nấu ăn.doc|Giấy chứng nhận.pdf|Hà Nội.jpg|Mùa hè.jpg|Báo cáo cuộc họp.docx
+
+[pl-PL cp852 windows-1250]
+Zdjęcia|Umowa najmu mieszkania - część 2.pdf|Życiorys.doc|Książki|Sprawozdanie końcowe - wrzesień.doc|Pieśni|Hasła.txt|Święta 2019.jpg|Świadectwo.pdf|Lista zakupów - środa.txt|Muzyka klasyczna - różne|Ćwiczenia.doc|Zaświadczenie.pdf|Łódź.jpg|Ogłoszenie.doc|Faktura styczeń.pdf|Nowy folder - źródła|Praca magisterska - rozdział 1.doc|Zażółć gęślą jaźń.txt|Podróż do Włoch|Kosztorys łazienki.xls|Urodziny Małgosi.mp4|Przepisy na święta.doc|Moje projekty – wersja robocza późniejsza.zip|Rodzina i przyjaciele - ślub.jpg|Zgłoszenie szkody.pdf|Dokumenty księgowe.xls|Grafik dyżurów.xls
+
+[cs-CZ cp852 windows-1250]
+Nová složka|Životopis.doc|Fotky z dovolené.jpg|Smlouva o nájmu.pdf|Příloha č. 1.doc|Účetnictví.xls|Diplomová práce.doc|Písničky|Rozpočet.xls|Vánoce 2019.jpg|Žádost.doc|Přihláška.pdf|Hudba a písně|Výplatní páska.pdf|Čeština.doc|Svatba - předběžný plán.avi|Seznam nákupů.txt|Průkaz.jpg|Otázky ke zkoušce.txt|Dědeček a babička.jpg|Rozvrh hodin - září.xls|Úkoly.txt|Domácí recepty.doc|Potvrzení o studiu.pdf|Zpráva ze schůzky.docx|Léto.jpg|Obrázky|Řidičský průkaz.jpg
+
+[sk-SK cp852 windows-1250]
+Nový priečinok|Životopis.doc|Fotky z dovolenky - júl.jpg|Zmluva o nájme.pdf|Príloha č. 1.doc|Účtovníctvo.xls|Diplomová práca.doc|Pesničky|Rozpočet.xls|Vianoce - darčeky.jpg|Žiadosť.doc|Prihláška.pdf|Výplatná páska.pdf|Slovenčina.doc|Svadba - spoločné foto.avi|Nákupný zoznam.txt|Otázky na skúšku.txt|Rozvrh hodín.xls|Úlohy.txt|Potvrdenie o štúdiu.pdf|Zápisnica z porady - máj.docx|Obrázky|Vodičský preukaz.jpg|Ľubovňa.jpg
+
+[hu-HU cp852 windows-1250]
+Új mappa|Önéletrajz.doc|Nyaralás képek.jpg|Bérleti szerződés.pdf|Számla.pdf|Könyvelés.xls|Szakdolgozat végső.doc|Költségvetés.xls|Karácsony 2019.jpg|Kérelem.doc|Jelentkezési lap.pdf|Zenék|Bérpapír.pdf|Magyar nyelv - tétel.doc|Esküvő.avi|Bevásárlólista.txt|Vizsgakérdések.txt|Órarend.xls|Házi feladat.txt|Receptek - sütemények.doc|Igazolás.pdf|Jegyzőkönyv.docx|Képek|Születésnap.mp4|Jelszavak - régi.txt|Törökország.jpg|Könyvek|Letöltések
+
+[ro-RO cp852 windows-1250]
+Fotografii din vacanţă.jpg|Contract de închiriere.pdf|Factură.pdf|Instrucţiuni.txt|Nuntă.avi|Lucrare de licenţă.doc|Cărţi|Descărcări|Cerere.doc - copie bună|Listă de cumpărături.txt|Bilanţ contabil.xls|Orar şcolar.xls|Răspunsuri.txt|Reţete.doc|Adeverinţă.pdf|Bucureşti.jpg|Vară.jpg|Proces verbal şedinţă.docx|Muzică|Jocuri şi filme|Raport de activitate - martie şi aprilie.doc|Maşina.jpg
+
+[hr-HR cp852 windows-1250]
+Životopis.doc|Slike s ljetovanja - kolovoz i siječanj.jpg|Ugovor o najmu - završni.pdf|Račun.pdf|Računovodstvo.xls|Završni rad.doc|Proračun.xls|Božić 2019.jpg|Zamolba - natječaj.doc|Glazba za ples - različito|Vjenčanje.avi|Popis za kupnju - tjedni račun.txt|Ispitna pitanja - rješenja.txt|Domaća zadaća.txt|Rođendan.mp4|Knjige i časopisi|Izvješće sa sastanka.docx|Preuzimanja - različita.zip|Šibenik.jpg|Lozinke - čuvati.txt|Školski raspored.xls|Vozačka dozvola.jpg
+
+[lt-LT cp775 windows-1257]
+Naujas aplankas - brėžiniai|Gyvenimo aprašymas.doc|Atostogų nuotraukos.jpg|Nuomos sutartis - pasirašyta.pdf|Sąskaita faktūra.pdf|Buhalterinė apskaita.xls|Bakalauro darbas - įvadas.doc|Biudžetas.xls|Kalėdos.jpg|Prašymas.doc|Vestuvės.avi|Pirkinių sąrašas.txt|Egzamino klausimai - atsakymai į juos.txt|Tvarkaraštis.xls|Namų darbai.txt|Gimtadienis - šventė.mp4|Knygos ir žurnalai|Pažyma.pdf|Susirinkimo protokolas - gruodžio mėn.docx|Slaptažodžiai.txt|Žemėlapis.png|Žiema.jpg
+
+[lv-LV cp775 windows-1257]
+Jauna mape - rasējumi|Dzīves apraksts.doc|Atvaļinājuma bildes.jpg|Īres līgums.pdf|Rēķins.pdf|Grāmatvedība.xls|Bakalaura darbs - ievads un teorētiskā daļa.doc|Budžets.xls|Ziemassvētki.jpg|Iesniegums - paraugs atvaļinājumam.doc|Kāzas.avi|Iepirkumu saraksts nedēļai.txt|Eksāmena jautājumi.txt|Stundu saraksts - ceturtā klase.xls|Mājas darbi.txt|Dzimšanas diena.mp4|Grāmatas|Izziņa.pdf|Sapulces protokols - jūlijs.docx|Paroles un pieejas - noslēpums.txt|Rīga.jpg|Vasarā pie jūras.jpg
+
+[et-EE cp775 windows-1257]
+Elulookirjeldus - täiendatud.doc|Puhkusepildid Hiiumaalt - jõgi.jpg|Üürileping.pdf|Arve - märts.pdf|Raamatupidamine - käive.xls|Bakalaureusetöö.doc|Eelarve 2019 - lõplik.xls|Jõulud.jpg|Avaldus - puhkusetoetus täna.doc|Pulmad ja sünnipäevad.avi|Ostunimekiri pühapäevaks.txt|Eksamiküsimused.txt|Tunniplaan - sügis.xls|Kodutööd.txt|Sünnipäev.mp4|Raamatud ja käsikirjad|Tõend.pdf|Koosoleku protokoll - jaanuar ja mõned märkused.docx|Paroolid - ära kustuta.txt|Võru.jpg|Kevadpäike.jpg|Õpilased.xls
+
+[de-DE cp850 windows-1252 cp437]
+Müller Rechnung.pdf|Über uns.doc|Lebenslauf für Bewerbung.doc|Geschäftsbericht.pdf|Schöne Grüße.txt|Prüfung.doc|Käse.jpg|Straße.jpg|Übersicht.xls|Verträge|Gehälter.xls|München 2019.jpg|Fußball.avi|Büro|Kündigung Wohnung – Entwürfe.doc|Hausübung.doc|Bestätigung.pdf|Änderungen.txt|Öffnungszeiten.txt|Frühling.jpg|Präsentation.ppt|Gebühren.xls|Töne.mp3|Weiß nicht.txt|Zubehör.xls|Lösungen.pdf|Bücher|Wärmepumpe.pdf|Größe.txt|Rezept Apfelstrudel für Oma.doc|Einladung Weihnachtsfeier Köln.doc|Schlüsselübergabe.pdf|Steuererklärung 2020.pdf|Krankenversicherung Zusätze.pdf|Möbel.jpg|Ausweis Rückseite.jpg
+
+[fr-FR cp850 windows-1252 cp437]
+Été 2019.jpg|Résumé.doc|Déclaration.pdf|Élève.xls|Présentation.ppt|Photos de Noël|Contrôle.doc|Reçu.pdf|Leçon 1.doc|Forêt.jpg|Médecin.txt|Mémoire.doc|Reçu loyer août.pdf|Mots clés.txt|Vidéos|À lire.txt|Français.doc|Théâtre.jpg|Bibliothèque|Numéros.txt|Tâches.txt|Relevé de compte.pdf|Façade.jpg|Fête.jpg|Recettes préférées.doc|Procès-verbal réunion.doc|Congés payés.xls|Règlement intérieur.pdf|Anniversaire Zoé.mp4|Hôtel réservation.pdf|Crêpes.jpg|Employés.xls|Où aller.txt|Modèle de lettre.doc|Hiver à la montagne.jpg|Bulletin de salaire décembre.pdf
+
+[es-ES cp850 windows-1252 cp437]
+Año 2019.xls|Contraseña.txt|Música|Vídeos|Informe económico.docx|Canción.mp3|Mamá y papá.jpg|Español.doc|Niños.jpg|Sesión 3.pdf|Currículum.pdf|Teléfonos.xls|Matemáticas.pdf|Fotografías|Cumpleaños.mp4|Árbol.jpg|Índice.txt|Lección 1.pdf|Instrucción.pdf|Peña.jpg|Declaración de la renta.pdf|Vacaciones en Málaga.jpg|Nómina enero.pdf|Reunión.doc|Título.pdf|Últimos cambios.txt|Factura teléfono.pdf|Presentación.pptx
+
+[pt-BR cp850 windows-1252 cp860]
+Relatório de Avaliação.docx|São Paulo.jpg|Declaração.pdf|Orçamento.xls|Currículo.pdf|Férias no verão.jpg|Lição 3.pdf|Reunião.doc|Informações.txt|Aniversário da mãe.mp4|Instalação.exe|Canção.mp3|Gestão.xls|Coração.jpg|Anotações.txt|Público.txt|Água.jpg|Histórico Escolar.pdf|Certidão de nascimento.pdf|Apresentação.pptx|Imóvel - escritura.pdf|Você.mp3|Às vezes.txt|Lições de português.doc|Três irmãos.jpg|Saúde.pdf|Média das notas.xls|Pão de queijo - receita.doc
+
+[it-IT cp850 windows-1252 cp437]
+Città.jpg|Attività.doc|Perché no.txt|Università - iscrizione.pdf|Novità.txt|Caffè.jpg|Libertà.mp3|Più foto.zip|Qualità.xls|Società.doc|Martedì.txt|Papà e mamma.jpg|Verità.pdf|Contabilità 2019.xls|Pubblicità.ppt|Carta d'identità.jpg|Lunedì - lezione.doc|È arrivato.txt|Comunità.doc|Tè e biscotti - ricetta.doc
+
+[da-DK cp850 windows-1252]
+Årsregnskab.xls|Før og efter.jpg|Købsaftale.pdf|Billeder fra Ærø.jpg|Lønseddel.pdf|Børn.jpg|Skærmbillede.png|Rødgrød med fløde.doc|Øvelser.pdf|Månedsrapport.doc|Fødselsdag.mp4|Kørekort.jpg|Vejledning på dansk.txt|Træning.xls|Sommerhus på Rømø.jpg|Grønland.jpg|Forår.jpg|Tilbudsgivning møde.doc|Ansøgning.doc|Målinger.xls|Bryllup - kirken på Møn.avi|Læs mig.txt|Bøger|Spørgsmål.txt
+
+[sv-SE cp850 windows-1252 cp437]
+Årsredovisning.pdf|Före och efter.jpg|Köpekontrakt.pdf|Skärgården.jpg|Löner.xls|Födelsedag.mp4|Bröllop.avi|Övningar.doc|Månadsrapport.doc|Körkort.jpg|Läs mig.txt|Träning.xls|Göteborg.jpg|Ansökan.doc|Mätningar.xls|Böcker|Frågor.txt|Hyresavtal lägenhet.pdf|Inköpslista för helgen.txt|Midsommar på Öland.jpg|Årskurs 3.xls|Möte - anteckningar.doc
+
+[nb-NO cp850 windows-1252]
+Årsregnskap.xls|Før og etter.jpg|Kjøpekontrakt.pdf|Bilder fra påsken.jpg|Lønnsslipp.pdf|Skjermbilder - møte.png|Øvelser.pdf|Månedsrapport.doc|Fødselsdag.mp4|Førerkort.jpg|Søknad.doc|Målinger.xls|Bryllup på Røros.avi|Les meg først.txt|Bøker|Spørsmål.txt|Leieavtale hybel - utløper mai.pdf|Tromsø.jpg|Vår.jpg|Hytta på fjellet.jpg|Ærfugl.jpg|Kjøreplan.xls
+
+[fi-FI cp850 windows-1252 cp437]
+Lomakuvat - Pääsiäinen.jpg|Työhakemus.doc|Vuokrasopimus - pöytäkirja.pdf|Tilinpäätös.pdf|Häät.avi|Syntymäpäivä.mp4|Pöytäkirja.doc|Ostoslista - lisää maitoa.txt|Opinnäytetyö.doc|Kesämökki.jpg|Lue minut ensin tärkeää.txt|Lukujärjestys.xls|Ääniraita.mp3|Kysymykset ja vastauksia - myöhemmin.txt|Sähkölasku.pdf|Käyttöohje.pdf|Järvi.jpg|Kotitehtävät.doc|Päiväkirja.txt|Äiti.jpg
+
+[is-IS cp850 windows-1252]
+Ný mappa|Ferilskrá.doc|Myndir úr sumarfríi.jpg|Húsaleigusamningur.pdf|Reikningur í júní.pdf|Bókhald.xls|Lokaritgerð.doc|Fjárhagsáætlun.xls|Jólin 2019.jpg|Umsókn.doc|Brúðkaup.avi|Innkaupalisti fyrir föstudag.txt|Próf - spurningar.txt|Stundaskrá.xls|Afmæli.mp4|Bækur|Vottorð.pdf|Fundargerð.docx|Reykjavík.jpg|Þingvellir.jpg

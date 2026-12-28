@@ -1,0 +1,36 @@
+{
+  "document": {
+    "one": "Dokument",
+    "few": "Dokumenty",
+    "many": "Dokumenty",
+    "other": "Dokumentu"
+  },
+  "image": {
+    "one": "Obraz",
+    "few": "Obrazy",
+    "many": "Obrazy",
+    "other": "Obrazu"
+  },
+  "video": "Wideo",
+  "audio": "Dźwięk",
+  "code": "Kod",
+  "archive": {
+    "one": "Archiwum",
+    "few": "Archiwa",
+    "many": "Archiwa",
+    "other": "Archiwum"
+  },
+  "program": {
+    "one": "Program",
+    "few": "Programy",
+    "many": "Programy",
+    "other": "Programu"
+  },
+  "other": "Inne",
+  "folder": {
+    "one": "Folder",
+    "few": "Foldery",
+    "many": "Foldery",
+    "other": "Folderu"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "automatic": "Automático",
+  "dictionary": "Diccionario",
+  "dictionaryHint": "Hasta qué distancia se buscan repeticiones. Uno mayor puede reducir más los archivos comprimidos grandes, pero extraerlos requiere más memoria.",
+  "code-page": "Codificación de los nombres",
+  "code-pageHint": "Para programas antiguos que no conocen Unicode. Automático se adapta al idioma del sistema.",
+  "posix": "Conservar propietario y permisos",
+  "posixHint": "Solo para Linux y macOS. Bandizip no puede abrir estos archivos comprimidos.",
+  "label": "Nombre del disco",
+  "labelHint": "Como máximo 32 caracteres. Windows solo muestra los 16 primeros.",
+  "names": "Codificación de los nombres",
+  "namesHint": "Para programas antiguos que no conocen Unicode. Los nuevos siempre muestran bien los nombres.",
+  "precise-times": "Conservar las fracciones de segundo",
+  "precise-timesHint": "La hora de los archivos se guarda con más exactitud. El archivo comprimido ocupa un poco más.",
+  "solid": "Tamaño de un bloque",
+  "solidHint": "Cuánto se comprime junto. Con bloques más grandes, el archivo comprimido ocupa menos, pero cuesta más sacar un solo archivo.",
+  "split": "Nombres de las partes",
+  "splitHint": "Lo habitual es .z01, .z02, etc., y .zip al final. Con «pieces» son .zip.001, .zip.002, etc., que se pueden unir sin un programa ZIP."
+}

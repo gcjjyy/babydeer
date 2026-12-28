@@ -1,0 +1,27 @@
+{
+  "welcome": "Thả tệp nén vào đây để mở, hoặc thả tệp bất kỳ để nén.",
+  "recent": "Mở gần đây",
+  "missing": "không còn ở đó",
+
+  "openOne": "Mở {name}",
+  "openMany": {
+    "other": "Mở {count} tệp nén"
+  },
+  "compressOne": "Nén {name}",
+  "compressMany": {
+    "other": "Nén {count} tệp"
+  },
+
+  "bothQuestion": "Mở các tệp nén, hay nén tất cả?",
+  "bothHint": {
+    "other": "Trong {count} tệp có {archives} tệp nén."
+  },
+  "archivesQuestion": {
+    "other": "Bạn muốn làm gì với {count} tệp nén?"
+  },
+  "moreArchives": { "other": "và {count} tệp khác" },
+  "besideEach": "Cạnh từng tệp nén",
+  "extractAll": "Giải nén tất cả",
+  "convertAll": "Chuyển đổi tất cả",
+  "openEach": "Mở riêng từng tệp"
+}

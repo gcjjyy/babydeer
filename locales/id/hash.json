@@ -1,0 +1,35 @@
+{
+  "title": "Checksum",
+  "titleOf": "Checksum {name}",
+  "files": "File dan checksum-nya",
+  "file": "File",
+  "result": "Hasil",
+  "algorithms": "Jenis checksum",
+  "algorithm_sha256": "Yang biasa dipakai",
+  "algorithm_sha512": "Lebih panjang, untuk yang sangat teliti",
+  "algorithm_sha1": "Lama, tidak melindungi dari pemalsuan",
+  "algorithm_md5": "Lama, tidak melindungi dari pemalsuan",
+  "algorithm_crc32": "Menemukan kesalahan, bukan pemalsuan",
+  "algorithm_blake3": "Modern dan sangat cepat",
+  "algorithm_sha3-256": "Penerus SHA-256",
+  "algorithm_xxh3": "Menemukan kesalahan, bukan pemalsuan",
+
+  "compare": "Bandingkan dengan",
+  "comparePlaceholder": "Tempel checksum, misalnya dari halaman unduhan",
+  "notChecksum": "Ini bukan checksum",
+  "same": "Sama dengan {name}",
+  "sameOne": "File cocok dengan checksum",
+  "none": "Tidak ada file dengan checksum ini",
+  "matches": "Cocok",
+
+  "copyValue": "Salin checksum {algorithm}",
+  "copyAll": "Salin semua",
+  "copied": "Disalin",
+  "unreadable": "Tidak bisa dibaca",
+
+  "unchanged": "Sesuai",
+  "different": "Berbeda",
+  "missing": "Tidak ada",
+  "empty": "Jatuhkan file ke sini untuk menghitung checksum-nya",
+  "emptyHint": "Jatuhkan daftar checksum seperti SHA256SUMS untuk memeriksa semua file yang tercantum di dalamnya."
+}

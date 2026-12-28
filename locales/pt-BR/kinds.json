@@ -1,0 +1,11 @@
+{
+  "document": { "one": "Documento", "other": "Documentos" },
+  "image": { "one": "Imagem", "other": "Imagens" },
+  "video": "Vídeo",
+  "audio": "Áudio",
+  "code": "Código",
+  "archive": { "one": "Compactado", "other": "Compactados" },
+  "program": { "one": "Programa", "other": "Programas" },
+  "other": "Outros",
+  "folder": { "one": "Pasta", "other": "Pastas" }
+}

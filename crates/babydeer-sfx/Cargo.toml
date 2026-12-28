@@ -1,0 +1,45 @@
+[package]
+name = "babydeer-sfx"
+description = "Self-extracting programs for Windows: the program itself, and how archives get it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+default-run = "babydeer-sfx"
+
+[dependencies]
+# As little of them as possible: the program is in front of every archive.
+babydeer-egg.workspace = true
+babydeer-alz.workspace = true
+babydeer-7z = { path = "../babydeer-7z", default-features = false }
+babydeer-core = { path = "../babydeer-core", default-features = false }
+babydeer-zip = { path = "../babydeer-zip", default-features = false }
+crc32fast.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+  "Win32_Globalization",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  # `ShellExecuteExW` mentions a key of the registry.
+  "Win32_System_Registry",
+  "Win32_System_Time",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[build-dependencies]
+embed-resource.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+babydeer-7z.workspace = true
+babydeer-zip.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,35 @@
+{
+  "title": "チェックサム",
+  "titleOf": "{name} のチェックサム",
+  "files": "ファイルとチェックサム",
+  "file": "ファイル",
+  "result": "結果",
+  "algorithms": "チェックサムの種類",
+  "algorithm_sha256": "一般的な方式",
+  "algorithm_sha512": "より長い、特に慎重な人向け",
+  "algorithm_sha1": "古い方式、改ざんは防げない",
+  "algorithm_md5": "古い方式、改ざんは防げない",
+  "algorithm_crc32": "誤りは検出、改ざんは検出不可",
+  "algorithm_blake3": "新しくて非常に高速",
+  "algorithm_sha3-256": "SHA-256の後継",
+  "algorithm_xxh3": "誤りは検出、改ざんは検出不可",
+
+  "compare": "比較する値",
+  "comparePlaceholder": "ダウンロードページなどのチェックサムを貼り付け",
+  "notChecksum": "チェックサムではありません",
+  "same": "{name} と一致します",
+  "sameOne": "ファイルはチェックサムと一致します",
+  "none": "このチェックサムのファイルはありません",
+  "matches": "一致",
+
+  "copyValue": "{algorithm}のチェックサムをコピー",
+  "copyAll": "すべてコピー",
+  "copied": "コピーしました",
+  "unreadable": "読み込めません",
+
+  "unchanged": "問題なし",
+  "different": "不一致",
+  "missing": "ファイルなし",
+  "empty": "ここにファイルをドロップするとチェックサムを計算します",
+  "emptyHint": "SHA256SUMSのようなチェックサム一覧をドロップすると、記載されたすべてのファイルを確認します。"
+}

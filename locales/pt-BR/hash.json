@@ -1,0 +1,35 @@
+{
+  "title": "Somas de verificação",
+  "titleOf": "Somas de verificação de {name}",
+  "files": "Arquivos e suas somas de verificação",
+  "file": "Arquivo",
+  "result": "Resultado",
+  "algorithms": "Tipos de soma de verificação",
+  "algorithm_sha256": "A mais usada",
+  "algorithm_sha512": "Mais longa, para os muito cuidadosos",
+  "algorithm_sha1": "Antiga, não protege contra falsificação",
+  "algorithm_md5": "Antiga, não protege contra falsificação",
+  "algorithm_crc32": "Encontra erros, não falsificação",
+  "algorithm_blake3": "Moderna e muito rápida",
+  "algorithm_sha3-256": "A sucessora do SHA-256",
+  "algorithm_xxh3": "Encontra erros, não falsificação",
+
+  "compare": "Comparar com",
+  "comparePlaceholder": "Cole uma soma de verificação, por exemplo da página de download",
+  "notChecksum": "Isto não é uma soma de verificação",
+  "same": "Igual a {name}",
+  "sameOne": "O arquivo confere com a soma de verificação",
+  "none": "Nenhum arquivo tem esta soma de verificação",
+  "matches": "Confere",
+
+  "copyValue": "Copiar a soma {algorithm}",
+  "copyAll": "Copiar tudo",
+  "copied": "Copiado",
+  "unreadable": "Não dá para ler",
+
+  "unchanged": "Correto",
+  "different": "Diferente",
+  "missing": "Ausente",
+  "empty": "Solte arquivos aqui para calcular as somas de verificação",
+  "emptyHint": "Com uma lista de somas como SHA256SUMS, todos os arquivos citados nela são conferidos."
+}

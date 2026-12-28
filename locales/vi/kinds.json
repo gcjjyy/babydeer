@@ -1,0 +1,11 @@
+{
+  "document": { "other": "Tài liệu" },
+  "image": { "other": "Hình ảnh" },
+  "video": "Video",
+  "audio": "Âm thanh",
+  "code": "Mã nguồn",
+  "archive": { "other": "Tệp nén" },
+  "program": { "other": "Chương trình" },
+  "other": "Khác",
+  "folder": { "other": "Thư mục" }
+}

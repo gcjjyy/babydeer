@@ -1,0 +1,16 @@
+{
+  "open": "Mở bằng Baby Deer",
+  "extract-here": "Giải nén tại đây",
+  "extract-smart": "Giải nén thông minh",
+  "extract-folder": "Giải nén vào “{name}”",
+  "extract-to": "Giải nén vào…",
+  "test": "Kiểm tra tệp nén",
+  "convert": "Chuyển đổi…",
+  "compress": "Nén…",
+  "compress-zip": "Nén thành “{name}”",
+  "compress-7z": "Nén thành “{name}”",
+  "compress-each": "Nén riêng từng tệp",
+  "compress-preset": "Nén: {name}",
+  "checksums": "Mã kiểm tra",
+  "example": "Kỳ nghỉ"
+}

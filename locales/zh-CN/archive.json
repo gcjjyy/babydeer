@@ -1,0 +1,168 @@
+{
+  "opening": "正在打开…",
+  "namesHidden": "文件名也已加密，解锁后才能看到。",
+  "openAnother": "打开其他压缩包",
+
+  "filters": "搜索筛选条件",
+  "contains": "包含文本",
+  "minSize": "最小大小",
+  "maxSize": "最大大小",
+  "modifiedFrom": "修改开始日期",
+  "modifiedTo": "修改结束日期",
+  "moreResults": "显示更多结果",
+  "searchSkipped": "已跳过 {count} 个文件",
+  "previewClipped": "仅显示此文件的开头部分。",
+  "previewText": "文本预览",
+  "sizeUnit": "大小单位",
+  "search": "搜索",
+  "add": "添加",
+  "addFiles": "添加文件",
+  "addFolder": "添加文件夹",
+  "createFolder": "新建文件夹",
+  "newFolderName": "新建文件夹",
+
+  "preview": "预览",
+  "test": "测试",
+  "convert": "转换",
+  "repair": "修复",
+  "information": "信息",
+  "comment": "注释",
+  "encoding": "文件名编码",
+  "trash": "删除压缩包",
+
+  "files": "文件列表",
+  "actions": "操作",
+  "columns": "列",
+  "name": "名称",
+  "folder": "文件夹",
+  "size": "大小",
+  "packedSize": "压缩后大小",
+  "packedShare": "{size}（{share}）",
+  "modified": "修改日期",
+  "kind": "类型",
+  "method": "压缩方法",
+  "checksum": "校验和",
+  "linkTarget": "链接目标",
+  "format": "格式",
+  "fileCount": "文件数",
+  "folderCount": "文件夹数",
+  "encryption": "加密",
+  "notEncrypted": "无",
+  "contentEncrypted": "仅内容，不含文件名",
+  "namesEncrypted": "内容和文件名",
+  "solid": "固实压缩",
+  "encodingName": "文件名编码",
+  "volumes": "分卷",
+
+  "found": {
+    "other": "“{query}”的搜索结果：{count} 个"
+  },
+  "foundOfKind": {
+    "other": "{kind}中“{query}”的搜索结果：{count} 个"
+  },
+  "allOfKind": {
+    "other": "{kind}：整个压缩包中共 {count} 个文件"
+  },
+  "where": "搜索范围",
+  "wholeArchive": "整个压缩包",
+  "showAll": "显示所有文件",
+  "nothingFound": "未找到任何内容",
+  "nothingFoundHint": "输入名称的一部分即可。* 代表任意字符，例如 *.jpg。",
+  "emptyArchive": "这个压缩包是空的",
+  "emptyFolder": "这个文件夹是空的",
+  "emptyHint": "将文件拖到这里即可添加。",
+
+  "open": "打开",
+  "showInItsFolder": "打开所在文件夹",
+  "rename": "重命名",
+  "delete": "删除",
+  "newName": "新名称",
+  "name_empty": "请输入名称",
+  "name_slash": "名称不能包含 / 或 \\",
+  "name_reserved": "这是系统保留的名称",
+  "name_taken": "已存在同名项目",
+
+  "extractTo": "解压到",
+  "chooseDestination": "解压到",
+  "besideArchive": "压缩包所在位置",
+  "newFolder": "新建文件夹",
+  "noFolder": "不新建",
+  "folder_smart": "按需",
+  "folder_smart_note": "文件已在同一个文件夹中时不新建",
+  "folder_always": "总是",
+  "folder_always_note": "以压缩包的名称命名",
+  "folder_never": "从不",
+  "folder_never_note": "文件直接解压到目标位置",
+  "extractAll": "全部解压",
+  "extractFiles": {
+    "other": "解压 {count} 个文件"
+  },
+  "extractFolders": {
+    "other": "解压 {count} 个文件夹"
+  },
+
+  "dropFiles": {
+    "other": "将 {count} 个文件添加到“{folder}”"
+  },
+  "dropArchives": {
+    "other": "打开 {count} 个压缩包，或添加到当前压缩包"
+  },
+  "cannotEdit": "这种压缩包无法修改",
+  "droppedQuestion": {
+    "other": "要打开 {count} 个压缩包，还是将其添加到当前压缩包？"
+  },
+  "droppedHint": "添加后，文件会放入“{folder}”。",
+  "openDropped": "打开",
+  "isProgram": "“{name}”是一个程序",
+  "isKind": "{type}，扩展名为 {end}",
+  "isDisguised": "名称看起来像文档，实际扩展名却是 {end}。这是常见的伪装手法。",
+  "programHint": "请仅在信任其来源时运行。大多数程序还需要旁边的其他文件，所以最好先全部解压。",
+  "extractEverything": "全部解压",
+  "runAnyway": "仍然运行",
+
+  "namesReadAs": "文件名按“{encoding}”编码读取。",
+  "change": "更改",
+  "encodingQuestion": "哪一行能正常阅读？",
+  "otherEncoding": "其他编码",
+  "entryChanged": "“{name}”已在其他程序中修改。",
+  "entriesChanged": {
+    "other": "有 {count} 个文件已在其他程序中修改。"
+  },
+  "saveEntry": "保存到压缩包",
+
+  "deleteFile": "要删除“{name}”吗？",
+  "deleteFolder": "要删除文件夹“{name}”吗？",
+  "deleteMany": {
+    "other": "要删除 {count} 项吗？"
+  },
+  "deleteForever": "从压缩包中删除的内容无法恢复。",
+  "deleteFiles": {
+    "other": "删除 {count} 个文件"
+  },
+  "trashQuestion": "要删除“{name}”吗？",
+  "trashHint": "压缩包会移到回收站，可以从那里找回。",
+  "trashConfirm": "移到回收站",
+  "saveComment": "保存注释",
+
+  "preview_too-big": "文件太大，无法预览。双击即可打开。",
+  "preview_unknown-type": "这类文件不支持预览。",
+  "preview_encrypted": "内容已加密，无法预览。",
+  "preview_solid": "预览前需要先解压排在它前面的所有内容，会比较慢。双击即可打开。",
+  "folders": "文件夹",
+  "showFolders": "显示文件夹",
+  "view": "视图",
+  "asList": "列表",
+  "asPictures": "图片",
+  "copy": "复制",
+  "copyNames": { "other": "复制名称" },
+  "namesCopied": {
+    "other": "已复制 {count} 个名称"
+  },
+  "paste": "粘贴已复制的文件",
+  "nothingToPaste": "还没有复制任何文件",
+  "setPassword": "设置密码",
+  "changePassword": "更改密码",
+  "removePassword": "移除密码",
+  "passwordHint": "所有文件都要重新加密，压缩包较大时需要一些时间。",
+  "cannotEditInside": "无法修改嵌套在另一个压缩包里的压缩包"
+}

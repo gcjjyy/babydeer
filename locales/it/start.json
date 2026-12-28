@@ -1,0 +1,31 @@
+{
+  "welcome": "Trascina qui un archivio per aprirlo, o dei file per comprimerli.",
+  "recent": "Aperti di recente",
+  "missing": "non c’è più",
+
+  "openOne": "Apri {name}",
+  "openMany": {
+    "one": "Apri {count} archivio",
+    "other": "Apri {count} archivi"
+  },
+  "compressOne": "Comprimi {name}",
+  "compressMany": {
+    "one": "Comprimi {count} file",
+    "other": "Comprimi {count} file"
+  },
+
+  "bothQuestion": "Aprire gli archivi o comprimere tutto?",
+  "bothHint": {
+    "one": "Archivi tra i {count} file: {archives}.",
+    "other": "Archivi tra i {count} file: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Cosa fare con questo archivio?",
+    "other": "Cosa fare con i {count} archivi?"
+  },
+  "moreArchives": { "one": "e {count} altro", "other": "e altri {count}" },
+  "besideEach": "Accanto a ogni archivio",
+  "extractAll": "Estrai tutto",
+  "convertAll": "Converti tutto",
+  "openEach": "Apri separatamente"
+}

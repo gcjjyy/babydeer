@@ -1,0 +1,16 @@
+{
+  "open": "Baby Deer ile aç",
+  "extract-here": "Buraya çıkar",
+  "extract-smart": "Akıllı çıkarma",
+  "extract-folder": "“{name}” klasörüne çıkar",
+  "extract-to": "Şuraya çıkar…",
+  "test": "Arşivi sına",
+  "convert": "Dönüştür…",
+  "compress": "Sıkıştır…",
+  "compress-zip": "“{name}” olarak sıkıştır",
+  "compress-7z": "“{name}” olarak sıkıştır",
+  "compress-each": "Her dosyayı ayrı sıkıştır",
+  "compress-preset": "Sıkıştır: {name}",
+  "checksums": "Sağlama toplamları",
+  "example": "Tatil"
+}

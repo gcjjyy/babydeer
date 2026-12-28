@@ -1,0 +1,265 @@
+{
+  "queue": "Kolejka zadań",
+  "queueAdd": "Dodaj do kolejki",
+  "queueStart": "Uruchom kolejkę",
+  "queueEmpty": "Upuść pliki tutaj lub dodaj je powyżej. Każdy plik lub folder tworzy osobne zadanie.",
+  "operation": "Czynność",
+  "history": "Historia tego okna",
+  "historyClear": "Wyczyść historię",
+  "done": "Gotowe",
+  "failed": "Błąd",
+  "retryFailed": "Ponów nieudane zadania",
+  "powerAfter": "Po powodzeniu",
+  "powerNone": "Nic nie rób",
+  "powerSleep": "Uśpij",
+  "powerShutdown": "Wyłącz komputer",
+  "powerSleepConfirm": "Wszystkie zadania ukończono. Uśpić teraz komputer?",
+  "powerShutdownConfirm": "Wszystkie zadania ukończono. Wyłączyć teraz komputer? Najpierw zapisz pracę w innych aplikacjach.",
+  "extract": "Wypakowywanie",
+  "create": "Kompresowanie",
+  "add": "Dodawanie",
+  "delete": "Usuwanie",
+  "save": "Zapisywanie",
+  "test": "Testowanie",
+  "convert": "Konwertowanie",
+  "repair": "Naprawianie",
+  "hash": "Obliczanie sum kontrolnych",
+  "hash-entries": "Obliczanie sum kontrolnych",
+  "verify": "Sprawdzanie plików",
+  "copy": "Kopiowanie",
+
+  "timeLeft": "Pozostały czas",
+  "speed": "Szybkość",
+  "paused": "Wstrzymano",
+  "pause": "Wstrzymaj",
+  "resume": "Wznów",
+  "filesDone": {
+    "one": "{done} z {count} elementu",
+    "few": "{done} z {count} elementów",
+    "many": "{done} z {count} elementów",
+    "other": "{done} z {count} elementu"
+  },
+  "sizeDone": "{done} z {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Anulowano",
+  "extractedBefore": {
+    "one": "{count} plik wypakowano już wcześniej i nadal tam jest.",
+    "few": "{count} pliki wypakowano już wcześniej i nadal tam są.",
+    "many": "{count} plików wypakowano już wcześniej i nadal tam są.",
+    "other": "{count} pliku wypakowano już wcześniej i nadal tam są."
+  },
+  "extracted": {
+    "one": "Wypakowano {count} plik do: {folder}",
+    "few": "Wypakowano {count} pliki do: {folder}",
+    "many": "Wypakowano {count} plików do: {folder}",
+    "other": "Wypakowano {count} pliku do: {folder}"
+  },
+  "extractedFrom": {
+    "one": "Wypakowano {count} plik (archiwa: {archives})",
+    "few": "Wypakowano {count} pliki (archiwa: {archives})",
+    "many": "Wypakowano {count} plików (archiwa: {archives})",
+    "other": "Wypakowano {count} pliku (archiwa: {archives})"
+  },
+  "created": {
+    "one": "Skompresowano {count} plik",
+    "few": "Skompresowano {count} pliki",
+    "many": "Skompresowano {count} plików",
+    "other": "Skompresowano {count} pliku"
+  },
+  "createdEach": {
+    "one": "Utworzono {count} archiwum",
+    "few": "Utworzono {count} archiwa",
+    "many": "Utworzono {count} archiwów",
+    "other": "Utworzono {count} archiwum"
+  },
+  "tested": {
+    "one": "Przetestowano {count} plik, nie ma uszkodzeń",
+    "few": "Przetestowano {count} pliki, nie ma uszkodzeń",
+    "many": "Przetestowano {count} plików, nie ma uszkodzeń",
+    "other": "Przetestowano {count} pliku, nie ma uszkodzeń"
+  },
+  "converted": {
+    "one": "Skonwertowano {count} archiwum",
+    "few": "Skonwertowano {count} archiwa",
+    "many": "Skonwertowano {count} archiwów",
+    "other": "Skonwertowano {count} archiwum"
+  },
+  "repaired": {
+    "one": "Uratowano {count} plik",
+    "few": "Uratowano {count} pliki",
+    "many": "Uratowano {count} plików",
+    "other": "Uratowano {count} pliku"
+  },
+  "hashed": {
+    "one": "Obliczono sumy kontrolne {count} pliku",
+    "few": "Obliczono sumy kontrolne {count} plików",
+    "many": "Obliczono sumy kontrolne {count} plików",
+    "other": "Obliczono sumy kontrolne {count} pliku"
+  },
+  "verified": {
+    "one": "Sprawdzono {count} plik, wszystko się zgadza",
+    "few": "Sprawdzono {count} pliki, wszystkie się zgadzają",
+    "many": "Sprawdzono {count} plików, wszystkie się zgadzają",
+    "other": "Sprawdzono {count} pliku, wszystkie się zgadzają"
+  },
+  "copied": {
+    "one": "Skopiowano {count} plik",
+    "few": "Skopiowano {count} pliki",
+    "many": "Skopiowano {count} plików",
+    "other": "Skopiowano {count} pliku"
+  },
+  "copiedHint": "Teraz można je wkleić do dowolnego folderu.",
+  "added": {
+    "one": "Dodano {count} plik",
+    "few": "Dodano {count} pliki",
+    "many": "Dodano {count} plików",
+    "other": "Dodano {count} pliku"
+  },
+  "deleted": {
+    "one": "Usunięto {count} plik",
+    "few": "Usunięto {count} pliki",
+    "many": "Usunięto {count} plików",
+    "other": "Usunięto {count} pliku"
+  },
+  "renamed": "Zmieniono nazwę na {name}",
+  "folderCreated": "Utworzono {name}",
+  "commentSaved": "Zapisano komentarz",
+  "passwordSaved": "Zapisano z nowym hasłem",
+  "passwordRemoved": "Usunięto hasło",
+  "updated": "Zapisano {name} w archiwum",
+  "updatedMany": {
+    "one": "Zapisano {count} plik w archiwum",
+    "few": "Zapisano {count} pliki w archiwum",
+    "many": "Zapisano {count} plików w archiwum",
+    "other": "Zapisano {count} pliku w archiwum"
+  },
+  "sizeAndTime": "{size}, czas: {time}",
+  "smaller": "{size}, mniej o {percent}",
+  "savedAs": "Zapisano jako {name}",
+  "showInFolder": "Pokaż w folderze",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "Wypakowano {count} plik",
+    "few": "Wypakowano {count} pliki",
+    "many": "Wypakowano {count} plików",
+    "other": "Wypakowano {count} pliku"
+  },
+  "partDamaged": {
+    "one": "uszkodzonych: {count}",
+    "few": "uszkodzonych: {count}",
+    "many": "uszkodzonych: {count}",
+    "other": "uszkodzonych: {count}"
+  },
+  "partFailed": {
+    "one": "nieudanych: {count}",
+    "few": "nieudanych: {count}",
+    "many": "nieudanych: {count}",
+    "other": "nieudanych: {count}"
+  },
+  "partUndone": {
+    "one": "nieudanych: {count}",
+    "few": "nieudanych: {count}",
+    "many": "nieudanych: {count}",
+    "other": "nieudanych: {count}"
+  },
+  "partCompressed": {
+    "one": "Skompresowano {count} plik",
+    "few": "Skompresowano {count} pliki",
+    "many": "Skompresowano {count} plików",
+    "other": "Skompresowano {count} pliku"
+  },
+  "partUnread": {
+    "one": "nieodczytanych: {count}",
+    "few": "nieodczytanych: {count}",
+    "many": "nieodczytanych: {count}",
+    "other": "nieodczytanych: {count}"
+  },
+  "partRescued": {
+    "one": "Uratowano {count} plik",
+    "few": "Uratowano {count} pliki",
+    "many": "Uratowano {count} plików",
+    "other": "Uratowano {count} pliku"
+  },
+  "partLost": {
+    "one": "utraconych: {count}",
+    "few": "utraconych: {count}",
+    "many": "utraconych: {count}",
+    "other": "utraconych: {count}"
+  },
+  "partConverted": {
+    "one": "Skonwertowano {count} archiwum",
+    "few": "Skonwertowano {count} archiwa",
+    "many": "Skonwertowano {count} archiwów",
+    "other": "Skonwertowano {count} archiwum"
+  },
+  "partHashed": {
+    "one": "Przetworzono {count} plik",
+    "few": "Przetworzono {count} pliki",
+    "many": "Przetworzono {count} plików",
+    "other": "Przetworzono {count} pliku"
+  },
+  "partCopied": {
+    "one": "Skopiowano {count} plik",
+    "few": "Skopiowano {count} pliki",
+    "many": "Skopiowano {count} plików",
+    "other": "Skopiowano {count} pliku"
+  },
+  "moreProblems": {
+    "one": "i jeszcze {count}",
+    "few": "i jeszcze {count}",
+    "many": "i jeszcze {count}",
+    "other": "i jeszcze {count}"
+  },
+  "noneExtracted": "Nie udało się wypakować żadnego pliku",
+  "testDamaged": {
+    "one": "{count} plik jest uszkodzony",
+    "few": "{count} pliki są uszkodzone",
+    "many": "{count} plików jest uszkodzonych",
+    "other": "{count} pliku jest uszkodzone"
+  },
+  "testFailed": {
+    "one": "Nie udało się przetestować {count} pliku",
+    "few": "Nie udało się przetestować {count} plików",
+    "many": "Nie udało się przetestować {count} plików",
+    "other": "Nie udało się przetestować {count} pliku"
+  },
+  "verifyFailed": {
+    "one": "{count} plik się nie zgadza",
+    "few": "{count} pliki się nie zgadzają",
+    "many": "{count} plików się nie zgadza",
+    "other": "{count} pliku się nie zgadza"
+  },
+
+  "copyDetails": "Kopiuj szczegóły",
+  "detailsCopied": "Skopiowano",
+  "tryAgain": "Spróbuj ponownie",
+  "chooseOtherFolder": "Wybierz inny folder",
+  "repairArchive": "Napraw archiwum",
+
+  "conflictTitle": "{name} już tu istnieje",
+  "outputExists": "{name} już istnieje",
+  "outputExistsHint": "Rozmiar: {size}, data: {date}.",
+  "conflictExisting": "W folderze",
+  "conflictIncoming": "W archiwum",
+  "newer": "nowszy",
+  "sameTime": "ta sama data",
+  "unknownDate": "Data nieznana",
+  "keepBoth": "Zachowaj oba",
+  "replace": "Zastąp",
+  "skip": "Pomiń",
+  "forAll": "Zrób tak samo z pozostałymi plikami",
+  "stop": "Przerwij",
+  "stopQuestion": "Przerwać pracę i zamknąć okno?",
+  "stopHint": "{name} – praca jeszcze się nie zakończyła.",
+  "stopAndClose": "Przerwij i zamknij",
+  "goOn": "Kontynuuj",
+
+  "passwordTitle": "{name} wymaga hasła",
+  "password": "Hasło",
+  "passwordWrong": "To hasło jest błędne. Sprawdź wielkość liter i język klawiatury.",
+  "rememberPassword": "Zapamiętaj to hasło",
+  "skipArchive": "Pomiń to archiwum",
+  "unlock": "Odblokuj"
+}

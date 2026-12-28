@@ -1,0 +1,11 @@
+{
+  "document": { "other": "文件" },
+  "image": { "other": "圖片" },
+  "video": "影片",
+  "audio": "音訊",
+  "code": "程式碼",
+  "archive": { "other": "壓縮檔" },
+  "program": { "other": "程式" },
+  "other": "其他",
+  "folder": { "other": "資料夾" }
+}

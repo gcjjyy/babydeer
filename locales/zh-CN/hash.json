@@ -1,0 +1,35 @@
+{
+  "title": "校验和",
+  "titleOf": "“{name}”的校验和",
+  "files": "文件及其校验和",
+  "file": "文件",
+  "result": "结果",
+  "algorithms": "校验和类型",
+  "algorithm_sha256": "最常用",
+  "algorithm_sha512": "更长，适合格外谨慎时使用",
+  "algorithm_sha1": "较旧，无法防伪造",
+  "algorithm_md5": "较旧，无法防伪造",
+  "algorithm_crc32": "能发现错误，不能防伪造",
+  "algorithm_blake3": "新式算法，速度很快",
+  "algorithm_sha3-256": "SHA-256 的后继算法",
+  "algorithm_xxh3": "能发现错误，不能防伪造",
+
+  "compare": "比对值",
+  "comparePlaceholder": "粘贴校验和，例如从下载页面复制的",
+  "notChecksum": "这不是校验和",
+  "same": "与“{name}”一致",
+  "sameOne": "文件一致",
+  "none": "没有文件与此校验和相符",
+  "matches": "相符",
+
+  "copyValue": "复制 {algorithm} 校验和",
+  "copyAll": "全部复制",
+  "copied": "已复制",
+  "unreadable": "无法读取",
+
+  "unchanged": "一致",
+  "different": "不一致",
+  "missing": "缺失",
+  "empty": "将文件拖到这里计算校验和",
+  "emptyHint": "拖入 SHA256SUMS 之类的校验和列表，可核对其中列出的所有文件。"
+}

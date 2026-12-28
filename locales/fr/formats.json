@@ -1,0 +1,19 @@
+{
+  "automatic": "Automatique",
+  "dictionary": "Dictionnaire",
+  "dictionaryHint": "Distance à laquelle les répétitions sont recherchées. Un dictionnaire plus grand peut réduire les grosses archives, mais leur extraction demande plus de mémoire.",
+  "code-page": "Encodage des noms",
+  "code-pageHint": "Pour les anciens programmes qui ne connaissent pas Unicode. Le mode automatique suit la langue du système.",
+  "posix": "Conserver le propriétaire et les autorisations",
+  "posixHint": "Seulement pour Linux et macOS. Bandizip ne peut pas ouvrir ces archives.",
+  "label": "Nom du disque",
+  "labelHint": "32 caractères au plus. Windows n’affiche que les 16 premiers.",
+  "names": "Encodage des noms",
+  "namesHint": "Pour les anciens programmes qui ne connaissent pas Unicode. Les nouveaux affichent toujours les noms correctement.",
+  "precise-times": "Conserver les fractions de seconde",
+  "precise-timesHint": "L’heure des fichiers est enregistrée plus précisément. L’archive devient un peu plus grosse.",
+  "solid": "Taille d’un bloc",
+  "solidHint": "Quantité de données compressées ensemble. Des blocs plus grands réduisent l’archive, mais extraire un seul fichier prend plus de temps.",
+  "split": "Noms des parties",
+  "splitHint": "D’habitude .z01, .z02, etc., et .zip à la fin. Avec « pieces », ce sont .zip.001, .zip.002, etc., que l’on peut réunir sans programme ZIP."
+}

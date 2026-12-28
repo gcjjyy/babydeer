@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Archives and other samples must arrive byte for byte.
+**/fixtures/** -text
+*.bmp binary
+*.icns binary
+*.ico binary
+*.png binary
+*.woff2 binary

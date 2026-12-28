@@ -1,0 +1,19 @@
+{
+  "welcome": "압축 파일을 놓으면 열고, 다른 파일을 놓으면 압축해요.",
+  "recent": "최근에 연 파일",
+  "missing": "없어진 파일",
+
+  "openOne": "‘{name}’ 열기",
+  "openMany": { "other": "압축 파일 {count}개 열기" },
+  "compressOne": "‘{name}’ 압축하기",
+  "compressMany": { "other": "파일 {count}개 압축하기" },
+
+  "bothQuestion": "압축 파일을 열까요, 전부 압축할까요?",
+  "bothHint": { "other": "{count}개 중 {archives}개가 압축 파일이에요." },
+  "archivesQuestion": { "other": "압축 파일 {count}개를 어떻게 할까요?" },
+  "moreArchives": { "other": "그 밖에 {count}개" },
+  "besideEach": "각 압축 파일 옆",
+  "extractAll": "모두 풀기",
+  "convertAll": "모두 변환",
+  "openEach": "창마다 하나씩 열기"
+}

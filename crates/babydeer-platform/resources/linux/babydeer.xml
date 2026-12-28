@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated, see README.md in the folder above. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-egg">
+    <comment>EGG archive</comment>
+    <comment xml:lang="de">EGG-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido EGG</comment>
+    <comment xml:lang="fr">Archive EGG</comment>
+    <comment xml:lang="id">Arsip EGG</comment>
+    <comment xml:lang="it">Archivio EGG</comment>
+    <comment xml:lang="ja">EGG圧縮ファイル</comment>
+    <comment xml:lang="ko">EGG 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum EGG</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado EGG</comment>
+    <comment xml:lang="ru">Архив EGG</comment>
+    <comment xml:lang="tr">EGG arşivi</comment>
+    <comment xml:lang="uk">Архів EGG</comment>
+    <comment xml:lang="vi">Tệp nén EGG</comment>
+    <comment xml:lang="zh_CN">EGG 压缩包</comment>
+    <comment xml:lang="zh_TW">EGG 壓縮檔</comment>
+    <generic-icon name="application-x-egg"/>
+    <magic priority="50">
+      <match type="string" value="EGGA" offset="0"/>
+    </magic>
+    <glob pattern="*.egg"/>
+  </mime-type>
+  <mime-type type="application/x-split-archive">
+    <comment>First part of a split file</comment>
+    <comment xml:lang="de">Erster Teil einer geteilten Datei</comment>
+    <comment xml:lang="es">Primera parte de un archivo dividido</comment>
+    <comment xml:lang="fr">Première partie d’un fichier découpé</comment>
+    <comment xml:lang="id">Bagian pertama file yang dibagi</comment>
+    <comment xml:lang="it">Prima parte di un file diviso</comment>
+    <comment xml:lang="ja">分割ファイルの最初の部分</comment>
+    <comment xml:lang="ko">분할 파일의 첫 부분</comment>
+    <comment xml:lang="pl">Pierwsza część podzielonego pliku</comment>
+    <comment xml:lang="pt_BR">Primeira parte de um arquivo dividido</comment>
+    <comment xml:lang="ru">Первая часть разделённого файла</comment>
+    <comment xml:lang="tr">Bölünmüş dosyanın ilk parçası</comment>
+    <comment xml:lang="uk">Перша частина розділеного файлу</comment>
+    <comment xml:lang="vi">Phần đầu của tệp bị chia nhỏ</comment>
+    <comment xml:lang="zh_CN">分卷文件的第一卷</comment>
+    <comment xml:lang="zh_TW">第一個分割檔</comment>
+    <generic-icon name="application-x-split-archive"/>
+    <glob pattern="*.001" weight="40"/>
+  </mime-type>
+  <mime-type type="application/x-isz">
+    <comment>ISZ disc image</comment>
+    <comment xml:lang="de">ISZ-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco ISZ</comment>
+    <comment xml:lang="fr">Image disque ISZ</comment>
+    <comment xml:lang="id">Citra disk ISZ</comment>
+    <comment xml:lang="it">Immagine disco ISZ</comment>
+    <comment xml:lang="ja">ISZディスクイメージ</comment>
+    <comment xml:lang="ko">ISZ 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku ISZ</comment>
+    <comment xml:lang="pt_BR">Imagem de disco ISZ</comment>
+    <comment xml:lang="ru">Образ диска ISZ</comment>
+    <comment xml:lang="tr">ISZ disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска ISZ</comment>
+    <comment xml:lang="vi">Ảnh đĩa ISZ</comment>
+    <comment xml:lang="zh_CN">ISZ 光盘映像</comment>
+    <comment xml:lang="zh_TW">ISZ 光碟映像檔</comment>
+    <generic-icon name="application-x-isz"/>
+    <magic priority="50">
+      <match type="string" value="IsZ!" offset="0"/>
+    </magic>
+    <glob pattern="*.isz"/>
+  </mime-type>
+  <mime-type type="application/x-daa">
+    <comment>DAA disc image</comment>
+    <comment xml:lang="de">DAA-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco DAA</comment>
+    <comment xml:lang="fr">Image disque DAA</comment>
+    <comment xml:lang="id">Citra disk DAA</comment>
+    <comment xml:lang="it">Immagine disco DAA</comment>
+    <comment xml:lang="ja">DAAディスクイメージ</comment>
+    <comment xml:lang="ko">DAA 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku DAA</comment>
+    <comment xml:lang="pt_BR">Imagem de disco DAA</comment>
+    <comment xml:lang="ru">Образ диска DAA</comment>
+    <comment xml:lang="tr">DAA disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска DAA</comment>
+    <comment xml:lang="vi">Ảnh đĩa DAA</comment>
+    <comment xml:lang="zh_CN">DAA 光盘映像</comment>
+    <comment xml:lang="zh_TW">DAA 光碟映像檔</comment>
+    <generic-icon name="application-x-daa"/>
+    <glob pattern="*.daa"/>
+  </mime-type>
+  <mime-type type="application/x-cdspace-lcd">
+    <comment>LCD disc image</comment>
+    <comment xml:lang="de">LCD-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco LCD</comment>
+    <comment xml:lang="fr">Image disque LCD</comment>
+    <comment xml:lang="id">Citra disk LCD</comment>
+    <comment xml:lang="it">Immagine disco LCD</comment>
+    <comment xml:lang="ja">LCDディスクイメージ</comment>
+    <comment xml:lang="ko">LCD 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku LCD</comment>
+    <comment xml:lang="pt_BR">Imagem de disco LCD</comment>
+    <comment xml:lang="ru">Образ диска LCD</comment>
+    <comment xml:lang="tr">LCD disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска LCD</comment>
+    <comment xml:lang="vi">Ảnh đĩa LCD</comment>
+    <comment xml:lang="zh_CN">LCD 光盘映像</comment>
+    <comment xml:lang="zh_TW">LCD 光碟映像檔</comment>
+    <generic-icon name="application-x-cdspace-lcd"/>
+    <magic priority="50">
+      <match type="string" value="Shin, Joon-il. SPACE INTERNATIONAL/SOUTH KOREA" offset="0"/>
+    </magic>
+    <glob pattern="*.lcd"/>
+  </mime-type>
+  <mime-type type="application/x-udf-image">
+    <comment>UDF disc image</comment>
+    <comment xml:lang="de">UDF-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco UDF</comment>
+    <comment xml:lang="fr">Image disque UDF</comment>
+    <comment xml:lang="id">Citra disk UDF</comment>
+    <comment xml:lang="it">Immagine disco UDF</comment>
+    <comment xml:lang="ja">UDFディスクイメージ</comment>
+    <comment xml:lang="ko">UDF 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku UDF</comment>
+    <comment xml:lang="pt_BR">Imagem de disco UDF</comment>
+    <comment xml:lang="ru">Образ диска UDF</comment>
+    <comment xml:lang="tr">UDF disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска UDF</comment>
+    <comment xml:lang="vi">Ảnh đĩa UDF</comment>
+    <comment xml:lang="zh_CN">UDF 光盘映像</comment>
+    <comment xml:lang="zh_TW">UDF 光碟映像檔</comment>
+    <generic-icon name="application-x-udf-image"/>
+    <glob pattern="*.udf"/>
+  </mime-type>
+  <mime-type type="application/x-bh">
+    <comment>BH archive</comment>
+    <comment xml:lang="de">BH-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido BH</comment>
+    <comment xml:lang="fr">Archive BH</comment>
+    <comment xml:lang="id">Arsip BH</comment>
+    <comment xml:lang="it">Archivio BH</comment>
+    <comment xml:lang="ja">BH圧縮ファイル</comment>
+    <comment xml:lang="ko">BH 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum BH</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado BH</comment>
+    <comment xml:lang="ru">Архив BH</comment>
+    <comment xml:lang="tr">BH arşivi</comment>
+    <comment xml:lang="uk">Архів BH</comment>
+    <comment xml:lang="vi">Tệp nén BH</comment>
+    <comment xml:lang="zh_CN">BH 压缩包</comment>
+    <comment xml:lang="zh_TW">BH 壓縮檔</comment>
+    <generic-icon name="application-x-bh"/>
+    <glob pattern="*.bh"/>
+  </mime-type>
+  <mime-type type="application/x-ha">
+    <comment>HA archive</comment>
+    <comment xml:lang="de">HA-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido HA</comment>
+    <comment xml:lang="fr">Archive HA</comment>
+    <comment xml:lang="id">Arsip HA</comment>
+    <comment xml:lang="it">Archivio HA</comment>
+    <comment xml:lang="ja">HA圧縮ファイル</comment>
+    <comment xml:lang="ko">HA 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum HA</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado HA</comment>
+    <comment xml:lang="ru">Архив HA</comment>
+    <comment xml:lang="tr">HA arşivi</comment>
+    <comment xml:lang="uk">Архів HA</comment>
+    <comment xml:lang="vi">Tệp nén HA</comment>
+    <comment xml:lang="zh_CN">HA 压缩包</comment>
+    <comment xml:lang="zh_TW">HA 壓縮檔</comment>
+    <generic-icon name="application-x-ha"/>
+    <glob pattern="*.ha"/>
+  </mime-type>
+  <mime-type type="application/x-pea">
+    <comment>PEA archive</comment>
+    <comment xml:lang="de">PEA-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido PEA</comment>
+    <comment xml:lang="fr">Archive PEA</comment>
+    <comment xml:lang="id">Arsip PEA</comment>
+    <comment xml:lang="it">Archivio PEA</comment>
+    <comment xml:lang="ja">PEA圧縮ファイル</comment>
+    <comment xml:lang="ko">PEA 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum PEA</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado PEA</comment>
+    <comment xml:lang="ru">Архив PEA</comment>
+    <comment xml:lang="tr">PEA arşivi</comment>
+    <comment xml:lang="uk">Архів PEA</comment>
+    <comment xml:lang="vi">Tệp nén PEA</comment>
+    <comment xml:lang="zh_CN">PEA 压缩包</comment>
+    <comment xml:lang="zh_TW">PEA 壓縮檔</comment>
+    <generic-icon name="application-x-pea"/>
+    <glob pattern="*.pea"/>
+  </mime-type>
+  <mime-type type="application/x-xxencode">
+    <comment>XXE-encoded file</comment>
+    <comment xml:lang="de">XXE-kodierte Datei</comment>
+    <comment xml:lang="es">Archivo codificado XXE</comment>
+    <comment xml:lang="fr">Fichier encodé XXE</comment>
+    <comment xml:lang="id">File berkode XXE</comment>
+    <comment xml:lang="it">File codificato XXE</comment>
+    <comment xml:lang="ja">XXEエンコードファイル</comment>
+    <comment xml:lang="ko">XXE 인코딩 파일</comment>
+    <comment xml:lang="pl">Zakodowany plik XXE</comment>
+    <comment xml:lang="pt_BR">Arquivo codificado XXE</comment>
+    <comment xml:lang="ru">Закодированный файл XXE</comment>
+    <comment xml:lang="tr">XXE ile kodlanmış dosya</comment>
+    <comment xml:lang="uk">Закодований файл XXE</comment>
+    <comment xml:lang="vi">Tệp dạng XXE</comment>
+    <comment xml:lang="zh_CN">XXE 编码文件</comment>
+    <comment xml:lang="zh_TW">XXE 編碼檔案</comment>
+    <generic-icon name="application-x-xxencode"/>
+    <glob pattern="*.xxe"/>
+  </mime-type>
+  <mime-type type="application/x-mime-encoded">
+    <comment>MIME-encoded file</comment>
+    <comment xml:lang="de">MIME-kodierte Datei</comment>
+    <comment xml:lang="es">Archivo codificado MIME</comment>
+    <comment xml:lang="fr">Fichier encodé MIME</comment>
+    <comment xml:lang="id">File berkode MIME</comment>
+    <comment xml:lang="it">File codificato MIME</comment>
+    <comment xml:lang="ja">MIMEエンコードファイル</comment>
+    <comment xml:lang="ko">MIME 인코딩 파일</comment>
+    <comment xml:lang="pl">Zakodowany plik MIME</comment>
+    <comment xml:lang="pt_BR">Arquivo codificado MIME</comment>
+    <comment xml:lang="ru">Закодированный файл MIME</comment>
+    <comment xml:lang="tr">MIME ile kodlanmış dosya</comment>
+    <comment xml:lang="uk">Закодований файл MIME</comment>
+    <comment xml:lang="vi">Tệp dạng MIME</comment>
+    <comment xml:lang="zh_CN">MIME 编码文件</comment>
+    <comment xml:lang="zh_TW">MIME 編碼檔案</comment>
+    <generic-icon name="application-x-mime-encoded"/>
+    <glob pattern="*.b64"/>
+    <glob pattern="*.mim"/>
+  </mime-type>
+  <mime-type type="application/x-brotli">
+    <comment>BR archive</comment>
+    <comment xml:lang="de">BR-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido BR</comment>
+    <comment xml:lang="fr">Archive BR</comment>
+    <comment xml:lang="id">Arsip BR</comment>
+    <comment xml:lang="it">Archivio BR</comment>
+    <comment xml:lang="ja">BR圧縮ファイル</comment>
+    <comment xml:lang="ko">BR 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum BR</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado BR</comment>
+    <comment xml:lang="ru">Архив BR</comment>
+    <comment xml:lang="tr">BR arşivi</comment>
+    <comment xml:lang="uk">Архів BR</comment>
+    <comment xml:lang="vi">Tệp nén BR</comment>
+    <comment xml:lang="zh_CN">BR 压缩包</comment>
+    <comment xml:lang="zh_TW">BR 壓縮檔</comment>
+    <generic-icon name="application-x-brotli"/>
+    <glob pattern="*.br"/>
+  </mime-type>
+  <mime-type type="application/x-brotli-compressed-tar">
+    <comment>TAR.BR archive</comment>
+    <comment xml:lang="de">TAR.BR-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido TAR.BR</comment>
+    <comment xml:lang="fr">Archive TAR.BR</comment>
+    <comment xml:lang="id">Arsip TAR.BR</comment>
+    <comment xml:lang="it">Archivio TAR.BR</comment>
+    <comment xml:lang="ja">TAR.BR圧縮ファイル</comment>
+    <comment xml:lang="ko">TAR.BR 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum TAR.BR</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado TAR.BR</comment>
+    <comment xml:lang="ru">Архив TAR.BR</comment>
+    <comment xml:lang="tr">TAR.BR arşivi</comment>
+    <comment xml:lang="uk">Архів TAR.BR</comment>
+    <comment xml:lang="vi">Tệp nén TAR.BR</comment>
+    <comment xml:lang="zh_CN">TAR.BR 压缩包</comment>
+    <comment xml:lang="zh_TW">TAR.BR 壓縮檔</comment>
+    <sub-class-of type="application/x-brotli"/>
+    <generic-icon name="application-x-brotli-compressed-tar"/>
+    <glob pattern="*.tbr"/>
+    <glob pattern="*.tar.br"/>
+  </mime-type>
+  <mime-type type="application/x-nrg">
+    <comment>NRG disc image</comment>
+    <comment xml:lang="de">NRG-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco NRG</comment>
+    <comment xml:lang="fr">Image disque NRG</comment>
+    <comment xml:lang="id">Citra disk NRG</comment>
+    <comment xml:lang="it">Immagine disco NRG</comment>
+    <comment xml:lang="ja">NRGディスクイメージ</comment>
+    <comment xml:lang="ko">NRG 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku NRG</comment>
+    <comment xml:lang="pt_BR">Imagem de disco NRG</comment>
+    <comment xml:lang="ru">Образ диска NRG</comment>
+    <comment xml:lang="tr">NRG disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска NRG</comment>
+    <comment xml:lang="vi">Ảnh đĩa NRG</comment>
+    <comment xml:lang="zh_CN">NRG 光盘映像</comment>
+    <comment xml:lang="zh_TW">NRG 光碟映像檔</comment>
+    <generic-icon name="application-x-nrg"/>
+    <glob pattern="*.nrg"/>
+  </mime-type>
+  <mime-type type="application/x-asar">
+    <comment>ASAR archive</comment>
+    <comment xml:lang="de">ASAR-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido ASAR</comment>
+    <comment xml:lang="fr">Archive ASAR</comment>
+    <comment xml:lang="id">Arsip ASAR</comment>
+    <comment xml:lang="it">Archivio ASAR</comment>
+    <comment xml:lang="ja">ASAR圧縮ファイル</comment>
+    <comment xml:lang="ko">ASAR 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum ASAR</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado ASAR</comment>
+    <comment xml:lang="ru">Архив ASAR</comment>
+    <comment xml:lang="tr">ASAR arşivi</comment>
+    <comment xml:lang="uk">Архів ASAR</comment>
+    <comment xml:lang="vi">Tệp nén ASAR</comment>
+    <comment xml:lang="zh_CN">ASAR 压缩包</comment>
+    <comment xml:lang="zh_TW">ASAR 壓縮檔</comment>
+    <generic-icon name="application-x-asar"/>
+    <glob pattern="*.asar"/>
+  </mime-type>
+  <mime-type type="application/x-zpaq">
+    <comment>ZPAQ archive</comment>
+    <comment xml:lang="de">ZPAQ-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido ZPAQ</comment>
+    <comment xml:lang="fr">Archive ZPAQ</comment>
+    <comment xml:lang="id">Arsip ZPAQ</comment>
+    <comment xml:lang="it">Archivio ZPAQ</comment>
+    <comment xml:lang="ja">ZPAQ圧縮ファイル</comment>
+    <comment xml:lang="ko">ZPAQ 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum ZPAQ</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado ZPAQ</comment>
+    <comment xml:lang="ru">Архив ZPAQ</comment>
+    <comment xml:lang="tr">ZPAQ arşivi</comment>
+    <comment xml:lang="uk">Архів ZPAQ</comment>
+    <comment xml:lang="vi">Tệp nén ZPAQ</comment>
+    <comment xml:lang="zh_CN">ZPAQ 压缩包</comment>
+    <comment xml:lang="zh_TW">ZPAQ 壓縮檔</comment>
+    <generic-icon name="application-x-zpaq"/>
+    <glob pattern="*.zpaq"/>
+  </mime-type>
+  <mime-type type="application/x-ms-wim">
+    <glob pattern="*.esd"/>
+  </mime-type>
+  <mime-type type="application/mac-binhex40">
+    <glob pattern="*.bhx"/>
+  </mime-type>
+  <mime-type type="text/x-uuencode">
+    <glob pattern="*.uu"/>
+  </mime-type>
+</mime-info>

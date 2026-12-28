@@ -1,0 +1,16 @@
+{
+  "open": "아기사슴으로 열기",
+  "extract-here": "여기에 풀기",
+  "extract-smart": "알아서 풀기",
+  "extract-folder": "‘{name}’ 폴더에 풀기",
+  "extract-to": "다른 폴더에 풀기…",
+  "test": "압축 파일 검사",
+  "convert": "다른 형식으로 변환…",
+  "compress": "압축하기…",
+  "compress-zip": "‘{name}’ 파일로 압축",
+  "compress-7z": "‘{name}’ 파일로 압축",
+  "compress-each": "파일마다 따로 압축",
+  "compress-preset": "압축: {name}",
+  "checksums": "체크섬 보기",
+  "example": "휴가 사진"
+}

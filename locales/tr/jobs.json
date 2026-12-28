@@ -1,0 +1,202 @@
+{
+  "queue": "İş kuyruğu",
+  "queueAdd": "Kuyruğa ekle",
+  "queueStart": "Kuyruğu başlat",
+  "queueEmpty": "Dosyaları buraya bırakın veya yukarıdan ekleyin. Her dosya veya klasör için ayrı bir iş oluşturulur.",
+  "operation": "İşlem",
+  "history": "Bu pencerenin geçmişi",
+  "historyClear": "Geçmişi temizle",
+  "done": "Bitti",
+  "failed": "Başarısız",
+  "retryFailed": "Başarısız işleri yeniden dene",
+  "powerAfter": "Tümü başarılıysa",
+  "powerNone": "Bir şey yapma",
+  "powerSleep": "Uyku",
+  "powerShutdown": "Bilgisayarı kapat",
+  "powerSleepConfirm": "Tüm işler tamamlandı. Bilgisayar şimdi uyku moduna alınsın mı?",
+  "powerShutdownConfirm": "Tüm işler tamamlandı. Bilgisayar şimdi kapatılsın mı? Önce diğer uygulamalardaki çalışmalarınızı kaydedin.",
+  "extract": "Çıkarılıyor",
+  "create": "Sıkıştırılıyor",
+  "add": "Ekleniyor",
+  "delete": "Siliniyor",
+  "save": "Kaydediliyor",
+  "test": "Sınanıyor",
+  "convert": "Dönüştürülüyor",
+  "repair": "Onarılıyor",
+  "hash": "Sağlama toplamları hesaplanıyor",
+  "hash-entries": "Sağlama toplamları hesaplanıyor",
+  "verify": "Dosyalar denetleniyor",
+  "copy": "Kopyalanıyor",
+
+  "timeLeft": "Kalan süre",
+  "speed": "Hız",
+  "paused": "Duraklatıldı",
+  "pause": "Duraklat",
+  "resume": "Sürdür",
+  "filesDone": {
+    "one": "{done} / {count} öge",
+    "other": "{done} / {count} öge"
+  },
+  "sizeDone": "{done} / {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "İptal edildi",
+  "extractedBefore": {
+    "one": "{count} dosya önceden çıkarılmıştı ve hâlâ yerinde.",
+    "other": "{count} dosya önceden çıkarılmıştı ve hâlâ yerinde."
+  },
+  "extracted": {
+    "one": "{count} dosya çıkarıldı. Konum: {folder}",
+    "other": "{count} dosya çıkarıldı. Konum: {folder}"
+  },
+  "extractedFrom": {
+    "one": "{archives} arşivden {count} dosya çıkarıldı",
+    "other": "{archives} arşivden {count} dosya çıkarıldı"
+  },
+  "created": {
+    "one": "{count} dosya sıkıştırıldı",
+    "other": "{count} dosya sıkıştırıldı"
+  },
+  "createdEach": {
+    "one": "{count} arşiv oluşturuldu",
+    "other": "{count} arşiv oluşturuldu"
+  },
+  "tested": {
+    "one": "{count} dosya sınandı, hasar bulunmadı",
+    "other": "{count} dosya sınandı, hasar bulunmadı"
+  },
+  "converted": {
+    "one": "{count} arşiv dönüştürüldü",
+    "other": "{count} arşiv dönüştürüldü"
+  },
+  "repaired": {
+    "one": "{count} dosya kurtarıldı",
+    "other": "{count} dosya kurtarıldı"
+  },
+  "hashed": {
+    "one": "{count} dosyanın sağlama toplamları hesaplandı",
+    "other": "{count} dosyanın sağlama toplamları hesaplandı"
+  },
+  "verified": {
+    "one": "{count} dosya denetlendi, sorunsuz",
+    "other": "{count} dosya denetlendi, hepsi sorunsuz"
+  },
+  "copied": {
+    "one": "{count} dosya kopyalandı",
+    "other": "{count} dosya kopyalandı"
+  },
+  "copiedHint": "Şimdi istediğiniz klasöre yapıştırabilirsiniz.",
+  "added": { "one": "{count} dosya eklendi", "other": "{count} dosya eklendi" },
+  "deleted": {
+    "one": "{count} dosya silindi",
+    "other": "{count} dosya silindi"
+  },
+  "renamed": "Yeni ad: {name}",
+  "folderCreated": "{name} oluşturuldu",
+  "commentSaved": "Açıklama kaydedildi",
+  "passwordSaved": "Yeni parolayla kaydedildi",
+  "passwordRemoved": "Parola kaldırıldı",
+  "updated": "{name} arşive kaydedildi",
+  "updatedMany": {
+    "one": "{count} dosya arşive kaydedildi",
+    "other": "{count} dosya arşive kaydedildi"
+  },
+  "sizeAndTime": "{size}, süre: {time}",
+  "smaller": "{size}, {percent} daha küçük",
+  "savedAs": "Kaydedildi: {name}",
+  "showInFolder": "Klasörde göster",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "{count} dosya çıkarıldı",
+    "other": "{count} dosya çıkarıldı"
+  },
+  "partDamaged": {
+    "one": "{count} tanesi hasarlı",
+    "other": "{count} tanesi hasarlı"
+  },
+  "partFailed": {
+    "one": "{count} tanesi başarısız",
+    "other": "{count} tanesi başarısız"
+  },
+  "partUndone": {
+    "one": "{count} tanesi başarısız",
+    "other": "{count} tanesi başarısız"
+  },
+  "partCompressed": {
+    "one": "{count} dosya sıkıştırıldı",
+    "other": "{count} dosya sıkıştırıldı"
+  },
+  "partUnread": {
+    "one": "{count} tanesi okunamadı",
+    "other": "{count} tanesi okunamadı"
+  },
+  "partRescued": {
+    "one": "{count} dosya kurtarıldı",
+    "other": "{count} dosya kurtarıldı"
+  },
+  "partLost": {
+    "one": "{count} tanesi kayıp",
+    "other": "{count} tanesi kayıp"
+  },
+  "partConverted": {
+    "one": "{count} arşiv dönüştürüldü",
+    "other": "{count} arşiv dönüştürüldü"
+  },
+  "partHashed": {
+    "one": "{count} dosya tamamlandı",
+    "other": "{count} dosya tamamlandı"
+  },
+  "partCopied": {
+    "one": "{count} dosya kopyalandı",
+    "other": "{count} dosya kopyalandı"
+  },
+  "moreProblems": {
+    "one": "ve {count} tane daha",
+    "other": "ve {count} tane daha"
+  },
+  "noneExtracted": "Hiçbir dosya çıkarılamadı",
+  "testDamaged": {
+    "one": "{count} dosya hasarlı",
+    "other": "{count} dosya hasarlı"
+  },
+  "testFailed": {
+    "one": "{count} dosya sınanamadı",
+    "other": "{count} dosya sınanamadı"
+  },
+  "verifyFailed": {
+    "one": "{count} dosyada sorun var",
+    "other": "{count} dosyada sorun var"
+  },
+
+  "copyDetails": "Ayrıntıları kopyala",
+  "detailsCopied": "Kopyalandı",
+  "tryAgain": "Yeniden dene",
+  "chooseOtherFolder": "Başka klasör seç",
+  "repairArchive": "Arşivi onar",
+
+  "conflictTitle": "{name} burada zaten var",
+  "outputExists": "{name} zaten var",
+  "outputExistsHint": "Boyut: {size}, tarih: {date}.",
+  "conflictExisting": "Klasördeki",
+  "conflictIncoming": "Arşivdeki",
+  "newer": "daha yeni",
+  "sameTime": "aynı tarih",
+  "unknownDate": "Tarih bilinmiyor",
+  "keepBoth": "İkisini de tut",
+  "replace": "Üzerine yaz",
+  "skip": "Atla",
+  "forAll": "Diğer tüm dosyalarda da aynısını yap",
+  "stop": "Durdur",
+  "stopQuestion": "İşlem durdurulup pencere kapatılsın mı?",
+  "stopHint": "{name} henüz tamamlanmadı.",
+  "stopAndClose": "Durdur ve kapat",
+  "goOn": "Devam et",
+
+  "passwordTitle": "{name} kilitli",
+  "password": "Parola",
+  "passwordWrong": "Bu parola yanlış. Büyük-küçük harfleri ve klavye dilini kontrol edin.",
+  "rememberPassword": "Bu parolayı hatırla",
+  "skipArchive": "Bu arşivi atla",
+  "unlock": "Kilidi aç"
+}

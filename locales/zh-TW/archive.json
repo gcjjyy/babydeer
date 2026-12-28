@@ -1,0 +1,168 @@
+{
+  "opening": "正在開啟…",
+  "namesHidden": "檔案名稱也已加密，解鎖後才能看到。",
+  "openAnother": "開啟其他壓縮檔",
+
+  "filters": "搜尋條件",
+  "contains": "包含文字",
+  "minSize": "最小大小",
+  "maxSize": "最大大小",
+  "modifiedFrom": "修改起始日期",
+  "modifiedTo": "修改結束日期",
+  "moreResults": "顯示更多結果",
+  "searchSkipped": "已略過 {count} 個檔案",
+  "previewClipped": "僅顯示這個檔案的開頭部分。",
+  "previewText": "文字預覽",
+  "sizeUnit": "大小單位",
+  "search": "搜尋",
+  "add": "加入",
+  "addFiles": "加入檔案",
+  "addFolder": "加入資料夾",
+  "createFolder": "新增資料夾",
+  "newFolderName": "新資料夾",
+
+  "preview": "預覽",
+  "test": "測試",
+  "convert": "轉換",
+  "repair": "修復",
+  "information": "資訊",
+  "comment": "註解",
+  "encoding": "檔案名稱編碼",
+  "trash": "刪除壓縮檔",
+
+  "files": "檔案清單",
+  "actions": "動作",
+  "columns": "欄位",
+  "name": "名稱",
+  "folder": "資料夾",
+  "size": "大小",
+  "packedSize": "壓縮後大小",
+  "packedShare": "{size}（{share}）",
+  "modified": "修改日期",
+  "kind": "類型",
+  "method": "壓縮方法",
+  "checksum": "總和檢查碼",
+  "linkTarget": "連結目標",
+  "format": "格式",
+  "fileCount": "檔案數",
+  "folderCount": "資料夾數",
+  "encryption": "加密",
+  "notEncrypted": "無",
+  "contentEncrypted": "僅內容，不含檔名",
+  "namesEncrypted": "內容和檔名",
+  "solid": "固實壓縮",
+  "encodingName": "檔名編碼",
+  "volumes": "分割檔",
+
+  "found": {
+    "other": "「{query}」的搜尋結果：{count} 個"
+  },
+  "foundOfKind": {
+    "other": "{kind}中「{query}」的搜尋結果：{count} 個"
+  },
+  "allOfKind": {
+    "other": "{kind}：整個壓縮檔中共 {count} 個檔案"
+  },
+  "where": "搜尋範圍",
+  "wholeArchive": "整個壓縮檔",
+  "showAll": "顯示所有檔案",
+  "nothingFound": "找不到任何項目",
+  "nothingFoundHint": "輸入部分名稱即可。* 代表任意字元，例如 *.jpg。",
+  "emptyArchive": "這個壓縮檔是空的",
+  "emptyFolder": "這個資料夾是空的",
+  "emptyHint": "將檔案拖放到這裡即可加入。",
+
+  "open": "開啟",
+  "showInItsFolder": "開啟所在資料夾",
+  "rename": "重新命名",
+  "delete": "刪除",
+  "newName": "新名稱",
+  "name_empty": "請輸入名稱",
+  "name_slash": "名稱不能包含 / 或 \\",
+  "name_reserved": "這是系統保留的名稱",
+  "name_taken": "已有同名的項目",
+
+  "extractTo": "解壓縮到",
+  "chooseDestination": "解壓縮到",
+  "besideArchive": "壓縮檔所在位置",
+  "newFolder": "新資料夾",
+  "noFolder": "不建立",
+  "folder_smart": "視需要",
+  "folder_smart_note": "檔案已在同一個資料夾中時不建立",
+  "folder_always": "一律",
+  "folder_always_note": "以壓縮檔的名稱命名",
+  "folder_never": "永不",
+  "folder_never_note": "檔案直接解壓縮到目的地",
+  "extractAll": "全部解壓縮",
+  "extractFiles": {
+    "other": "解壓縮 {count} 個檔案"
+  },
+  "extractFolders": {
+    "other": "解壓縮 {count} 個資料夾"
+  },
+
+  "dropFiles": {
+    "other": "將 {count} 個檔案加入「{folder}」"
+  },
+  "dropArchives": {
+    "other": "開啟 {count} 個壓縮檔，或加入目前的壓縮檔"
+  },
+  "cannotEdit": "這種壓縮檔無法修改",
+  "droppedQuestion": {
+    "other": "要開啟 {count} 個壓縮檔，還是加入目前的壓縮檔？"
+  },
+  "droppedHint": "加入後，檔案會放進「{folder}」。",
+  "openDropped": "開啟",
+  "isProgram": "「{name}」是一個程式",
+  "isKind": "{type}，副檔名為 {end}",
+  "isDisguised": "名稱看起來像文件，副檔名卻是 {end}。這是常見的偽裝手法。",
+  "programHint": "請只在信任其來源時執行。大多數程式也需要旁邊的其他檔案，所以最好先全部解壓縮。",
+  "extractEverything": "全部解壓縮",
+  "runAnyway": "仍要執行",
+
+  "namesReadAs": "檔案名稱以「{encoding}」編碼讀取。",
+  "change": "變更",
+  "encodingQuestion": "哪一行看得懂？",
+  "otherEncoding": "其他編碼",
+  "entryChanged": "「{name}」已在其他程式中修改過。",
+  "entriesChanged": {
+    "other": "有 {count} 個檔案已在其他程式中修改過。"
+  },
+  "saveEntry": "儲存到壓縮檔",
+
+  "deleteFile": "要刪除「{name}」嗎？",
+  "deleteFolder": "要刪除資料夾「{name}」嗎？",
+  "deleteMany": {
+    "other": "要刪除 {count} 個項目嗎？"
+  },
+  "deleteForever": "從壓縮檔中刪除的內容無法復原。",
+  "deleteFiles": {
+    "other": "刪除 {count} 個檔案"
+  },
+  "trashQuestion": "要刪除「{name}」嗎？",
+  "trashHint": "壓縮檔會移到資源回收筒，可以從那裡還原。",
+  "trashConfirm": "移到資源回收筒",
+  "saveComment": "儲存註解",
+
+  "preview_too-big": "檔案太大，無法預覽。按兩下即可開啟。",
+  "preview_unknown-type": "這類檔案無法預覽。",
+  "preview_encrypted": "內容已加密，因此無法預覽。",
+  "preview_solid": "預覽前必須先解壓縮排在它前面的所有內容，會花較久時間。按兩下即可開啟。",
+  "folders": "資料夾",
+  "showFolders": "顯示資料夾",
+  "view": "檢視",
+  "asList": "清單",
+  "asPictures": "圖片",
+  "copy": "複製",
+  "copyNames": { "other": "複製名稱" },
+  "namesCopied": {
+    "other": "已複製 {count} 個名稱"
+  },
+  "paste": "貼上複製的檔案",
+  "nothingToPaste": "尚未複製任何檔案",
+  "setPassword": "設定密碼",
+  "changePassword": "變更密碼",
+  "removePassword": "移除密碼",
+  "passwordHint": "所有檔案都會重新加密，因此大型壓縮檔需要一點時間。",
+  "cannotEditInside": "壓縮檔裡面的壓縮檔無法修改"
+}

@@ -1,0 +1,193 @@
+{
+  "queue": "Coda attività",
+  "queueAdd": "Aggiungi alla coda",
+  "queueStart": "Avvia coda",
+  "queueEmpty": "Trascina qui i file o aggiungili in alto. Ogni file o cartella diventa un’attività separata.",
+  "operation": "Azione",
+  "history": "Cronologia di questa finestra",
+  "historyClear": "Cancella cronologia",
+  "done": "Completata",
+  "failed": "Non riuscita",
+  "retryFailed": "Riprova attività non riuscite",
+  "powerAfter": "Se tutto riesce",
+  "powerNone": "Non fare nulla",
+  "powerSleep": "Sospendi",
+  "powerShutdown": "Spegni",
+  "powerSleepConfirm": "Tutte le attività sono terminate. Mettere il computer in sospensione adesso?",
+  "powerShutdownConfirm": "Tutte le attività sono terminate. Spegnere il computer adesso? Salva prima il lavoro nelle altre app.",
+  "extract": "Estrazione",
+  "create": "Compressione",
+  "add": "Aggiunta",
+  "delete": "Eliminazione",
+  "save": "Salvataggio",
+  "test": "Verifica",
+  "convert": "Conversione",
+  "repair": "Riparazione",
+  "hash": "Calcolo dei checksum",
+  "hash-entries": "Calcolo dei checksum",
+  "verify": "Controllo dei file",
+  "copy": "Copia",
+
+  "timeLeft": "Tempo rimanente",
+  "speed": "Velocità",
+  "paused": "In pausa",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "filesDone": {
+    "one": "{done} di {count} elemento",
+    "other": "{done} di {count} elementi"
+  },
+  "sizeDone": "{done} di {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Annullato",
+  "extractedBefore": {
+    "one": "{count} file era già stato estratto ed è ancora lì.",
+    "other": "{count} file erano già stati estratti e sono ancora lì."
+  },
+  "extracted": {
+    "one": "{count} file estratto in {folder}",
+    "other": "{count} file estratti in {folder}"
+  },
+  "extractedFrom": {
+    "one": "{count} file estratto da {archives} archivi",
+    "other": "{count} file estratti da {archives} archivi"
+  },
+  "created": {
+    "one": "{count} file compresso",
+    "other": "{count} file compressi"
+  },
+  "createdEach": {
+    "one": "{count} archivio creato",
+    "other": "{count} archivi creati"
+  },
+  "tested": {
+    "one": "{count} file verificato, nessun danno",
+    "other": "{count} file verificati, nessun danno"
+  },
+  "converted": {
+    "one": "{count} archivio convertito",
+    "other": "{count} archivi convertiti"
+  },
+  "repaired": {
+    "one": "{count} file recuperato",
+    "other": "{count} file recuperati"
+  },
+  "hashed": {
+    "one": "Calcolati i checksum di {count} file",
+    "other": "Calcolati i checksum di {count} file"
+  },
+  "verified": {
+    "one": "{count} file controllato, è conforme",
+    "other": "{count} file controllati, tutti conformi"
+  },
+  "copied": { "one": "{count} file copiato", "other": "{count} file copiati" },
+  "copiedHint": "Ora puoi incollare in qualsiasi cartella.",
+  "added": { "one": "{count} file aggiunto", "other": "{count} file aggiunti" },
+  "deleted": {
+    "one": "{count} file eliminato",
+    "other": "{count} file eliminati"
+  },
+  "renamed": "Nuovo nome: {name}",
+  "folderCreated": "Cartella {name} creata",
+  "commentSaved": "Commento salvato",
+  "passwordSaved": "Salvato con la nuova password",
+  "passwordRemoved": "Password rimossa",
+  "updated": "{name} salvato nell’archivio",
+  "updatedMany": {
+    "one": "{count} file salvato nell’archivio",
+    "other": "{count} file salvati nell’archivio"
+  },
+  "sizeAndTime": "{size} in {time}",
+  "smaller": "{size}, {percent} in meno",
+  "savedAs": "Salvato con il nome {name}",
+  "showInFolder": "Mostra nella cartella",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "{count} file estratto",
+    "other": "{count} file estratti"
+  },
+  "partDamaged": {
+    "one": "{count} danneggiato",
+    "other": "{count} danneggiati"
+  },
+  "partFailed": {
+    "one": "{count} non riuscito",
+    "other": "{count} non riusciti"
+  },
+  "partUndone": {
+    "one": "{count} non riuscito",
+    "other": "{count} non riusciti"
+  },
+  "partCompressed": {
+    "one": "{count} file compresso",
+    "other": "{count} file compressi"
+  },
+  "partUnread": {
+    "one": "{count} illeggibile",
+    "other": "{count} illeggibili"
+  },
+  "partRescued": {
+    "one": "{count} file recuperato",
+    "other": "{count} file recuperati"
+  },
+  "partLost": { "one": "{count} perso", "other": "{count} persi" },
+  "partConverted": {
+    "one": "{count} archivio convertito",
+    "other": "{count} archivi convertiti"
+  },
+  "partHashed": {
+    "one": "{count} file elaborato",
+    "other": "{count} file elaborati"
+  },
+  "partCopied": {
+    "one": "{count} file copiato",
+    "other": "{count} file copiati"
+  },
+  "moreProblems": { "one": "e {count} altro", "other": "e altri {count}" },
+  "noneExtracted": "Nessun file è stato estratto",
+  "testDamaged": {
+    "one": "{count} file è danneggiato",
+    "other": "{count} file sono danneggiati"
+  },
+  "testFailed": {
+    "one": "Impossibile verificare {count} file",
+    "other": "Impossibile verificare {count} file"
+  },
+  "verifyFailed": {
+    "one": "{count} file non è conforme",
+    "other": "{count} file non sono conformi"
+  },
+
+  "copyDetails": "Copia dettagli",
+  "detailsCopied": "Copiato",
+  "tryAgain": "Riprova",
+  "chooseOtherFolder": "Scegli un’altra cartella",
+  "repairArchive": "Ripara archivio",
+
+  "conflictTitle": "{name} esiste già qui",
+  "outputExists": "{name} esiste già",
+  "outputExistsHint": "Dimensione: {size}, data: {date}.",
+  "conflictExisting": "Nella cartella",
+  "conflictIncoming": "Nell’archivio",
+  "newer": "più recente",
+  "sameTime": "stessa data",
+  "unknownDate": "Data sconosciuta",
+  "keepBoth": "Tieni entrambi",
+  "replace": "Sostituisci",
+  "skip": "Salta",
+  "forAll": "Fai lo stesso per tutti gli altri file",
+  "stop": "Interrompi",
+  "stopQuestion": "Interrompere l’operazione e chiudere la finestra?",
+  "stopHint": "{name} non è ancora completo.",
+  "stopAndClose": "Interrompi e chiudi",
+  "goOn": "Continua",
+
+  "passwordTitle": "{name} è bloccato",
+  "password": "Password",
+  "passwordWrong": "La password è errata. Controlla le maiuscole e la lingua della tastiera.",
+  "rememberPassword": "Ricorda questa password",
+  "skipArchive": "Salta questo archivio",
+  "unlock": "Sblocca"
+}

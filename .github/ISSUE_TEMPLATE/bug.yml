@@ -1,0 +1,25 @@
+name: Something does not work
+description: 문제 신고 (한국어로 쓰셔도 됩니다)
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? / 무엇을 했고, 무엇을 기대했으며, 실제로는 어떻게 되었나요?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version and system
+      description: "Settings > About, or `babydeer --version` / 설정 > 정보"
+      placeholder: Baby Deer 1.0.0, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Archive
+      description: >-
+        If a certain archive causes the problem, attach it or tell which program
+        made it. Do not upload private files. `babydeer info <archive> --json` helps too. /
+        특정 압축 파일에서만 생기는 문제라면 파일을 첨부하거나 어떤 프로그램으로 만들었는지 알려 주세요.
+        개인적인 파일은 올리지 마세요.

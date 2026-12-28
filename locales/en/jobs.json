@@ -1,0 +1,184 @@
+{
+  "queue": "Job queue",
+  "queueAdd": "Add to queue",
+  "queueStart": "Start queue",
+  "queueEmpty": "Drop files here or add them above. Each file or folder becomes a separate job.",
+  "operation": "Action",
+  "history": "History in this window",
+  "historyClear": "Clear history",
+  "done": "Done",
+  "failed": "Failed",
+  "retryFailed": "Retry failed jobs",
+  "powerAfter": "After success",
+  "powerNone": "Do nothing",
+  "powerSleep": "Sleep",
+  "powerShutdown": "Shut down",
+  "powerSleepConfirm": "The queue has finished. Put this computer to sleep now?",
+  "powerShutdownConfirm": "The queue has finished. Shut down this computer now? Save your work in other apps first.",
+  "extract": "Extracting",
+  "create": "Compressing",
+  "add": "Adding",
+  "delete": "Deleting",
+  "save": "Saving",
+  "test": "Testing",
+  "convert": "Converting",
+  "repair": "Repairing",
+  "hash": "Calculating checksums",
+  "hash-entries": "Calculating checksums",
+  "verify": "Checking files",
+  "copy": "Copying",
+
+  "timeLeft": "Time left",
+  "speed": "Speed",
+  "paused": "Paused",
+  "pause": "Pause",
+  "resume": "Resume",
+  "filesDone": {
+    "one": "{done} of {count} item",
+    "other": "{done} of {count} items"
+  },
+  "sizeDone": "{done} of {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Cancelled",
+  "extractedBefore": {
+    "one": "{count} file had been extracted before and is still there.",
+    "other": "{count} files had been extracted before and are still there."
+  },
+  "extracted": {
+    "one": "Extracted {count} file to {folder}",
+    "other": "Extracted {count} files to {folder}"
+  },
+  "extractedFrom": {
+    "one": "Extracted {count} file from {archives} archives",
+    "other": "Extracted {count} files from {archives} archives"
+  },
+  "created": {
+    "one": "Compressed {count} file",
+    "other": "Compressed {count} files"
+  },
+  "createdEach": {
+    "one": "Made {count} archive",
+    "other": "Made {count} archives"
+  },
+  "tested": {
+    "one": "{count} file tested, no damage found",
+    "other": "{count} files tested, no damage found"
+  },
+  "converted": {
+    "one": "Converted {count} archive",
+    "other": "Converted {count} archives"
+  },
+  "repaired": {
+    "one": "Rescued {count} file",
+    "other": "Rescued {count} files"
+  },
+  "hashed": {
+    "one": "Calculated the checksums of {count} file",
+    "other": "Calculated the checksums of {count} files"
+  },
+  "verified": {
+    "one": "{count} file checked, it is as it should be",
+    "other": "{count} files checked, all are as they should be"
+  },
+  "copied": { "one": "Copied {count} file", "other": "Copied {count} files" },
+  "copiedHint": "Now you can paste into any folder.",
+  "added": { "one": "Added {count} file", "other": "Added {count} files" },
+  "deleted": {
+    "one": "Deleted {count} file",
+    "other": "Deleted {count} files"
+  },
+  "renamed": "Renamed to {name}",
+  "folderCreated": "Created {name}",
+  "commentSaved": "Saved the comment",
+  "passwordSaved": "Saved with the new password",
+  "passwordRemoved": "Removed the password",
+  "updated": "Saved {name} in the archive",
+  "updatedMany": {
+    "one": "Saved {count} file in the archive",
+    "other": "Saved {count} files in the archive"
+  },
+  "sizeAndTime": "{size} in {time}",
+  "smaller": "{size}, {percent} smaller",
+  "savedAs": "Saved as {name}",
+  "showInFolder": "Show in folder",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "{count} file extracted",
+    "other": "{count} files extracted"
+  },
+  "partDamaged": {
+    "one": "{count} is damaged",
+    "other": "{count} are damaged"
+  },
+  "partFailed": { "one": "{count} failed", "other": "{count} failed" },
+  "partUndone": { "one": "{count} failed", "other": "{count} failed" },
+  "partCompressed": {
+    "one": "{count} file compressed",
+    "other": "{count} files compressed"
+  },
+  "partUnread": {
+    "one": "{count} could not be read",
+    "other": "{count} could not be read"
+  },
+  "partRescued": {
+    "one": "{count} file rescued",
+    "other": "{count} files rescued"
+  },
+  "partLost": { "one": "{count} is lost", "other": "{count} are lost" },
+  "partConverted": {
+    "one": "{count} archive converted",
+    "other": "{count} archives converted"
+  },
+  "partHashed": { "one": "{count} file done", "other": "{count} files done" },
+  "partCopied": {
+    "one": "{count} file copied",
+    "other": "{count} files copied"
+  },
+  "moreProblems": { "one": "and {count} more", "other": "and {count} more" },
+  "noneExtracted": "No file could be extracted",
+  "testDamaged": {
+    "one": "{count} file is damaged",
+    "other": "{count} files are damaged"
+  },
+  "testFailed": {
+    "one": "{count} file could not be tested",
+    "other": "{count} files could not be tested"
+  },
+  "verifyFailed": {
+    "one": "{count} file is not as it should be",
+    "other": "{count} files are not as they should be"
+  },
+
+  "copyDetails": "Copy details",
+  "detailsCopied": "Copied",
+  "tryAgain": "Try again",
+  "chooseOtherFolder": "Choose another folder",
+  "repairArchive": "Repair archive",
+
+  "conflictTitle": "{name} already exists here",
+  "outputExists": "{name} already exists",
+  "outputExistsHint": "Size: {size}, date: {date}.",
+  "conflictExisting": "In the folder",
+  "conflictIncoming": "In the archive",
+  "newer": "newer",
+  "sameTime": "same date",
+  "unknownDate": "Date unknown",
+  "keepBoth": "Keep both",
+  "replace": "Replace",
+  "skip": "Skip",
+  "forAll": "Do the same for all other files",
+  "stop": "Stop",
+  "stopQuestion": "Stop the work and close the window?",
+  "stopHint": "{name} is not finished yet.",
+  "stopAndClose": "Stop and close",
+  "goOn": "Continue",
+
+  "passwordTitle": "{name} is locked",
+  "password": "Password",
+  "passwordWrong": "This password is wrong. Check capital letters and the language of the keyboard.",
+  "rememberPassword": "Remember this password",
+  "skipArchive": "Skip this archive",
+  "unlock": "Unlock"
+}

@@ -1,0 +1,35 @@
+{
+  "title": "總和檢查碼",
+  "titleOf": "「{name}」的總和檢查碼",
+  "files": "檔案及其總和檢查碼",
+  "file": "檔案",
+  "result": "結果",
+  "algorithms": "總和檢查碼類型",
+  "algorithm_sha256": "最常用",
+  "algorithm_sha512": "更長，適合特別謹慎時使用",
+  "algorithm_sha1": "老舊，無法防偽造",
+  "algorithm_md5": "老舊，無法防偽造",
+  "algorithm_crc32": "能找出錯誤，無法防偽造",
+  "algorithm_blake3": "新式演算法，速度很快",
+  "algorithm_sha3-256": "SHA-256 的後繼演算法",
+  "algorithm_xxh3": "能找出錯誤，無法防偽造",
+
+  "compare": "比對值",
+  "comparePlaceholder": "貼上總和檢查碼，例如從下載頁面複製的",
+  "notChecksum": "這不是總和檢查碼",
+  "same": "與「{name}」相同",
+  "sameOne": "檔案相同",
+  "none": "沒有檔案符合這個總和檢查碼",
+  "matches": "符合",
+
+  "copyValue": "複製 {algorithm} 總和檢查碼",
+  "copyAll": "全部複製",
+  "copied": "已複製",
+  "unreadable": "無法讀取",
+
+  "unchanged": "正確無誤",
+  "different": "不相符",
+  "missing": "遺失",
+  "empty": "將檔案拖放到這裡以計算總和檢查碼",
+  "emptyHint": "拖入 SHA256SUMS 之類的總和檢查碼清單，即可核對其中列出的所有檔案。"
+}

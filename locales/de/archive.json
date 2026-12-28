@@ -1,0 +1,180 @@
+{
+  "opening": "Wird geöffnet…",
+  "namesHidden": "Auch die Dateinamen sind verschlüsselt: Sie werden erst nach dem Entsperren angezeigt.",
+  "openAnother": "Anderes Archiv öffnen",
+
+  "filters": "Suchfilter",
+  "contains": "Enthält Text",
+  "minSize": "Mindestgröße",
+  "maxSize": "Maximalgröße",
+  "modifiedFrom": "Geändert ab",
+  "modifiedTo": "Geändert bis",
+  "moreResults": "Weitere Treffer",
+  "searchSkipped": "Übersprungen: {count}",
+  "previewClipped": "Nur der Anfang der Datei wird angezeigt.",
+  "previewText": "Textvorschau",
+  "sizeUnit": "Größeneinheit",
+  "search": "Suchen",
+  "add": "Hinzufügen",
+  "addFiles": "Dateien hinzufügen",
+  "addFolder": "Ordner hinzufügen",
+  "createFolder": "Neuer Ordner",
+  "newFolderName": "Neuer Ordner",
+
+  "preview": "Vorschau",
+  "test": "Prüfen",
+  "convert": "Umwandeln",
+  "repair": "Reparieren",
+  "information": "Informationen",
+  "comment": "Kommentar",
+  "encoding": "Kodierung der Dateinamen",
+  "trash": "Archiv löschen",
+
+  "files": "Dateien",
+  "actions": "Aktionen",
+  "columns": "Spalten",
+  "name": "Name",
+  "folder": "Ordner",
+  "size": "Größe",
+  "packedSize": "Komprimiert",
+  "packedShare": "{size} ({share})",
+  "modified": "Geändert",
+  "kind": "Art",
+  "method": "Methode",
+  "checksum": "Prüfsumme",
+  "linkTarget": "Verweist auf",
+  "format": "Format",
+  "fileCount": "Dateien",
+  "folderCount": "Ordner",
+  "encryption": "Verschlüsselung",
+  "notEncrypted": "Keine",
+  "contentEncrypted": "Inhalt, aber nicht die Namen",
+  "namesEncrypted": "Inhalt und Namen",
+  "solid": "Solider Block",
+  "encodingName": "Dateinamen",
+  "volumes": "Teile",
+
+  "found": {
+    "one": "{count} Treffer für „{query}“",
+    "other": "{count} Treffer für „{query}“"
+  },
+  "foundOfKind": {
+    "one": "{kind}: {count} Treffer für „{query}“",
+    "other": "{kind}: {count} Treffer für „{query}“"
+  },
+  "allOfKind": {
+    "one": "{kind}: {count} Datei im gesamten Archiv",
+    "other": "{kind}: {count} Dateien im gesamten Archiv"
+  },
+  "where": "Suchbereich",
+  "wholeArchive": "Gesamtes Archiv",
+  "showAll": "Alle Dateien anzeigen",
+  "nothingFound": "Nichts gefunden",
+  "nothingFoundHint": "Ein Teil des Namens genügt. Der Stern * steht für beliebige Zeichen, wie in *.jpg.",
+  "emptyArchive": "Dieses Archiv ist leer",
+  "emptyFolder": "Dieser Ordner ist leer",
+  "emptyHint": "Dateien hierher ziehen, um sie hinzuzufügen.",
+
+  "open": "Öffnen",
+  "showInItsFolder": "In seinem Ordner zeigen",
+  "rename": "Umbenennen",
+  "delete": "Löschen",
+  "newName": "Neuer Name",
+  "name_empty": "Geben Sie einen Namen ein",
+  "name_slash": "Ein Name darf weder / noch \\ enthalten",
+  "name_reserved": "Diesen Namen verwendet das System selbst",
+  "name_taken": "Dieser Name ist schon vergeben",
+
+  "extractTo": "Entpacken nach",
+  "chooseDestination": "Entpacken nach",
+  "besideArchive": "Neben dem Archiv",
+  "newFolder": "Neuer Ordner",
+  "noFolder": "Keiner",
+  "folder_smart": "Bei Bedarf",
+  "folder_smart_note": "Wenn nicht schon alles in einem Ordner liegt",
+  "folder_always": "Immer",
+  "folder_always_note": "Mit dem Namen des Archivs",
+  "folder_never": "Nie",
+  "folder_never_note": "Die Dateien landen direkt im Zielordner",
+  "extractAll": "Alles entpacken",
+  "extractFiles": {
+    "one": "{count} Datei entpacken",
+    "other": "{count} Dateien entpacken"
+  },
+  "extractFolders": {
+    "one": "{count} Ordner entpacken",
+    "other": "{count} Ordner entpacken"
+  },
+
+  "dropFiles": {
+    "one": "{count} Datei zu „{folder}“ hinzufügen",
+    "other": "{count} Dateien zu „{folder}“ hinzufügen"
+  },
+  "dropArchives": {
+    "one": "Archiv öffnen oder zu diesem hinzufügen",
+    "other": "{count} Archive öffnen oder zu diesem hinzufügen"
+  },
+  "cannotEdit": "Diese Art von Archiv kann nicht geändert werden",
+  "droppedQuestion": {
+    "one": "Das Archiv öffnen oder zu diesem hinzufügen?",
+    "other": "Die {count} Archive öffnen oder zu diesem hinzufügen?"
+  },
+  "droppedHint": "Beim Hinzufügen landen die Dateien in „{folder}“.",
+  "openDropped": "Öffnen",
+  "isProgram": "{name} ist ein Programm",
+  "isKind": "{type}, Endung {end}",
+  "isDisguised": "Der Name sieht nach einem Dokument aus, endet aber auf {end}. Das ist ein beliebter Trick.",
+  "programHint": "Starten Sie es nur, wenn Sie der Quelle vertrauen. Die meisten Programme brauchen auch die Dateien daneben, daher sollten Sie besser zuerst alles entpacken.",
+  "extractEverything": "Alles entpacken",
+  "runAnyway": "Trotzdem starten",
+
+  "namesReadAs": "Dateinamen gelesen mit der Kodierung: {encoding}.",
+  "change": "Ändern",
+  "encodingQuestion": "Welche Zeile können Sie lesen?",
+  "otherEncoding": "Andere Kodierung",
+  "entryChanged": "{name} wurde in einem anderen Programm geändert.",
+  "entriesChanged": {
+    "one": "{count} Datei wurde in einem anderen Programm geändert.",
+    "other": "{count} Dateien wurden in anderen Programmen geändert."
+  },
+  "saveEntry": "Im Archiv speichern",
+
+  "deleteFile": "{name} löschen?",
+  "deleteFolder": "Den Ordner {name} löschen?",
+  "deleteMany": {
+    "one": "{count} Element löschen?",
+    "other": "{count} Elemente löschen?"
+  },
+  "deleteForever": "Was aus einem Archiv gelöscht wird, lässt sich nicht zurückholen.",
+  "deleteFiles": {
+    "one": "{count} Datei löschen",
+    "other": "{count} Dateien löschen"
+  },
+  "trashQuestion": "{name} löschen?",
+  "trashHint": "Das Archiv wird in den Papierkorb verschoben. Von dort können Sie es zurückholen.",
+  "trashConfirm": "In den Papierkorb",
+  "saveComment": "Kommentar speichern",
+
+  "preview_too-big": "Diese Datei ist zu groß für eine Vorschau. Ein Doppelklick öffnet sie.",
+  "preview_unknown-type": "Für diese Art von Datei gibt es keine Vorschau.",
+  "preview_encrypted": "Der Inhalt ist verschlüsselt, daher gibt es keine Vorschau.",
+  "preview_solid": "Eine Vorschau würde lange dauern, weil alles vor dieser Datei entpackt werden muss. Ein Doppelklick öffnet sie.",
+  "folders": "Ordner",
+  "showFolders": "Ordner anzeigen",
+  "view": "Ansicht",
+  "asList": "Liste",
+  "asPictures": "Bilder",
+  "copy": "Kopieren",
+  "copyNames": { "one": "Name kopieren", "other": "Namen kopieren" },
+  "namesCopied": {
+    "one": "{count} Name kopiert",
+    "other": "{count} Namen kopiert"
+  },
+  "paste": "Kopierte Dateien einfügen",
+  "nothingToPaste": "Es wurden noch keine Dateien kopiert",
+  "setPassword": "Passwort festlegen",
+  "changePassword": "Passwort ändern",
+  "removePassword": "Passwort entfernen",
+  "passwordHint": "Alle Dateien werden neu verschlüsselt. Bei einem großen Archiv dauert das eine Weile.",
+  "cannotEditInside": "Ein Archiv innerhalb eines anderen kann nicht geändert werden"
+}

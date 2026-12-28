@@ -1,0 +1,161 @@
+{
+  "queue": "任务队列",
+  "queueAdd": "添加到队列",
+  "queueStart": "启动队列",
+  "queueEmpty": "将文件拖到这里，或从上方添加。每个文件或文件夹都是一个独立任务。",
+  "operation": "操作",
+  "history": "此窗口的历史记录",
+  "historyClear": "清空记录",
+  "done": "已完成",
+  "failed": "失败",
+  "retryFailed": "重试失败的任务",
+  "powerAfter": "全部成功后",
+  "powerNone": "不执行操作",
+  "powerSleep": "睡眠",
+  "powerShutdown": "关机",
+  "powerSleepConfirm": "队列中的任务已全部完成。现在让电脑进入睡眠状态吗？",
+  "powerShutdownConfirm": "队列中的任务已全部完成。现在关机吗？请先保存在其他应用中的工作。",
+  "extract": "正在解压",
+  "create": "正在压缩",
+  "add": "正在添加",
+  "delete": "正在删除",
+  "save": "正在保存",
+  "test": "正在测试",
+  "convert": "正在转换",
+  "repair": "正在修复",
+  "hash": "正在计算校验和",
+  "hash-entries": "正在计算校验和",
+  "verify": "正在核对文件",
+  "copy": "正在复制",
+
+  "timeLeft": "剩余时间",
+  "speed": "速度",
+  "paused": "已暂停",
+  "pause": "暂停",
+  "resume": "继续",
+  "filesDone": {
+    "other": "{done} / {count} 个项目"
+  },
+  "sizeDone": "{done} / {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "已取消",
+  "extractedBefore": {
+    "other": "此前已解压的 {count} 个文件仍然保留。"
+  },
+  "extracted": {
+    "other": "已将 {count} 个文件解压到“{folder}”"
+  },
+  "extractedFrom": {
+    "other": "已解压 {count} 个文件（来自 {archives} 个压缩包）"
+  },
+  "created": {
+    "other": "已压缩 {count} 个文件"
+  },
+  "createdEach": {
+    "other": "已创建 {count} 个压缩包"
+  },
+  "tested": {
+    "other": "已测试 {count} 个文件，未发现损坏"
+  },
+  "converted": {
+    "other": "已转换 {count} 个压缩包"
+  },
+  "repaired": {
+    "other": "已救回 {count} 个文件"
+  },
+  "hashed": {
+    "other": "已计算 {count} 个文件的校验和"
+  },
+  "verified": {
+    "other": "已核对 {count} 个文件，全部一致"
+  },
+  "copied": { "other": "已复制 {count} 个文件" },
+  "copiedHint": "现在可以粘贴到任意文件夹。",
+  "added": { "other": "已添加 {count} 个文件" },
+  "deleted": {
+    "other": "已删除 {count} 个文件"
+  },
+  "renamed": "已重命名为“{name}”",
+  "folderCreated": "已创建“{name}”",
+  "commentSaved": "已保存注释",
+  "passwordSaved": "已用新密码保存",
+  "passwordRemoved": "已移除密码",
+  "updated": "已将“{name}”保存到压缩包",
+  "updatedMany": {
+    "other": "已将 {count} 个文件保存到压缩包"
+  },
+  "sizeAndTime": "{size}，用时 {time}",
+  "smaller": "{size}，缩小了 {percent}",
+  "savedAs": "已保存为“{name}”",
+  "showInFolder": "在文件夹中显示",
+
+  "parts": "{done}，{failed}",
+  "partExtracted": {
+    "other": "已解压 {count} 个文件"
+  },
+  "partDamaged": {
+    "other": "{count} 个已损坏"
+  },
+  "partFailed": { "other": "{count} 个失败" },
+  "partUndone": { "other": "{count} 个失败" },
+  "partCompressed": {
+    "other": "已压缩 {count} 个文件"
+  },
+  "partUnread": {
+    "other": "{count} 个无法读取"
+  },
+  "partRescued": {
+    "other": "已救回 {count} 个文件"
+  },
+  "partLost": { "other": "{count} 个已丢失" },
+  "partConverted": {
+    "other": "已转换 {count} 个压缩包"
+  },
+  "partHashed": { "other": "已完成 {count} 个文件" },
+  "partCopied": {
+    "other": "已复制 {count} 个文件"
+  },
+  "moreProblems": { "other": "还有 {count} 个" },
+  "noneExtracted": "没有任何文件能够解压",
+  "testDamaged": {
+    "other": "{count} 个文件已损坏"
+  },
+  "testFailed": {
+    "other": "{count} 个文件无法测试"
+  },
+  "verifyFailed": {
+    "other": "{count} 个文件不一致"
+  },
+
+  "copyDetails": "复制详细信息",
+  "detailsCopied": "已复制",
+  "tryAgain": "重试",
+  "chooseOtherFolder": "选择其他文件夹",
+  "repairArchive": "修复压缩包",
+
+  "conflictTitle": "这里已有“{name}”",
+  "outputExists": "“{name}”已存在",
+  "outputExistsHint": "大小为 {size}，日期为 {date}。",
+  "conflictExisting": "文件夹中",
+  "conflictIncoming": "压缩包中",
+  "newer": "较新",
+  "sameTime": "日期相同",
+  "unknownDate": "日期未知",
+  "keepBoth": "两个都保留",
+  "replace": "替换",
+  "skip": "跳过",
+  "forAll": "对其他所有文件执行相同操作",
+  "stop": "停止",
+  "stopQuestion": "要停止任务并关闭窗口吗？",
+  "stopHint": "“{name}”尚未完成。",
+  "stopAndClose": "停止并关闭",
+  "goOn": "继续",
+
+  "passwordTitle": "“{name}”已锁定",
+  "password": "密码",
+  "passwordWrong": "密码错误。请检查大小写和输入法。",
+  "rememberPassword": "记住此密码",
+  "skipArchive": "跳过此压缩包",
+  "unlock": "解锁"
+}

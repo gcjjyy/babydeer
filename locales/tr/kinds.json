@@ -1,0 +1,11 @@
+{
+  "document": { "one": "Belge", "other": "Belgeler" },
+  "image": { "one": "Resim", "other": "Resimler" },
+  "video": "Video",
+  "audio": "Ses",
+  "code": "Kod",
+  "archive": { "one": "Arşiv", "other": "Arşivler" },
+  "program": { "one": "Program", "other": "Programlar" },
+  "other": "Diğer",
+  "folder": { "one": "Klasör", "other": "Klasörler" }
+}

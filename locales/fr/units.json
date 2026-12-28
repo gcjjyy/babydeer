@@ -1,0 +1,28 @@
+{
+  "bytes": "{value} o",
+  "kilobytes": "{value} Ko",
+  "megabytes": "{value} Mo",
+  "gigabytes": "{value} Go",
+  "terabytes": "{value} To",
+  "petabytes": "{value} Po",
+  "perSecond": "{size}/s",
+  "seconds": { "one": "{count} seconde", "other": "{count} secondes" },
+  "minutes": { "one": "{count} minute", "other": "{count} minutes" },
+  "fullHours": { "one": "{count} heure", "other": "{count} heures" },
+  "hours": {
+    "one": "{count} heure {minutes} min",
+    "other": "{count} heures {minutes} min"
+  },
+  "secondsLeft": {
+    "one": "Encore {count} seconde",
+    "other": "Encore {count} secondes"
+  },
+  "minutesLeft": {
+    "one": "Encore {count} minute",
+    "other": "Encore {count} minutes"
+  },
+  "hoursLeft": {
+    "one": "Encore {count} heure {minutes} min",
+    "other": "Encore {count} heures {minutes} min"
+  }
+}

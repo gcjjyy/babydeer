@@ -1,0 +1,22 @@
+{
+  "withCode": "{name} ({code})",
+  "unicode": "Юнікод",
+  "korean": "Корейське",
+  "japanese": "Японське",
+  "simplifiedChinese": "Китайське спрощене",
+  "traditionalChinese": "Китайське традиційне",
+  "western": "Західноєвропейське",
+  "central": "Центральноєвропейське",
+  "nordic": "Скандинавське",
+  "icelandic": "Ісландське",
+  "baltic": "Балтійське",
+  "portuguese": "Португальське",
+  "canadianFrench": "Французьке (Канада)",
+  "cyrillic": "Кирилиця",
+  "greek": "Грецьке",
+  "turkish": "Турецьке",
+  "hebrew": "Іврит",
+  "arabic": "Арабське",
+  "thai": "Тайське",
+  "vietnamese": "В’єтнамське"
+}

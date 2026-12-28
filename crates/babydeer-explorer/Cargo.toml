@@ -1,0 +1,30 @@
+[package]
+name = "babydeer-explorer"
+description = "Windows 11 File Explorer menu for Baby Deer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(windows)'.dependencies]
+babydeer-core.workspace = true
+babydeer-formats.workspace = true
+windows = { workspace = true, features = [
+  "Win32_System_Ole",
+  "Win32_UI_Input_KeyboardAndMouse",
+] }
+windows-core.workspace = true
+windows-registry.workspace = true
+
+[dev-dependencies]
+babydeer-core.workspace = true
+babydeer-formats.workspace = true
+
+[lints]
+workspace = true

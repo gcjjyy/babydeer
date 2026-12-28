@@ -1,0 +1,31 @@
+{
+  "welcome": "Ziehen Sie ein Archiv hierher, um es zu öffnen, oder beliebige Dateien, um sie zu komprimieren.",
+  "recent": "Zuletzt geöffnet",
+  "missing": "nicht mehr vorhanden",
+
+  "openOne": "{name} öffnen",
+  "openMany": {
+    "one": "{count} Archiv öffnen",
+    "other": "{count} Archive öffnen"
+  },
+  "compressOne": "{name} komprimieren",
+  "compressMany": {
+    "one": "{count} Datei komprimieren",
+    "other": "{count} Dateien komprimieren"
+  },
+
+  "bothQuestion": "Die Archive öffnen oder alles komprimieren?",
+  "bothHint": {
+    "one": "Archive unter den {count} Dateien: {archives}.",
+    "other": "Archive unter den {count} Dateien: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Was soll mit dem Archiv geschehen?",
+    "other": "Was soll mit den {count} Archiven geschehen?"
+  },
+  "moreArchives": { "one": "und noch {count}", "other": "und noch {count}" },
+  "besideEach": "Neben jedem Archiv",
+  "extractAll": "Alle entpacken",
+  "convertAll": "Alle umwandeln",
+  "openEach": "Einzeln öffnen"
+}

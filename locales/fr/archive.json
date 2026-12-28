@@ -1,0 +1,180 @@
+{
+  "opening": "Ouverture…",
+  "namesHidden": "Les noms des fichiers sont chiffrés eux aussi : ils s’afficheront après le déverrouillage.",
+  "openAnother": "Ouvrir une autre archive",
+
+  "filters": "Filtres de recherche",
+  "contains": "Texte contenu",
+  "minSize": "Taille minimale",
+  "maxSize": "Taille maximale",
+  "modifiedFrom": "Modifié depuis le",
+  "modifiedTo": "Modifié jusqu’au",
+  "moreResults": "Plus de résultats",
+  "searchSkipped": "Fichiers ignorés : {count}",
+  "previewClipped": "Seul le début du fichier est affiché.",
+  "previewText": "Aperçu du texte",
+  "sizeUnit": "Unité de taille",
+  "search": "Rechercher",
+  "add": "Ajouter",
+  "addFiles": "Ajouter des fichiers",
+  "addFolder": "Ajouter un dossier",
+  "createFolder": "Nouveau dossier",
+  "newFolderName": "Nouveau dossier",
+
+  "preview": "Aperçu",
+  "test": "Tester",
+  "convert": "Convertir",
+  "repair": "Réparer",
+  "information": "Informations",
+  "comment": "Commentaire",
+  "encoding": "Encodage des noms de fichiers",
+  "trash": "Supprimer l’archive",
+
+  "files": "Fichiers",
+  "actions": "Actions",
+  "columns": "Colonnes",
+  "name": "Nom",
+  "folder": "Dossier",
+  "size": "Taille",
+  "packedSize": "Compressé",
+  "packedShare": "{size} ({share})",
+  "modified": "Modifié le",
+  "kind": "Type",
+  "method": "Méthode",
+  "checksum": "Somme de contrôle",
+  "linkTarget": "Lien vers",
+  "format": "Format",
+  "fileCount": "Fichiers",
+  "folderCount": "Dossiers",
+  "encryption": "Chiffrement",
+  "notEncrypted": "Aucun",
+  "contentEncrypted": "Le contenu, mais pas les noms",
+  "namesEncrypted": "Le contenu et les noms",
+  "solid": "Bloc solide",
+  "encodingName": "Noms de fichiers",
+  "volumes": "Parties",
+
+  "found": {
+    "one": "{count} résultat pour « {query} »",
+    "other": "{count} résultats pour « {query} »"
+  },
+  "foundOfKind": {
+    "one": "{kind} : {count} résultat pour « {query} »",
+    "other": "{kind} : {count} résultats pour « {query} »"
+  },
+  "allOfKind": {
+    "one": "{kind} : {count} fichier dans toute l’archive",
+    "other": "{kind} : {count} fichiers dans toute l’archive"
+  },
+  "where": "Où rechercher",
+  "wholeArchive": "Toute l’archive",
+  "showAll": "Afficher tous les fichiers",
+  "nothingFound": "Aucun résultat",
+  "nothingFoundHint": "Une partie du nom suffit. L’astérisque * remplace n’importe quels caractères, comme dans *.jpg.",
+  "emptyArchive": "Cette archive est vide",
+  "emptyFolder": "Ce dossier est vide",
+  "emptyHint": "Déposez des fichiers ici pour les ajouter.",
+
+  "open": "Ouvrir",
+  "showInItsFolder": "Afficher dans son dossier",
+  "rename": "Renommer",
+  "delete": "Supprimer",
+  "newName": "Nouveau nom",
+  "name_empty": "Saisissez un nom",
+  "name_slash": "Un nom ne peut pas contenir / ni \\",
+  "name_reserved": "Ce nom est réservé par le système",
+  "name_taken": "Ce nom est déjà utilisé ici",
+
+  "extractTo": "Extraire vers",
+  "chooseDestination": "Extraire vers",
+  "besideArchive": "À côté de l’archive",
+  "newFolder": "Nouveau dossier",
+  "noFolder": "Aucun",
+  "folder_smart": "Si nécessaire",
+  "folder_smart_note": "Sauf si les fichiers sont déjà dans un même dossier",
+  "folder_always": "Toujours",
+  "folder_always_note": "Au nom de l’archive",
+  "folder_never": "Jamais",
+  "folder_never_note": "Les fichiers vont directement dans la destination",
+  "extractAll": "Tout extraire",
+  "extractFiles": {
+    "one": "Extraire {count} fichier",
+    "other": "Extraire {count} fichiers"
+  },
+  "extractFolders": {
+    "one": "Extraire {count} dossier",
+    "other": "Extraire {count} dossiers"
+  },
+
+  "dropFiles": {
+    "one": "Ajouter {count} fichier à {folder}",
+    "other": "Ajouter {count} fichiers à {folder}"
+  },
+  "dropArchives": {
+    "one": "Ouvrir l’archive ou l’ajouter à celle-ci",
+    "other": "Ouvrir {count} archives ou les ajouter à celle-ci"
+  },
+  "cannotEdit": "Ce type d’archive ne peut pas être modifié",
+  "droppedQuestion": {
+    "one": "Ouvrir l’archive ou l’ajouter à celle-ci ?",
+    "other": "Ouvrir les {count} archives ou les ajouter à celle-ci ?"
+  },
+  "droppedHint": "L’ajout place les fichiers dans {folder}.",
+  "openDropped": "Ouvrir",
+  "isProgram": "{name} est un programme",
+  "isKind": "{type}, avec l’extension {end}",
+  "isDisguised": "Le nom ressemble à celui d’un document, mais il se termine par {end}. C’est une ruse courante.",
+  "programHint": "Ne le lancez que si vous faites confiance à sa provenance. La plupart des programmes ont aussi besoin des fichiers qui les accompagnent : mieux vaut d’abord tout extraire.",
+  "extractEverything": "Tout extraire",
+  "runAnyway": "Lancer quand même",
+
+  "namesReadAs": "Encodage utilisé pour les noms de fichiers : {encoding}.",
+  "change": "Modifier",
+  "encodingQuestion": "Quelle ligne est lisible ?",
+  "otherEncoding": "Autre encodage",
+  "entryChanged": "{name} a été modifié dans un autre programme.",
+  "entriesChanged": {
+    "one": "{count} fichier a été modifié dans un autre programme.",
+    "other": "{count} fichiers ont été modifiés dans d’autres programmes."
+  },
+  "saveEntry": "Enregistrer dans l’archive",
+
+  "deleteFile": "Supprimer {name} ?",
+  "deleteFolder": "Supprimer le dossier {name} ?",
+  "deleteMany": {
+    "one": "Supprimer {count} élément ?",
+    "other": "Supprimer {count} éléments ?"
+  },
+  "deleteForever": "Ce qui est supprimé d’une archive ne peut pas être récupéré.",
+  "deleteFiles": {
+    "one": "Supprimer {count} fichier",
+    "other": "Supprimer {count} fichiers"
+  },
+  "trashQuestion": "Supprimer {name} ?",
+  "trashHint": "L’archive est placée dans la corbeille, d’où vous pourrez la récupérer.",
+  "trashConfirm": "Mettre à la corbeille",
+  "saveComment": "Enregistrer le commentaire",
+
+  "preview_too-big": "Ce fichier est trop gros pour un aperçu. Un double-clic l’ouvre.",
+  "preview_unknown-type": "Il n’y a pas d’aperçu pour ce type de fichier.",
+  "preview_encrypted": "Le contenu est chiffré, il n’y a donc pas d’aperçu.",
+  "preview_solid": "Un aperçu serait long, car il faudrait décompresser tout ce qui précède ce fichier. Un double-clic l’ouvre.",
+  "folders": "Dossiers",
+  "showFolders": "Afficher les dossiers",
+  "view": "Affichage",
+  "asList": "Liste",
+  "asPictures": "Vignettes",
+  "copy": "Copier",
+  "copyNames": { "one": "Copier le nom", "other": "Copier les noms" },
+  "namesCopied": {
+    "one": "{count} nom copié",
+    "other": "{count} noms copiés"
+  },
+  "paste": "Coller les fichiers copiés",
+  "nothingToPaste": "Aucun fichier n’a encore été copié",
+  "setPassword": "Définir un mot de passe",
+  "changePassword": "Changer le mot de passe",
+  "removePassword": "Retirer le mot de passe",
+  "passwordHint": "Tous les fichiers sont à nouveau chiffrés : pour une grande archive, cela prend du temps.",
+  "cannotEditInside": "Une archive contenue dans une autre ne peut pas être modifiée"
+}

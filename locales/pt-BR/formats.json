@@ -1,0 +1,19 @@
+{
+  "automatic": "Automático",
+  "dictionary": "Dicionário",
+  "dictionaryHint": "Até que distância as repetições são procuradas. Um maior pode reduzir mais os arquivos compactados grandes, mas extraí-los exige mais memória.",
+  "code-page": "Codificação dos nomes",
+  "code-pageHint": "Para programas antigos que não conhecem Unicode. Automático se ajusta ao idioma do sistema.",
+  "posix": "Manter dono e permissões",
+  "posixHint": "Só para Linux e macOS. O Bandizip não consegue abrir esses arquivos compactados.",
+  "label": "Nome do disco",
+  "labelHint": "No máximo 32 caracteres. O Windows mostra só os 16 primeiros.",
+  "names": "Codificação dos nomes",
+  "namesHint": "Para programas antigos que não conhecem Unicode. Os novos sempre mostram os nomes corretamente.",
+  "precise-times": "Manter frações de segundo",
+  "precise-timesHint": "A hora dos arquivos é gravada com mais exatidão. O arquivo compactado fica um pouco maior.",
+  "solid": "Tamanho de um bloco",
+  "solidHint": "Quanto é compactado junto. Blocos maiores deixam o arquivo compactado menor, mas demora mais para tirar um único arquivo.",
+  "split": "Nomes das partes",
+  "splitHint": "O normal é .z01, .z02 etc., com .zip no final. Com “pieces”, são .zip.001, .zip.002 etc., que podem ser unidos sem um programa de ZIP."
+}

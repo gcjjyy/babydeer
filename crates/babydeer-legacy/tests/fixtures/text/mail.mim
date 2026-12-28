@@ -1,0 +1,63 @@
+From: a@example.org
+Subject: Test
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_outer"
+
+--=_outer
+Content-Type: multipart/alternative; boundary="=_inner"
+
+--=_inner
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Two files are attached: 그림.
+
+--=_inner
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<p>Two files</p>
+
+--=_inner--
+
+--=_outer
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="noise.bin"
+MIME-Version: 1.0
+
+Po4pdXCdsBOjkOsSsoL7r5mwlGE6tzEJ3TO85a2K2WhY0aTi6LtKJr/DTzKUaO6l9Dy7BI6ZUr/3
+2wrURPxrfnVy9fWeWlJROkBSmbwNR3Uj3+Yiax7Zd170jjzkYMcTH+iQ65RhZV0rRQTwznpynuUr
+9gfkN64DID9PL9Cn+M+dM9RthoLoFcpbRkQMaqAhXyD+wARbY6eKI3lfQVOKVWeTcsbRHPA23RXo
+Jh10NUsnqbCEyzlz5UT4l/llLXTk+aC2s3+AvY6UVg4XucqcSAJnaRzmdRgbAve8pOzfQGaERP9f
+igS4Tff6Yl6vRAzoE2pJeitQLYw4aeqUJECAcUcvQvejOuzeRaSsPcbAC/cdapSRV6j1I1YBWEMv
+Z3wEA3Oci9TCOwNHPkC7
+
+--=_outer
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*=utf-8''%ED%95%9C%EA%B8%80%20%EC%9D%B4%EB%A6%84.dat
+MIME-Version: 1.0
+
+eXl5eXl5eXl5eXl5eXl5eXl5JSUlJSUlJSUlJYqKioqKior09PT09PT09PT09PT09PT09PT09PT0
+9PT09PT0XFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFzFxcXFxcXFxcXFxcXFxcXF
+xcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFfX19fX195+fn5+fn5+fn5+fn
+5+fn5+fn5+fn5+dCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJC
+QkJCQkJCKkhISEhISEhISEhISEhISEhISEhISEhISAgIgICAgICAgICAgICAgICAgICAgICAgICA
+gICAgICAgICAgICA6urq6urq6urq6urq6urq6urq6urq6urq6igoKChvb29vb29vb29vb29v4vHx
+8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fErKysrKysrKysrKysrKysrKyvw8PDw8PDw
+8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PALCwsLUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVHe
+3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3t7e3hIS
+EhISEhISEhISEhISDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM09PT09PT09PT09PT09PT09PT
+09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT093d3d3d3d3d3d3d3d3d3d3d3d3d3d3d
+3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3dwVVVVVVVVVVVVVVVVVVVVVVVVVVV
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVWtra2tra2tra2tm5ubm5ubm5ub
+m5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5thYWFhYWFhYWFhYWFhYWFh
+YWFhYWFhYWFhYWFhJycnJycnJycnJycnJycnJycnJycnJycnbm5ubm5ubm5ubm5ubm5ubm5ubm5u
+bm5ubm7X19fX19fX19fX19fXioqKioqKioqK8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwkj8/Pz8/
+Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/VlZWVlZWVlZWVlZW
+VlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVpCQkA==
+
+--=_outer--

@@ -1,0 +1,1560 @@
+{
+  "encodings": [
+    "utf-8",
+    "cp949",
+    "cp932",
+    "cp936",
+    "gb18030",
+    "cp950",
+    "euc-jp",
+    "cp437",
+    "cp850",
+    "cp852",
+    "cp855",
+    "cp857",
+    "cp858",
+    "cp860",
+    "cp861",
+    "cp862",
+    "cp863",
+    "cp864",
+    "cp865",
+    "cp866",
+    "cp869",
+    "cp720",
+    "cp737",
+    "cp775",
+    "iso-8859-2",
+    "windows-874",
+    "windows-1250",
+    "windows-1251",
+    "windows-1252",
+    "windows-1253",
+    "windows-1254",
+    "windows-1255",
+    "windows-1256",
+    "windows-1257",
+    "windows-1258",
+    "koi8-r",
+    "koi8-u",
+    "macintosh"
+  ],
+  "formats": [
+    {
+      "extensions": [
+        "zip"
+      ],
+      "id": "zip",
+      "name": "ZIP",
+      "write": {
+        "asciiPasswords": true,
+        "ciphers": [
+          {
+            "id": "aes256",
+            "name": "AES-256",
+            "weak": false
+          },
+          {
+            "id": "aes192",
+            "name": "AES-192",
+            "weak": false
+          },
+          {
+            "id": "aes128",
+            "name": "AES-128",
+            "weak": false
+          },
+          {
+            "id": "zipcrypto",
+            "name": "ZipCrypto",
+            "weak": true
+          }
+        ],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "code page for names and passwords, e.g. cp949, for programs that do not know Unicode; others still see the Unicode names",
+            "key": "names"
+          },
+          {
+            "description": "volumes named .z01, .z02, ..., .zip (`zip`, the default) or .zip.001, .zip.002, ... (`pieces`)",
+            "key": "split"
+          }
+        ],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate (every program)"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store (no compression)"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "zipx"
+      ],
+      "id": "zipx",
+      "name": "ZIPX",
+      "write": {
+        "asciiPasswords": true,
+        "ciphers": [
+          {
+            "id": "aes256",
+            "name": "AES-256",
+            "weak": false
+          },
+          {
+            "id": "aes192",
+            "name": "AES-192",
+            "weak": false
+          },
+          {
+            "id": "aes128",
+            "name": "AES-128",
+            "weak": false
+          },
+          {
+            "id": "zipcrypto",
+            "name": "ZipCrypto",
+            "weak": true
+          }
+        ],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "code page for names and passwords, e.g. cp949, for programs that do not know Unicode; others still see the Unicode names",
+            "key": "names"
+          },
+          {
+            "description": "volumes named .z01, .z02, ..., .zip (`zip`, the default) or .zip.001, .zip.002, ... (`pieces`)",
+            "key": "split"
+          }
+        ],
+        "methods": [
+          {
+            "id": "xz",
+            "levels": true,
+            "name": "XZ (Bandizip, WinZip, 7-Zip)"
+          },
+          {
+            "id": "zstd",
+            "levels": true,
+            "name": "Zstandard (WinZip, 7-Zip 24 and later)"
+          },
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA (Bandizip, WinZip, 7-Zip, Python)"
+          },
+          {
+            "id": "bzip2",
+            "levels": true,
+            "name": "BZip2 (Bandizip, WinZip, 7-Zip, Info-ZIP, Python)"
+          },
+          {
+            "id": "ppmd",
+            "levels": true,
+            "name": "PPMd, for text (Bandizip, WinZip, 7-Zip)"
+          },
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate (every program)"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store (no compression)"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "jar",
+        "war",
+        "ear",
+        "aar"
+      ],
+      "id": "jar",
+      "name": "Java archive",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate (every program)"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store (no compression)"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": false
+      }
+    },
+    {
+      "extensions": [
+        "cbz"
+      ],
+      "id": "cbz",
+      "name": "Comic book archive",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate (every program)"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store (no compression)"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": false
+      }
+    },
+    {
+      "extensions": [
+        "docx",
+        "docm",
+        "dotx",
+        "dotm",
+        "xlsx",
+        "xlsm",
+        "xltx",
+        "xltm",
+        "xlsb",
+        "pptx",
+        "pptm",
+        "potx",
+        "potm",
+        "ppsx",
+        "ppsm",
+        "vsdx",
+        "hwpx",
+        "odt",
+        "ods",
+        "odp",
+        "odg",
+        "ott",
+        "ots",
+        "otp",
+        "oxt",
+        "epub",
+        "xps",
+        "oxps",
+        "kmz",
+        "3mf",
+        "usdz",
+        "apk",
+        "apks",
+        "xapk",
+        "apkm",
+        "aab",
+        "ipa",
+        "appx",
+        "msix",
+        "appxbundle",
+        "msixbundle",
+        "xpi",
+        "crx",
+        "vsix",
+        "nupkg",
+        "whl",
+        "mcpack",
+        "mcaddon",
+        "mcworld"
+      ],
+      "id": "zip-based",
+      "name": "Document or app based on ZIP",
+      "write": null
+    },
+    {
+      "extensions": [
+        "7z",
+        "cb7"
+      ],
+      "id": "7z",
+      "name": "7z",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [
+          {
+            "id": "aes256",
+            "name": "AES-256",
+            "weak": false
+          }
+        ],
+        "comment": false,
+        "edit": true,
+        "encryptNames": true,
+        "extra": [
+          {
+            "description": "How much is packed together: \"off\", a size like \"64m\", or \"all\". Larger blocks are smaller, but slower to open single files",
+            "key": "solid"
+          },
+          {
+            "description": "How far back LZMA looks for repetitions, or the memory for PPMd, from \"64k\" to \"1g\". Packing with LZMA needs about eleven times as much memory for each thread, unpacking as much",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma2",
+            "levels": true,
+            "name": "LZMA2"
+          },
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          },
+          {
+            "id": "ppmd",
+            "levels": true,
+            "name": "PPMd"
+          },
+          {
+            "id": "bzip2",
+            "levels": true,
+            "name": "BZip2"
+          },
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": true,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "egg"
+      ],
+      "id": "egg",
+      "name": "EGG",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [
+          {
+            "id": "aes256",
+            "name": "AES-256",
+            "weak": false
+          },
+          {
+            "id": "aes128",
+            "name": "AES-128",
+            "weak": false
+          },
+          {
+            "id": "lea256",
+            "name": "LEA-256",
+            "weak": false
+          },
+          {
+            "id": "lea128",
+            "name": "LEA-128",
+            "weak": false
+          },
+          {
+            "id": "zipcrypto",
+            "name": "ZipCrypto",
+            "weak": true
+          }
+        ],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "size of the LZMA dictionary, from 64K to 256M; ALZip always uses 16M, the default",
+            "key": "dictionary"
+          },
+          {
+            "description": "yes to store the permissions and the owner of Unix files as well; Bandizip cannot open such archives",
+            "key": "posix"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          },
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate"
+          },
+          {
+            "id": "bzip2",
+            "levels": true,
+            "name": "BZip2"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": true,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "alz"
+      ],
+      "id": "alz",
+      "name": "ALZ",
+      "write": {
+        "asciiPasswords": true,
+        "ciphers": [
+          {
+            "id": "zipcrypto",
+            "name": "ZipCrypto",
+            "weak": true
+          }
+        ],
+        "comment": false,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "rar",
+        "cbr"
+      ],
+      "id": "rar",
+      "name": "RAR",
+      "write": null
+    },
+    {
+      "extensions": [
+        "a",
+        "ar",
+        "lib"
+      ],
+      "id": "ar",
+      "name": "AR",
+      "write": null
+    },
+    {
+      "extensions": [
+        "cpio",
+        "cpgz",
+        "cpio.gz",
+        "cpio.bz2",
+        "cpio.xz",
+        "cpio.zst",
+        "cpio.lz4",
+        "cpio.lzma"
+      ],
+      "id": "cpio",
+      "name": "CPIO",
+      "write": null
+    },
+    {
+      "extensions": [
+        "deb",
+        "udeb",
+        "ddeb",
+        "ipk"
+      ],
+      "id": "deb",
+      "name": "DEB",
+      "write": null
+    },
+    {
+      "extensions": [
+        "rpm"
+      ],
+      "id": "rpm",
+      "name": "RPM",
+      "write": null
+    },
+    {
+      "extensions": [
+        "tar",
+        "ova",
+        "gem",
+        "cbt"
+      ],
+      "id": "tar",
+      "name": "TAR",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.gz",
+        "tgz",
+        "taz",
+        "crate"
+      ],
+      "id": "tar.gz",
+      "name": "TAR.GZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.xz",
+        "txz"
+      ],
+      "id": "tar.xz",
+      "name": "TAR.XZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          },
+          {
+            "description": "size of the dictionary, from 64K to 768M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "xz",
+            "levels": true,
+            "name": "LZMA2"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.zst",
+        "tzst"
+      ],
+      "id": "tar.zst",
+      "name": "TAR.ZST",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "zstd",
+            "levels": true,
+            "name": "Zstandard"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.bz2",
+        "tbz2",
+        "tbz",
+        "tb2",
+        "tz2"
+      ],
+      "id": "tar.bz2",
+      "name": "TAR.BZ2",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "bzip2",
+            "levels": true,
+            "name": "BZip2"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.lz4",
+        "tlz4"
+      ],
+      "id": "tar.lz4",
+      "name": "TAR.LZ4",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lz4",
+            "levels": false,
+            "name": "LZ4"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.lz"
+      ],
+      "id": "tar.lz",
+      "name": "TAR.LZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          },
+          {
+            "description": "size of the dictionary, from 4K to 512M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.lzma",
+        "tlz"
+      ],
+      "id": "tar.lzma",
+      "name": "TAR.LZMA",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          },
+          {
+            "description": "size of the dictionary, from 4K to 512M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.br",
+        "tbr"
+      ],
+      "id": "tar.br",
+      "name": "TAR.BR",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "brotli",
+            "levels": true,
+            "name": "Brotli"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "tar.z"
+      ],
+      "id": "tar.z",
+      "name": "TAR.Z",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": true,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "yes to store fractions of a second",
+            "key": "precise-times"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzw",
+            "levels": false,
+            "name": "LZW"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "gz"
+      ],
+      "id": "gz",
+      "name": "GZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "deflate",
+            "levels": true,
+            "name": "Deflate"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "xz"
+      ],
+      "id": "xz",
+      "name": "XZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "size of the dictionary, from 64K to 768M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "xz",
+            "levels": true,
+            "name": "LZMA2"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "zst"
+      ],
+      "id": "zst",
+      "name": "ZST",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "zstd",
+            "levels": true,
+            "name": "Zstandard"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "bz2",
+        "bz"
+      ],
+      "id": "bz2",
+      "name": "BZ2",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "bzip2",
+            "levels": true,
+            "name": "BZip2"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "lz4"
+      ],
+      "id": "lz4",
+      "name": "LZ4",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "lz4",
+            "levels": false,
+            "name": "LZ4"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "lz"
+      ],
+      "id": "lz",
+      "name": "LZ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "size of the dictionary, from 4K to 512M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "lzma"
+      ],
+      "id": "lzma",
+      "name": "LZMA",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "size of the dictionary, from 4K to 512M",
+            "key": "dictionary"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lzma",
+            "levels": true,
+            "name": "LZMA"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "br"
+      ],
+      "id": "br",
+      "name": "BR",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "brotli",
+            "levels": true,
+            "name": "Brotli"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "z"
+      ],
+      "id": "z",
+      "name": "Z",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "lzw",
+            "levels": false,
+            "name": "LZW"
+          }
+        ],
+        "multipleFiles": false,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "pbzx"
+      ],
+      "id": "pbzx",
+      "name": "PBZX",
+      "write": null
+    },
+    {
+      "extensions": [
+        "lzh",
+        "lha",
+        "lzs",
+        "pma",
+        "ice"
+      ],
+      "id": "lzh",
+      "name": "LZH",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": true,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "names for programs without Unicode support: auto (by language), cp949, cp932, utf-8 or another code page",
+            "key": "code-page"
+          }
+        ],
+        "methods": [
+          {
+            "id": "lh7",
+            "levels": true,
+            "name": "LH7"
+          },
+          {
+            "id": "lh6",
+            "levels": true,
+            "name": "LH6"
+          },
+          {
+            "id": "lh5",
+            "levels": true,
+            "name": "LH5"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": false
+      }
+    },
+    {
+      "extensions": [
+        "arj"
+      ],
+      "id": "arj",
+      "name": "ARJ",
+      "write": null
+    },
+    {
+      "extensions": [
+        "ace"
+      ],
+      "id": "ace",
+      "name": "ACE",
+      "write": null
+    },
+    {
+      "extensions": [
+        "zpaq"
+      ],
+      "id": "zpaq",
+      "name": "ZPAQ",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [
+          {
+            "id": "aes256",
+            "name": "AES-256",
+            "weak": false
+          }
+        ],
+        "comment": false,
+        "edit": true,
+        "encryptNames": true,
+        "extra": [],
+        "methods": [
+          {
+            "id": "zpaq",
+            "levels": true,
+            "name": "ZPAQ"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "arc",
+        "ark",
+        "pak"
+      ],
+      "id": "arc",
+      "name": "ARC",
+      "write": null
+    },
+    {
+      "extensions": [
+        "zoo"
+      ],
+      "id": "zoo",
+      "name": "ZOO",
+      "write": null
+    },
+    {
+      "extensions": [
+        "bh"
+      ],
+      "id": "bh",
+      "name": "BlakHole",
+      "write": null
+    },
+    {
+      "extensions": [
+        "ha"
+      ],
+      "id": "ha",
+      "name": "HA",
+      "write": null
+    },
+    {
+      "extensions": [
+        "aes"
+      ],
+      "id": "aes",
+      "name": "AES Crypt",
+      "write": null
+    },
+    {
+      "extensions": [
+        "pea"
+      ],
+      "id": "pea",
+      "name": "PEA",
+      "write": null
+    },
+    {
+      "extensions": [
+        "uue",
+        "uu"
+      ],
+      "id": "uu",
+      "name": "UUencode",
+      "write": null
+    },
+    {
+      "extensions": [
+        "xxe",
+        "xx"
+      ],
+      "id": "xx",
+      "name": "XXencode",
+      "write": null
+    },
+    {
+      "extensions": [
+        "b64",
+        "mim",
+        "mime"
+      ],
+      "id": "mime",
+      "name": "MIME",
+      "write": null
+    },
+    {
+      "extensions": [
+        "yenc",
+        "ync"
+      ],
+      "id": "yenc",
+      "name": "yEnc",
+      "write": null
+    },
+    {
+      "extensions": [
+        "hqx",
+        "bhx"
+      ],
+      "id": "binhex",
+      "name": "BinHex",
+      "write": null
+    },
+    {
+      "extensions": [
+        "vhd"
+      ],
+      "id": "vhd",
+      "name": "Virtual Hard Disk",
+      "write": null
+    },
+    {
+      "extensions": [
+        "dmg",
+        "sparseimage"
+      ],
+      "id": "dmg",
+      "name": "DMG",
+      "write": null
+    },
+    {
+      "extensions": [
+        "img",
+        "raw",
+        "dd",
+        "hfs",
+        "apfs"
+      ],
+      "id": "disk",
+      "name": "Disk image",
+      "write": null
+    },
+    {
+      "extensions": [
+        "iso"
+      ],
+      "id": "iso",
+      "name": "ISO",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [
+          {
+            "description": "name of the disc, at most 32 characters, of which Windows shows 16",
+            "key": "label"
+          }
+        ],
+        "methods": [
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": true
+      }
+    },
+    {
+      "extensions": [
+        "bin",
+        "img",
+        "cue",
+        "ccd",
+        "mdf",
+        "mds",
+        "nrg",
+        "udf"
+      ],
+      "id": "disc",
+      "name": "Disc image",
+      "write": null
+    },
+    {
+      "extensions": [
+        "isz"
+      ],
+      "id": "isz",
+      "name": "ISZ",
+      "write": null
+    },
+    {
+      "extensions": [
+        "daa"
+      ],
+      "id": "daa",
+      "name": "DAA",
+      "write": null
+    },
+    {
+      "extensions": [
+        "lcd"
+      ],
+      "id": "lcd",
+      "name": "CDSpace LCD",
+      "write": null
+    },
+    {
+      "extensions": [
+        "ima",
+        "img",
+        "vfd",
+        "flp"
+      ],
+      "id": "fat",
+      "name": "FAT disk image",
+      "write": null
+    },
+    {
+      "extensions": [
+        "wim",
+        "esd",
+        "swm"
+      ],
+      "id": "wim",
+      "name": "Windows image",
+      "write": null
+    },
+    {
+      "extensions": [
+        "squashfs",
+        "sqfs",
+        "sfs",
+        "sqsh",
+        "snap"
+      ],
+      "id": "squashfs",
+      "name": "SquashFS image",
+      "write": null
+    },
+    {
+      "extensions": [
+        "appimage"
+      ],
+      "id": "appimage",
+      "name": "AppImage",
+      "write": null
+    },
+    {
+      "extensions": [
+        "cab",
+        "msu"
+      ],
+      "id": "cab",
+      "name": "Cabinet",
+      "write": {
+        "asciiPasswords": false,
+        "ciphers": [],
+        "comment": false,
+        "edit": false,
+        "encryptNames": false,
+        "extra": [],
+        "methods": [
+          {
+            "id": "mszip",
+            "levels": true,
+            "name": "MSZIP"
+          },
+          {
+            "id": "store",
+            "levels": false,
+            "name": "Store"
+          }
+        ],
+        "multipleFiles": true,
+        "selfExtracting": false,
+        "solid": false,
+        "volumes": false
+      }
+    },
+    {
+      "extensions": [
+        "msi",
+        "msm",
+        "msp"
+      ],
+      "id": "msi",
+      "name": "Windows Installer package",
+      "write": null
+    },
+    {
+      "extensions": [
+        "cfb"
+      ],
+      "id": "compound",
+      "name": "Compound file",
+      "write": null
+    },
+    {
+      "extensions": [
+        "chm",
+        "chw"
+      ],
+      "id": "chm",
+      "name": "Compiled help file",
+      "write": null
+    },
+    {
+      "extensions": [
+        "pkg",
+        "mpkg",
+        "xip"
+      ],
+      "id": "pkg",
+      "name": "PKG",
+      "write": null
+    },
+    {
+      "extensions": [
+        "xar",
+        "safariextz"
+      ],
+      "id": "xar",
+      "name": "XAR",
+      "write": null
+    },
+    {
+      "extensions": [],
+      "id": "nsis",
+      "name": "NSIS installer",
+      "write": null
+    },
+    {
+      "extensions": [
+        "asar"
+      ],
+      "id": "asar",
+      "name": "Electron archive",
+      "write": null
+    }
+  ]
+}

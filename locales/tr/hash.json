@@ -1,0 +1,35 @@
+{
+  "title": "Sağlama toplamları",
+  "titleOf": "Sağlama toplamları: {name}",
+  "files": "Dosyalar ve sağlama toplamları",
+  "file": "Dosya",
+  "result": "Sonuç",
+  "algorithms": "Sağlama toplamı türleri",
+  "algorithm_sha256": "En yaygın olanı",
+  "algorithm_sha512": "Daha uzun, çok titiz olanlar için",
+  "algorithm_sha1": "Eski, sahteciliğe karşı korumaz",
+  "algorithm_md5": "Eski, sahteciliğe karşı korumaz",
+  "algorithm_crc32": "Hataları bulur, sahteciliği değil",
+  "algorithm_blake3": "Modern ve çok hızlı",
+  "algorithm_sha3-256": "SHA-256’nın ardılı",
+  "algorithm_xxh3": "Hataları bulur, sahteciliği değil",
+
+  "compare": "Karşılaştırılacak değer",
+  "comparePlaceholder": "Bir sağlama toplamı yapıştırın, örneğin indirme sayfasındakini",
+  "notChecksum": "Bu bir sağlama toplamı değil",
+  "same": "Eşleşen dosya: {name}",
+  "sameOne": "Dosya, sağlama toplamıyla eşleşiyor",
+  "none": "Bu sağlama toplamına sahip dosya yok",
+  "matches": "Eşleşiyor",
+
+  "copyValue": "{algorithm} sağlama toplamını kopyala",
+  "copyAll": "Tümünü kopyala",
+  "copied": "Kopyalandı",
+  "unreadable": "Okunamıyor",
+
+  "unchanged": "Sorunsuz",
+  "different": "Farklı",
+  "missing": "Eksik",
+  "empty": "Sağlama toplamlarını hesaplamak için dosyaları buraya bırakın",
+  "emptyHint": "SHA256SUMS gibi bir sağlama toplamı listesi, adı geçen tüm dosyaları denetler."
+}

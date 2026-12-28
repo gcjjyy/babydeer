@@ -1,0 +1,35 @@
+{
+  "title": "Mã kiểm tra",
+  "titleOf": "Mã kiểm tra của {name}",
+  "files": "Các tệp và mã kiểm tra",
+  "file": "Tệp",
+  "result": "Kết quả",
+  "algorithms": "Loại mã kiểm tra",
+  "algorithm_sha256": "Loại thông dụng",
+  "algorithm_sha512": "Dài hơn, cho người rất cẩn thận",
+  "algorithm_sha1": "Cũ, không chống được giả mạo",
+  "algorithm_md5": "Cũ, không chống được giả mạo",
+  "algorithm_crc32": "Phát hiện lỗi, không phát hiện giả mạo",
+  "algorithm_blake3": "Hiện đại và rất nhanh",
+  "algorithm_sha3-256": "Thế hệ kế tiếp của SHA-256",
+  "algorithm_xxh3": "Phát hiện lỗi, không phát hiện giả mạo",
+
+  "compare": "So sánh với",
+  "comparePlaceholder": "Dán mã kiểm tra, ví dụ từ trang tải xuống",
+  "notChecksum": "Đây không phải mã kiểm tra",
+  "same": "Giống với {name}",
+  "sameOne": "Tệp khớp với mã kiểm tra",
+  "none": "Không tệp nào có mã này",
+  "matches": "Khớp",
+
+  "copyValue": "Sao chép mã {algorithm}",
+  "copyAll": "Sao chép tất cả",
+  "copied": "Đã sao chép",
+  "unreadable": "Không đọc được",
+
+  "unchanged": "Đúng như mong đợi",
+  "different": "Khác",
+  "missing": "Bị thiếu",
+  "empty": "Thả tệp vào đây để tính mã kiểm tra",
+  "emptyHint": "Thả một danh sách mã kiểm tra như SHA256SUMS để kiểm tra mọi tệp có tên trong đó."
+}

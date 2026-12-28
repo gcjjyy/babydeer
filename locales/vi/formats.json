@@ -1,0 +1,19 @@
+{
+  "automatic": "Tự động",
+  "dictionary": "Từ điển",
+  "dictionaryHint": "Khoảng cách tìm lại các đoạn lặp. Từ điển lớn hơn có thể làm tệp nén lớn nhỏ đi, nhưng giải nén sẽ cần nhiều bộ nhớ hơn.",
+  "code-page": "Bảng mã tên",
+  "code-pageHint": "Dành cho chương trình cũ không biết Unicode. Tự động sẽ chọn theo ngôn ngữ của hệ thống.",
+  "posix": "Giữ chủ sở hữu và quyền",
+  "posixHint": "Chỉ dành cho Linux và macOS. Bandizip không mở được các tệp nén như vậy.",
+  "label": "Tên đĩa",
+  "labelHint": "Tối đa 32 ký tự. Windows chỉ hiện 16 ký tự đầu.",
+  "names": "Bảng mã tên",
+  "namesHint": "Dành cho chương trình cũ không biết Unicode. Chương trình mới luôn hiện đúng tên.",
+  "precise-times": "Giữ phần lẻ của giây",
+  "precise-timesHint": "Thời gian của tệp được lưu chính xác hơn. Tệp nén sẽ lớn hơn một chút.",
+  "solid": "Kích thước khối",
+  "solidHint": "Lượng dữ liệu được nén chung. Khối càng lớn thì tệp nén càng nhỏ, nhưng lấy riêng một tệp sẽ lâu hơn.",
+  "split": "Tên các phần",
+  "splitHint": "Thông thường là .z01, .z02, v.v. và cuối cùng là .zip. Với “pieces” thì là .zip.001, .zip.002, v.v., có thể ghép lại mà không cần chương trình ZIP."
+}

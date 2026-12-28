@@ -1,0 +1,16 @@
+{
+  "open": "Buka dengan Baby Deer",
+  "extract-here": "Ekstrak di sini",
+  "extract-smart": "Ekstrak otomatis",
+  "extract-folder": "Ekstrak ke “{name}”",
+  "extract-to": "Ekstrak ke…",
+  "test": "Uji arsip",
+  "convert": "Konversi…",
+  "compress": "Kompres…",
+  "compress-zip": "Kompres ke “{name}”",
+  "compress-7z": "Kompres ke “{name}”",
+  "compress-each": "Kompres tiap file sendiri-sendiri",
+  "compress-preset": "Kompres: {name}",
+  "checksums": "Checksum",
+  "example": "Liburan"
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Sumy kontrolne",
+  "titleOf": "Sumy kontrolne: {name}",
+  "files": "Pliki i ich sumy kontrolne",
+  "file": "Plik",
+  "result": "Wynik",
+  "algorithms": "Rodzaje sum kontrolnych",
+  "algorithm_sha256": "Najczęściej używana",
+  "algorithm_sha512": "Dłuższa, dla bardzo ostrożnych",
+  "algorithm_sha1": "Stara, nie chroni przed fałszerstwem",
+  "algorithm_md5": "Stara, nie chroni przed fałszerstwem",
+  "algorithm_crc32": "Wykrywa błędy, nie fałszerstwa",
+  "algorithm_blake3": "Nowoczesna i bardzo szybka",
+  "algorithm_sha3-256": "Następca SHA-256",
+  "algorithm_xxh3": "Wykrywa błędy, nie fałszerstwa",
+
+  "compare": "Porównaj z",
+  "comparePlaceholder": "Wklej sumę kontrolną, np. ze strony pobierania",
+  "notChecksum": "To nie jest suma kontrolna",
+  "same": "Zgodna: {name}",
+  "sameOne": "Plik zgadza się z sumą kontrolną",
+  "none": "Żaden plik nie ma takiej sumy kontrolnej",
+  "matches": "Zgodne",
+
+  "copyValue": "Kopiuj sumę {algorithm}",
+  "copyAll": "Kopiuj wszystkie",
+  "copied": "Skopiowano",
+  "unreadable": "Nie można odczytać",
+
+  "unchanged": "Zgodny",
+  "different": "Inny",
+  "missing": "Brak",
+  "empty": "Upuść tutaj pliki, aby obliczyć ich sumy kontrolne",
+  "emptyHint": "Lista sum kontrolnych, np. SHA256SUMS, sprawdza wszystkie wymienione w niej pliki."
+}

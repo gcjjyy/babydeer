@@ -1,0 +1,34 @@
+{
+  "welcome": "Açmak için bir arşivi, sıkıştırmak için istediğiniz dosyaları buraya bırakın.",
+  "recent": "Son açılanlar",
+  "missing": "artık yerinde değil",
+
+  "openOne": "Aç: {name}",
+  "openMany": {
+    "one": "{count} arşivi aç",
+    "other": "{count} arşivi aç"
+  },
+  "compressOne": "Sıkıştır: {name}",
+  "compressMany": {
+    "one": "{count} dosyayı sıkıştır",
+    "other": "{count} dosyayı sıkıştır"
+  },
+
+  "bothQuestion": "Arşivler açılsın mı, yoksa her şey sıkıştırılsın mı?",
+  "bothHint": {
+    "one": "{count} dosyanın {archives} tanesi arşiv.",
+    "other": "{count} dosyanın {archives} tanesi arşiv."
+  },
+  "archivesQuestion": {
+    "one": "Arşivle ne yapılsın?",
+    "other": "{count} arşivle ne yapılsın?"
+  },
+  "moreArchives": {
+    "one": "ve {count} tane daha",
+    "other": "ve {count} tane daha"
+  },
+  "besideEach": "Her arşivin yanı",
+  "extractAll": "Tümünü çıkar",
+  "convertAll": "Tümünü dönüştür",
+  "openEach": "Ayrı ayrı aç"
+}

@@ -1,0 +1,85 @@
+/*
+ * Design tokens. docs/DESIGN.md explains the names and what each colour is for.
+ *
+ * Every colour is written once, as light-dark(day, night). Which of the two
+ * applies follows `color-scheme`, set here from the chosen theme.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ramie: light-dark(#f3f6f4, #151b29);
+  --paper: light-dark(#ffffff, #1c2436);
+  --ink: light-dark(#1d2433, #e6ebf2);
+  --indigo: light-dark(#25436f, #8fb0e6);
+  --gardenia: #f2b84b;
+  --safflower: light-dark(#c13f52, #f08a97);
+
+  /* Patches, in the order of the strip. */
+  --document: light-dark(#1d5fa9, #317ccd);
+  --image: light-dark(#e5a519, #c68f1c);
+  --video: light-dark(#a2093c, #d94e70);
+  --audio: light-dark(#ab84f1, #ad84ea);
+  --code: light-dark(#1f9885, #05928c);
+  --archive: light-dark(#bc5c0a, #b15508);
+  --program: light-dark(#74c881, #66b36f);
+  --other: light-dark(#8b93a1, #7a8496);
+
+  /* Text on a patch: black or white, whichever has the higher contrast. */
+  --on-document: light-dark(#fff, #000);
+  --on-image: #000;
+  --on-video: light-dark(#fff, #000);
+  --on-audio: #000;
+  --on-code: #000;
+  --on-archive: light-dark(#000, #fff);
+  --on-program: #000;
+  --on-other: #000;
+
+  /* Derived colours, each for one purpose. */
+  --ink-soft: light-dark(#566074, #a3aec2); /* secondary text, 4.5:1 on all backgrounds */
+  --seam: light-dark(#d9e0dd, #2b354a); /* lines between areas */
+  --edge: light-dark(#788393, #6b7892); /* outline of inputs, 3:1 on all backgrounds */
+  --edge-soft: light-dark(#c3cbcf, #3b475f); /* outline of buttons, which have a label */
+  --hover: light-dark(rgb(29 36 51 / 6%), rgb(230 235 242 / 7%));
+  --pressed: light-dark(rgb(29 36 51 / 11%), rgb(230 235 242 / 12%));
+  --chosen: light-dark(#dbe5f1, #2c4065); /* selected rows */
+  --sill: light-dark(#e4ebe8, #111723); /* front of the doorstep */
+  --sill-edge: light-dark(#c6d1cc, #2b354a); /* its upper edge */
+  --sky: light-dark(#dfe7ea, #0f1523); /* behind the house */
+
+  --progress: light-dark(#2365b9, #80b5ff);
+  --progress-complete: light-dark(#087967, #5cd2ac);
+
+  --main: light-dark(#25436f, #f2b84b);
+  --main-hover: light-dark(#1b3458, #f8c868);
+  --on-main: light-dark(#fff, #1d2433);
+  --danger: light-dark(#c13f52, #f08a97);
+  --danger-hover: light-dark(#a73345, #f5a3ad);
+  --on-danger: light-dark(#fff, #1d2433);
+
+  --shadow: 0 8px 24px light-dark(rgb(13 18 28 / 18%), rgb(0 0 0 / 50%));
+
+  /* Four sizes: small print, everything, section titles, questions. */
+  --small: 12px/16px var(--font);
+  --normal: 13px/20px var(--font);
+  --title: 600 16px/24px var(--font);
+  --question: 600 24px/32px var(--font);
+  --font:
+    "Wanted Sans Variable", system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans CJK KR", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+
+  --margin: 16px; /* distance of all content from the edge of the window */
+  --row: 32px; /* rows of lists, buttons, fields */
+  --round: 6px; /* controls; patches always have sharp corners */
+
+  --quick: 120ms;
+  --slow: 200ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

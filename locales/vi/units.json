@@ -1,0 +1,24 @@
+{
+  "bytes": "{value} B",
+  "kilobytes": "{value} KB",
+  "megabytes": "{value} MB",
+  "gigabytes": "{value} GB",
+  "terabytes": "{value} TB",
+  "petabytes": "{value} PB",
+  "perSecond": "{size}/s",
+  "seconds": { "other": "{count} giây" },
+  "minutes": { "other": "{count} phút" },
+  "fullHours": { "other": "{count} giờ" },
+  "hours": {
+    "other": "{count} giờ {minutes} phút"
+  },
+  "secondsLeft": {
+    "other": "Còn {count} giây"
+  },
+  "minutesLeft": {
+    "other": "Còn {count} phút"
+  },
+  "hoursLeft": {
+    "other": "Còn {count} giờ {minutes} phút"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "체크섬",
+  "titleOf": "‘{name}’ 체크섬",
+  "files": "파일과 체크섬",
+  "file": "파일",
+  "result": "결과",
+  "algorithms": "체크섬 종류",
+  "algorithm_sha256": "가장 많이 써요",
+  "algorithm_sha512": "더 길어서 더 엄격해요",
+  "algorithm_sha1": "오래된 방식이라 위조는 못 막아요",
+  "algorithm_md5": "오래된 방식이라 위조는 못 막아요",
+  "algorithm_crc32": "오류만 찾고 위조는 못 막아요",
+  "algorithm_blake3": "최신 방식이고 아주 빨라요",
+  "algorithm_sha3-256": "SHA-256 다음 세대예요",
+  "algorithm_xxh3": "오류만 찾고 위조는 못 막아요",
+
+  "compare": "비교할 값",
+  "comparePlaceholder": "다운로드 페이지 등에 적힌 체크섬을 붙여 넣으세요",
+  "notChecksum": "체크섬이 아니에요",
+  "same": "‘{name}’ 파일과 같아요",
+  "sameOne": "같은 파일이에요",
+  "none": "이 체크섬과 같은 파일이 없어요",
+  "matches": "일치해요",
+
+  "copyValue": "{algorithm} 체크섬 복사",
+  "copyAll": "모두 복사",
+  "copied": "복사했어요",
+  "unreadable": "읽을 수 없어요",
+
+  "unchanged": "원본 그대로예요",
+  "different": "달라요",
+  "missing": "없어요",
+  "empty": "여기에 파일을 놓으면 체크섬을 계산해요",
+  "emptyHint": "SHA256SUMS 같은 체크섬 목록을 놓으면 목록에 있는 파일을 모두 확인해요."
+}

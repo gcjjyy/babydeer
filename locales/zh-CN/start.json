@@ -1,0 +1,27 @@
+{
+  "welcome": "拖入压缩包即可打开，拖入其他文件即可压缩。",
+  "recent": "最近打开",
+  "missing": "已不存在",
+
+  "openOne": "打开“{name}”",
+  "openMany": {
+    "other": "打开 {count} 个压缩包"
+  },
+  "compressOne": "压缩“{name}”",
+  "compressMany": {
+    "other": "压缩 {count} 个文件"
+  },
+
+  "bothQuestion": "要打开压缩包，还是全部压缩？",
+  "bothHint": {
+    "other": "{count} 个文件中有 {archives} 个是压缩包。"
+  },
+  "archivesQuestion": {
+    "other": "要如何处理 {count} 个压缩包？"
+  },
+  "moreArchives": { "other": "还有 {count} 个" },
+  "besideEach": "各压缩包所在位置",
+  "extractAll": "全部解压",
+  "convertAll": "全部转换",
+  "openEach": "分别打开"
+}

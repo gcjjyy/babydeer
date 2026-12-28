@@ -1,0 +1,161 @@
+{
+  "queue": "工作佇列",
+  "queueAdd": "加入佇列",
+  "queueStart": "啟動佇列",
+  "queueEmpty": "將檔案拖到這裡，或從上方加入。每個檔案或資料夾都是一項獨立的工作。",
+  "operation": "操作",
+  "history": "此視窗的工作記錄",
+  "historyClear": "清除記錄",
+  "done": "已完成",
+  "failed": "失敗",
+  "retryFailed": "重試失敗的工作",
+  "powerAfter": "全部成功後",
+  "powerNone": "不執行任何動作",
+  "powerSleep": "睡眠",
+  "powerShutdown": "關機",
+  "powerSleepConfirm": "佇列中的工作已全部完成。現在讓電腦進入睡眠嗎？",
+  "powerShutdownConfirm": "佇列中的工作已全部完成。現在關機嗎？請先儲存其他 App 中的工作。",
+  "extract": "正在解壓縮",
+  "create": "正在壓縮",
+  "add": "正在加入",
+  "delete": "正在刪除",
+  "save": "正在儲存",
+  "test": "正在測試",
+  "convert": "正在轉換",
+  "repair": "正在修復",
+  "hash": "正在計算總和檢查碼",
+  "hash-entries": "正在計算總和檢查碼",
+  "verify": "正在核對檔案",
+  "copy": "正在複製",
+
+  "timeLeft": "剩餘時間",
+  "speed": "速度",
+  "paused": "已暫停",
+  "pause": "暫停",
+  "resume": "繼續",
+  "filesDone": {
+    "other": "{done} / {count} 個項目"
+  },
+  "sizeDone": "{done} / {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "已取消",
+  "extractedBefore": {
+    "other": "先前已解壓縮的 {count} 個檔案仍然保留。"
+  },
+  "extracted": {
+    "other": "已將 {count} 個檔案解壓縮到「{folder}」"
+  },
+  "extractedFrom": {
+    "other": "已解壓縮 {count} 個檔案（來自 {archives} 個壓縮檔）"
+  },
+  "created": {
+    "other": "已壓縮 {count} 個檔案"
+  },
+  "createdEach": {
+    "other": "已建立 {count} 個壓縮檔"
+  },
+  "tested": {
+    "other": "已測試 {count} 個檔案，未發現損毀"
+  },
+  "converted": {
+    "other": "已轉換 {count} 個壓縮檔"
+  },
+  "repaired": {
+    "other": "已救回 {count} 個檔案"
+  },
+  "hashed": {
+    "other": "已計算 {count} 個檔案的總和檢查碼"
+  },
+  "verified": {
+    "other": "已核對 {count} 個檔案，全部正確無誤"
+  },
+  "copied": { "other": "已複製 {count} 個檔案" },
+  "copiedHint": "現在可以貼到任何資料夾。",
+  "added": { "other": "已加入 {count} 個檔案" },
+  "deleted": {
+    "other": "已刪除 {count} 個檔案"
+  },
+  "renamed": "已重新命名為「{name}」",
+  "folderCreated": "已建立「{name}」",
+  "commentSaved": "已儲存註解",
+  "passwordSaved": "已用新密碼儲存",
+  "passwordRemoved": "已移除密碼",
+  "updated": "已將「{name}」儲存到壓縮檔",
+  "updatedMany": {
+    "other": "已將 {count} 個檔案儲存到壓縮檔"
+  },
+  "sizeAndTime": "{size}，耗時 {time}",
+  "smaller": "{size}，縮小了 {percent}",
+  "savedAs": "已儲存為「{name}」",
+  "showInFolder": "在資料夾中顯示",
+
+  "parts": "{done}，{failed}",
+  "partExtracted": {
+    "other": "已解壓縮 {count} 個檔案"
+  },
+  "partDamaged": {
+    "other": "{count} 個已損毀"
+  },
+  "partFailed": { "other": "{count} 個失敗" },
+  "partUndone": { "other": "{count} 個失敗" },
+  "partCompressed": {
+    "other": "已壓縮 {count} 個檔案"
+  },
+  "partUnread": {
+    "other": "{count} 個無法讀取"
+  },
+  "partRescued": {
+    "other": "已救回 {count} 個檔案"
+  },
+  "partLost": { "other": "{count} 個已遺失" },
+  "partConverted": {
+    "other": "已轉換 {count} 個壓縮檔"
+  },
+  "partHashed": { "other": "已完成 {count} 個檔案" },
+  "partCopied": {
+    "other": "已複製 {count} 個檔案"
+  },
+  "moreProblems": { "other": "還有 {count} 個" },
+  "noneExtracted": "沒有任何檔案能解壓縮",
+  "testDamaged": {
+    "other": "{count} 個檔案已損毀"
+  },
+  "testFailed": {
+    "other": "{count} 個檔案無法測試"
+  },
+  "verifyFailed": {
+    "other": "{count} 個檔案不相符"
+  },
+
+  "copyDetails": "複製詳細資訊",
+  "detailsCopied": "已複製",
+  "tryAgain": "再試一次",
+  "chooseOtherFolder": "選擇其他資料夾",
+  "repairArchive": "修復壓縮檔",
+
+  "conflictTitle": "這裡已有「{name}」",
+  "outputExists": "「{name}」已經存在",
+  "outputExistsHint": "大小為 {size}，日期為 {date}。",
+  "conflictExisting": "資料夾中",
+  "conflictIncoming": "壓縮檔中",
+  "newer": "較新",
+  "sameTime": "日期相同",
+  "unknownDate": "日期不明",
+  "keepBoth": "兩者都保留",
+  "replace": "取代",
+  "skip": "略過",
+  "forAll": "對其他所有檔案執行相同動作",
+  "stop": "停止",
+  "stopQuestion": "要停止工作並關閉視窗嗎？",
+  "stopHint": "「{name}」尚未完成。",
+  "stopAndClose": "停止並關閉",
+  "goOn": "繼續",
+
+  "passwordTitle": "「{name}」已上鎖",
+  "password": "密碼",
+  "passwordWrong": "密碼錯誤。請檢查大小寫和輸入法。",
+  "rememberPassword": "記住這個密碼",
+  "skipArchive": "略過這個壓縮檔",
+  "unlock": "解鎖"
+}

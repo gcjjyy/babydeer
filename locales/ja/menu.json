@@ -1,0 +1,16 @@
+{
+  "open": "Baby Deerで開く",
+  "extract-here": "ここに展開",
+  "extract-smart": "おまかせ展開",
+  "extract-folder": "「{name}」に展開",
+  "extract-to": "展開先を指定…",
+  "test": "圧縮ファイルを検査",
+  "convert": "変換…",
+  "compress": "圧縮…",
+  "compress-zip": "「{name}」に圧縮",
+  "compress-7z": "「{name}」に圧縮",
+  "compress-each": "ファイルごとに圧縮",
+  "compress-preset": "圧縮：{name}",
+  "checksums": "チェックサム",
+  "example": "旅行"
+}

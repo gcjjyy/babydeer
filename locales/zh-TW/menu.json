@@ -1,0 +1,16 @@
+{
+  "open": "用 Baby Deer 開啟",
+  "extract-here": "解壓縮到這裡",
+  "extract-smart": "智慧解壓縮",
+  "extract-folder": "解壓縮到「{name}」",
+  "extract-to": "解壓縮到…",
+  "test": "測試壓縮檔",
+  "convert": "轉換…",
+  "compress": "壓縮…",
+  "compress-zip": "壓縮為「{name}」",
+  "compress-7z": "壓縮為「{name}」",
+  "compress-each": "每個檔案各自壓縮",
+  "compress-preset": "壓縮：{name}",
+  "checksums": "總和檢查碼",
+  "example": "假期"
+}

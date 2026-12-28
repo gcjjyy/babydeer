@@ -1,0 +1,31 @@
+{
+  "welcome": "Drop an archive to open it, or any files to compress them.",
+  "recent": "Recently opened",
+  "missing": "no longer there",
+
+  "openOne": "Open {name}",
+  "openMany": {
+    "one": "Open {count} archive",
+    "other": "Open {count} archives"
+  },
+  "compressOne": "Compress {name}",
+  "compressMany": {
+    "one": "Compress {count} file",
+    "other": "Compress {count} files"
+  },
+
+  "bothQuestion": "Open the archives, or compress everything?",
+  "bothHint": {
+    "one": "Archives among the {count} file: {archives}.",
+    "other": "Archives among the {count} files: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "What should happen with the {count} archive?",
+    "other": "What should happen with the {count} archives?"
+  },
+  "moreArchives": { "one": "and {count} more", "other": "and {count} more" },
+  "besideEach": "Next to each archive",
+  "extractAll": "Extract all",
+  "convertAll": "Convert all",
+  "openEach": "Open each in a window"
+}

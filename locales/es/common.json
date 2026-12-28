@@ -1,0 +1,42 @@
+{
+  "appName": "Baby Deer",
+  "home": "Inicio",
+  "back": "Atrás",
+  "settings": "Configuración",
+  "more": "Más acciones",
+  "openArchive": "Abrir archivo comprimido",
+  "compressFiles": "Comprimir archivos",
+  "close": "Cerrar",
+  "cancel": "Cancelar",
+  "dismiss": "Descartar",
+  "clear": "Borrar",
+  "show": "Mostrar",
+  "hide": "Ocultar",
+  "play": "Reproducir",
+  "pause": "Pausar",
+  "position": "Posición",
+  "yes": "Sí",
+  "no": "No",
+  "files": { "one": "{count} archivo", "other": "{count} archivos" },
+  "archives": {
+    "one": "{count} archivo comprimido",
+    "other": "{count} archivos comprimidos"
+  },
+  "folders": { "one": "{count} carpeta", "other": "{count} carpetas" },
+  "filesAndSize": "{files}, {size}",
+  "selected": {
+    "one": "{count} seleccionado",
+    "other": "{count} seleccionados"
+  },
+  "kindsInside": "Qué hay dentro",
+  "kindCount": "{kind}: {files}",
+  "kindSummary": "{kind}: {files}, {size}",
+  "encrypted": "Cifrado",
+  "location": "Carpeta actual",
+  "foldersBetween": "Carpetas intermedias",
+  "downloads": "Descargas",
+  "documents": "Documentos",
+  "desktop": "Escritorio",
+  "usedLately": "Usadas recientemente",
+  "otherFolder": "Otra carpeta…"
+}

@@ -1,0 +1,161 @@
+{
+  "queue": "ジョブキュー",
+  "queueAdd": "キューに追加",
+  "queueStart": "キューを開始",
+  "queueEmpty": "ここにファイルをドロップするか、上から追加します。ファイルやフォルダごとにジョブを作ります。",
+  "operation": "操作",
+  "history": "このウインドウの履歴",
+  "historyClear": "履歴を消去",
+  "done": "完了",
+  "failed": "失敗",
+  "retryFailed": "失敗したジョブを再試行",
+  "powerAfter": "すべて成功したら",
+  "powerNone": "何もしない",
+  "powerSleep": "スリープ",
+  "powerShutdown": "シャットダウン",
+  "powerSleepConfirm": "キューの処理が終わりました。今すぐスリープしますか？",
+  "powerShutdownConfirm": "キューの処理が終わりました。今すぐシャットダウンしますか？ほかのアプリの作業を先に保存してください。",
+  "extract": "展開中",
+  "create": "圧縮中",
+  "add": "追加中",
+  "delete": "削除中",
+  "save": "保存中",
+  "test": "検査中",
+  "convert": "変換中",
+  "repair": "修復中",
+  "hash": "チェックサムを計算中",
+  "hash-entries": "チェックサムを計算中",
+  "verify": "ファイルを確認中",
+  "copy": "コピー中",
+
+  "timeLeft": "残り時間",
+  "speed": "速度",
+  "paused": "一時停止中",
+  "pause": "一時停止",
+  "resume": "再開",
+  "filesDone": {
+    "other": "{done} / {count}項目"
+  },
+  "sizeDone": "{done} / {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "キャンセルしました",
+  "extractedBefore": {
+    "other": "それまでに展開した{count}個のファイルは残っています。"
+  },
+  "extracted": {
+    "other": "{count}個のファイルを {folder} に展開しました"
+  },
+  "extractedFrom": {
+    "other": "{archives}個の圧縮ファイルから{count}個のファイルを展開しました"
+  },
+  "created": {
+    "other": "{count}個のファイルを圧縮しました"
+  },
+  "createdEach": {
+    "other": "{count}個の圧縮ファイルを作成しました"
+  },
+  "tested": {
+    "other": "{count}個のファイルを検査しました。破損はありません"
+  },
+  "converted": {
+    "other": "{count}個の圧縮ファイルを変換しました"
+  },
+  "repaired": {
+    "other": "{count}個のファイルを救出しました"
+  },
+  "hashed": {
+    "other": "{count}個のファイルのチェックサムを計算しました"
+  },
+  "verified": {
+    "other": "{count}個のファイルを確認しました。すべて問題ありません"
+  },
+  "copied": { "other": "{count}個のファイルをコピーしました" },
+  "copiedHint": "お好きなフォルダーに貼り付けてください。",
+  "added": { "other": "{count}個のファイルを追加しました" },
+  "deleted": {
+    "other": "{count}個のファイルを削除しました"
+  },
+  "renamed": "名前を {name} に変更しました",
+  "folderCreated": "{name} を作成しました",
+  "commentSaved": "コメントを保存しました",
+  "passwordSaved": "新しいパスワードで保存しました",
+  "passwordRemoved": "パスワードを解除しました",
+  "updated": "圧縮ファイル内の {name} を保存しました",
+  "updatedMany": {
+    "other": "圧縮ファイルに{count}個のファイルを保存しました"
+  },
+  "sizeAndTime": "{size}、所要時間 {time}",
+  "smaller": "{size}、{percent}削減",
+  "savedAs": "{name} として保存しました",
+  "showInFolder": "フォルダーを表示",
+
+  "parts": "{done}、{failed}",
+  "partExtracted": {
+    "other": "{count}個のファイルを展開"
+  },
+  "partDamaged": {
+    "other": "{count}個が破損"
+  },
+  "partFailed": { "other": "{count}個が失敗" },
+  "partUndone": { "other": "{count}個が失敗" },
+  "partCompressed": {
+    "other": "{count}個のファイルを圧縮"
+  },
+  "partUnread": {
+    "other": "{count}個は読み込み不可"
+  },
+  "partRescued": {
+    "other": "{count}個のファイルを救出"
+  },
+  "partLost": { "other": "{count}個は復元不可" },
+  "partConverted": {
+    "other": "{count}個の圧縮ファイルを変換"
+  },
+  "partHashed": { "other": "{count}個のファイルが完了" },
+  "partCopied": {
+    "other": "{count}個のファイルをコピー"
+  },
+  "moreProblems": { "other": "ほか{count}件" },
+  "noneExtracted": "ファイルを1つも展開できませんでした",
+  "testDamaged": {
+    "other": "{count}個のファイルが破損しています"
+  },
+  "testFailed": {
+    "other": "{count}個のファイルを検査できませんでした"
+  },
+  "verifyFailed": {
+    "other": "{count}個のファイルに問題があります"
+  },
+
+  "copyDetails": "詳細をコピー",
+  "detailsCopied": "コピーしました",
+  "tryAgain": "再試行",
+  "chooseOtherFolder": "別のフォルダーを選ぶ",
+  "repairArchive": "圧縮ファイルを修復",
+
+  "conflictTitle": "{name} はすでにここにあります",
+  "outputExists": "{name} はすでにあります",
+  "outputExistsHint": "サイズは {size}、日時は {date} です。",
+  "conflictExisting": "フォルダー内",
+  "conflictIncoming": "圧縮ファイル内",
+  "newer": "新しい",
+  "sameTime": "同じ日時",
+  "unknownDate": "日時不明",
+  "keepBoth": "両方残す",
+  "replace": "置き換える",
+  "skip": "スキップ",
+  "forAll": "ほかのすべてのファイルにも適用",
+  "stop": "中止",
+  "stopQuestion": "処理を中止してウィンドウを閉じますか？",
+  "stopHint": "{name} はまだ完了していません。",
+  "stopAndClose": "中止して閉じる",
+  "goOn": "続行",
+
+  "passwordTitle": "{name} はロックされています",
+  "password": "パスワード",
+  "passwordWrong": "パスワードが違います。大文字と小文字、キーボードの入力言語を確認してください。",
+  "rememberPassword": "このパスワードを保存",
+  "skipArchive": "この圧縮ファイルをスキップ",
+  "unlock": "ロック解除"
+}

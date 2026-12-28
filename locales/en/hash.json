@@ -1,0 +1,35 @@
+{
+  "title": "Checksums",
+  "titleOf": "Checksums of {name}",
+  "files": "Files and their checksums",
+  "file": "File",
+  "result": "Result",
+  "algorithms": "Kinds of checksums",
+  "algorithm_sha256": "The usual one",
+  "algorithm_sha512": "Longer, for very careful people",
+  "algorithm_sha1": "Old, no protection against forgery",
+  "algorithm_md5": "Old, no protection against forgery",
+  "algorithm_crc32": "Finds errors, not forgery",
+  "algorithm_blake3": "Modern and very fast",
+  "algorithm_sha3-256": "The successor of SHA-256",
+  "algorithm_xxh3": "Finds errors, not forgery",
+
+  "compare": "Compare with",
+  "comparePlaceholder": "Paste a checksum, for example from the download page",
+  "notChecksum": "This is not a checksum",
+  "same": "Same as {name}",
+  "sameOne": "The file matches the checksum",
+  "none": "No file has this checksum",
+  "matches": "Matches",
+
+  "copyValue": "Copy the {algorithm} checksum",
+  "copyAll": "Copy all",
+  "copied": "Copied",
+  "unreadable": "Cannot be read",
+
+  "unchanged": "As it should be",
+  "different": "Different",
+  "missing": "Missing",
+  "empty": "Drop files here to calculate their checksums",
+  "emptyHint": "A list of checksums such as SHA256SUMS checks all files it names."
+}

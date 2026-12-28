@@ -1,0 +1,35 @@
+{
+  "title": "Prüfsummen",
+  "titleOf": "Prüfsummen von {name}",
+  "files": "Dateien und ihre Prüfsummen",
+  "file": "Datei",
+  "result": "Ergebnis",
+  "algorithms": "Arten von Prüfsummen",
+  "algorithm_sha256": "Die übliche",
+  "algorithm_sha512": "Länger, für sehr Vorsichtige",
+  "algorithm_sha1": "Alt, kein Schutz vor Fälschung",
+  "algorithm_md5": "Alt, kein Schutz vor Fälschung",
+  "algorithm_crc32": "Findet Fehler, keine Fälschung",
+  "algorithm_blake3": "Modern und sehr schnell",
+  "algorithm_sha3-256": "Der Nachfolger von SHA-256",
+  "algorithm_xxh3": "Findet Fehler, keine Fälschung",
+
+  "compare": "Vergleichen mit",
+  "comparePlaceholder": "Prüfsumme einfügen, etwa von der Download-Seite",
+  "notChecksum": "Das ist keine Prüfsumme",
+  "same": "Stimmt mit {name} überein",
+  "sameOne": "Die Datei passt zur Prüfsumme",
+  "none": "Keine Datei hat diese Prüfsumme",
+  "matches": "Stimmt überein",
+
+  "copyValue": "{algorithm}-Prüfsumme kopieren",
+  "copyAll": "Alle kopieren",
+  "copied": "Kopiert",
+  "unreadable": "Nicht lesbar",
+
+  "unchanged": "In Ordnung",
+  "different": "Abweichend",
+  "missing": "Fehlt",
+  "empty": "Dateien hierher ziehen, um Prüfsummen zu berechnen",
+  "emptyHint": "Eine Prüfsummenliste wie SHA256SUMS prüft alle darin genannten Dateien."
+}

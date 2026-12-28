@@ -1,0 +1,35 @@
+{
+  "title": "Checksum",
+  "titleOf": "Checksum di {name}",
+  "files": "File e relativi checksum",
+  "file": "File",
+  "result": "Risultato",
+  "algorithms": "Tipi di checksum",
+  "algorithm_sha256": "Il più usato",
+  "algorithm_sha512": "Più lungo, per i molto prudenti",
+  "algorithm_sha1": "Vecchio, non protegge dalle contraffazioni",
+  "algorithm_md5": "Vecchio, non protegge dalle contraffazioni",
+  "algorithm_crc32": "Trova gli errori, non le contraffazioni",
+  "algorithm_blake3": "Moderno e molto veloce",
+  "algorithm_sha3-256": "Il successore di SHA-256",
+  "algorithm_xxh3": "Trova gli errori, non le contraffazioni",
+
+  "compare": "Confronta con",
+  "comparePlaceholder": "Incolla un checksum, ad esempio dalla pagina di download",
+  "notChecksum": "Questo non è un checksum",
+  "same": "Uguale a {name}",
+  "sameOne": "Il file corrisponde al checksum",
+  "none": "Nessun file ha questo checksum",
+  "matches": "Corrisponde",
+
+  "copyValue": "Copia il checksum {algorithm}",
+  "copyAll": "Copia tutto",
+  "copied": "Copiato",
+  "unreadable": "Illeggibile",
+
+  "unchanged": "Conforme",
+  "different": "Diverso",
+  "missing": "Mancante",
+  "empty": "Trascina qui i file per calcolarne i checksum",
+  "emptyHint": "Con un elenco di checksum, come SHA256SUMS, si controllano tutti i file che nomina."
+}

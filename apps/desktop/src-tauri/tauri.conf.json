@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.13.1",
+  "productName": "Baby Deer",
+  "identifier": "io.github.gcjjyy.babydeer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build -- --mode app",
+    "frontendDist": "../dist",
+    "removeUnusedCommands": true
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self'",
+        "style-src-attr": "'unsafe-inline'",
+        "img-src": "'self' data: babydeer: http://babydeer.localhost",
+        "media-src": "'self' blob: babydeer: http://babydeer.localhost",
+        "font-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost babydeer:",
+        "object-src": "'none'",
+        "frame-src": "'none'",
+        "worker-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "devCsp": {
+        "default-src": "'self'",
+        "script-src": "'self' 'unsafe-inline'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: babydeer: http://babydeer.localhost",
+        "media-src": "'self' blob: babydeer: http://babydeer.localhost",
+        "connect-src": "'self' ipc: http://ipc.localhost babydeer: ws://localhost:5173 http://localhost:5173"
+      },
+      "capabilities": ["windows"]
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQyQjhERUVEN0ZGMzY3MUMKUldRY1ovTi83ZDY0UXNmWlkycmUrRncwOUp3c3NhVVcvdjEzZG5oNGQxSitSKy9ENE5xT21IUUgK",
+      "requireSignedVersion": true,
+      "endpoints": ["https://github.com/gcjjyy/babydeer/releases/latest/download/latest.json"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Baby Deer contributors",
+    "homepage": "https://github.com/gcjjyy/babydeer",
+    "copyright": "Copyright (c) 2026 Baby Deer contributors",
+    "license": "MIT",
+    "category": "Utility",
+    "shortDescription": "Open and create archives",
+    "longDescription": "Baby Deer opens archives of all kinds, creates ZIP, 7z, EGG, ALZ, LZH and TAR, and works from the right-click menu, in a window and in a terminal.",
+    "createUpdaterArtifacts": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/128x128@2x.png",
+      "icons/128x128.png",
+      "icons/32x32.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

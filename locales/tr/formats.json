@@ -1,0 +1,19 @@
+{
+  "automatic": "Otomatik",
+  "dictionary": "Sözlük",
+  "dictionaryHint": "Tekrarların ne kadar geriye kadar aranacağı. Büyük bir sözlük büyük arşivleri küçültebilir, ama çıkarırken daha çok bellek gerekir.",
+  "code-page": "Adların kodlaması",
+  "code-pageHint": "Unicode bilmeyen eski programlar için. Otomatik seçeneği sistemin diline uyar.",
+  "posix": "Sahip ve izinleri koru",
+  "posixHint": "Yalnızca Linux ve macOS için. Bandizip bu tür arşivleri açamaz.",
+  "label": "Diskin adı",
+  "labelHint": "En fazla 32 karakter. Windows yalnızca ilk 16 karakteri gösterir.",
+  "names": "Adların kodlaması",
+  "namesHint": "Unicode bilmeyen eski programlar içindir. Yeni programlar adları her durumda doğru gösterir.",
+  "precise-times": "Saniyenin kesirlerini koru",
+  "precise-timesHint": "Dosyaların zamanları daha kesin kaydedilir. Arşiv biraz büyür.",
+  "solid": "Blok boyutu",
+  "solidHint": "Ne kadar verinin birlikte sıkıştırılacağını belirler. Büyük bloklar arşivi küçültür, ama tek bir dosyayı çıkarmak daha uzun sürer.",
+  "split": "Parçaların adları",
+  "splitHint": "Genellikle .z01, .z02 diye gider ve .zip ile biter. “pieces” ile .zip.001, .zip.002 diye gider; bunlar ZIP programı olmadan da birleştirilebilir."
+}

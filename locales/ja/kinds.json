@@ -1,0 +1,11 @@
+{
+  "document": { "other": "ドキュメント" },
+  "image": { "other": "画像" },
+  "video": "動画",
+  "audio": "音声",
+  "code": "ソースコード",
+  "archive": { "other": "圧縮ファイル" },
+  "program": { "other": "プログラム" },
+  "other": "その他",
+  "folder": { "other": "フォルダー" }
+}

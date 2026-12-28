@@ -1,0 +1,265 @@
+{
+  "queue": "Очередь задач",
+  "queueAdd": "Добавить в очередь",
+  "queueStart": "Запустить",
+  "queueEmpty": "Перетащите файлы сюда или добавьте их выше. Для каждого файла или папки создаётся отдельная задача.",
+  "operation": "Действие",
+  "history": "История этого окна",
+  "historyClear": "Очистить историю",
+  "done": "Готово",
+  "failed": "Ошибка",
+  "retryFailed": "Повторить неудачные задачи",
+  "powerAfter": "При успехе",
+  "powerNone": "Ничего не делать",
+  "powerSleep": "Спящий режим",
+  "powerShutdown": "Выключить",
+  "powerSleepConfirm": "Все задачи завершены. Перевести компьютер в спящий режим сейчас?",
+  "powerShutdownConfirm": "Все задачи завершены. Выключить компьютер сейчас? Сначала сохраните работу в других приложениях.",
+  "extract": "Извлечение",
+  "create": "Сжатие",
+  "add": "Добавление",
+  "delete": "Удаление",
+  "save": "Сохранение",
+  "test": "Проверка",
+  "convert": "Преобразование",
+  "repair": "Восстановление",
+  "hash": "Вычисление контрольных сумм",
+  "hash-entries": "Вычисление контрольных сумм",
+  "verify": "Проверка файлов",
+  "copy": "Копирование",
+
+  "timeLeft": "Осталось",
+  "speed": "Скорость",
+  "paused": "Приостановлено",
+  "pause": "Пауза",
+  "resume": "Продолжить",
+  "filesDone": {
+    "one": "{done} из {count} элемента",
+    "few": "{done} из {count} элементов",
+    "many": "{done} из {count} элементов",
+    "other": "{done} из {count} элемента"
+  },
+  "sizeDone": "{done} из {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Отменено",
+  "extractedBefore": {
+    "one": "{count} файл был извлечён раньше и остался на месте.",
+    "few": "{count} файла были извлечены раньше и остались на месте.",
+    "many": "{count} файлов были извлечены раньше и остались на месте.",
+    "other": "{count} файла были извлечены раньше и остались на месте."
+  },
+  "extracted": {
+    "one": "Извлечён {count} файл в {folder}",
+    "few": "Извлечено {count} файла в {folder}",
+    "many": "Извлечено {count} файлов в {folder}",
+    "other": "Извлечено {count} файла в {folder}"
+  },
+  "extractedFrom": {
+    "one": "Извлечён {count} файл (архивов: {archives})",
+    "few": "Извлечено {count} файла (архивов: {archives})",
+    "many": "Извлечено {count} файлов (архивов: {archives})",
+    "other": "Извлечено {count} файла (архивов: {archives})"
+  },
+  "created": {
+    "one": "Сжат {count} файл",
+    "few": "Сжато {count} файла",
+    "many": "Сжато {count} файлов",
+    "other": "Сжато {count} файла"
+  },
+  "createdEach": {
+    "one": "Создан {count} архив",
+    "few": "Создано {count} архива",
+    "many": "Создано {count} архивов",
+    "other": "Создано {count} архива"
+  },
+  "tested": {
+    "one": "Проверен {count} файл, повреждений нет",
+    "few": "Проверено {count} файла, повреждений нет",
+    "many": "Проверено {count} файлов, повреждений нет",
+    "other": "Проверено {count} файла, повреждений нет"
+  },
+  "converted": {
+    "one": "Преобразован {count} архив",
+    "few": "Преобразовано {count} архива",
+    "many": "Преобразовано {count} архивов",
+    "other": "Преобразовано {count} архива"
+  },
+  "repaired": {
+    "one": "Спасён {count} файл",
+    "few": "Спасено {count} файла",
+    "many": "Спасено {count} файлов",
+    "other": "Спасено {count} файла"
+  },
+  "hashed": {
+    "one": "Вычислены контрольные суммы: {count} файл",
+    "few": "Вычислены контрольные суммы: {count} файла",
+    "many": "Вычислены контрольные суммы: {count} файлов",
+    "other": "Вычислены контрольные суммы: {count} файла"
+  },
+  "verified": {
+    "one": "Проверен {count} файл, всё верно",
+    "few": "Проверено {count} файла, всё верно",
+    "many": "Проверено {count} файлов, всё верно",
+    "other": "Проверено {count} файла, всё верно"
+  },
+  "copied": {
+    "one": "Скопирован {count} файл",
+    "few": "Скопировано {count} файла",
+    "many": "Скопировано {count} файлов",
+    "other": "Скопировано {count} файла"
+  },
+  "copiedHint": "Теперь вставьте их в любую папку.",
+  "added": {
+    "one": "Добавлен {count} файл",
+    "few": "Добавлено {count} файла",
+    "many": "Добавлено {count} файлов",
+    "other": "Добавлено {count} файла"
+  },
+  "deleted": {
+    "one": "Удалён {count} файл",
+    "few": "Удалено {count} файла",
+    "many": "Удалено {count} файлов",
+    "other": "Удалено {count} файла"
+  },
+  "renamed": "Новое имя: {name}",
+  "folderCreated": "Создана папка {name}",
+  "commentSaved": "Комментарий сохранён",
+  "passwordSaved": "Сохранено с новым паролем",
+  "passwordRemoved": "Пароль убран",
+  "updated": "Файл {name} сохранён в архиве",
+  "updatedMany": {
+    "one": "{count} файл сохранён в архиве",
+    "few": "{count} файла сохранены в архиве",
+    "many": "{count} файлов сохранены в архиве",
+    "other": "{count} файла сохранены в архиве"
+  },
+  "sizeAndTime": "{size}, время: {time}",
+  "smaller": "{size}, на {percent} меньше",
+  "savedAs": "Сохранено как {name}",
+  "showInFolder": "Показать в папке",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "Извлечён {count} файл",
+    "few": "Извлечено {count} файла",
+    "many": "Извлечено {count} файлов",
+    "other": "Извлечено {count} файла"
+  },
+  "partDamaged": {
+    "one": "{count} повреждён",
+    "few": "{count} повреждены",
+    "many": "{count} повреждены",
+    "other": "{count} повреждены"
+  },
+  "partFailed": {
+    "one": "с ошибкой: {count}",
+    "few": "с ошибкой: {count}",
+    "many": "с ошибкой: {count}",
+    "other": "с ошибкой: {count}"
+  },
+  "partUndone": {
+    "one": "с ошибкой: {count}",
+    "few": "с ошибкой: {count}",
+    "many": "с ошибкой: {count}",
+    "other": "с ошибкой: {count}"
+  },
+  "partCompressed": {
+    "one": "Сжат {count} файл",
+    "few": "Сжато {count} файла",
+    "many": "Сжато {count} файлов",
+    "other": "Сжато {count} файла"
+  },
+  "partUnread": {
+    "one": "не удалось прочитать: {count}",
+    "few": "не удалось прочитать: {count}",
+    "many": "не удалось прочитать: {count}",
+    "other": "не удалось прочитать: {count}"
+  },
+  "partRescued": {
+    "one": "Спасён {count} файл",
+    "few": "Спасено {count} файла",
+    "many": "Спасено {count} файлов",
+    "other": "Спасено {count} файла"
+  },
+  "partLost": {
+    "one": "{count} потерян",
+    "few": "{count} потеряны",
+    "many": "{count} потеряны",
+    "other": "{count} потеряны"
+  },
+  "partConverted": {
+    "one": "Преобразован {count} архив",
+    "few": "Преобразовано {count} архива",
+    "many": "Преобразовано {count} архивов",
+    "other": "Преобразовано {count} архива"
+  },
+  "partHashed": {
+    "one": "Обработан {count} файл",
+    "few": "Обработано {count} файла",
+    "many": "Обработано {count} файлов",
+    "other": "Обработано {count} файла"
+  },
+  "partCopied": {
+    "one": "Скопирован {count} файл",
+    "few": "Скопировано {count} файла",
+    "many": "Скопировано {count} файлов",
+    "other": "Скопировано {count} файла"
+  },
+  "moreProblems": {
+    "one": "и ещё {count}",
+    "few": "и ещё {count}",
+    "many": "и ещё {count}",
+    "other": "и ещё {count}"
+  },
+  "noneExtracted": "Не удалось извлечь ни одного файла",
+  "testDamaged": {
+    "one": "{count} файл повреждён",
+    "few": "{count} файла повреждены",
+    "many": "{count} файлов повреждены",
+    "other": "{count} файла повреждены"
+  },
+  "testFailed": {
+    "one": "Не удалось проверить {count} файл",
+    "few": "Не удалось проверить {count} файла",
+    "many": "Не удалось проверить {count} файлов",
+    "other": "Не удалось проверить {count} файла"
+  },
+  "verifyFailed": {
+    "one": "{count} файл не прошёл проверку",
+    "few": "{count} файла не прошли проверку",
+    "many": "{count} файлов не прошли проверку",
+    "other": "{count} файла не прошли проверку"
+  },
+
+  "copyDetails": "Копировать подробности",
+  "detailsCopied": "Скопировано",
+  "tryAgain": "Повторить",
+  "chooseOtherFolder": "Выбрать другую папку",
+  "repairArchive": "Восстановить архив",
+
+  "conflictTitle": "Здесь уже есть {name}",
+  "outputExists": "{name} уже существует",
+  "outputExistsHint": "Размер: {size}, дата: {date}.",
+  "conflictExisting": "В папке",
+  "conflictIncoming": "В архиве",
+  "newer": "новее",
+  "sameTime": "та же дата",
+  "unknownDate": "Дата неизвестна",
+  "keepBoth": "Оставить оба",
+  "replace": "Заменить",
+  "skip": "Пропустить",
+  "forAll": "Так же поступить со всеми остальными",
+  "stop": "Остановить",
+  "stopQuestion": "Остановить работу и закрыть окно?",
+  "stopHint": "Работа с {name} ещё не закончена.",
+  "stopAndClose": "Остановить и закрыть",
+  "goOn": "Продолжить",
+
+  "passwordTitle": "{name}: требуется пароль",
+  "password": "Пароль",
+  "passwordWrong": "Неверный пароль. Проверьте раскладку клавиатуры и заглавные буквы.",
+  "rememberPassword": "Запомнить этот пароль",
+  "skipArchive": "Пропустить этот архив",
+  "unlock": "Разблокировать"
+}

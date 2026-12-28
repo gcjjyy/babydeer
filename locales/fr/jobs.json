@@ -1,0 +1,193 @@
+{
+  "queue": "File d’attente",
+  "queueAdd": "Ajouter à la file",
+  "queueStart": "Démarrer",
+  "queueEmpty": "Déposez les fichiers ici ou ajoutez-les ci-dessus. Chaque fichier ou dossier crée une tâche distincte.",
+  "operation": "Action",
+  "history": "Historique de cette fenêtre",
+  "historyClear": "Effacer l’historique",
+  "done": "Terminée",
+  "failed": "Échec",
+  "retryFailed": "Réessayer les échecs",
+  "powerAfter": "Si tout réussit",
+  "powerNone": "Ne rien faire",
+  "powerSleep": "Mettre en veille",
+  "powerShutdown": "Éteindre",
+  "powerSleepConfirm": "Toutes les tâches sont terminées. Mettre cet ordinateur en veille maintenant ?",
+  "powerShutdownConfirm": "Toutes les tâches sont terminées. Éteindre cet ordinateur maintenant ? Enregistrez d’abord votre travail dans les autres applications.",
+  "extract": "Extraction",
+  "create": "Compression",
+  "add": "Ajout",
+  "delete": "Suppression",
+  "save": "Enregistrement",
+  "test": "Test",
+  "convert": "Conversion",
+  "repair": "Réparation",
+  "hash": "Calcul des sommes de contrôle",
+  "hash-entries": "Calcul des sommes de contrôle",
+  "verify": "Vérification des fichiers",
+  "copy": "Copie",
+
+  "timeLeft": "Temps restant",
+  "speed": "Vitesse",
+  "paused": "En pause",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "filesDone": {
+    "one": "{done} sur {count} élément",
+    "other": "{done} sur {count} éléments"
+  },
+  "sizeDone": "{done} sur {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Annulé",
+  "extractedBefore": {
+    "one": "{count} fichier avait déjà été extrait et reste en place.",
+    "other": "{count} fichiers avaient déjà été extraits et restent en place."
+  },
+  "extracted": {
+    "one": "{count} fichier extrait vers {folder}",
+    "other": "{count} fichiers extraits vers {folder}"
+  },
+  "extractedFrom": {
+    "one": "{count} fichier extrait de {archives} archives",
+    "other": "{count} fichiers extraits de {archives} archives"
+  },
+  "created": {
+    "one": "{count} fichier compressé",
+    "other": "{count} fichiers compressés"
+  },
+  "createdEach": {
+    "one": "{count} archive créée",
+    "other": "{count} archives créées"
+  },
+  "tested": {
+    "one": "{count} fichier testé, aucun dommage",
+    "other": "{count} fichiers testés, aucun dommage"
+  },
+  "converted": {
+    "one": "{count} archive convertie",
+    "other": "{count} archives converties"
+  },
+  "repaired": {
+    "one": "{count} fichier récupéré",
+    "other": "{count} fichiers récupérés"
+  },
+  "hashed": {
+    "one": "Sommes de contrôle calculées pour {count} fichier",
+    "other": "Sommes de contrôle calculées pour {count} fichiers"
+  },
+  "verified": {
+    "one": "{count} fichier vérifié, il est conforme",
+    "other": "{count} fichiers vérifiés, tous conformes"
+  },
+  "copied": {
+    "one": "{count} fichier copié",
+    "other": "{count} fichiers copiés"
+  },
+  "copiedHint": "Vous pouvez maintenant coller dans n’importe quel dossier.",
+  "added": {
+    "one": "{count} fichier ajouté",
+    "other": "{count} fichiers ajoutés"
+  },
+  "deleted": {
+    "one": "{count} fichier supprimé",
+    "other": "{count} fichiers supprimés"
+  },
+  "renamed": "Nouveau nom : {name}",
+  "folderCreated": "Dossier {name} créé",
+  "commentSaved": "Commentaire enregistré",
+  "passwordSaved": "Enregistré avec le nouveau mot de passe",
+  "passwordRemoved": "Mot de passe retiré",
+  "updated": "{name} enregistré dans l’archive",
+  "updatedMany": {
+    "one": "{count} fichier enregistré dans l’archive",
+    "other": "{count} fichiers enregistrés dans l’archive"
+  },
+  "sizeAndTime": "{size} en {time}",
+  "smaller": "{size}, soit {percent} de moins",
+  "savedAs": "Enregistré sous le nom {name}",
+  "showInFolder": "Afficher dans le dossier",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "{count} fichier extrait",
+    "other": "{count} fichiers extraits"
+  },
+  "partDamaged": {
+    "one": "{count} endommagé",
+    "other": "{count} endommagés"
+  },
+  "partFailed": { "one": "{count} en échec", "other": "{count} en échec" },
+  "partUndone": { "one": "{count} en échec", "other": "{count} en échec" },
+  "partCompressed": {
+    "one": "{count} fichier compressé",
+    "other": "{count} fichiers compressés"
+  },
+  "partUnread": {
+    "one": "{count} illisible",
+    "other": "{count} illisibles"
+  },
+  "partRescued": {
+    "one": "{count} fichier récupéré",
+    "other": "{count} fichiers récupérés"
+  },
+  "partLost": { "one": "{count} perdu", "other": "{count} perdus" },
+  "partConverted": {
+    "one": "{count} archive convertie",
+    "other": "{count} archives converties"
+  },
+  "partHashed": {
+    "one": "{count} fichier traité",
+    "other": "{count} fichiers traités"
+  },
+  "partCopied": {
+    "one": "{count} fichier copié",
+    "other": "{count} fichiers copiés"
+  },
+  "moreProblems": { "one": "et {count} autre", "other": "et {count} autres" },
+  "noneExtracted": "Aucun fichier n’a pu être extrait",
+  "testDamaged": {
+    "one": "{count} fichier est endommagé",
+    "other": "{count} fichiers sont endommagés"
+  },
+  "testFailed": {
+    "one": "{count} fichier n’a pas pu être testé",
+    "other": "{count} fichiers n’ont pas pu être testés"
+  },
+  "verifyFailed": {
+    "one": "{count} fichier n’est pas conforme",
+    "other": "{count} fichiers ne sont pas conformes"
+  },
+
+  "copyDetails": "Copier les détails",
+  "detailsCopied": "Copié",
+  "tryAgain": "Réessayer",
+  "chooseOtherFolder": "Choisir un autre dossier",
+  "repairArchive": "Réparer l’archive",
+
+  "conflictTitle": "{name} existe déjà ici",
+  "outputExists": "{name} existe déjà",
+  "outputExistsHint": "Taille : {size}, date : {date}.",
+  "conflictExisting": "Dans le dossier",
+  "conflictIncoming": "Dans l’archive",
+  "newer": "plus récent",
+  "sameTime": "même date",
+  "unknownDate": "Date inconnue",
+  "keepBoth": "Garder les deux",
+  "replace": "Remplacer",
+  "skip": "Ignorer",
+  "forAll": "Faire de même pour tous les autres fichiers",
+  "stop": "Arrêter",
+  "stopQuestion": "Arrêter l’opération et fermer la fenêtre ?",
+  "stopHint": "{name} n’est pas encore terminé.",
+  "stopAndClose": "Arrêter et fermer",
+  "goOn": "Continuer",
+
+  "passwordTitle": "{name} est verrouillé",
+  "password": "Mot de passe",
+  "passwordWrong": "Ce mot de passe est incorrect. Vérifiez les majuscules et la langue du clavier.",
+  "rememberPassword": "Mémoriser ce mot de passe",
+  "skipArchive": "Ignorer cette archive",
+  "unlock": "Déverrouiller"
+}

@@ -1,0 +1,44 @@
+{
+  "welcome": "Upuść archiwum, aby je otworzyć, albo dowolne pliki, aby je skompresować.",
+  "recent": "Ostatnio otwierane",
+  "missing": "już nie istnieje",
+
+  "openOne": "Otwórz {name}",
+  "openMany": {
+    "one": "Otwórz {count} archiwum",
+    "few": "Otwórz {count} archiwa",
+    "many": "Otwórz {count} archiwów",
+    "other": "Otwórz {count} archiwum"
+  },
+  "compressOne": "Kompresuj {name}",
+  "compressMany": {
+    "one": "Kompresuj {count} plik",
+    "few": "Kompresuj {count} pliki",
+    "many": "Kompresuj {count} plików",
+    "other": "Kompresuj {count} pliku"
+  },
+
+  "bothQuestion": "Otworzyć archiwa czy skompresować wszystko?",
+  "bothHint": {
+    "one": "Pliki: {count}, w tym archiwa: {archives}.",
+    "few": "Pliki: {count}, w tym archiwa: {archives}.",
+    "many": "Pliki: {count}, w tym archiwa: {archives}.",
+    "other": "Pliki: {count}, w tym archiwa: {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Co zrobić z {count} archiwum?",
+    "few": "Co zrobić z {count} archiwami?",
+    "many": "Co zrobić z {count} archiwami?",
+    "other": "Co zrobić z {count} archiwum?"
+  },
+  "moreArchives": {
+    "one": "i jeszcze {count}",
+    "few": "i jeszcze {count}",
+    "many": "i jeszcze {count}",
+    "other": "i jeszcze {count}"
+  },
+  "besideEach": "Obok każdego archiwum",
+  "extractAll": "Wypakuj wszystkie",
+  "convertAll": "Konwertuj wszystkie",
+  "openEach": "Otwórz osobno"
+}

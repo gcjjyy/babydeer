@@ -1,0 +1,56 @@
+{
+  "appName": "Baby Deer",
+  "home": "Головна",
+  "back": "Назад",
+  "settings": "Налаштування",
+  "more": "Інші дії",
+  "openArchive": "Відкрити архів",
+  "compressFiles": "Стиснути файли",
+  "close": "Закрити",
+  "cancel": "Скасувати",
+  "dismiss": "Сховати",
+  "clear": "Очистити",
+  "show": "Показати",
+  "hide": "Сховати",
+  "play": "Відтворити",
+  "pause": "Пауза",
+  "position": "Позиція",
+  "yes": "Так",
+  "no": "Ні",
+  "files": {
+    "one": "{count} файл",
+    "few": "{count} файли",
+    "many": "{count} файлів",
+    "other": "{count} файлу"
+  },
+  "archives": {
+    "one": "{count} архів",
+    "few": "{count} архіви",
+    "many": "{count} архівів",
+    "other": "{count} архіву"
+  },
+  "folders": {
+    "one": "{count} папка",
+    "few": "{count} папки",
+    "many": "{count} папок",
+    "other": "{count} папки"
+  },
+  "filesAndSize": "{files}, {size}",
+  "selected": {
+    "one": "Вибрано: {count}",
+    "few": "Вибрано: {count}",
+    "many": "Вибрано: {count}",
+    "other": "Вибрано: {count}"
+  },
+  "kindsInside": "Що всередині",
+  "kindCount": "{kind}: {files}",
+  "kindSummary": "{kind}: {files}, {size}",
+  "encrypted": "Зашифровано",
+  "location": "Поточна папка",
+  "foldersBetween": "Проміжні папки",
+  "downloads": "Завантаження",
+  "documents": "Документи",
+  "desktop": "Робочий стіл",
+  "usedLately": "Нещодавні",
+  "otherFolder": "Інша папка…"
+}

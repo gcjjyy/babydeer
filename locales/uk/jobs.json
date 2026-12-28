@@ -1,0 +1,265 @@
+{
+  "queue": "Черга завдань",
+  "queueAdd": "Додати до черги",
+  "queueStart": "Запустити",
+  "queueEmpty": "Перетягніть файли сюди або додайте їх угорі. Для кожного файлу чи папки створюється окреме завдання.",
+  "operation": "Дія",
+  "history": "Історія цього вікна",
+  "historyClear": "Очистити історію",
+  "done": "Готово",
+  "failed": "Помилка",
+  "retryFailed": "Повторити невдалі завдання",
+  "powerAfter": "Після успіху",
+  "powerNone": "Нічого не робити",
+  "powerSleep": "Режим сну",
+  "powerShutdown": "Вимкнути",
+  "powerSleepConfirm": "Усі завдання завершено. Перевести комп’ютер у режим сну зараз?",
+  "powerShutdownConfirm": "Усі завдання завершено. Вимкнути комп’ютер зараз? Спочатку збережіть роботу в інших програмах.",
+  "extract": "Видобування",
+  "create": "Стиснення",
+  "add": "Додавання",
+  "delete": "Видалення",
+  "save": "Збереження",
+  "test": "Перевірка",
+  "convert": "Перетворення",
+  "repair": "Відновлення",
+  "hash": "Обчислення контрольних сум",
+  "hash-entries": "Обчислення контрольних сум",
+  "verify": "Перевірка файлів",
+  "copy": "Копіювання",
+
+  "timeLeft": "Залишилося",
+  "speed": "Швидкість",
+  "paused": "Призупинено",
+  "pause": "Пауза",
+  "resume": "Продовжити",
+  "filesDone": {
+    "one": "{done} з {count} елемента",
+    "few": "{done} з {count} елементів",
+    "many": "{done} з {count} елементів",
+    "other": "{done} з {count} елемента"
+  },
+  "sizeDone": "{done} з {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Скасовано",
+  "extractedBefore": {
+    "one": "{count} файл було видобуто раніше, і він залишився на місці.",
+    "few": "{count} файли було видобуто раніше, і вони залишилися на місці.",
+    "many": "{count} файлів було видобуто раніше, і вони залишилися на місці.",
+    "other": "{count} файлу було видобуто раніше, і вони залишилися на місці."
+  },
+  "extracted": {
+    "one": "Видобуто {count} файл у {folder}",
+    "few": "Видобуто {count} файли в {folder}",
+    "many": "Видобуто {count} файлів у {folder}",
+    "other": "Видобуто {count} файлу в {folder}"
+  },
+  "extractedFrom": {
+    "one": "Видобуто {count} файл (архівів: {archives})",
+    "few": "Видобуто {count} файли (архівів: {archives})",
+    "many": "Видобуто {count} файлів (архівів: {archives})",
+    "other": "Видобуто {count} файлу (архівів: {archives})"
+  },
+  "created": {
+    "one": "Стиснено {count} файл",
+    "few": "Стиснено {count} файли",
+    "many": "Стиснено {count} файлів",
+    "other": "Стиснено {count} файлу"
+  },
+  "createdEach": {
+    "one": "Створено {count} архів",
+    "few": "Створено {count} архіви",
+    "many": "Створено {count} архівів",
+    "other": "Створено {count} архіву"
+  },
+  "tested": {
+    "one": "Перевірено {count} файл, пошкоджень немає",
+    "few": "Перевірено {count} файли, пошкоджень немає",
+    "many": "Перевірено {count} файлів, пошкоджень немає",
+    "other": "Перевірено {count} файлу, пошкоджень немає"
+  },
+  "converted": {
+    "one": "Перетворено {count} архів",
+    "few": "Перетворено {count} архіви",
+    "many": "Перетворено {count} архівів",
+    "other": "Перетворено {count} архіву"
+  },
+  "repaired": {
+    "one": "Урятовано {count} файл",
+    "few": "Урятовано {count} файли",
+    "many": "Урятовано {count} файлів",
+    "other": "Урятовано {count} файлу"
+  },
+  "hashed": {
+    "one": "Обчислено контрольні суми: {count} файл",
+    "few": "Обчислено контрольні суми: {count} файли",
+    "many": "Обчислено контрольні суми: {count} файлів",
+    "other": "Обчислено контрольні суми: {count} файлу"
+  },
+  "verified": {
+    "one": "Перевірено {count} файл, усе правильно",
+    "few": "Перевірено {count} файли, усе правильно",
+    "many": "Перевірено {count} файлів, усе правильно",
+    "other": "Перевірено {count} файлу, усе правильно"
+  },
+  "copied": {
+    "one": "Скопійовано {count} файл",
+    "few": "Скопійовано {count} файли",
+    "many": "Скопійовано {count} файлів",
+    "other": "Скопійовано {count} файлу"
+  },
+  "copiedHint": "Тепер вставте їх у будь-яку папку.",
+  "added": {
+    "one": "Додано {count} файл",
+    "few": "Додано {count} файли",
+    "many": "Додано {count} файлів",
+    "other": "Додано {count} файлу"
+  },
+  "deleted": {
+    "one": "Видалено {count} файл",
+    "few": "Видалено {count} файли",
+    "many": "Видалено {count} файлів",
+    "other": "Видалено {count} файлу"
+  },
+  "renamed": "Нова назва: {name}",
+  "folderCreated": "Створено папку {name}",
+  "commentSaved": "Коментар збережено",
+  "passwordSaved": "Збережено з новим паролем",
+  "passwordRemoved": "Пароль прибрано",
+  "updated": "Файл {name} збережено в архіві",
+  "updatedMany": {
+    "one": "{count} файл збережено в архіві",
+    "few": "{count} файли збережено в архіві",
+    "many": "{count} файлів збережено в архіві",
+    "other": "{count} файлу збережено в архіві"
+  },
+  "sizeAndTime": "{size}, час: {time}",
+  "smaller": "{size}, на {percent} менше",
+  "savedAs": "Збережено як {name}",
+  "showInFolder": "Показати в папці",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "one": "Видобуто {count} файл",
+    "few": "Видобуто {count} файли",
+    "many": "Видобуто {count} файлів",
+    "other": "Видобуто {count} файлу"
+  },
+  "partDamaged": {
+    "one": "{count} пошкоджено",
+    "few": "{count} пошкоджено",
+    "many": "{count} пошкоджено",
+    "other": "{count} пошкоджено"
+  },
+  "partFailed": {
+    "one": "з помилкою: {count}",
+    "few": "з помилкою: {count}",
+    "many": "з помилкою: {count}",
+    "other": "з помилкою: {count}"
+  },
+  "partUndone": {
+    "one": "з помилкою: {count}",
+    "few": "з помилкою: {count}",
+    "many": "з помилкою: {count}",
+    "other": "з помилкою: {count}"
+  },
+  "partCompressed": {
+    "one": "Стиснено {count} файл",
+    "few": "Стиснено {count} файли",
+    "many": "Стиснено {count} файлів",
+    "other": "Стиснено {count} файлу"
+  },
+  "partUnread": {
+    "one": "не вдалося прочитати: {count}",
+    "few": "не вдалося прочитати: {count}",
+    "many": "не вдалося прочитати: {count}",
+    "other": "не вдалося прочитати: {count}"
+  },
+  "partRescued": {
+    "one": "Урятовано {count} файл",
+    "few": "Урятовано {count} файли",
+    "many": "Урятовано {count} файлів",
+    "other": "Урятовано {count} файлу"
+  },
+  "partLost": {
+    "one": "{count} втрачено",
+    "few": "{count} втрачено",
+    "many": "{count} втрачено",
+    "other": "{count} втрачено"
+  },
+  "partConverted": {
+    "one": "Перетворено {count} архів",
+    "few": "Перетворено {count} архіви",
+    "many": "Перетворено {count} архівів",
+    "other": "Перетворено {count} архіву"
+  },
+  "partHashed": {
+    "one": "Оброблено {count} файл",
+    "few": "Оброблено {count} файли",
+    "many": "Оброблено {count} файлів",
+    "other": "Оброблено {count} файлу"
+  },
+  "partCopied": {
+    "one": "Скопійовано {count} файл",
+    "few": "Скопійовано {count} файли",
+    "many": "Скопійовано {count} файлів",
+    "other": "Скопійовано {count} файлу"
+  },
+  "moreProblems": {
+    "one": "і ще {count}",
+    "few": "і ще {count}",
+    "many": "і ще {count}",
+    "other": "і ще {count}"
+  },
+  "noneExtracted": "Не вдалося видобути жодного файлу",
+  "testDamaged": {
+    "one": "{count} файл пошкоджено",
+    "few": "{count} файли пошкоджено",
+    "many": "{count} файлів пошкоджено",
+    "other": "{count} файлу пошкоджено"
+  },
+  "testFailed": {
+    "one": "Не вдалося перевірити {count} файл",
+    "few": "Не вдалося перевірити {count} файли",
+    "many": "Не вдалося перевірити {count} файлів",
+    "other": "Не вдалося перевірити {count} файлу"
+  },
+  "verifyFailed": {
+    "one": "{count} файл не пройшов перевірку",
+    "few": "{count} файли не пройшли перевірку",
+    "many": "{count} файлів не пройшли перевірку",
+    "other": "{count} файлу не пройшли перевірку"
+  },
+
+  "copyDetails": "Копіювати подробиці",
+  "detailsCopied": "Скопійовано",
+  "tryAgain": "Повторити",
+  "chooseOtherFolder": "Вибрати іншу папку",
+  "repairArchive": "Відновити архів",
+
+  "conflictTitle": "Тут уже є {name}",
+  "outputExists": "{name} уже існує",
+  "outputExistsHint": "Розмір: {size}, дата: {date}.",
+  "conflictExisting": "У папці",
+  "conflictIncoming": "В архіві",
+  "newer": "новіший",
+  "sameTime": "та сама дата",
+  "unknownDate": "Дата невідома",
+  "keepBoth": "Залишити обидва",
+  "replace": "Замінити",
+  "skip": "Пропустити",
+  "forAll": "Так само вчинити з усіма іншими",
+  "stop": "Зупинити",
+  "stopQuestion": "Зупинити роботу й закрити вікно?",
+  "stopHint": "Роботу з {name} ще не завершено.",
+  "stopAndClose": "Зупинити й закрити",
+  "goOn": "Продовжити",
+
+  "passwordTitle": "{name}: потрібен пароль",
+  "password": "Пароль",
+  "passwordWrong": "Неправильний пароль. Перевірте розкладку клавіатури та великі літери.",
+  "rememberPassword": "Запам’ятати цей пароль",
+  "skipArchive": "Пропустити цей архів",
+  "unlock": "Розблокувати"
+}

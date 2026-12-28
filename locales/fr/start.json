@@ -1,0 +1,31 @@
+{
+  "welcome": "Déposez une archive pour l’ouvrir, ou des fichiers pour les compresser.",
+  "recent": "Ouverts récemment",
+  "missing": "introuvable",
+
+  "openOne": "Ouvrir {name}",
+  "openMany": {
+    "one": "Ouvrir {count} archive",
+    "other": "Ouvrir {count} archives"
+  },
+  "compressOne": "Compresser {name}",
+  "compressMany": {
+    "one": "Compresser {count} fichier",
+    "other": "Compresser {count} fichiers"
+  },
+
+  "bothQuestion": "Ouvrir les archives ou tout compresser ?",
+  "bothHint": {
+    "one": "Archives parmi les {count} fichiers : {archives}.",
+    "other": "Archives parmi les {count} fichiers : {archives}."
+  },
+  "archivesQuestion": {
+    "one": "Que faire de cette archive ?",
+    "other": "Que faire des {count} archives ?"
+  },
+  "moreArchives": { "one": "et {count} autre", "other": "et {count} autres" },
+  "besideEach": "À côté de chaque archive",
+  "extractAll": "Tout extraire",
+  "convertAll": "Tout convertir",
+  "openEach": "Ouvrir séparément"
+}

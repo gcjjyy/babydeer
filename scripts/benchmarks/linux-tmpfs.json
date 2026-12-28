@@ -1,0 +1,117 @@
+{
+  "os": "Linux-5.14.0-741.38.1.el9_9.x86_64-x86_64-with-glibc2.34",
+  "python": "3.9.25",
+  "files": 10000,
+  "mib": 1024,
+  "threads": 1,
+  "predecessor": "0.2.1",
+  "sevenzip": "7-Zip (z) 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06",
+  "zip64_extract": {
+    "Predecessor": {
+      "median_s": 0.014117,
+      "runs": [
+        {
+          "seconds": 0.009855,
+          "zip_bytes": 108447924604
+        },
+        {
+          "seconds": 0.014117,
+          "zip_bytes": 108447924604
+        },
+        {
+          "seconds": 0.023402,
+          "zip_bytes": 108447924604
+        }
+      ]
+    },
+    "7-Zip": {
+      "median_s": 0.006992,
+      "runs": [
+        {
+          "seconds": 0.005778,
+          "zip_bytes": 108447924604
+        },
+        {
+          "seconds": 0.007588,
+          "zip_bytes": 108447924604
+        },
+        {
+          "seconds": 0.006992,
+          "zip_bytes": 108447924604
+        }
+      ]
+    }
+  },
+  "small_extract": {
+    "Predecessor": {
+      "median_s": 0.768262,
+      "runs": [
+        {
+          "seconds": 0.768262,
+          "zip_bytes": 6643582
+        },
+        {
+          "seconds": 0.77404,
+          "zip_bytes": 6643582
+        },
+        {
+          "seconds": 0.668487,
+          "zip_bytes": 6643582
+        }
+      ]
+    },
+    "7-Zip": {
+      "median_s": 0.729456,
+      "runs": [
+        {
+          "seconds": 0.772016,
+          "zip_bytes": 6643582
+        },
+        {
+          "seconds": 0.72792,
+          "zip_bytes": 6643582
+        },
+        {
+          "seconds": 0.729456,
+          "zip_bytes": 6643582
+        }
+      ]
+    }
+  },
+  "large_extract": {
+    "Predecessor": {
+      "median_s": 4.626541,
+      "runs": [
+        {
+          "seconds": 4.68615,
+          "zip_bytes": 543978442
+        },
+        {
+          "seconds": 4.608173,
+          "zip_bytes": 543978442
+        },
+        {
+          "seconds": 4.626541,
+          "zip_bytes": 543978442
+        }
+      ]
+    },
+    "7-Zip": {
+      "median_s": 8.649737,
+      "runs": [
+        {
+          "seconds": 9.001538,
+          "zip_bytes": 543978442
+        },
+        {
+          "seconds": 8.649737,
+          "zip_bytes": 543978442
+        },
+        {
+          "seconds": 8.191891,
+          "zip_bytes": 543978442
+        }
+      ]
+    }
+  }
+}

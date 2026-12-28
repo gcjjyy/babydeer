@@ -1,0 +1,63 @@
+[package]
+name = "babydeer-cli"
+description = "The babydeer command: archives for people, scripts and AI agents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "babydeer"
+path = "src/main.rs"
+
+[features]
+# For end-to-end tests: adds the format of `babydeer_core::testing` and keeps
+# passwords, trash and file types in a folder named by BABYDEER_TEST_DIR.
+testing = ["babydeer-core/testing"]
+
+[dependencies]
+babydeer-app.workspace = true
+babydeer-core.workspace = true
+babydeer-formats.workspace = true
+babydeer-platform.workspace = true
+base64.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+clap_mangen.workspace = true
+crossterm.workspace = true
+ctrlc.workspace = true
+jiff.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+strsim.workspace = true
+same-file.workspace = true
+tempfile.workspace = true
+terminal_size.workspace = true
+unicode-width.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+babydeer-formats.workspace = true
+babydeer-core = { workspace = true, features = ["testing"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { workspace = true, features = ["process"] }
+
+[[test]]
+name = "commands"
+required-features = ["testing"]
+
+[[test]]
+name = "every_format"
+required-features = ["testing"]
+
+[[test]]
+name = "hostile"
+required-features = ["testing"]
+
+[lints]
+workspace = true

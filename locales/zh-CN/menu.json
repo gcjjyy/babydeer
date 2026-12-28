@@ -1,0 +1,16 @@
+{
+  "open": "用 Baby Deer 打开",
+  "extract-here": "解压到当前文件夹",
+  "extract-smart": "智能解压",
+  "extract-folder": "解压到“{name}”",
+  "extract-to": "解压到…",
+  "test": "测试压缩包",
+  "convert": "转换…",
+  "compress": "压缩…",
+  "compress-zip": "压缩为“{name}”",
+  "compress-7z": "压缩为“{name}”",
+  "compress-each": "每个文件单独压缩",
+  "compress-preset": "压缩：{name}",
+  "checksums": "校验和",
+  "example": "假期"
+}

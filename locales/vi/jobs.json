@@ -1,0 +1,161 @@
+{
+  "queue": "Hàng đợi",
+  "queueAdd": "Thêm vào hàng đợi",
+  "queueStart": "Bắt đầu",
+  "queueEmpty": "Thả tệp vào đây hoặc thêm ở trên. Mỗi tệp hoặc thư mục là một tác vụ riêng.",
+  "operation": "Thao tác",
+  "history": "Lịch sử cửa sổ này",
+  "historyClear": "Xóa lịch sử",
+  "done": "Đã xong",
+  "failed": "Thất bại",
+  "retryFailed": "Thử lại các tác vụ lỗi",
+  "powerAfter": "Khi tất cả thành công",
+  "powerNone": "Không làm gì",
+  "powerSleep": "Ngủ",
+  "powerShutdown": "Tắt máy",
+  "powerSleepConfirm": "Tất cả tác vụ đã hoàn tất. Đưa máy tính vào chế độ ngủ ngay bây giờ?",
+  "powerShutdownConfirm": "Tất cả tác vụ đã hoàn tất. Tắt máy tính ngay bây giờ? Hãy lưu công việc trong các ứng dụng khác trước.",
+  "extract": "Đang giải nén",
+  "create": "Đang nén",
+  "add": "Đang thêm",
+  "delete": "Đang xóa",
+  "save": "Đang lưu",
+  "test": "Đang kiểm tra",
+  "convert": "Đang chuyển đổi",
+  "repair": "Đang sửa chữa",
+  "hash": "Đang tính mã kiểm tra",
+  "hash-entries": "Đang tính mã kiểm tra",
+  "verify": "Đang đối chiếu tệp",
+  "copy": "Đang sao chép",
+
+  "timeLeft": "Thời gian còn lại",
+  "speed": "Tốc độ",
+  "paused": "Đã tạm dừng",
+  "pause": "Tạm dừng",
+  "resume": "Tiếp tục",
+  "filesDone": {
+    "other": "{done} / {count} mục"
+  },
+  "sizeDone": "{done} / {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Đã hủy",
+  "extractedBefore": {
+    "other": "{count} tệp đã giải nén trước đó vẫn còn."
+  },
+  "extracted": {
+    "other": "Đã giải nén {count} tệp vào {folder}"
+  },
+  "extractedFrom": {
+    "other": "Đã giải nén {count} tệp từ {archives} tệp nén"
+  },
+  "created": {
+    "other": "Đã nén {count} tệp"
+  },
+  "createdEach": {
+    "other": "Đã tạo {count} tệp nén"
+  },
+  "tested": {
+    "other": "Đã kiểm tra {count} tệp, không thấy hỏng"
+  },
+  "converted": {
+    "other": "Đã chuyển đổi {count} tệp nén"
+  },
+  "repaired": {
+    "other": "Đã cứu được {count} tệp"
+  },
+  "hashed": {
+    "other": "Đã tính mã kiểm tra của {count} tệp"
+  },
+  "verified": {
+    "other": "Đã đối chiếu {count} tệp, tất cả đều đúng"
+  },
+  "copied": { "other": "Đã sao chép {count} tệp" },
+  "copiedHint": "Giờ bạn có thể dán vào thư mục bất kỳ.",
+  "added": { "other": "Đã thêm {count} tệp" },
+  "deleted": {
+    "other": "Đã xóa {count} tệp"
+  },
+  "renamed": "Đã đổi tên thành {name}",
+  "folderCreated": "Đã tạo {name}",
+  "commentSaved": "Đã lưu ghi chú",
+  "passwordSaved": "Đã lưu với mật khẩu mới",
+  "passwordRemoved": "Đã gỡ mật khẩu",
+  "updated": "Đã lưu {name} vào tệp nén",
+  "updatedMany": {
+    "other": "Đã lưu {count} tệp vào tệp nén"
+  },
+  "sizeAndTime": "{size} trong {time}",
+  "smaller": "{size}, nhỏ hơn {percent}",
+  "savedAs": "Đã lưu thành {name}",
+  "showInFolder": "Hiện trong thư mục",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "other": "Đã giải nén {count} tệp"
+  },
+  "partDamaged": {
+    "other": "{count} tệp bị hỏng"
+  },
+  "partFailed": { "other": "{count} tệp bị lỗi" },
+  "partUndone": { "other": "{count} mục bị lỗi" },
+  "partCompressed": {
+    "other": "Đã nén {count} tệp"
+  },
+  "partUnread": {
+    "other": "{count} tệp không đọc được"
+  },
+  "partRescued": {
+    "other": "Đã cứu {count} tệp"
+  },
+  "partLost": { "other": "{count} tệp bị mất" },
+  "partConverted": {
+    "other": "Đã chuyển đổi {count} tệp nén"
+  },
+  "partHashed": { "other": "Đã xong {count} tệp" },
+  "partCopied": {
+    "other": "Đã sao chép {count} tệp"
+  },
+  "moreProblems": { "other": "và {count} lỗi khác" },
+  "noneExtracted": "Không giải nén được tệp nào",
+  "testDamaged": {
+    "other": "{count} tệp bị hỏng"
+  },
+  "testFailed": {
+    "other": "{count} tệp không kiểm tra được"
+  },
+  "verifyFailed": {
+    "other": "{count} tệp không đúng"
+  },
+
+  "copyDetails": "Sao chép chi tiết",
+  "detailsCopied": "Đã sao chép",
+  "tryAgain": "Thử lại",
+  "chooseOtherFolder": "Chọn thư mục khác",
+  "repairArchive": "Sửa chữa tệp nén",
+
+  "conflictTitle": "Ở đây đã có {name}",
+  "outputExists": "{name} đã tồn tại",
+  "outputExistsHint": "Kích thước {size}, ngày {date}.",
+  "conflictExisting": "Trong thư mục",
+  "conflictIncoming": "Trong tệp nén",
+  "newer": "mới hơn",
+  "sameTime": "cùng ngày",
+  "unknownDate": "Không rõ ngày",
+  "keepBoth": "Giữ cả hai",
+  "replace": "Thay thế",
+  "skip": "Bỏ qua",
+  "forAll": "Làm như vậy với mọi tệp còn lại",
+  "stop": "Dừng",
+  "stopQuestion": "Dừng công việc và đóng cửa sổ?",
+  "stopHint": "{name} chưa xong.",
+  "stopAndClose": "Dừng và đóng",
+  "goOn": "Tiếp tục",
+
+  "passwordTitle": "{name} đang bị khóa",
+  "password": "Mật khẩu",
+  "passwordWrong": "Mật khẩu này không đúng. Hãy kiểm tra chữ hoa, chữ thường và ngôn ngữ bàn phím.",
+  "rememberPassword": "Ghi nhớ mật khẩu này",
+  "skipArchive": "Bỏ qua tệp nén này",
+  "unlock": "Mở khóa"
+}

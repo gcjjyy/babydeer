@@ -1,0 +1,31 @@
+{
+  "welcome": "Suelta un archivo comprimido para abrirlo, o cualquier archivo para comprimirlo.",
+  "recent": "Abiertos recientemente",
+  "missing": "ya no está",
+
+  "openOne": "Abrir {name}",
+  "openMany": {
+    "one": "Abrir {count} archivo comprimido",
+    "other": "Abrir {count} archivos comprimidos"
+  },
+  "compressOne": "Comprimir {name}",
+  "compressMany": {
+    "one": "Comprimir {count} archivo",
+    "other": "Comprimir {count} archivos"
+  },
+
+  "bothQuestion": "¿Abrir los archivos comprimidos o comprimirlo todo?",
+  "bothHint": {
+    "one": "Archivos comprimidos: {archives} de {count}.",
+    "other": "Archivos comprimidos: {archives} de {count}."
+  },
+  "archivesQuestion": {
+    "one": "¿Qué hacer con {count} archivo comprimido?",
+    "other": "¿Qué hacer con los {count} archivos comprimidos?"
+  },
+  "moreArchives": { "one": "y {count} más", "other": "y {count} más" },
+  "besideEach": "Junto a cada archivo comprimido",
+  "extractAll": "Extraer todo",
+  "convertAll": "Convertir todo",
+  "openEach": "Abrir por separado"
+}

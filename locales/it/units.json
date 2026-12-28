@@ -1,0 +1,28 @@
+{
+  "bytes": "{value} B",
+  "kilobytes": "{value} KB",
+  "megabytes": "{value} MB",
+  "gigabytes": "{value} GB",
+  "terabytes": "{value} TB",
+  "petabytes": "{value} PB",
+  "perSecond": "{size}/s",
+  "seconds": { "one": "{count} secondo", "other": "{count} secondi" },
+  "minutes": { "one": "{count} minuto", "other": "{count} minuti" },
+  "fullHours": { "one": "{count} ora", "other": "{count} ore" },
+  "hours": {
+    "one": "{count} ora {minutes} min",
+    "other": "{count} ore {minutes} min"
+  },
+  "secondsLeft": {
+    "one": "Ancora {count} secondo",
+    "other": "Ancora {count} secondi"
+  },
+  "minutesLeft": {
+    "one": "Ancora {count} minuto",
+    "other": "Ancora {count} minuti"
+  },
+  "hoursLeft": {
+    "one": "Ancora {count} ora {minutes} min",
+    "other": "Ancora {count} ore {minutes} min"
+  }
+}

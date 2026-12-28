@@ -1,0 +1,27 @@
+{
+  "welcome": "拖放壓縮檔即可開啟，拖放其他檔案即可壓縮。",
+  "recent": "最近開啟",
+  "missing": "已不存在",
+
+  "openOne": "開啟「{name}」",
+  "openMany": {
+    "other": "開啟 {count} 個壓縮檔"
+  },
+  "compressOne": "壓縮「{name}」",
+  "compressMany": {
+    "other": "壓縮 {count} 個檔案"
+  },
+
+  "bothQuestion": "要開啟壓縮檔，還是全部壓縮？",
+  "bothHint": {
+    "other": "{count} 個檔案中有 {archives} 個是壓縮檔。"
+  },
+  "archivesQuestion": {
+    "other": "要如何處理 {count} 個壓縮檔？"
+  },
+  "moreArchives": { "other": "還有 {count} 個" },
+  "besideEach": "各壓縮檔所在位置",
+  "extractAll": "全部解壓縮",
+  "convertAll": "全部轉換",
+  "openEach": "分別開啟"
+}

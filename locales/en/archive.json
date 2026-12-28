@@ -1,0 +1,180 @@
+{
+  "opening": "Opening…",
+  "namesHidden": "The file names are encrypted, too: you can see them after unlocking.",
+  "openAnother": "Open another archive",
+
+  "filters": "Search filters",
+  "contains": "Contains text",
+  "minSize": "Minimum size",
+  "maxSize": "Maximum size",
+  "modifiedFrom": "Modified from",
+  "modifiedTo": "Modified through",
+  "moreResults": "Show more results",
+  "searchSkipped": "Files skipped: {count}",
+  "previewClipped": "Only the beginning of this file is shown.",
+  "previewText": "Text preview",
+  "sizeUnit": "Size unit",
+  "search": "Search",
+  "add": "Add",
+  "addFiles": "Add files",
+  "addFolder": "Add folder",
+  "createFolder": "New folder",
+  "newFolderName": "New folder",
+
+  "preview": "Preview",
+  "test": "Test",
+  "convert": "Convert",
+  "repair": "Repair",
+  "information": "Information",
+  "comment": "Comment",
+  "encoding": "Encoding of file names",
+  "trash": "Delete archive",
+
+  "files": "Files",
+  "actions": "Actions",
+  "columns": "Columns",
+  "name": "Name",
+  "folder": "Folder",
+  "size": "Size",
+  "packedSize": "Compressed",
+  "packedShare": "{size} ({share})",
+  "modified": "Modified",
+  "kind": "Kind",
+  "method": "Method",
+  "checksum": "Checksum",
+  "linkTarget": "Link to",
+  "format": "Format",
+  "fileCount": "Files",
+  "folderCount": "Folders",
+  "encryption": "Encryption",
+  "notEncrypted": "None",
+  "contentEncrypted": "Content, but not the names",
+  "namesEncrypted": "Content and names",
+  "solid": "Solid block",
+  "encodingName": "File names",
+  "volumes": "Parts",
+
+  "found": {
+    "one": "{count} result for “{query}”",
+    "other": "{count} results for “{query}”"
+  },
+  "foundOfKind": {
+    "one": "{kind}: {count} result for “{query}”",
+    "other": "{kind}: {count} results for “{query}”"
+  },
+  "allOfKind": {
+    "one": "{kind}: {count} file in the whole archive",
+    "other": "{kind}: {count} files in the whole archive"
+  },
+  "where": "Where to search",
+  "wholeArchive": "Whole archive",
+  "showAll": "Show all files",
+  "nothingFound": "Nothing found",
+  "nothingFoundHint": "A part of the name is enough. The * stands for any characters, as in *.jpg.",
+  "emptyArchive": "This archive is empty",
+  "emptyFolder": "This folder is empty",
+  "emptyHint": "Drop files here to add them.",
+
+  "open": "Open",
+  "showInItsFolder": "Show in its folder",
+  "rename": "Rename",
+  "delete": "Delete",
+  "newName": "New name",
+  "name_empty": "Enter a name",
+  "name_slash": "A name cannot contain / or \\",
+  "name_reserved": "The system uses this name itself",
+  "name_taken": "There is already something with this name",
+
+  "extractTo": "Extract to",
+  "chooseDestination": "Extract to",
+  "besideArchive": "Next to the archive",
+  "newFolder": "New folder",
+  "noFolder": "None",
+  "folder_smart": "If needed",
+  "folder_smart_note": "Unless the files are in one folder already",
+  "folder_always": "Always",
+  "folder_always_note": "With the name of the archive",
+  "folder_never": "Never",
+  "folder_never_note": "The files go directly to the destination",
+  "extractAll": "Extract all",
+  "extractFiles": {
+    "one": "Extract {count} file",
+    "other": "Extract {count} files"
+  },
+  "extractFolders": {
+    "one": "Extract {count} folder",
+    "other": "Extract {count} folders"
+  },
+
+  "dropFiles": {
+    "one": "Add {count} file to {folder}",
+    "other": "Add {count} files to {folder}"
+  },
+  "dropArchives": {
+    "one": "Open the archive, or add it to this one",
+    "other": "Open {count} archives, or add them to this one"
+  },
+  "cannotEdit": "This kind of archive cannot be changed",
+  "droppedQuestion": {
+    "one": "Open the archive, or add it to this one?",
+    "other": "Open the {count} archives, or add them to this one?"
+  },
+  "droppedHint": "Adding puts the files into {folder}.",
+  "openDropped": "Open",
+  "isProgram": "{name} is a program",
+  "isKind": "{type}, ending in {end}",
+  "isDisguised": "The name looks like a document, but it ends in {end}. That is a common trick.",
+  "programHint": "Start it only if you trust where it comes from. Most programs also need the files next to them, so it is better to extract everything first.",
+  "extractEverything": "Extract everything",
+  "runAnyway": "Run anyway",
+
+  "namesReadAs": "File names were read as {encoding}.",
+  "change": "Change",
+  "encodingQuestion": "Which line can you read?",
+  "otherEncoding": "Other encoding",
+  "entryChanged": "{name} was changed in another program.",
+  "entriesChanged": {
+    "one": "{count} file was changed in another program.",
+    "other": "{count} files were changed in other programs."
+  },
+  "saveEntry": "Save in the archive",
+
+  "deleteFile": "Delete {name}?",
+  "deleteFolder": "Delete the folder {name}?",
+  "deleteMany": {
+    "one": "Delete {count} item?",
+    "other": "Delete {count} items?"
+  },
+  "deleteForever": "What is deleted from an archive cannot be brought back.",
+  "deleteFiles": {
+    "one": "Delete {count} file",
+    "other": "Delete {count} files"
+  },
+  "trashQuestion": "Delete {name}?",
+  "trashHint": "The archive is moved to the trash, where you can get it back.",
+  "trashConfirm": "Move to trash",
+  "saveComment": "Save comment",
+
+  "preview_too-big": "This file is too big for a preview. A double click opens it.",
+  "preview_unknown-type": "There is no preview for this kind of file.",
+  "preview_encrypted": "The content is encrypted, so there is no preview.",
+  "preview_solid": "A preview would take long, because everything before this file has to be unpacked. A double click opens it.",
+  "folders": "Folders",
+  "showFolders": "Show folders",
+  "view": "View",
+  "asList": "List",
+  "asPictures": "Pictures",
+  "copy": "Copy",
+  "copyNames": { "one": "Copy name", "other": "Copy names" },
+  "namesCopied": {
+    "one": "{count} name copied",
+    "other": "{count} names copied"
+  },
+  "paste": "Paste copied files",
+  "nothingToPaste": "No files have been copied yet",
+  "setPassword": "Set password",
+  "changePassword": "Change password",
+  "removePassword": "Remove password",
+  "passwordHint": "All files are encrypted again, so a large archive takes a while.",
+  "cannotEditInside": "An archive inside another one cannot be changed"
+}

@@ -1,0 +1,22 @@
+{
+  "withCode": "{name} ({code})",
+  "unicode": "Unicode",
+  "korean": "Tiếng Hàn",
+  "japanese": "Tiếng Nhật",
+  "simplifiedChinese": "Tiếng Trung giản thể",
+  "traditionalChinese": "Tiếng Trung phồn thể",
+  "western": "Tây Âu",
+  "central": "Trung Âu",
+  "nordic": "Bắc Âu",
+  "icelandic": "Tiếng Iceland",
+  "baltic": "Vùng Baltic",
+  "portuguese": "Tiếng Bồ Đào Nha",
+  "canadianFrench": "Tiếng Pháp (Canada)",
+  "cyrillic": "Chữ Kirin",
+  "greek": "Tiếng Hy Lạp",
+  "turkish": "Tiếng Thổ Nhĩ Kỳ",
+  "hebrew": "Tiếng Do Thái",
+  "arabic": "Tiếng Ả Rập",
+  "thai": "Tiếng Thái",
+  "vietnamese": "Tiếng Việt"
+}

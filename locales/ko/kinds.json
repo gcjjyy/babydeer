@@ -1,0 +1,11 @@
+{
+  "document": "문서",
+  "image": "이미지",
+  "video": "동영상",
+  "audio": "오디오",
+  "code": "코드",
+  "archive": "압축 파일",
+  "program": "프로그램",
+  "other": "기타",
+  "folder": "폴더"
+}

@@ -1,0 +1,11 @@
+{
+  "document": { "other": "Dokumen" },
+  "image": { "other": "Gambar" },
+  "video": "Video",
+  "audio": "Audio",
+  "code": "Kode",
+  "archive": { "other": "Arsip" },
+  "program": { "other": "Program" },
+  "other": "Lainnya",
+  "folder": { "other": "Folder" }
+}

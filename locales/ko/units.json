@@ -1,0 +1,16 @@
+{
+  "bytes": "{value}B",
+  "kilobytes": "{value}KB",
+  "megabytes": "{value}MB",
+  "gigabytes": "{value}GB",
+  "terabytes": "{value}TB",
+  "petabytes": "{value}PB",
+  "perSecond": "초당 {size}",
+  "seconds": { "other": "{count}초" },
+  "minutes": { "other": "{count}분" },
+  "fullHours": { "other": "{count}시간" },
+  "hours": { "other": "{count}시간 {minutes}분" },
+  "secondsLeft": { "other": "{count}초 남음" },
+  "minutesLeft": { "other": "{count}분 남음" },
+  "hoursLeft": { "other": "{count}시간 {minutes}분 남음" }
+}

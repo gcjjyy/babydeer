@@ -1,0 +1,19 @@
+{
+  "automatic": "自動",
+  "dictionary": "字典大小",
+  "dictionaryHint": "決定往前尋找重複內容的範圍。字典越大，大型壓縮檔可能越小，但解壓縮時需要更多記憶體。",
+  "code-page": "檔名編碼",
+  "code-pageHint": "供不支援 Unicode 的舊程式使用。「自動」會依系統語言選擇。",
+  "posix": "保留擁有者和權限",
+  "posixHint": "僅適用於 Linux 和 macOS。Bandizip 無法開啟這樣的壓縮檔。",
+  "label": "光碟名稱",
+  "labelHint": "最多 32 個字元，Windows 只顯示前 16 個。",
+  "names": "檔名編碼",
+  "namesHint": "供不支援 Unicode 的舊程式使用。新程式一律能正確顯示檔名。",
+  "precise-times": "保留不足一秒的時間",
+  "precise-timesHint": "更精確地儲存檔案時間，壓縮檔會稍微變大。",
+  "solid": "資料區塊大小",
+  "solidHint": "指定一起壓縮多少內容。區塊越大，壓縮檔越小，但取出單一檔案會比較久。",
+  "split": "分割檔名稱",
+  "splitHint": "通常是 .z01、.z02 等，最後一個是 .zip。使用 pieces 時為 .zip.001、.zip.002 等，不用 ZIP 程式也能合併。"
+}

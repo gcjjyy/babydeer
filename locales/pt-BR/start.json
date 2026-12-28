@@ -1,0 +1,31 @@
+{
+  "welcome": "Solte um arquivo compactado para abrir, ou quaisquer arquivos para compactar.",
+  "recent": "Abertos recentemente",
+  "missing": "não está mais lá",
+
+  "openOne": "Abrir {name}",
+  "openMany": {
+    "one": "Abrir {count} arquivo compactado",
+    "other": "Abrir {count} arquivos compactados"
+  },
+  "compressOne": "Compactar {name}",
+  "compressMany": {
+    "one": "Compactar {count} arquivo",
+    "other": "Compactar {count} arquivos"
+  },
+
+  "bothQuestion": "Abrir os arquivos compactados ou compactar tudo?",
+  "bothHint": {
+    "one": "Arquivos compactados: {archives} de {count}.",
+    "other": "Arquivos compactados: {archives} de {count}."
+  },
+  "archivesQuestion": {
+    "one": "O que fazer com {count} arquivo compactado?",
+    "other": "O que fazer com os {count} arquivos compactados?"
+  },
+  "moreArchives": { "one": "e mais {count}", "other": "e mais {count}" },
+  "besideEach": "Junto de cada arquivo compactado",
+  "extractAll": "Extrair tudo",
+  "convertAll": "Converter tudo",
+  "openEach": "Abrir separadamente"
+}

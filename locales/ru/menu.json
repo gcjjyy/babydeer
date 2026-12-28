@@ -1,0 +1,16 @@
+{
+  "open": "Открыть в Baby Deer",
+  "extract-here": "Извлечь сюда",
+  "extract-smart": "Умная распаковка",
+  "extract-folder": "Извлечь в «{name}»",
+  "extract-to": "Извлечь в…",
+  "test": "Проверить архив",
+  "convert": "Преобразовать…",
+  "compress": "Сжать…",
+  "compress-zip": "Сжать в «{name}»",
+  "compress-7z": "Сжать в «{name}»",
+  "compress-each": "Сжать каждый файл отдельно",
+  "compress-preset": "Сжать: {name}",
+  "checksums": "Контрольные суммы",
+  "example": "Отпуск"
+}

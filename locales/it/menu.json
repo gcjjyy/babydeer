@@ -1,0 +1,16 @@
+{
+  "open": "Apri con Baby Deer",
+  "extract-here": "Estrai qui",
+  "extract-smart": "Estrazione intelligente",
+  "extract-folder": "Estrai in «{name}»",
+  "extract-to": "Estrai in…",
+  "test": "Verifica archivio",
+  "convert": "Converti…",
+  "compress": "Comprimi…",
+  "compress-zip": "Comprimi in «{name}»",
+  "compress-7z": "Comprimi in «{name}»",
+  "compress-each": "Comprimi ogni file separatamente",
+  "compress-preset": "Comprimi: {name}",
+  "checksums": "Checksum",
+  "example": "Mare"
+}

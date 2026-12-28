@@ -1,0 +1,5 @@
+dist
+package-lock.json
+src-tauri
+src/lib/api/mock/formats.json
+test-results

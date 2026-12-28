@@ -1,0 +1,168 @@
+{
+  "opening": "Membuka…",
+  "namesHidden": "Nama file juga dienkripsi: Anda bisa melihatnya setelah membuka kuncinya.",
+  "openAnother": "Buka arsip lain",
+
+  "filters": "Filter pencarian",
+  "contains": "Berisi teks",
+  "minSize": "Ukuran minimum",
+  "maxSize": "Ukuran maksimum",
+  "modifiedFrom": "Diubah sejak",
+  "modifiedTo": "Diubah hingga",
+  "moreResults": "Hasil lainnya",
+  "searchSkipped": "Berkas dilewati: {count}",
+  "previewClipped": "Hanya bagian awal berkas yang ditampilkan.",
+  "previewText": "Pratinjau teks",
+  "sizeUnit": "Satuan ukuran",
+  "search": "Cari",
+  "add": "Tambah",
+  "addFiles": "Tambah file",
+  "addFolder": "Tambah folder",
+  "createFolder": "Folder baru",
+  "newFolderName": "Folder baru",
+
+  "preview": "Pratinjau",
+  "test": "Uji",
+  "convert": "Konversi",
+  "repair": "Perbaiki",
+  "information": "Informasi",
+  "comment": "Komentar",
+  "encoding": "Pengodean nama file",
+  "trash": "Hapus arsip",
+
+  "files": "File",
+  "actions": "Tindakan",
+  "columns": "Kolom",
+  "name": "Nama",
+  "folder": "Folder",
+  "size": "Ukuran",
+  "packedSize": "Terkompresi",
+  "packedShare": "{size} ({share})",
+  "modified": "Diubah",
+  "kind": "Jenis",
+  "method": "Metode",
+  "checksum": "Checksum",
+  "linkTarget": "Menaut ke",
+  "format": "Format",
+  "fileCount": "File",
+  "folderCount": "Folder",
+  "encryption": "Enkripsi",
+  "notEncrypted": "Tidak ada",
+  "contentEncrypted": "Isinya saja, tanpa nama",
+  "namesEncrypted": "Isi dan nama",
+  "solid": "Blok solid",
+  "encodingName": "Nama file",
+  "volumes": "Bagian",
+
+  "found": {
+    "other": "{count} hasil untuk “{query}”"
+  },
+  "foundOfKind": {
+    "other": "{kind}: {count} hasil untuk “{query}”"
+  },
+  "allOfKind": {
+    "other": "{kind}: {count} file di seluruh arsip"
+  },
+  "where": "Tempat mencari",
+  "wholeArchive": "Seluruh arsip",
+  "showAll": "Tampilkan semua file",
+  "nothingFound": "Tidak ada yang ditemukan",
+  "nothingFoundHint": "Sebagian nama saja sudah cukup. Tanda * mewakili karakter apa pun, seperti pada *.jpg.",
+  "emptyArchive": "Arsip ini kosong",
+  "emptyFolder": "Folder ini kosong",
+  "emptyHint": "Jatuhkan file ke sini untuk menambahkannya.",
+
+  "open": "Buka",
+  "showInItsFolder": "Tampilkan di foldernya",
+  "rename": "Ganti nama",
+  "delete": "Hapus",
+  "newName": "Nama baru",
+  "name_empty": "Masukkan nama",
+  "name_slash": "Nama tidak boleh berisi / atau \\",
+  "name_reserved": "Nama ini dipakai oleh sistem",
+  "name_taken": "Sudah ada yang memakai nama ini",
+
+  "extractTo": "Ekstrak ke",
+  "chooseDestination": "Ekstrak ke",
+  "besideArchive": "Di samping arsip",
+  "newFolder": "Folder baru",
+  "noFolder": "Tidak ada",
+  "folder_smart": "Jika perlu",
+  "folder_smart_note": "Kecuali file sudah berada dalam satu folder",
+  "folder_always": "Selalu",
+  "folder_always_note": "Dengan nama arsip",
+  "folder_never": "Tidak pernah",
+  "folder_never_note": "File langsung masuk ke tempat tujuan",
+  "extractAll": "Ekstrak semua",
+  "extractFiles": {
+    "other": "Ekstrak {count} file"
+  },
+  "extractFolders": {
+    "other": "Ekstrak {count} folder"
+  },
+
+  "dropFiles": {
+    "other": "Tambahkan {count} file ke {folder}"
+  },
+  "dropArchives": {
+    "other": "Buka {count} arsip, atau tambahkan ke arsip ini"
+  },
+  "cannotEdit": "Arsip jenis ini tidak bisa diubah",
+  "droppedQuestion": {
+    "other": "Buka {count} arsip, atau tambahkan ke arsip ini?"
+  },
+  "droppedHint": "Jika ditambahkan, file akan masuk ke {folder}.",
+  "openDropped": "Buka",
+  "isProgram": "{name} adalah program",
+  "isKind": "{type}, berakhiran {end}",
+  "isDisguised": "Namanya tampak seperti dokumen, padahal berakhiran {end}. Ini tipuan yang umum.",
+  "programHint": "Jalankan hanya jika Anda memercayai asalnya. Kebanyakan program juga memerlukan file di sekitarnya, jadi lebih baik ekstrak semuanya dulu.",
+  "extractEverything": "Ekstrak semuanya",
+  "runAnyway": "Tetap jalankan",
+
+  "namesReadAs": "Nama file dibaca sebagai {encoding}.",
+  "change": "Ubah",
+  "encodingQuestion": "Baris mana yang bisa Anda baca?",
+  "otherEncoding": "Pengodean lain",
+  "entryChanged": "{name} telah diubah di program lain.",
+  "entriesChanged": {
+    "other": "{count} file telah diubah di program lain."
+  },
+  "saveEntry": "Simpan ke arsip",
+
+  "deleteFile": "Hapus {name}?",
+  "deleteFolder": "Hapus folder {name}?",
+  "deleteMany": {
+    "other": "Hapus {count} item?"
+  },
+  "deleteForever": "Yang sudah dihapus dari arsip tidak bisa dikembalikan.",
+  "deleteFiles": {
+    "other": "Hapus {count} file"
+  },
+  "trashQuestion": "Hapus {name}?",
+  "trashHint": "Arsip dipindahkan ke Tempat Sampah, dan bisa Anda ambil kembali dari sana.",
+  "trashConfirm": "Pindahkan ke Tempat Sampah",
+  "saveComment": "Simpan komentar",
+
+  "preview_too-big": "File ini terlalu besar untuk pratinjau. Klik ganda untuk membukanya.",
+  "preview_unknown-type": "Tidak ada pratinjau untuk jenis file ini.",
+  "preview_encrypted": "Isinya terenkripsi, jadi tidak ada pratinjau.",
+  "preview_solid": "Pratinjau akan lama karena semua yang ada sebelum file ini harus diekstrak dulu. Klik ganda untuk membukanya.",
+  "folders": "Folder",
+  "showFolders": "Tampilkan folder",
+  "view": "Tampilan",
+  "asList": "Daftar",
+  "asPictures": "Gambar",
+  "copy": "Salin",
+  "copyNames": { "other": "Salin nama" },
+  "namesCopied": {
+    "other": "{count} nama disalin"
+  },
+  "paste": "Tempel file yang disalin",
+  "nothingToPaste": "Belum ada file yang disalin",
+  "setPassword": "Atur kata sandi",
+  "changePassword": "Ubah kata sandi",
+  "removePassword": "Hapus kata sandi",
+  "passwordHint": "Semua file dienkripsi ulang, jadi arsip besar butuh waktu cukup lama.",
+  "cannotEditInside": "Arsip yang berada di dalam arsip lain tidak bisa diubah"
+}

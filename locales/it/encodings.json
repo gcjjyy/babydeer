@@ -1,0 +1,22 @@
+{
+  "withCode": "{name} ({code})",
+  "unicode": "Unicode",
+  "korean": "Coreano",
+  "japanese": "Giapponese",
+  "simplifiedChinese": "Cinese semplificato",
+  "traditionalChinese": "Cinese tradizionale",
+  "western": "Europa occidentale",
+  "central": "Europa centrale",
+  "nordic": "Nordico",
+  "icelandic": "Islandese",
+  "baltic": "Baltico",
+  "portuguese": "Portoghese",
+  "canadianFrench": "Francese canadese",
+  "cyrillic": "Cirillico",
+  "greek": "Greco",
+  "turkish": "Turco",
+  "hebrew": "Ebraico",
+  "arabic": "Arabo",
+  "thai": "Thailandese",
+  "vietnamese": "Vietnamita"
+}

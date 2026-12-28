@@ -1,0 +1,70 @@
+# Settings of `cargo deny check`, which runs on every push and once a week.
+
+[graph]
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+]
+
+[advisories]
+# Only crates we chose ourselves: we cannot replace what they build upon.
+unmaintained = "workspace"
+
+[licenses]
+# BabyDeer is MIT licensed and must stay free to use in any program, so there is
+# no copyleft here. MPL-2.0 covers single files and is allowed where named.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "bzip2-1.0.6",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+exceptions = [
+    { crate = "webpki-root-certs", allow = ["CDLA-Permissive-2.0"] },
+    { crate = "option-ext", allow = ["MPL-2.0"] },
+    # The style engine of the desktop app, unmodified.
+    { crate = "cssparser", allow = ["MPL-2.0"] },
+    { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+    { crate = "dtoa-short", allow = ["MPL-2.0"] },
+    { crate = "selectors", allow = ["MPL-2.0"] },
+]
+unused-allowed-license = "allow"
+unused-license-exception = "allow"
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    # One implementation per method, and C only where the comment in Cargo.toml
+    # says so. If one of these appears, a dependency changed its default features.
+    { crate = "bzip2-sys", reason = "bzip2 uses libbz2-rs-sys" },
+    { crate = "libz-sys", reason = "flate2 uses zlib-rs" },
+    { crate = "libz-ng-sys", reason = "flate2 uses zlib-rs" },
+    { crate = "liblzma-sys", reason = "use lzma-rust2" },
+    { crate = "lzma-sys", reason = "use lzma-rust2" },
+    { crate = "openssl-sys", reason = "the updater uses rustls with ring" },
+    { crate = "aws-lc-sys", reason = "the updater uses rustls with ring" },
+    # Only the opt-in updater uses the network.
+    { crate = "reqwest", wrappers = ["tauri-plugin-updater"] },
+    { crate = "hyper", wrappers = ["hyper-util", "hyper-rustls", "reqwest"] },
+    { crate = "ureq", reason = "use the existing updater" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

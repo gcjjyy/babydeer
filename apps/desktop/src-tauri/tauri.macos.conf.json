@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.13.1",
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "macOS": {
+      "minimumSystemVersion": "13.3",
+      "signingIdentity": "-",
+      "entitlements": "macos/Entitlements.plist",
+      "infoPlist": "../../../crates/babydeer-platform/resources/macos/Info.plist"
+    }
+  }
+}

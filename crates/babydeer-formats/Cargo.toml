@@ -1,0 +1,28 @@
+[package]
+name = "babydeer-formats"
+description = "All archive formats supported by Baby Deer in one engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+babydeer-core.workspace = true
+babydeer-7z.workspace = true
+babydeer-alz.workspace = true
+babydeer-egg.workspace = true
+babydeer-images.workspace = true
+babydeer-legacy.workspace = true
+babydeer-packages.workspace = true
+babydeer-rar.workspace = true
+babydeer-unix.workspace = true
+babydeer-zip.workspace = true
+
+[dev-dependencies]
+babydeer-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+{
+  "bytes": "{value} B",
+  "kilobytes": "{value} KB",
+  "megabytes": "{value} MB",
+  "gigabytes": "{value} GB",
+  "terabytes": "{value} TB",
+  "petabytes": "{value} PB",
+  "perSecond": "{size}/秒",
+  "seconds": { "other": "{count} 秒" },
+  "minutes": { "other": "{count} 分鐘" },
+  "fullHours": { "other": "{count} 小時" },
+  "hours": {
+    "other": "{count} 小時 {minutes} 分鐘"
+  },
+  "secondsLeft": {
+    "other": "剩下 {count} 秒"
+  },
+  "minutesLeft": {
+    "other": "剩下 {count} 分鐘"
+  },
+  "hoursLeft": {
+    "other": "剩下 {count} 小時 {minutes} 分鐘"
+  }
+}

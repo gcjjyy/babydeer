@@ -1,0 +1,16 @@
+{
+  "open": "Відкрити в Baby Deer",
+  "extract-here": "Видобути сюди",
+  "extract-smart": "Розумне розпакування",
+  "extract-folder": "Видобути в «{name}»",
+  "extract-to": "Видобути в…",
+  "test": "Перевірити архів",
+  "convert": "Перетворити…",
+  "compress": "Стиснути…",
+  "compress-zip": "Стиснути в «{name}»",
+  "compress-7z": "Стиснути в «{name}»",
+  "compress-each": "Стиснути кожен файл окремо",
+  "compress-preset": "Стиснути: {name}",
+  "checksums": "Контрольні суми",
+  "example": "Літо"
+}

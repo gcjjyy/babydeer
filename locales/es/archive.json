@@ -1,0 +1,180 @@
+{
+  "opening": "Abriendo…",
+  "namesHidden": "Los nombres de los archivos también están cifrados: podrás verlos al desbloquear.",
+  "openAnother": "Abrir otro archivo comprimido",
+
+  "filters": "Filtros de búsqueda",
+  "contains": "Contiene texto",
+  "minSize": "Tamaño mínimo",
+  "maxSize": "Tamaño máximo",
+  "modifiedFrom": "Modificado desde",
+  "modifiedTo": "Modificado hasta",
+  "moreResults": "Ver más resultados",
+  "searchSkipped": "Archivos omitidos: {count}",
+  "previewClipped": "Solo se muestra el inicio del archivo.",
+  "previewText": "Vista previa de texto",
+  "sizeUnit": "Unidad de tamaño",
+  "search": "Buscar",
+  "add": "Agregar",
+  "addFiles": "Agregar archivos",
+  "addFolder": "Agregar carpeta",
+  "createFolder": "Nueva carpeta",
+  "newFolderName": "Nueva carpeta",
+
+  "preview": "Vista previa",
+  "test": "Comprobar",
+  "convert": "Convertir",
+  "repair": "Reparar",
+  "information": "Información",
+  "comment": "Comentario",
+  "encoding": "Codificación de los nombres",
+  "trash": "Eliminar archivo comprimido",
+
+  "files": "Archivos",
+  "actions": "Acciones",
+  "columns": "Columnas",
+  "name": "Nombre",
+  "folder": "Carpeta",
+  "size": "Tamaño",
+  "packedSize": "Comprimido",
+  "packedShare": "{size} ({share})",
+  "modified": "Modificado",
+  "kind": "Tipo",
+  "method": "Método",
+  "checksum": "Suma verif.",
+  "linkTarget": "Enlace a",
+  "format": "Formato",
+  "fileCount": "Archivos",
+  "folderCount": "Carpetas",
+  "encryption": "Cifrado",
+  "notEncrypted": "Ninguno",
+  "contentEncrypted": "El contenido, pero no los nombres",
+  "namesEncrypted": "Contenido y nombres",
+  "solid": "Bloque sólido",
+  "encodingName": "Nombres de archivo",
+  "volumes": "Partes",
+
+  "found": {
+    "one": "{count} resultado para «{query}»",
+    "other": "{count} resultados para «{query}»"
+  },
+  "foundOfKind": {
+    "one": "{kind}: {count} resultado para «{query}»",
+    "other": "{kind}: {count} resultados para «{query}»"
+  },
+  "allOfKind": {
+    "one": "{kind}: {count} archivo en todo el archivo comprimido",
+    "other": "{kind}: {count} archivos en todo el archivo comprimido"
+  },
+  "where": "Dónde buscar",
+  "wholeArchive": "Todo el archivo comprimido",
+  "showAll": "Mostrar todos los archivos",
+  "nothingFound": "No se encontró nada",
+  "nothingFoundHint": "Basta con una parte del nombre. El * vale por cualquier texto, como en *.jpg.",
+  "emptyArchive": "Este archivo comprimido está vacío",
+  "emptyFolder": "Esta carpeta está vacía",
+  "emptyHint": "Suelta aquí archivos para agregarlos.",
+
+  "open": "Abrir",
+  "showInItsFolder": "Mostrar en su carpeta",
+  "rename": "Cambiar nombre",
+  "delete": "Eliminar",
+  "newName": "Nuevo nombre",
+  "name_empty": "Escribe un nombre",
+  "name_slash": "El nombre no puede contener / ni \\",
+  "name_reserved": "El sistema se reserva este nombre",
+  "name_taken": "Ya hay algo con este nombre",
+
+  "extractTo": "Extraer en",
+  "chooseDestination": "Extraer en",
+  "besideArchive": "Junto al archivo comprimido",
+  "newFolder": "Nueva carpeta",
+  "noFolder": "Ninguna",
+  "folder_smart": "Si hace falta",
+  "folder_smart_note": "Salvo si los archivos ya están en una sola carpeta",
+  "folder_always": "Siempre",
+  "folder_always_note": "Con el nombre del archivo comprimido",
+  "folder_never": "Nunca",
+  "folder_never_note": "Los archivos van directamente al destino",
+  "extractAll": "Extraer todo",
+  "extractFiles": {
+    "one": "Extraer {count} archivo",
+    "other": "Extraer {count} archivos"
+  },
+  "extractFolders": {
+    "one": "Extraer {count} carpeta",
+    "other": "Extraer {count} carpetas"
+  },
+
+  "dropFiles": {
+    "one": "Agregar {count} archivo a {folder}",
+    "other": "Agregar {count} archivos a {folder}"
+  },
+  "dropArchives": {
+    "one": "Abrir el archivo comprimido o agregarlo a este",
+    "other": "Abrir {count} archivos comprimidos o agregarlos a este"
+  },
+  "cannotEdit": "Este tipo de archivo comprimido no se puede modificar",
+  "droppedQuestion": {
+    "one": "¿Abrir el archivo comprimido o agregarlo a este?",
+    "other": "¿Abrir los {count} archivos comprimidos o agregarlos a este?"
+  },
+  "droppedHint": "Al agregar, los archivos se guardan en {folder}.",
+  "openDropped": "Abrir",
+  "isProgram": "{name} es un programa",
+  "isKind": "{type}, termina en {end}",
+  "isDisguised": "El nombre parece el de un documento, pero termina en {end}. Es un truco habitual.",
+  "programHint": "Ejecútalo solo si confías en su origen. La mayoría de los programas necesitan además los archivos que tienen al lado, así que es mejor extraer todo primero.",
+  "extractEverything": "Extraer todo",
+  "runAnyway": "Ejecutar igualmente",
+
+  "namesReadAs": "Los nombres de archivo se leyeron como {encoding}.",
+  "change": "Cambiar",
+  "encodingQuestion": "¿Qué línea se lee bien?",
+  "otherEncoding": "Otra codificación",
+  "entryChanged": "{name} se modificó en otro programa.",
+  "entriesChanged": {
+    "one": "{count} archivo se modificó en otro programa.",
+    "other": "{count} archivos se modificaron en otros programas."
+  },
+  "saveEntry": "Guardar en el archivo comprimido",
+
+  "deleteFile": "¿Eliminar {name}?",
+  "deleteFolder": "¿Eliminar la carpeta {name}?",
+  "deleteMany": {
+    "one": "¿Eliminar {count} elemento?",
+    "other": "¿Eliminar {count} elementos?"
+  },
+  "deleteForever": "Lo que se elimina de un archivo comprimido no se puede recuperar.",
+  "deleteFiles": {
+    "one": "Eliminar {count} archivo",
+    "other": "Eliminar {count} archivos"
+  },
+  "trashQuestion": "¿Eliminar {name}?",
+  "trashHint": "El archivo comprimido se mueve a la papelera, de donde puedes recuperarlo.",
+  "trashConfirm": "Mover a la papelera",
+  "saveComment": "Guardar comentario",
+
+  "preview_too-big": "Este archivo es demasiado grande para la vista previa. Con doble clic se abre.",
+  "preview_unknown-type": "No hay vista previa para este tipo de archivo.",
+  "preview_encrypted": "El contenido está cifrado, así que no hay vista previa.",
+  "preview_solid": "La vista previa tardaría mucho, porque hay que descomprimir todo lo anterior a este archivo. Con doble clic se abre.",
+  "folders": "Carpetas",
+  "showFolders": "Mostrar carpetas",
+  "view": "Vista",
+  "asList": "Lista",
+  "asPictures": "Imágenes",
+  "copy": "Copiar",
+  "copyNames": { "one": "Copiar nombre", "other": "Copiar nombres" },
+  "namesCopied": {
+    "one": "{count} nombre copiado",
+    "other": "{count} nombres copiados"
+  },
+  "paste": "Pegar archivos copiados",
+  "nothingToPaste": "Todavía no se han copiado archivos",
+  "setPassword": "Poner contraseña",
+  "changePassword": "Cambiar contraseña",
+  "removePassword": "Quitar contraseña",
+  "passwordHint": "Todos los archivos se vuelven a cifrar, así que con un archivo comprimido grande tarda un rato.",
+  "cannotEditInside": "Un archivo comprimido que está dentro de otro no se puede modificar"
+}

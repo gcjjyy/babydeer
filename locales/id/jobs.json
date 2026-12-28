@@ -1,0 +1,161 @@
+{
+  "queue": "Antrean tugas",
+  "queueAdd": "Tambahkan ke antrean",
+  "queueStart": "Mulai antrean",
+  "queueEmpty": "Letakkan file di sini atau tambahkan di atas. Setiap file atau folder menjadi tugas terpisah.",
+  "operation": "Tindakan",
+  "history": "Riwayat jendela ini",
+  "historyClear": "Hapus riwayat",
+  "done": "Selesai",
+  "failed": "Gagal",
+  "retryFailed": "Coba lagi tugas yang gagal",
+  "powerAfter": "Jika semua berhasil",
+  "powerNone": "Tidak melakukan apa pun",
+  "powerSleep": "Tidur",
+  "powerShutdown": "Matikan",
+  "powerSleepConfirm": "Semua tugas selesai. Alihkan komputer ini ke mode tidur sekarang?",
+  "powerShutdownConfirm": "Semua tugas selesai. Matikan komputer ini sekarang? Simpan pekerjaan Anda di aplikasi lain terlebih dahulu.",
+  "extract": "Mengekstrak",
+  "create": "Mengompres",
+  "add": "Menambahkan",
+  "delete": "Menghapus",
+  "save": "Menyimpan",
+  "test": "Menguji",
+  "convert": "Mengonversi",
+  "repair": "Memperbaiki",
+  "hash": "Menghitung checksum",
+  "hash-entries": "Menghitung checksum",
+  "verify": "Memeriksa file",
+  "copy": "Menyalin",
+
+  "timeLeft": "Sisa waktu",
+  "speed": "Kecepatan",
+  "paused": "Dijeda",
+  "pause": "Jeda",
+  "resume": "Lanjutkan",
+  "filesDone": {
+    "other": "{done} dari {count} item"
+  },
+  "sizeDone": "{done} dari {total}",
+  "windowTitle": "{percent} – {name}",
+
+  "cancelled": "Dibatalkan",
+  "extractedBefore": {
+    "other": "{count} file sudah diekstrak sebelumnya dan masih ada di sana."
+  },
+  "extracted": {
+    "other": "{count} file diekstrak ke {folder}"
+  },
+  "extractedFrom": {
+    "other": "{count} file diekstrak dari {archives} arsip"
+  },
+  "created": {
+    "other": "{count} file dikompres"
+  },
+  "createdEach": {
+    "other": "{count} arsip dibuat"
+  },
+  "tested": {
+    "other": "{count} file diuji, tidak ada kerusakan"
+  },
+  "converted": {
+    "other": "{count} arsip dikonversi"
+  },
+  "repaired": {
+    "other": "{count} file diselamatkan"
+  },
+  "hashed": {
+    "other": "Checksum {count} file sudah dihitung"
+  },
+  "verified": {
+    "other": "{count} file diperiksa, semuanya sesuai"
+  },
+  "copied": { "other": "{count} file disalin" },
+  "copiedHint": "Sekarang tempel ke folder mana saja.",
+  "added": { "other": "{count} file ditambahkan" },
+  "deleted": {
+    "other": "{count} file dihapus"
+  },
+  "renamed": "Nama diganti menjadi {name}",
+  "folderCreated": "{name} dibuat",
+  "commentSaved": "Komentar disimpan",
+  "passwordSaved": "Disimpan dengan kata sandi baru",
+  "passwordRemoved": "Kata sandi dihapus",
+  "updated": "{name} disimpan ke arsip",
+  "updatedMany": {
+    "other": "{count} file disimpan ke arsip"
+  },
+  "sizeAndTime": "{size} dalam {time}",
+  "smaller": "{size}, {percent} lebih kecil",
+  "savedAs": "Disimpan sebagai {name}",
+  "showInFolder": "Tampilkan di folder",
+
+  "parts": "{done}, {failed}",
+  "partExtracted": {
+    "other": "{count} file diekstrak"
+  },
+  "partDamaged": {
+    "other": "{count} rusak"
+  },
+  "partFailed": { "other": "{count} gagal" },
+  "partUndone": { "other": "{count} gagal" },
+  "partCompressed": {
+    "other": "{count} file dikompres"
+  },
+  "partUnread": {
+    "other": "{count} tidak bisa dibaca"
+  },
+  "partRescued": {
+    "other": "{count} file diselamatkan"
+  },
+  "partLost": { "other": "{count} hilang" },
+  "partConverted": {
+    "other": "{count} arsip dikonversi"
+  },
+  "partHashed": { "other": "{count} file selesai" },
+  "partCopied": {
+    "other": "{count} file disalin"
+  },
+  "moreProblems": { "other": "dan {count} lagi" },
+  "noneExtracted": "Tidak ada file yang bisa diekstrak",
+  "testDamaged": {
+    "other": "{count} file rusak"
+  },
+  "testFailed": {
+    "other": "{count} file tidak bisa diuji"
+  },
+  "verifyFailed": {
+    "other": "{count} file tidak sesuai"
+  },
+
+  "copyDetails": "Salin rincian",
+  "detailsCopied": "Disalin",
+  "tryAgain": "Coba lagi",
+  "chooseOtherFolder": "Pilih folder lain",
+  "repairArchive": "Perbaiki arsip",
+
+  "conflictTitle": "{name} sudah ada di sini",
+  "outputExists": "{name} sudah ada",
+  "outputExistsHint": "Ukurannya {size}, bertanggal {date}.",
+  "conflictExisting": "Di folder",
+  "conflictIncoming": "Di arsip",
+  "newer": "lebih baru",
+  "sameTime": "tanggal sama",
+  "unknownDate": "Tanggal tidak diketahui",
+  "keepBoth": "Simpan keduanya",
+  "replace": "Ganti",
+  "skip": "Lewati",
+  "forAll": "Lakukan hal yang sama untuk semua file lain",
+  "stop": "Hentikan",
+  "stopQuestion": "Hentikan proses dan tutup jendela?",
+  "stopHint": "{name} belum selesai.",
+  "stopAndClose": "Hentikan dan tutup",
+  "goOn": "Lanjutkan",
+
+  "passwordTitle": "{name} terkunci",
+  "password": "Kata sandi",
+  "passwordWrong": "Kata sandi ini salah. Periksa huruf kapital dan bahasa papan ketik.",
+  "rememberPassword": "Ingat kata sandi ini",
+  "skipArchive": "Lewati arsip ini",
+  "unlock": "Buka kunci"
+}

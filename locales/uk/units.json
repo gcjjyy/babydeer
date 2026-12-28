@@ -1,0 +1,51 @@
+{
+  "bytes": "{value} Б",
+  "kilobytes": "{value} КБ",
+  "megabytes": "{value} МБ",
+  "gigabytes": "{value} ГБ",
+  "terabytes": "{value} ТБ",
+  "petabytes": "{value} ПБ",
+  "perSecond": "{size}/с",
+  "seconds": {
+    "one": "{count} секунда",
+    "few": "{count} секунди",
+    "many": "{count} секунд",
+    "other": "{count} секунди"
+  },
+  "minutes": {
+    "one": "{count} хвилина",
+    "few": "{count} хвилини",
+    "many": "{count} хвилин",
+    "other": "{count} хвилини"
+  },
+  "fullHours": {
+    "one": "{count} година",
+    "few": "{count} години",
+    "many": "{count} годин",
+    "other": "{count} години"
+  },
+  "hours": {
+    "one": "{count} година {minutes} хв",
+    "few": "{count} години {minutes} хв",
+    "many": "{count} годин {minutes} хв",
+    "other": "{count} години {minutes} хв"
+  },
+  "secondsLeft": {
+    "one": "залишилася {count} секунда",
+    "few": "залишилося {count} секунди",
+    "many": "залишилося {count} секунд",
+    "other": "залишилося {count} секунди"
+  },
+  "minutesLeft": {
+    "one": "залишилася {count} хвилина",
+    "few": "залишилося {count} хвилини",
+    "many": "залишилося {count} хвилин",
+    "other": "залишилося {count} хвилини"
+  },
+  "hoursLeft": {
+    "one": "залишилася {count} година {minutes} хв",
+    "few": "залишилося {count} години {minutes} хв",
+    "many": "залишилося {count} годин {minutes} хв",
+    "other": "залишилося {count} години {minutes} хв"
+  }
+}
