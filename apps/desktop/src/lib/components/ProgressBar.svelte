@@ -17,6 +17,7 @@ A continuous bar for measured progress, or a moving marker while the total is un
   }
   let { label, done, paused = false, stopped = false, fawn = false }: Props = $props();
 
+  const glide = $derived(!paused && !stopped && done !== null && done > 0);
   const mood = $derived.by((): Mood => {
     if (stopped) return "sad";
     if (done === 1) return "happy";
@@ -28,12 +29,14 @@ A continuous bar for measured progress, or a moving marker while the total is un
   <div class="way">
     <!-- Without a total there is no place to be at. -->
     {#if done !== null}
-      <div class="fawn" style:inset-inline-start="{done * 100}%"><Fawn pose="face" {mood} /></div>
+      <div class={["walker slide", { glide }]} style:--offset="{done * 100}%">
+        <div class="face"><Fawn pose="face" {mood} /></div>
+      </div>
     {/if}
   </div>
 {/if}
 <div
-  class={["track", { paused, stopped, complete: done === 1 }]}
+  class={["track", { paused, stopped }]}
   role="progressbar"
   aria-label={label}
   aria-valuemin="0"
@@ -41,24 +44,31 @@ A continuous bar for measured progress, or a moving marker while the total is un
   aria-valuenow={done === null ? undefined : done * 100}
   aria-valuetext={done === null ? undefined : formatPercent(done)}
 >
-  <div class={["fill", { unknown: done === null }]} style:width="{(done ?? 0.28) * 100}%"></div>
+  {#if done === null}
+    <div class="fill unknown"></div>
+  {:else}
+    <div class={["fill slide", { glide }]} style:--offset="{(done - 1) * 100}%"></div>
+  {/if}
 </div>
 
 <style>
-  /* As wide as the places the middle of the fawn can be at. */
   .way {
+    --face: 48px;
     position: relative;
     height: 32px;
-    margin-inline: calc(var(--margin) + 24px);
+    margin-inline: var(--margin);
+    overflow-x: clip;
   }
 
-  /* Its chin is behind the bar. */
-  .fawn {
+  /* The walker is as wide as the distance the face can travel. */
+  .walker {
     position: absolute;
     bottom: -4px;
-    width: 48px;
-    margin-inline-start: -24px;
-    transition: inset-inline-start var(--quick) linear;
+    inset-inline: 0 var(--face);
+  }
+
+  .face {
+    width: var(--face);
   }
 
   .track {
@@ -74,15 +84,21 @@ A continuous bar for measured progress, or a moving marker while the total is un
     height: 100%;
     border-radius: inherit;
     background: var(--forest);
-    transition: width var(--quick) linear;
+  }
+
+  /* Slide a full bar through the track to keep its rounded end without
+     laying out the bar or the face on every frame. */
+  .slide {
+    transform: translateX(var(--offset));
+    transition: none;
+  }
+
+  :global([dir="rtl"]) .slide {
+    transform: translateX(calc(-1 * var(--offset)));
   }
 
   .paused .fill {
     background: var(--ink-soft);
-  }
-
-  .complete .fill {
-    transition: none;
   }
 
   .stopped .fill {
@@ -90,13 +106,21 @@ A continuous bar for measured progress, or a moving marker while the total is un
   }
 
   .unknown {
-    position: relative;
-    inset-inline-start: 36%;
+    width: 28%;
+    margin-inline: auto;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .glide {
+      transition: transform var(--quick) linear;
+    }
+
     .unknown {
       animation: travel 1.5s ease-in-out infinite alternate;
+    }
+
+    :global([dir="rtl"]) .unknown {
+      animation-direction: alternate-reverse;
     }
 
     .paused .unknown,
@@ -106,11 +130,12 @@ A continuous bar for measured progress, or a moving marker while the total is un
   }
 
   @keyframes travel {
+    /* 36% of the track on either side of the 28% marker. */
     from {
-      inset-inline-start: 0;
+      transform: translateX(calc(-100% * 36 / 28));
     }
     to {
-      inset-inline-start: 72%;
+      transform: translateX(calc(100% * 36 / 28));
     }
   }
 
