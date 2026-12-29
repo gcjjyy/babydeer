@@ -40,8 +40,6 @@ pub(crate) enum Mode {
     Audio,
     /// 2048 bytes in each sector.
     Data,
-    /// A CDSpace record with a tag in front of each sector.
-    Lcd,
     /// Sectors have either form.
     Mode2,
 }
@@ -73,7 +71,7 @@ impl Run {
         // No disc has more sectors, and the numbers of bytes stay far from overflowing.
         const MOST: u64 = u32::MAX as u64;
         (self.first, self.count) = (self.first.min(MOST), self.count.min(MOST));
-        if matches!(self.mode, Mode::Audio | Mode::Lcd) {
+        if self.mode == Mode::Audio {
             return Ok(());
         }
         let head = self.file.read_up_to_at(self.at, HEAD)?;
@@ -236,21 +234,10 @@ impl Source for View {
             .min(MOST_AT_ONCE);
         // Not beyond the last part, because that can be the end of the file.
         let raw_len = (count - 1) * run.sector_len + part_len;
-        // Include the first LCD tag as well as those between sectors.
-        let tag = u64::from(run.mode == Mode::Lcd);
-        let raw = run
-            .file
-            .read_up_to_at(start.saturating_sub(tag), (raw_len + tag) as usize)?;
+        let raw = run.file.read_up_to_at(start, raw_len as usize)?;
         let mut done = 0;
         let mut within = within as usize;
         for sector in raw.chunks(run.sector_len as usize) {
-            let sector = if run.mode == Mode::Lcd {
-                sector.strip_prefix(super::lcd::MARKER).ok_or_else(|| {
-                    Error::unsupported_method("unsupported CDSpace LCD sector encoding")
-                })?
-            } else {
-                sector
-            };
             let data = sector.part(within, part_len as usize - within);
             let n = data.len().min(wanted - done);
             buf[done..done + n].copy_from_slice(&data[..n]);

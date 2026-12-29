@@ -38,7 +38,7 @@ use babydeer_core::{
 };
 use flate2::read::ZlibDecoder;
 
-use super::volumes::Names;
+use super::{split, volumes::Names};
 use crate::fields::Fields;
 
 pub(super) const MAGIC: &[u8] = b"IsZ!";
@@ -59,12 +59,25 @@ fn plain(mut table: Vec<u8>) -> Vec<u8> {
     table
 }
 
+/// The beginning of a plain ISO part can be arbitrary file contents, including
+/// the four magic bytes. Check the header size, version and geometry as well.
+pub(super) fn is_header(head: &[u8]) -> bool {
+    head.starts_with(MAGIC)
+        && head.byte(4) >= 47
+        && head.byte(5) == 1
+        && head.u16_le(10) != 0
+        && head.u32_le(12) != 0
+}
+
 /// The volume to open instead of a later one.
 pub(super) fn first_volume(path: &Path) -> Option<PathBuf> {
     let mut head = [0; HEADER_LEN];
     let mut file = std::fs::File::open(path).ok()?;
     file.read_exact(&mut head).ok()?;
-    if !head.starts_with(MAGIC) || head[34] == 0 {
+    if !head.starts_with(MAGIC)
+        || head[34] == 0
+        || split::number(path).is_some() && !is_header(&head)
+    {
         return None;
     }
     NAMES.first(path)

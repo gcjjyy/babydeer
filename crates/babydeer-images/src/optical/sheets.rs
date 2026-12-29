@@ -33,7 +33,11 @@ use babydeer_core::{
     source::{FileSource, SharedSource, SourceExt, is_same_file},
 };
 
-use super::sectors::{LEAD, Mode, Run};
+use super::{
+    lcd,
+    sectors::{LEAD, Mode, Run},
+    split,
+};
 use crate::fields::{Fields, utf16_be};
 
 const LARGEST_SHEET: u64 = 1 << 20;
@@ -88,7 +92,7 @@ impl Kind {
         match self {
             Kind::Cue => &["bin", "img", "iso"],
             Kind::Ccd => &["img"],
-            Kind::Mds => &["mdf"],
+            Kind::Mds => &["mdf", "i00"],
         }
     }
 }
@@ -100,6 +104,32 @@ struct Folder<'a> {
 }
 
 impl Folder<'_> {
+    /// An explicit companion of a CD image. Do not search for other files
+    /// with the same stem when a recording has gone missing.
+    fn wave(&self, name: &str) -> Result<SharedSource> {
+        let name = name.rsplit(['/', '\\']).next().unwrap_or_default();
+        let path = Path::new(name);
+        if path.file_name().is_none_or(|n| n != name)
+            || !path
+                .extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("wav"))
+        {
+            return Err(Error::unsupported_method("expected a WAVE companion file"));
+        }
+        let path = self
+            .find(&[name.to_owned()])
+            .filter(|p| !p.is_symlink())
+            .ok_or_else(|| {
+                Error::new(
+                    babydeer_core::ErrorCode::MissingVolume,
+                    format!("missing WAVE track: {name}"),
+                )
+            })?;
+        // The original WAV may have more than PCM (tags, cover art). It
+        // should not be deleted as one of the archive's volumes.
+        wave_data(&FileSource::shared(&path)?)
+    }
+
     /// A file with one of the names, preferring the first one. The case of the letters is
     /// often different; the result has the name that the file really has.
     fn find(&self, names: &[String]) -> Option<PathBuf> {
@@ -125,16 +155,35 @@ impl Folder<'_> {
     }
 
     /// The image that a sheet speaks of.
-    fn image(&mut self, name: Option<&str>, kind: Kind) -> Result<SharedSource> {
+    fn image(
+        &mut self,
+        name: Option<&str>,
+        kind: Kind,
+        sectors: Option<u64>,
+    ) -> Result<SharedSource> {
         let mut names = Vec::new();
         // Only the name counts, not the folder on the computer of the author.
         let stated = name.and_then(|name| name.rsplit(['/', '\\']).next());
-        names.extend(
-            stated
-                .filter(|n| !n.is_empty() && *n != "*.mdf")
-                .map(str::to_owned),
-        );
-        let stem = self.input.name.rsplit_once('.').map_or("", |name| name.0);
+        let stem = self
+            .input
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .unwrap_or_default()
+            .to_string_lossy();
+        if let Some(name) = stated.filter(|n| !n.is_empty()) {
+            if let Some(extension) = name.strip_prefix("*.") {
+                if kind
+                    .images()
+                    .iter()
+                    .any(|e| extension.eq_ignore_ascii_case(e))
+                {
+                    names.push(format!("{stem}.{extension}"));
+                }
+            } else if Path::new(name).file_name().is_some_and(|n| n == name) {
+                names.push(name.to_owned());
+            }
+        }
         names.extend(kind.images().iter().map(|image| format!("{stem}.{image}")));
         let wanted = names.first().cloned().unwrap_or_default();
         let path = self.find(&names).ok_or_else(|| {
@@ -143,6 +192,11 @@ impl Folder<'_> {
                 format!("the image with the sectors is missing: {wanted}"),
             )
         })?;
+        if kind == Kind::Mds && split::number(&path).is_some() {
+            let (source, parts) = split::open(&path, None, sectors)?;
+            self.files.extend(parts);
+            return Ok(source);
+        }
         // It may be a part of something larger that has been opened already.
         let source = match &self.input.path {
             Some(own) if is_same_file(own, &path) => Arc::clone(&self.input.source),
@@ -196,7 +250,9 @@ pub(super) fn beside(input: &Input, options: &OpenOptions) -> Option<Layout> {
     let (stem, extension) = input.name.rsplit_once('.')?;
     let extension = extension.to_ascii_lowercase();
     let kinds = Kind::ALL.iter();
-    let kinds = kinds.filter(|(kind, _)| kind.images().contains(&&extension[..]));
+    let kinds = kinds.filter(|(kind, _)| {
+        kind.images().contains(&&extension[..]) || (*kind == Kind::Cue && extension == "lcd")
+    });
     let folder = Folder {
         input,
         files: Vec::new(),
@@ -277,11 +333,58 @@ struct CueTrack {
     pregap: u64,
 }
 
-struct CueFile {
+struct CueFile<'a> {
     /// `None` if the sound is in a format of its own.
     source: Option<SharedSource>,
+    wave: Option<&'a str>,
     is_swapped: bool,
     tracks: Vec<CueTrack>,
+}
+
+/// RIFF stores chunks with even padding, and may contain metadata before
+/// and after the PCM. Only expose complete stereo CD-DA sectors.
+fn wave_data(file: &SharedSource) -> Result<SharedSource> {
+    let head = file.read_vec_at(0, 12)?;
+    let end = u64::from(head.u32_le(4)) + 8;
+    if !head.starts_with(b"RIFF") || head.part(8, 4) != b"WAVE" {
+        return Err(Error::corrupt("invalid RIFF WAVE companion"));
+    }
+    if end > file.size() {
+        return Err(Error::truncated("incomplete WAVE track"));
+    }
+    let mut at = 12;
+    let mut pcm = false;
+    for _ in 0..1024 {
+        if at + 8 > end {
+            break;
+        }
+        let chunk = file.read_vec_at(at, 8)?;
+        let len = u64::from(chunk.u32_le(4));
+        at += 8;
+        if at + len > end {
+            return Err(Error::corrupt("WAVE chunk exceeds RIFF size"));
+        }
+        match chunk.part(0, 4) {
+            b"fmt " => {
+                if pcm || len < 16 || file.read_vec_at(at, 16)? != super::wav_header(0).part(20, 16)
+                {
+                    return Err(Error::unsupported_method(
+                        "expected 44.1 kHz stereo 16-bit PCM",
+                    ));
+                }
+                pcm = true;
+            }
+            b"data" => {
+                if !pcm || len == 0 || !len.is_multiple_of(2352) {
+                    return Err(Error::corrupt("invalid WAVE sector data"));
+                }
+                return file.slice(at, len);
+            }
+            _ => {}
+        }
+        at += len.next_multiple_of(2);
+    }
+    Err(Error::corrupt("missing WAVE sector data"))
 }
 
 /// The tracks, and whether some of them are missing, which is allowed if `lenient` is.
@@ -303,11 +406,12 @@ fn cue(sheet: &str, folder: &mut Folder<'_>, lenient: bool) -> Result<(Vec<Run>,
             ("FILE", [name, .., kind]) => {
                 let kind = kind.to_ascii_uppercase();
                 let source = match &kind[..] {
-                    "BINARY" | "MOTOROLA" => Some(folder.image(Some(name), Kind::Cue)?),
+                    "BINARY" | "MOTOROLA" => Some(folder.image(Some(name), Kind::Cue, None)?),
                     _ => None,
                 };
                 files.push(CueFile {
                     source,
+                    wave: (kind == "WAVE").then_some(*name),
                     is_swapped: kind == "MOTOROLA",
                     tracks: Vec::new(),
                 });
@@ -346,7 +450,7 @@ fn cue(sheet: &str, folder: &mut Folder<'_>, lenient: bool) -> Result<(Vec<Run>,
         }
     }
 
-    // Copies of music discs usually have it in FLAC or WAV files, which need no archiver.
+    // A playlist alone is not a disc image.
     if !files.is_empty() && files.iter().all(|file| file.source.is_none()) {
         return Err(Error::unsupported_format(
             "a list of music tracks that are ordinary sound files",
@@ -357,11 +461,41 @@ fn cue(sheet: &str, folder: &mut Folder<'_>, lenient: bool) -> Result<(Vec<Run>,
     // First sector on the disc of the file, plus the gaps that no file has.
     let mut base = 0;
     for file in files {
-        let Some(source) = file.source else {
+        let source = if let Some(source) = file.source {
+            if source.read_up_to_at(0, lcd::MAGIC.len())? == lcd::MAGIC {
+                let head = source.read_up_to_at(0, 4096)?;
+                let runs = lcd::tracks(&source, &head)?;
+                let ([run], [track]) = (&runs[..], &file.tracks[..]) else {
+                    return Err(Error::unsupported_format(
+                        "CUE needs a single LCD data track",
+                    ));
+                };
+                if run.mode != Mode::Data
+                    || track.mode.0 != run.sector_len
+                    || track.mode.2 == Mode::Audio
+                {
+                    return Err(Error::corrupt("CUE does not describe the LCD data track"));
+                }
+                Arc::clone(&run.file)
+            } else {
+                source
+            }
+        } else {
             if file.tracks.iter().any(|track| track.mode.2 != Mode::Audio) {
                 return Err(Error::unsupported_method("a data track in a sound file"));
             }
-            continue;
+            let Some(name) = file.wave else { continue };
+            if file.tracks.iter().any(|track| track.mode.0 != 2352) {
+                return Err(Error::unsupported_method("expected CD-DA tracks in WAVE"));
+            }
+            match folder.wave(name) {
+                Ok(source) => source,
+                Err(e) if lenient && !e.is_fatal() => {
+                    damaged = true;
+                    continue;
+                }
+                Err(e) => return Err(e),
+            }
         };
         // The position in sectors and in bytes, as tracks can have different sectors.
         let mut at = (0u64, 0u64);
@@ -456,7 +590,7 @@ fn ccd(sheet: &str, folder: &mut Folder<'_>) -> Result<Vec<Run>> {
     }
     entries.retain(|entry| (1..=99).contains(&entry.point) || entry.point == END_OF_SESSION);
     entries.sort_by_key(|entry| (entry.session, entry.sector));
-    let source = folder.image(None, Kind::Ccd)?;
+    let source = folder.image(None, Kind::Ccd, None)?;
     let mut runs: Vec<Run> = Vec::new();
     // What lies between two sessions is not in the image.
     let mut done = 0;
@@ -527,7 +661,8 @@ fn mds(sheet: &[u8], folder: &mut Folder<'_>) -> Result<Vec<Run>> {
                         utf16_be(&units.flat_map(|b| [b[1], b[0]]).collect::<Vec<u8>>())
                     }
                 };
-                image = Some(folder.image(Some(&name), Kind::Mds)?);
+                let sectors = (sheet.u16_le(20) == 1 && end > 0).then_some(end);
+                image = Some(folder.image(Some(&name), Kind::Mds, sectors)?);
             }
             let Some(image) = &image else {
                 continue;

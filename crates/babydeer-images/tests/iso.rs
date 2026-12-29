@@ -42,6 +42,114 @@ fn conformance() {
     Conformance::new(handler.unwrap(), "iso").all(300);
 }
 
+/// Plain ImgBurn parts have no header, even when a volume splits a directory or file.
+#[test]
+fn split_iso_from_first_or_later_part() {
+    let dir = tempfile::tempdir().unwrap();
+    let iso = dir.path().join("disc.iso");
+    let data = babydeer_core::testing::Rng(1).bytes(120_000);
+    create(&iso, &CreateOptions::default(), &[("사진.bin", &data)]);
+    let mut bytes = fs::read(&iso).unwrap();
+    // This is still the ISO's system area, not a compressed volume header.
+    bytes[16_383..16_387].copy_from_slice(b"IsZ!");
+    bytes[16_383 + 34] = 1;
+    let engine = engine();
+    let open = |path| engine.open(path, &OpenOptions::default(), &Ctx::default());
+    for (base, letter, size) in [("a", 'i', 16_383), ("b", 'I', 65_536)] {
+        let path = |n| dir.path().join(format!("{base}.{letter}{n:02}"));
+        let parts: Vec<_> = bytes
+            .chunks(size)
+            .enumerate()
+            .map(|(i, chunk)| {
+                let file = path(i);
+                fs::write(&file, chunk).unwrap();
+                file
+            })
+            .collect();
+        let extra = path(parts.len());
+        fs::write(&extra, [0; 2048]).unwrap();
+        for i in [0, 1, parts.len() - 1] {
+            let mut archive = open(path(i)).unwrap();
+            assert_eq!(archive.info().volumes, parts);
+            assert_eq!(archive.info().format, "disc");
+            assert_eq!(contents(&mut archive)["사진.bin"].as_ref().unwrap(), &data);
+        }
+        assert!(open(extra.clone()).is_err());
+        fs::remove_file(extra).unwrap();
+        let shorten = |n| {
+            let file = path(n);
+            let mut part = fs::read(&file).unwrap();
+            part.pop();
+            fs::write(file, part).unwrap();
+            assert_eq!(open(path(0)).err().unwrap().code(), ErrorCode::Truncated);
+        };
+        let last = parts.last().unwrap();
+        let saved = fs::read(last).unwrap();
+        fs::remove_file(last).unwrap();
+        assert_eq!(
+            open(path(0)).err().unwrap().code(),
+            ErrorCode::MissingVolume
+        );
+        fs::write(last, saved).unwrap();
+        shorten(parts.len() - 1);
+        shorten(1);
+        fs::remove_file(path(1)).unwrap();
+        for i in [0, 2] {
+            let error = open(path(i)).err().unwrap();
+            assert_eq!(error.code(), ErrorCode::MissingVolume);
+            assert_eq!(error.path(), Some(path(1).as_path()));
+        }
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn split_iso_does_not_follow_a_link_to_another_directory() {
+    let dir = tempfile::tempdir().unwrap();
+    let other = tempfile::tempdir().unwrap();
+    let first = dir.path().join("x.i00");
+    let second = other.path().join("x.i01");
+    let iso = fixture("rock-ridge.iso");
+    let (a, b) = iso.split_at(iso.len() / 2);
+    fs::write(&first, a).unwrap();
+    fs::write(&second, b).unwrap();
+    std::os::unix::fs::symlink(second, dir.path().join("x.i01")).unwrap();
+    let error = engine()
+        .open(first, &OpenOptions::default(), &Ctx::default())
+        .err()
+        .unwrap();
+    assert_eq!(error.code(), ErrorCode::MissingVolume);
+}
+
+#[test]
+fn split_udf_ends_at_the_last_anchor_or_virtual_table() {
+    for (name, label) in [
+        ("rewritable.udf", "Rewritable"),
+        ("write-once.udf", "Write-once"),
+    ] {
+        let dir = tempfile::tempdir().unwrap();
+        let image = fixture(name);
+        let halves = image.chunks(image.len() / 2);
+        let path = |n| dir.path().join(format!("x.i{n:02}"));
+        for (n, data) in halves.enumerate() {
+            fs::write(path(n), data).unwrap();
+        }
+        fs::write(path(2), [0; 2048]).unwrap();
+        let open = || engine().open(path(0), &OpenOptions::default(), &Ctx::default());
+        let archive = open().unwrap();
+        assert_eq!(archive.info().comment.as_deref(), Some(label));
+        assert_eq!(archive.info().volumes, [path(0), path(1)]);
+        drop(archive);
+        // Damage the checksum in the last sector. The first anchor alone
+        // should not let the reader accept a cut-off image.
+        let mut last = fs::read(path(1)).unwrap();
+        let checksum = last.len() - 2048 + 4;
+        last[checksum] ^= 1;
+        fs::write(path(1), last).unwrap();
+        assert!(open().is_err());
+    }
+}
+
 #[test]
 fn rock_ridge_has_everything_unix_knows() {
     let mut archive = open(fixture("rock-ridge.iso"), "x.iso").unwrap();

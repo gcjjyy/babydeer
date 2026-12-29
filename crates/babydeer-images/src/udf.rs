@@ -347,6 +347,38 @@ pub(crate) fn is_announced(image: &SharedSource, session: u64) -> bool {
     false
 }
 
+/// Whether a plain split DVD without an ISO descriptor has reached its end.
+/// A closed disc repeats the anchor at the end. A write-once disc instead
+/// finishes with the file entry of its virtual allocation table (UDF 2.00+).
+pub(crate) fn is_disc_end(image: &SharedSource) -> Result<bool> {
+    const SECTOR: u64 = 2048;
+    let last = (image.size() / SECTOR).saturating_sub(1);
+    if last <= 256 {
+        return Ok(false);
+    }
+    let tail = image.read_vec_at(last * SECTOR, SECTOR as usize)?;
+    let tag = tag_of(&tail);
+    let anchor = tag == Some(tag::ANCHOR) && u64::from(tail.u32_le(12)) == last;
+    let table =
+        matches!(tag, Some(tag::FILE | tag::EXTENDED_FILE)) && tail.byte(27) == kind::VIRTUAL_TABLE;
+    if !anchor && !table {
+        return Ok(false);
+    }
+    let first = image.read_vec_at(256 * SECTOR, 512)?;
+    if tag_of(&first) != Some(tag::ANCHOR) || first.u32_le(12) != 256 {
+        return Ok(false);
+    }
+    if anchor {
+        return Ok(first.part(16, 16) == tail.part(16, 16));
+    }
+    let found = Descriptors::read(image, SECTOR, first.u32_le(16), first.u32_le(20))?;
+    let block = u64::from(tail.u32_le(12));
+    Ok(found
+        .partitions
+        .iter()
+        .any(|&(_, start)| u64::from(start) + block == last))
+}
+
 /// The files of a UDF file system, `None` if there is none in the session that begins
 /// with the given sector.
 pub(crate) fn read(
@@ -378,7 +410,7 @@ pub(crate) fn read(
     // The second sequence is a copy of the first one.
     let mut found = Descriptors::default();
     for at in [16, 24] {
-        found = reader.descriptors(anchor.u32_le(at), anchor.u32_le(at + 4))?;
+        found = Descriptors::read(image, sector_len, anchor.u32_le(at), anchor.u32_le(at + 4))?;
         if found.volume.is_some() && !found.partitions.is_empty() {
             break;
         }
@@ -423,27 +455,17 @@ fn find_anchor(image: &SharedSource, session: u64) -> Result<Option<(u64, Vec<u8
     Ok(None)
 }
 
-impl Reader<'_> {
-    fn damage(&mut self, error: Error) -> Result<()> {
-        if !self.lenient || error.is_fatal() {
-            return Err(error);
-        }
-        self.damaged = true;
-        Ok(())
-    }
-
-    fn descriptors(&self, len: u32, sector: u32) -> Result<Descriptors> {
+impl Descriptors {
+    fn read(image: &SharedSource, sector_len: u64, len: u32, sector: u32) -> Result<Self> {
         let mut found = Descriptors::default();
         let mut newest = 0;
         let mut sector = u64::from(sector);
-        let mut left = u64::from(len) / self.sector_len;
+        let mut left = u64::from(len) / sector_len;
         for _ in 0..MAX_CHAIN {
             if left == 0 {
                 break;
             }
-            let descriptor = self
-                .image
-                .read_up_to_at(sector * self.sector_len, self.sector_len as usize)?;
+            let descriptor = image.read_up_to_at(sector * sector_len, sector_len as usize)?;
             (sector, left) = (sector + 1, left - 1);
             match tag_of(&descriptor) {
                 Some(tag::PARTITION) => {
@@ -456,7 +478,7 @@ impl Reader<'_> {
                     found.volume = Some(descriptor);
                 }
                 Some(tag::POINTER) => {
-                    left = u64::from(descriptor.u32_le(20)) / self.sector_len;
+                    left = u64::from(descriptor.u32_le(20)) / sector_len;
                     sector = descriptor.u32_le(24).into();
                 }
                 Some(
@@ -466,6 +488,16 @@ impl Reader<'_> {
             }
         }
         Ok(found)
+    }
+}
+
+impl Reader<'_> {
+    fn damage(&mut self, error: Error) -> Result<()> {
+        if !self.lenient || error.is_fatal() {
+            return Err(error);
+        }
+        self.damaged = true;
+        Ok(())
     }
 
     /// Set up the spaces. Returns the place of the root folder.

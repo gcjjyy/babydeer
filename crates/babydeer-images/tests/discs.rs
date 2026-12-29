@@ -38,6 +38,12 @@ fn raw(iso: &[u8], first: usize, mode: u8) -> Vec<u8> {
         .collect()
 }
 
+fn with_subchannels(raw: &[u8]) -> Vec<u8> {
+    raw.chunks(RAW)
+        .flat_map(|s| [s, &[0x55; 96][..]].concat())
+        .collect()
+}
+
 fn music(sectors: usize) -> Vec<u8> {
     Rng(5).bytes(sectors * RAW)
 }
@@ -67,12 +73,6 @@ fn sectors_of_all_lengths_are_recognized() {
     let iso = fixture("rock-ridge.iso");
     let raw_2 = raw(&iso, 0, 2);
     let without_header = |raw: &[u8]| raw.chunks(RAW).flat_map(|s| s[16..].to_vec()).collect();
-    let with_subchannels = |raw: Vec<u8>| -> Vec<u8> {
-        let sectors = raw.chunks(RAW);
-        sectors
-            .flat_map(|s| [s, &[0x55; 96][..]].concat())
-            .collect()
-    };
     let gap: Vec<u8> = (0..LEAD).flat_map(|_| sector(0, 1, &[0; 2048])).collect();
     let mut gap_and_disc = gap;
     for (i, sector) in gap_and_disc.chunks_mut(RAW).enumerate() {
@@ -82,7 +82,7 @@ fn sectors_of_all_lengths_are_recognized() {
     let images = [
         ("mode 1", raw(&iso, 0, 1)),
         ("mode 2", raw_2.clone()),
-        ("subchannels", with_subchannels(raw(&iso, 0, 1))),
+        ("subchannels", with_subchannels(&raw(&iso, 0, 1))),
         ("2336 bytes", without_header(&raw_2)),
         ("a gap in front", gap_and_disc),
     ];
@@ -91,6 +91,29 @@ fn sectors_of_all_lengths_are_recognized() {
         assert_eq!(archive.info().format, "disc", "{name}");
         check_files(&mut archive);
     }
+}
+
+#[test]
+fn data_tracks_on_disk_need_no_cue_or_mds() {
+    let folder = tempfile::tempdir().unwrap();
+    let data = raw(&fixture("rock-ridge.iso"), 0, 1);
+    let full = with_subchannels(&data);
+    for (name, bytes) in [("a.bin", &data), ("a.mdf", &data), ("b.mdf", &full)] {
+        let path = folder.path().join(name);
+        fs::write(&path, bytes).unwrap();
+        let mut archive = open_path(&path).unwrap();
+        assert_eq!(archive.info().format, "disc");
+        check_files(&mut archive);
+    }
+    let other = folder.path().join("other.bin");
+    fs::write(&other, [0; RAW * 20]).unwrap();
+    assert!(open_path(&other).is_err());
+    let text = folder.path().join("text.i00");
+    fs::write(&text, b"not a disc").unwrap();
+    assert_eq!(
+        open_path(&text).err().unwrap().code(),
+        ErrorCode::UnsupportedFormat
+    );
 }
 
 #[test]
@@ -258,6 +281,65 @@ fn an_mds_file_describes_the_tracks() {
         let found = listing(&archive);
         assert_eq!(found.last().unwrap(), "[AUDIO]/Track 02.wav");
     }
+}
+
+#[test]
+fn an_mds_can_refer_to_a_split_dvd() {
+    let folder = tempfile::tempdir().unwrap();
+    let iso = fixture("udf-bridge.iso");
+    let parts: Vec<_> = iso
+        .chunks(96 * 2048)
+        .enumerate()
+        .map(|(i, data)| {
+            let part = folder.path().join(format!("dvd.I{i:02}"));
+            fs::write(&part, data).unwrap();
+            part
+        })
+        .collect();
+    // MDS 1.3 with a single data track and a file name in its footer.
+    let mut sheet = vec![0; 208];
+    sheet[..18].copy_from_slice(b"MEDIA DESCRIPTOR\x01\x03");
+    sheet[20] = 1;
+    sheet[80] = 88;
+    sheet[92..96].copy_from_slice(&((iso.len() / 2048) as u32).to_le_bytes());
+    sheet[96] = 1;
+    sheet[98] = 1;
+    sheet[100] = 1;
+    sheet[102] = 1;
+    sheet[108] = 112;
+    sheet[112] = 0xaa;
+    sheet[116] = 1;
+    sheet[128..130].copy_from_slice(&2048u16.to_le_bytes());
+    sheet[164] = 192;
+    sheet[192] = 208;
+    sheet.extend(b"*.I00\0");
+    let mds = folder.path().join("dvd.mds");
+    fs::write(&mds, &sheet).unwrap();
+    for path in [&mds, &parts[0]] {
+        let mut archive = open_path(path).unwrap();
+        assert_eq!(archive.info().variant.as_deref(), Some("UDF 1.02"));
+        assert!(archive.info().volumes.ends_with(&parts));
+        assert_eq!(
+            text(&contents(&mut archive), "text.txt"),
+            "compress me ".repeat(2000)
+        );
+    }
+    // An MDS can name a differently named sibling, even with an obsolete path.
+    sheet.truncate(208);
+    sheet.extend(b"D:\\images\\dvd.i00\0");
+    let alias = folder.path().join("copy.mds");
+    fs::write(&alias, &sheet).unwrap();
+    assert!(open_path(&alias).unwrap().info().volumes.ends_with(&parts));
+    // A false MDS length must not make another file a volume of this DVD.
+    sheet[92..96].copy_from_slice(&((iso.len() / 2048 + 1) as u32).to_le_bytes());
+    fs::write(&alias, sheet).unwrap();
+    fs::write(folder.path().join("dvd.I04"), [0; 2048]).unwrap();
+    assert_eq!(open_path(&alias).err().unwrap().code(), ErrorCode::Corrupt);
+    fs::remove_file(parts.last().unwrap()).unwrap();
+    assert_eq!(
+        open_path(&mds).err().unwrap().code(),
+        ErrorCode::MissingVolume
+    );
 }
 
 /// The end of an NRG file: a disc with one data track and one with music, written at
@@ -560,6 +642,32 @@ fn compressed_images_can_be_read() {
 }
 
 #[test]
+fn isz_and_plain_iso_can_share_a_stem() {
+    let dir = tempfile::tempdir().unwrap();
+    let iso = fixture("rock-ridge.iso");
+    let path = |n| dir.path().join(format!("x.i{n:02}"));
+    let first = dir.path().join("x.isz");
+    fs::write(path(0), &iso).unwrap();
+    let volumes = isz(&iso, 9000);
+    fs::write(&first, &volumes[0]).unwrap();
+    for (n, bytes) in volumes.iter().enumerate().skip(1) {
+        fs::write(path(n), bytes).unwrap();
+    }
+    let mut archive = open_path(&path(0)).unwrap();
+    assert_eq!(archive.info().volumes, [path(0)]);
+    check_files(&mut archive);
+    let mut archive = open_path(&path(1)).unwrap();
+    assert_eq!(archive.info().format, "isz");
+    check_files(&mut archive);
+    drop(archive);
+    fs::remove_file(&first).unwrap();
+    assert_eq!(
+        open_path(&path(1)).err().unwrap().code(),
+        ErrorCode::MissingVolume
+    );
+}
+
+#[test]
 fn images_of_poweriso_can_be_read() {
     for name in ["deflate.daa", "lzma.daa"] {
         let mut archive = open(fixture(name), name).unwrap();
@@ -665,4 +773,164 @@ fn cdspace_plain_data_track() {
         ErrorCode::Truncated
     );
     mutate(&engine(), &image, "example.lcd", 80);
+}
+
+/// Extend the converter's header with a second track of silent CD-DA.
+/// This is a generated test of the MMC and LCD tables, not a captured CD.
+fn lcd_mixed(second_session: bool) -> Vec<u8> {
+    let mut image = fixture("cdspace.lcd");
+    let count = (image.len() - 4096) / 2049;
+    let start = count + if second_session { 11400 } else { 0 };
+    let frames = 20;
+    let position = |sector| {
+        let t = sector + LEAD;
+        [(t / 4500) as u8, (t / 75 % 60) as u8, (t % 75) as u8]
+    };
+    let session = if second_session { 2 } else { 1 };
+    let mut entry = |offset: usize, point, time: [u8; 3]| {
+        image[offset..offset + 8].copy_from_slice(&[session, 0x10, 0, point, 0, 0, 0, 0]);
+        image[offset + 8..offset + 11].copy_from_slice(&time);
+    };
+    if second_session {
+        entry(0xc8, 0xa0, [2, 0, 0]);
+        entry(0xd3, 0xa1, [2, 0, 0]);
+        entry(0xde, 0xa2, position(start + frames));
+        entry(0xe9, 2, position(start));
+        image[0x9b] = 2;
+        image[0x99] = 2 + 10 * 11;
+    } else {
+        entry(0xb2, 0xa2, position(start + frames));
+        entry(0xc8, 2, position(start));
+        image[0xaf] = 2;
+        image[0x99] = 2 + 7 * 11;
+    }
+    let at = 4096 + count * 2048;
+    let records = [
+        at,
+        start,
+        frames,
+        RAW,
+        at + frames * RAW,
+        start + frames,
+        0,
+        RAW,
+    ];
+    for (i, n) in records.into_iter().enumerate() {
+        let offset = 0x944 + i * 4;
+        image[offset..offset + 4].copy_from_slice(&(n as u32).to_le_bytes());
+    }
+    for _ in 0..frames {
+        image.push(b'S');
+        image.extend([0; RAW]);
+    }
+    image
+}
+
+#[test]
+fn cdspace_mixed_tracks_and_sessions() {
+    for second_session in [false, true] {
+        let image = lcd_mixed(second_session);
+        let mut disc = open(image.clone(), "mix.lcd").unwrap();
+        assert_eq!(disc.format().id, "lcd");
+        check_files(&mut disc);
+        let contents = contents(&mut disc);
+        let wav = contents["[AUDIO]/Track 02.wav"].as_ref().unwrap();
+        assert_eq!(&wav[..4], b"RIFF");
+        assert_eq!(wav[44..], vec![0; 20 * RAW]);
+        // No guessed record locations or replacement audio on truncation.
+        let mut cut = image;
+        cut.pop();
+        assert_eq!(
+            open(cut, "mix.lcd").unwrap_err().code(),
+            ErrorCode::Truncated
+        );
+    }
+
+    let image = lcd_mixed(false);
+    // Invalid MMC length, session, lead-out, audio flag, start in frames,
+    // logical offset, sector count, size, and an unsupported storage tag.
+    for pos in [
+        0x99,
+        0x9b,
+        0xbc,
+        0xc9,
+        0xd2,
+        0x944,
+        0x94c,
+        0x950,
+        image.len() - RAW - 1,
+    ] {
+        let mut bad = image.clone();
+        bad[pos] ^= 4;
+        assert!(open(bad, "mix.lcd").is_err(), "at {pos:#x}");
+    }
+    let mut damaged = image;
+    let at = damaged.len() - 8 * (RAW + 1);
+    damaged[at] = b'C';
+    let mut disc = open(damaged, "mix.lcd").unwrap();
+    assert!(contents(&mut disc)["[AUDIO]/Track 02.wav"].is_err());
+}
+
+#[test]
+fn cdspace_tagged_raw_sectors() {
+    let mut image = fixture("cdspace.lcd");
+    image.truncate(4096);
+    let iso = fixture("rock-ridge.iso");
+    let sectors = raw(&iso, 0, 1);
+    let end = 4096 + sectors.len() as u32;
+    image[0x944..0x948].copy_from_slice(&end.to_le_bytes());
+    for at in [0x940, 0x950] {
+        image[at..at + 4].copy_from_slice(&(RAW as u32).to_le_bytes());
+    }
+    for sector in sectors.chunks(RAW) {
+        image.push(b'S');
+        image.extend(sector);
+    }
+    check_files(&mut open(image.clone(), "raw.lcd").unwrap());
+    image[4097] ^= 1;
+    assert!(open(image, "raw.lcd").is_err());
+}
+
+#[test]
+fn cdspace_companion_wave_named_in_a_cue_sheet() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = |name: &str| folder.path().join(name);
+    fs::write(path("Mix.lcd"), fixture("cdspace.lcd")).unwrap();
+    let mut data = b"RIFF\0\0\0\0WAVEJUNK\x03\0\0\0abc\0fmt \x10\0\0\0".to_vec();
+    data.extend(b"\x01\0\x02\0\x44\xac\0\0\x10\xb1\x02\0\x04\0\x10\0data");
+    data.extend((4 * RAW as u32).to_le_bytes());
+    data.extend([0; 4 * RAW]);
+    let size = (data.len() - 8) as u32;
+    data[4..8].copy_from_slice(&size.to_le_bytes());
+    fs::write(path("Mix.wav"), &data).unwrap();
+    // A coincidental name alone is insufficient.
+    let disc = open_path(&path("Mix.lcd")).unwrap();
+    assert!(!listing(&disc).iter().any(|name| name.contains("[AUDIO]")));
+    let cue = "FILE \"Mix.lcd\" BINARY\n TRACK 01 MODE1/2048\n INDEX 01 00:00:00\n\
+               FILE \"Songs.WAV\" WAVE\n TRACK 02 AUDIO\n INDEX 01 00:00:00\n\
+               TRACK 03 AUDIO\n INDEX 01 00:00:01\n";
+    fs::write(path("Mix.cue"), cue).unwrap();
+    assert_eq!(
+        open_path(&path("Mix.cue")).unwrap_err().code(),
+        ErrorCode::MissingVolume
+    );
+    fs::write(path("Songs.wav"), &data).unwrap();
+    for name in ["Mix.lcd", "Mix.cue"] {
+        let mut disc = open_path(&path(name)).unwrap();
+        check_files(&mut disc);
+        let files = contents(&mut disc);
+        for (track, count) in [(2, 1), (3, 3)] {
+            let wav = files[&format!("[AUDIO]/Track {track:02}.wav")]
+                .as_ref()
+                .unwrap();
+            assert_eq!(wav[44..], vec![0; count * RAW]);
+        }
+        assert!(!disc.info().volumes.contains(&path("Songs.wav")));
+    }
+    for index in [4, 16, 36, 52] {
+        let mut broken = data.clone();
+        broken[index] ^= 1;
+        fs::write(path("Songs.wav"), broken).unwrap();
+        assert!(open_path(&path("Mix.cue")).is_err(), "at {index}");
+    }
 }

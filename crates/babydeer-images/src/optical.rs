@@ -15,6 +15,7 @@ mod lcd;
 mod nrg;
 mod sectors;
 mod sheets;
+mod split;
 mod volumes;
 
 use std::{path::PathBuf, sync::Arc};
@@ -71,7 +72,9 @@ static FORMATS: [FormatInfo; 5] = [
     FormatInfo {
         id: "disc",
         name: "Disc image",
-        extensions: &["bin", "img", "cue", "ccd", "mdf", "mds", "nrg", "udf"],
+        extensions: &[
+            "bin", "img", "cue", "ccd", "mdf", "mds", "nrg", "udf", "i00",
+        ],
         mime_types: &[
             "application/x-cd-image",
             "application/x-cue",
@@ -187,7 +190,18 @@ impl Disc {
     fn find(input: &Input, options: &OpenOptions) -> Result<Self> {
         let head = input.source.read_up_to_at(0, HEAD)?;
         if head.starts_with(lcd::MAGIC) {
-            return Disc::new(vec![lcd::track(&input.source, &head)?]);
+            let runs = lcd::tracks(&input.source, &head)?;
+            if matches!(
+                &runs[..],
+                [Run {
+                    mode: Mode::Data,
+                    ..
+                }]
+            ) && let Some(layout) = sheets::beside(input, options)
+            {
+                return Disc::described(layout);
+            }
+            return Disc::new(runs);
         }
         if let Some(kind) = sheets::Kind::of(&head, &input.name) {
             let layout = sheets::read(kind, input, options)?;
@@ -322,10 +336,11 @@ impl FormatHandler for Optical {
 
     fn probe(&self, probe: &Probe<'_>) -> Option<(&'static FormatInfo, Confidence)> {
         let head = probe.head;
+        let is_part = split::number(std::path::Path::new(probe.name)).is_some();
         if probe.starts_with(lcd::MAGIC) {
             return Some((LCD, Confidence::CERTAIN));
         }
-        if probe.starts_with(isz::MAGIC) {
+        if probe.starts_with(isz::MAGIC) && (!is_part || isz::is_header(head)) {
             return Some((ISZ, Confidence::STRONG));
         }
         if daa::is_daa(head) {
@@ -336,7 +351,7 @@ impl FormatHandler for Optical {
             return Some((DISC, Confidence::STRONG));
         }
         if is_plain(head) {
-            return Some((ISO, Confidence::CERTAIN));
+            return Some((if is_part { DISC } else { ISO }, Confidence::CERTAIN));
         }
         let has_sync = |at| probe.has_at(at, &sectors::SYNC);
         if has_sync(0) && (has_sync(2352) || has_sync(2448) || has_sync(2368)) {
@@ -345,7 +360,7 @@ impl FormatHandler for Optical {
         if probe.has_extension(ISO.extensions) {
             return Some((ISO, Confidence::NAME_ONLY));
         }
-        let is_named = probe.has_extension(DISC.extensions);
+        let is_named = is_part || probe.has_extension(DISC.extensions);
         is_named.then_some((DISC, Confidence::NAME_ONLY))
     }
 
@@ -357,10 +372,17 @@ impl FormatHandler for Optical {
         ctx: &Ctx,
     ) -> Result<Box<dyn ArchiveReader>> {
         let head = input.source.read_up_to_at(0, 16)?;
-        let unpacked = if head.starts_with(isz::MAGIC) {
+        let part = input
+            .path
+            .as_deref()
+            .filter(|path| format.id == DISC.id && split::number(path).is_some());
+        let is_part = part.is_some();
+        let unpacked = if format.id == ISZ.id {
             Some(isz::open(&input, ctx)?)
         } else if daa::is_daa(&head) {
             Some(daa::open(&input, ctx)?)
+        } else if let Some(path) = part {
+            Some(split::open(path, Some(&input.source), None)?)
         } else {
             None
         };
@@ -371,10 +393,11 @@ impl FormatHandler for Optical {
             input.path = None;
         }
         let extension = input.path.as_deref().and_then(|path| path.extension());
-        let is_split = extension.is_some_and(|extension| {
-            let extension = extension.as_encoded_bytes();
-            !extension.is_empty() && extension.iter().all(u8::is_ascii_digit)
-        });
+        let is_split = is_part
+            || extension.is_some_and(|extension| {
+                let extension = extension.as_encoded_bytes();
+                !extension.is_empty() && extension.iter().all(u8::is_ascii_digit)
+            });
         let mut disc = Disc::find(&input, options)?;
         if disc.files.is_empty() {
             disc.files = files;
