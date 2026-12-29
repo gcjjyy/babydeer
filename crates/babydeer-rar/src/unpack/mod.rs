@@ -7,6 +7,7 @@
 mod bits;
 mod filters;
 mod huffman;
+mod lz15;
 mod lz20;
 mod lz29;
 mod lz50;
@@ -18,7 +19,9 @@ mod window;
 
 use babydeer_core::{Ctx, Error, Result};
 
-use self::{bits::BitInput, lz20::Lz20, lz29::Lz29, lz50::Lz50, output::Output, window::Window};
+use self::{
+    bits::BitInput, lz15::Lz15, lz20::Lz20, lz29::Lz29, lz50::Lz50, output::Output, window::Window,
+};
 use crate::{archive::Codec, packed::Packed};
 
 /// What there is to know about a file before it is unpacked.
@@ -47,6 +50,7 @@ pub(crate) fn too_short() -> Error {
 pub(crate) struct Unpacker {
     input: BitInput,
     output: Output,
+    rar15: Option<Box<Lz15>>,
     rar20: Option<Box<Lz20>>,
     rar29: Option<Box<Lz29>>,
     rar50: Option<Box<Lz50>>,
@@ -69,6 +73,7 @@ impl Unpacker {
         Unpacker {
             input: BitInput::new(),
             output: Output::default(),
+            rar15: None,
             rar20: None,
             rar29: None,
             rar50: None,
@@ -86,15 +91,13 @@ impl Unpacker {
         self.state = State::Ended;
         self.size = None;
         self.has_begun &= job.solid;
-        let version = match job.codec {
-            Codec::Rar20 | Codec::Rar29 | Codec::Rar50 | Codec::Rar70 => None,
-            Codec::Rar15 => Some("RAR 1.5".to_owned()),
-            Codec::Unknown(version) => Some(format!("version {version}")),
-        };
-        if let Some(version) = version {
+        if let Codec::Unknown(version) = job.codec {
             return Err(Error::unsupported_method(format!(
-                "the compression method of {version} is not supported"
+                "the compression method of version {version} is not supported"
             )));
+        }
+        if job.codec == Codec::Rar15 && job.size.is_none() {
+            return Err(Error::corrupt("a RAR 1.5 member lacks its size"));
         }
         if !job.solid {
             let memory = Window::memory(job.window);
@@ -110,6 +113,12 @@ impl Unpacker {
         }
         self.output.start();
         match job.codec {
+            Codec::Rar15 => {
+                if !job.solid || self.codec != Codec::Rar15 {
+                    self.rar15 = None;
+                }
+                self.rar15.get_or_insert_with(Lz15::new).next_member();
+            }
             Codec::Rar20 => self.rar20.get_or_insert_with(Lz20::new).start(job.solid),
             Codec::Rar29 => self.rar29.get_or_insert_with(Lz29::new).start(job.solid),
             codec => self
@@ -206,6 +215,13 @@ impl Unpacker {
         let (input, output) = (&mut self.input, &mut self.output);
         let ended = match self.codec {
             _ if input.is_empty() => Ok(true),
+            Codec::Rar15 => match (&mut self.rar15, self.size, left) {
+                (_, _, Some(0)) => Ok(true),
+                (Some(decoder), Some(size), _) => {
+                    decoder.run(input, output, limit, size).map(|()| false)
+                }
+                _ => Err(Error::corrupt("invalid RAR 1.5 stream")),
+            },
             Codec::Rar20 => match &mut self.rar20 {
                 Some(decoder) if left == Some(0) => {
                     // Whatever is wrong here is a problem of the next file.

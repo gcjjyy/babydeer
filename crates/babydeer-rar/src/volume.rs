@@ -174,11 +174,12 @@ fn may_be_volume(path: &Path) -> bool {
     /// Longer than any main header that matters.
     const HEAD: usize = 64;
     let head = FileSource::shared(path).and_then(|file| file.read_up_to_at(0, HEAD));
-    match head.unwrap_or_default().strip_prefix(MAGIC) {
+    let head = head.unwrap_or_default();
+    match head.strip_prefix(MAGIC) {
         Some([0, header @ ..]) => header4::is_volume(header).unwrap_or(true),
         Some([1, 0, header @ ..]) => header5::is_volume(header).unwrap_or(true),
         Some(_) => true,
-        None => false,
+        None => crate::early::is_volume(&head),
     }
 }
 

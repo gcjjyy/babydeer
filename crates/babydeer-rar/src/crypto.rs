@@ -1,5 +1,9 @@
 //! Keys, ciphers and keyed checksums.
 //!
+//! **RAR 1** uses one of two byte streams, see [`rar1`].
+//!
+//! **RAR 2** uses a proprietary block cipher, see [`rar20`].
+//!
 //! **RAR 3 and 4** use AES-128 in CBC mode. Key and initialisation vector come
 //! from one run of SHA-1 over 2^18 repetitions of
 //!
@@ -26,11 +30,14 @@
 //! data would tell something about it, so they are usually replaced by an HMAC
 //! of the checksum, folded to 4 bytes in the case of CRC-32.
 //!
-//! Both versions ignore what follows the first 127 characters of a password.
+//! The AES versions ignore what follows the first 127 characters of a password.
 //!
 //! The facts come from RARLAB's description of RAR 5.0 and from rardecode
 //! (<https://github.com/nwaples/rardecode>, BSD-2-Clause); what is said about
 //! long passwords comes from experiments with RAR 3.0 to 5.0.
+
+mod rar1;
+mod rar20;
 
 use std::{
     fmt,
@@ -48,6 +55,7 @@ use sha1::{Digest, Sha1};
 use sha2::Sha256;
 use zeroize::Zeroizing;
 
+use self::{rar1::Rar1, rar20::Rar20};
 use crate::reader::Verdict;
 
 pub(crate) const BLOCK: usize = 16;
@@ -142,6 +150,51 @@ fn hmac(key: &[u8]) -> Hmac<Sha256> {
 pub(crate) fn password_check(stored: [u8; 12]) -> Option<[u8; 8]> {
     let (value, sum) = stored.split_first_chunk::<8>()?;
     Sha256::digest(value).starts_with(sum).then_some(*value)
+}
+
+/// The update for a single byte of reflected CRC-32 starting with zero.
+fn crc(byte: u8) -> u32 {
+    static TABLE: [u32; 256] = {
+        let mut table = [0; 256];
+        let mut i = 0;
+        while i < 256 {
+            let mut value = i as u32;
+            let mut n = 8;
+            while n > 0 {
+                value = (value >> 1) ^ (0xedb8_8320 * (value & 1));
+                n -= 1;
+            }
+            table[i] = value;
+            i += 1;
+        }
+        table
+    };
+    TABLE[usize::from(byte)]
+}
+
+/// Which pre-AES algorithm the file uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Legacy {
+    Rar13,
+    Rar15,
+    Rar20,
+}
+
+pub(crate) struct LegacyKeys {
+    cipher: LegacyCipher,
+    pub verdict: OnceLock<Verdict>,
+}
+
+#[derive(Clone)]
+pub(crate) enum LegacyCipher {
+    Stream(Rar1),
+    Block(Box<Rar20>),
+}
+
+impl LegacyKeys {
+    pub fn start(&self) -> FileCipher {
+        FileCipher::Legacy(self.cipher.clone())
+    }
 }
 
 pub(crate) struct Keys3 {
@@ -249,6 +302,7 @@ fn shorten(password: &Password) -> Option<Password> {
 /// Remembers derived keys, because deriving them is slow on purpose and most
 /// files of an archive share them.
 pub(crate) struct KeyStore {
+    legacy: Cache<(Legacy, usize), LegacyKeys>,
     rar3: Cache<Option<[u8; 8]>, Keys3>,
     rar5: Cache<Kdf5, Keys5>,
     /// Passwords that have opened encrypted headers. RAR uses the same one for
@@ -264,6 +318,7 @@ impl KeyStore {
 
     pub fn new() -> Self {
         KeyStore {
+            legacy: Mutex::default(),
             rar3: Mutex::default(),
             rar5: Mutex::default(),
             trusted: Mutex::default(),
@@ -280,6 +335,29 @@ impl KeyStore {
     pub fn is_trusted(&self, password: &Password) -> bool {
         let trusted = self.trusted.lock().unwrap_or_else(PoisonError::into_inner);
         trusted.contains(password)
+    }
+
+    /// The same password can have different byte values in different code pages.
+    pub fn legacy(
+        &self,
+        method: Legacy,
+        password: &Password,
+        encoding: usize,
+        bytes: &[u8],
+    ) -> Arc<LegacyKeys> {
+        let id = (method, encoding);
+        find(&self.legacy, password, &id).unwrap_or_else(|| {
+            let cipher = match method {
+                Legacy::Rar13 => LegacyCipher::Stream(Rar1::early(bytes)),
+                Legacy::Rar15 => LegacyCipher::Stream(Rar1::later(bytes)),
+                Legacy::Rar20 => LegacyCipher::Block(Box::new(Rar20::new(bytes))),
+            };
+            let keys = LegacyKeys {
+                cipher,
+                verdict: OnceLock::new(),
+            };
+            remember(&self.legacy, password, id, Arc::new(keys))
+        })
     }
 
     pub fn rar3(&self, password: &Password, salt: Option<[u8; 8]>) -> Arc<Keys3> {
@@ -369,10 +447,22 @@ impl Cbc {
     }
 }
 
+/// Cipher state for a single member across all its volumes.
+pub(crate) enum FileCipher {
+    Cbc(Cbc),
+    Legacy(LegacyCipher),
+}
+
+impl From<Cbc> for FileCipher {
+    fn from(cbc: Cbc) -> Self {
+        Self::Cbc(cbc)
+    }
+}
+
 /// Decrypts what it reads.
-pub(crate) struct CbcReader<R> {
+pub(crate) struct DecryptReader<R> {
     inner: R,
-    cbc: Cbc,
+    cipher: FileCipher,
     /// A decrypted block that did not fit into the caller's buffer.
     block: [u8; BLOCK],
     unread: usize,
@@ -380,17 +470,17 @@ pub(crate) struct CbcReader<R> {
     end: Option<Result<()>>,
 }
 
-impl<R> fmt::Debug for CbcReader<R> {
+impl<R> fmt::Debug for DecryptReader<R> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CbcReader").finish_non_exhaustive()
+        f.debug_struct("DecryptReader").finish_non_exhaustive()
     }
 }
 
-impl<R: Read> CbcReader<R> {
-    pub fn new(inner: R, cbc: Cbc) -> Self {
-        CbcReader {
+impl<R: Read> DecryptReader<R> {
+    pub fn new(inner: R, cipher: impl Into<FileCipher>) -> Self {
+        DecryptReader {
             inner,
-            cbc,
+            cipher: cipher.into(),
             block: [0; BLOCK],
             unread: 0,
             end: None,
@@ -402,11 +492,11 @@ impl<R: Read> CbcReader<R> {
     }
 }
 
-impl<R: Read> CbcReader<R> {
+impl<R: Read> DecryptReader<R> {
     /// Read and decrypt whole blocks; `buf` holds at least one. If the data ends
     /// with an error, what is in front of it is returned first.
     fn read_blocks(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        let whole = buf.len() / BLOCK * BLOCK;
+        let whole = buf.len().min(256 << 10) / BLOCK * BLOCK;
         let mut len = 0;
         while len < whole && self.end.is_none() {
             match self.inner.read(&mut buf[len..whole]) {
@@ -421,7 +511,11 @@ impl<R: Read> CbcReader<R> {
             let message = "the encrypted data ends in the middle of a block";
             self.end = Some(Err(Error::truncated(message)));
         }
-        self.cbc.decrypt(blocks);
+        match &mut self.cipher {
+            FileCipher::Cbc(cbc) => cbc.decrypt(blocks),
+            FileCipher::Legacy(LegacyCipher::Block(rar)) => rar.decrypt(blocks),
+            FileCipher::Legacy(LegacyCipher::Stream(rar)) => rar.decrypt(blocks.as_flattened_mut()),
+        }
         match &self.end {
             Some(Err(error)) if blocks.is_empty() => Err(error.clone().into()),
             _ => Ok(blocks.len() * BLOCK),
@@ -429,8 +523,17 @@ impl<R: Read> CbcReader<R> {
     }
 }
 
-impl<R: Read> Read for CbcReader<R> {
+impl<R: Read> Read for DecryptReader<R> {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if buf.is_empty() {
+            return Ok(0);
+        }
+        if let FileCipher::Legacy(LegacyCipher::Stream(stream)) = &mut self.cipher {
+            let len = buf.len().min(256 << 10);
+            let n = self.inner.read(&mut buf[..len])?;
+            stream.decrypt(&mut buf[..n]);
+            return Ok(n);
+        }
         if self.unread == 0 {
             if buf.len() >= BLOCK {
                 return self.read_blocks(buf);
@@ -487,13 +590,13 @@ mod tests {
             }
         }
         for (len, complete) in [(0, 0), (15, 0), (16, 16), (40, 32)] {
-            let mut reader = CbcReader::new(Broken(len), Cbc::aes128(&[3; 16], [4; 16]));
+            let mut reader = DecryptReader::new(Broken(len), Cbc::aes128(&[3; 16], [4; 16]));
             let mut data = Vec::new();
             let error = Error::from(reader.read_to_end(&mut data).unwrap_err());
             assert_eq!(error.message(), "gone");
             assert_eq!(data.len(), complete);
         }
-        let end = CbcReader::new(io::repeat(1).take(20), Cbc::aes128(&[3; 16], [4; 16]))
+        let end = DecryptReader::new(io::repeat(1).take(20), Cbc::aes128(&[3; 16], [4; 16]))
             .read_to_end(&mut Vec::new());
         assert!(end.is_err());
     }

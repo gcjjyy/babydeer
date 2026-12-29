@@ -10,9 +10,9 @@ use std::{
 use babydeer_core::{Error, Result, source::SharedSource};
 
 use crate::{
-    archive::{Check, Member, Part, Volume},
+    archive::{Check, Member, Part, ShortCheck, Volume},
     blake2sp::Blake2sp,
-    crypto::{CbcReader, Keys5},
+    crypto::{DecryptReader, Keys5},
 };
 
 /// Computes the checksums that are known for some data.
@@ -20,16 +20,19 @@ pub(crate) struct Verifier {
     expected: Check,
     /// Only there if the checksums depend on them.
     keys: Option<Arc<Keys5>>,
+    rolling: u16,
     crc: Option<crc32fast::Hasher>,
     blake2sp: Option<Box<Blake2sp>>,
 }
 
 impl Verifier {
     pub fn new(expected: &Check, keys: Option<Arc<Keys5>>) -> Self {
-        let needs_crc = expected.crc32.is_some() || expected.crc16.is_some();
+        let needs_crc =
+            expected.crc32.is_some() || matches!(expected.short, Some(ShortCheck::Crc(_)));
         Verifier {
             expected: expected.clone(),
             keys: keys.filter(|_| expected.keyed),
+            rolling: 0,
             crc: needs_crc.then(crc32fast::Hasher::new),
             blake2sp: expected
                 .blake2sp
@@ -40,10 +43,15 @@ impl Verifier {
 
     /// Whether there is anything to compare the data with.
     pub fn is_decisive(&self) -> bool {
-        self.crc.is_some() || self.blake2sp.is_some()
+        self.expected.short.is_some() || self.crc.is_some() || self.blake2sp.is_some()
     }
 
     pub fn update(&mut self, data: &[u8]) {
+        if matches!(self.expected.short, Some(ShortCheck::Rolling(_))) {
+            for &byte in data {
+                self.rolling = self.rolling.wrapping_add(u16::from(byte)).rotate_left(1);
+            }
+        }
         if let Some(crc) = &mut self.crc {
             crc.update(data);
         }
@@ -53,14 +61,17 @@ impl Verifier {
     }
 
     pub fn finish(self) -> Result<()> {
+        if matches!(self.expected.short, Some(ShortCheck::Rolling(sum)) if sum != self.rolling) {
+            return Err(Error::checksum("wrong RAR 1.3 checksum"));
+        }
         if let Some(crc) = self.crc {
             let plain = crc.finalize();
             let actual = self.keys.as_ref().map_or(plain, |k| k.keyed_crc32(plain));
-            let Check { crc32, crc16, .. } = self.expected;
+            let Check { crc32, short, .. } = self.expected;
             if crc32.is_some_and(|expected| expected != actual) {
                 return Err(Error::checksum("the CRC-32 of the data is wrong"));
             }
-            if crc16.is_some_and(|expected| expected != actual as u16) {
+            if matches!(short, Some(ShortCheck::Crc(value)) if value != actual as u16) {
                 return Err(Error::checksum("the CRC of the data is wrong"));
             }
         }
@@ -165,7 +176,7 @@ impl Read for PackedReader {
 /// The packed data of a file without encryption.
 pub(crate) enum Packed {
     Plain(PackedReader),
-    Encrypted(Box<CbcReader<PackedReader>>),
+    Encrypted(Box<DecryptReader<PackedReader>>),
 }
 
 impl Packed {

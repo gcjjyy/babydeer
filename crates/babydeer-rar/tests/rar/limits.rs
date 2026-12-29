@@ -201,7 +201,7 @@ fn future_versions_of_rar_5() {
 #[test]
 fn old_and_unknown_methods_are_named() {
     for (version, method, name) in [
-        (15, "RAR 1.5 Normal, 4 MiB", "RAR 1.5"),
+        (14, "RAR method 14", "version 14"),
         (99, "RAR method 99", "version 99"),
     ] {
         let data = change_file("rar4.rar", 1, |header| header[24] = version);
@@ -211,7 +211,7 @@ fn old_and_unknown_methods_are_named() {
         assert_eq!(error.message(), message);
         assert_eq!(entry(&archive, "notes.txt").method.as_deref(), Some(method));
     }
-    let encrypted = change_file("rar2-password.rar", 0, |header| header[24] = 15);
+    let encrypted = change_file("rar2-password.rar", 0, |header| header[24] = 14);
     let mut archive = open_bytes(encrypted, &with_password(PASSWORD)).unwrap();
     assert_eq!(
         failure(&read_all(&mut archive)),
@@ -221,20 +221,22 @@ fn old_and_unknown_methods_are_named() {
 
 #[test]
 fn old_and_future_archives() {
-    for (head, message) in [
+    for (head, expected, message) in [
         (
             b"RE~^\x07\x00\x01",
-            "multi-volume archives of RAR 1.3 are not supported",
+            ErrorCode::Corrupt,
+            "invalid early RAR file header",
         ),
         (
             b"Rar!\x1a\x07\x02",
+            UnsupportedFormat,
             "the archive was made by a future version of RAR",
         ),
     ] {
         let mut data = head.to_vec();
         data.resize(100, 0);
         let error = open_bytes(data, &OpenOptions::default()).unwrap_err();
-        assert_eq!(error.code(), UnsupportedFormat);
+        assert_eq!(error.code(), expected);
         assert_eq!(error.message(), message);
     }
 }

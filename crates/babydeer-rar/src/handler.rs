@@ -18,9 +18,6 @@ static FORMATS: [FormatInfo; 1] = [FormatInfo {
     write: None,
 }];
 
-/// Files made before version 1.5 begin like this.
-const OLD_MAGIC: &[u8] = b"RE\x7e\x5e";
-
 pub(crate) struct RarHandler;
 
 impl FormatHandler for RarHandler {
@@ -35,7 +32,7 @@ impl FormatHandler for RarHandler {
             Some([0 | 1, ..]) => Confidence::STRONG,
             // Not supported, but it helps to know what it is.
             Some([_, ..]) => Confidence::WEAK,
-            _ if probe.starts_with(OLD_MAGIC) => Confidence::WEAK,
+            _ if probe.starts_with(crate::early::MAGIC) => Confidence::WEAK,
             _ => return None,
         };
         Some((&FORMATS[0], confidence))
@@ -48,10 +45,6 @@ impl FormatHandler for RarHandler {
         options: &OpenOptions,
         ctx: &Ctx,
     ) -> Result<Box<dyn ArchiveReader>> {
-        let mut head = [0; OLD_MAGIC.len()];
-        if input.source.read_at(0, &mut head)? == head.len() && head == OLD_MAGIC {
-            return crate::early::open(input, options, ctx);
-        }
         Ok(Box::new(reader::open(format, input, options, ctx)?))
     }
 

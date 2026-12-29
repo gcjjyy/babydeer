@@ -235,6 +235,7 @@ pub(crate) fn scan(scan: &mut Scan<'_>, source: &SharedSource, volume: usize) ->
     let mut keys: Option<Arc<Keys5>> = None;
     let mut is_volume = false;
     let mut has_main = false;
+    let mut check_copy = scan.options.lenient;
     scan.naming = Naming::Numbered;
 
     while at < input.size() {
@@ -276,6 +277,7 @@ pub(crate) fn scan(scan: &mut Scan<'_>, source: &SharedSource, volume: usize) ->
         let result = match block.kind {
             ENCRYPTION if keys.is_none() => {
                 scan.out.names_encrypted = true;
+                check_copy = false;
                 keys = Some(unlock(scan, &block, &mut input, at)?);
                 Ok(())
             }
@@ -283,7 +285,7 @@ pub(crate) fn scan(scan: &mut Scan<'_>, source: &SharedSource, volume: usize) ->
                 has_main = true;
                 main_header(scan, &block, volume).map(|volume| is_volume = volume)
             }
-            FILE | SERVICE => file(scan, &block, input.size(), volume),
+            FILE | SERVICE => file(scan, &block, source, volume, &mut check_copy),
             END => {
                 let flags = block.fields().vint().unwrap_or(0);
                 return Ok(match flags & END_MORE {
@@ -452,7 +454,14 @@ fn find_block(scan: &Scan<'_>, input: &mut HeaderSource, mut at: u64) -> Result<
 }
 
 /// Take over a file or service header.
-fn file(scan: &mut Scan<'_>, block: &Block, volume_size: u64, volume: usize) -> Result<()> {
+fn file(
+    scan: &mut Scan<'_>,
+    block: &Block,
+    source: &SharedSource,
+    volume: usize,
+    check_copy: &mut bool,
+) -> Result<()> {
+    let volume_size = source.size();
     let mut header = parse_file(block)?;
     let mut part = Part {
         volume,
@@ -477,7 +486,26 @@ fn file(scan: &mut Scan<'_>, block: &Block, volume_size: u64, volume: usize) -> 
             comment.parts.push(part);
             scan.out.comment = Some((comment, CommentEncoding::Utf8));
         }
-        "RR" => scan.out.recovery = true,
+        "RR" => {
+            scan.out.recovery = true;
+            if *check_copy
+                && block.is_intact
+                && header.member.codec.is_none()
+                && matches!(header.member.encryption, Encryption::None)
+                && !header.split_before
+                && !header.split_after
+                && header.member.cut.is_none()
+            {
+                *check_copy = false;
+                let start = block.end.saturating_sub(block.header.len() as u64);
+                let copy = crate::recovery::single_sector(scan, source, volume, start, part.range);
+                if let Err(error) = copy
+                    && error.is_fatal()
+                {
+                    return Err(error);
+                }
+            }
+        }
         "STM" => scan.out.streams += 1,
         _ => {}
     }

@@ -7,7 +7,7 @@ use babydeer_core::{
     format::OpenOptions, source::SharedSource,
 };
 
-use crate::crypto::Kdf5;
+use crate::crypto::{Kdf5, Legacy};
 
 /// One file of a multi-volume archive.
 #[derive(Debug)]
@@ -47,10 +47,17 @@ impl Codec {
 pub(crate) struct Check {
     pub crc32: Option<u32>,
     pub blake2sp: Option<Box<[u8; 32]>>,
-    /// Comments of old versions have only the lower half of a CRC-32.
-    pub crc16: Option<u16>,
+    pub short: Option<ShortCheck>,
     /// The other checksums were changed with a key.
     pub keyed: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum ShortCheck {
+    /// The rolling sum of DOS RAR before 1.5.
+    Rolling(u16),
+    /// Comments of old versions have only the lower half of a CRC-32.
+    Crc(u16),
 }
 
 #[derive(Debug, Clone)]
@@ -65,6 +72,7 @@ pub(crate) struct Crypt5 {
 pub(crate) enum Encryption {
     #[default]
     None,
+    Legacy(Legacy),
     /// AES-128 as used by RAR 3 and 4.
     Aes128 {
         salt: Option<[u8; 8]>,
@@ -209,6 +217,20 @@ impl Builder {
 
     pub fn last_file(&mut self) -> Option<&mut FileHeader> {
         self.files.last_mut()
+    }
+
+    /// Members whose last part is in this volume, newest first.
+    pub fn in_volume(&mut self, volume: usize) -> impl Iterator<Item = &mut Member> {
+        self.files
+            .iter_mut()
+            .rev()
+            .map(|file| &mut file.member)
+            .take_while(move |member| {
+                member
+                    .parts
+                    .last()
+                    .is_some_and(|part| part.volume == volume)
+            })
     }
 
     /// Take note of a problem, or give up unless told to salvage what is there.

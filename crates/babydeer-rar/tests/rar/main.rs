@@ -9,6 +9,7 @@ mod hostile;
 mod limits;
 mod passwords;
 mod reading;
+mod recovery;
 mod volumes;
 
 use std::{

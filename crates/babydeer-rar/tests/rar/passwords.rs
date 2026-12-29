@@ -4,14 +4,15 @@ use std::sync::Mutex;
 
 use babydeer_core::{
     EntryKind,
-    ErrorCode::{PasswordRequired, UnsupportedMethod, WrongPassword},
+    ErrorCode::{PasswordRequired, WrongPassword},
     password::PasswordRequest,
 };
 
 use super::*;
 
 /// The archives encrypted with [`PASSWORD`], and whether their names are, too.
-const ENCRYPTED: [(&str, bool); 4] = [
+const ENCRYPTED: [(&str, bool); 5] = [
+    ("rar2-password.rar", false),
     ("rar4-password.rar", false),
     ("rar4-hidden.rar", true),
     ("rar5-password.rar", false),
@@ -29,7 +30,12 @@ fn the_right_password() {
         assert!(info.encrypted);
         assert_eq!(info.names_encrypted, hidden);
         let all = archive.entries().len();
-        assert_eq!(all, 3 + usize::from(name == "rar5-password.rar"));
+        let expected = match name {
+            "rar2-password.rar" => 1,
+            "rar5-password.rar" => 4,
+            _ => 3,
+        };
+        assert_eq!(all, expected);
         assert_eq!(intact(&read_all(&mut archive)).len(), all, "{name}");
     }
 }
@@ -143,17 +149,11 @@ fn checksums_of_encrypted_files() {
 }
 
 #[test]
-fn the_encryption_of_rar_2_is_unsupported() {
+fn rar2_resets_the_cipher_when_a_member_is_read_again() {
     let mut archive = open(&fixture("rar2-password.rar"));
-    let mut messages = Vec::new();
-    let mut sink = |_: &Entry, data: &mut dyn Read| {
-        let error = Error::from(data.read_to_end(&mut Vec::new()).unwrap_err());
-        assert_eq!(error.code(), UnsupportedMethod);
-        messages.push(error.message().to_owned());
-        Ok(Flow::Continue)
-    };
-    archive
-        .read_entries(&Selection::All, &Ctx::default(), &mut sink)
-        .unwrap();
-    assert_eq!(messages, ["the encryption of RAR 2.0 is not supported"]);
+    for _ in 0..2 {
+        let result = read_all(&mut archive);
+        assert_eq!(result[0].1.as_ref().err(), None);
+        assert_eq!(intact(&result), ["notes.txt"]);
+    }
 }

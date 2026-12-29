@@ -434,6 +434,27 @@ fn damaged_archives() {
 }
 
 #[test]
+fn rar_repair_uses_the_recovery_record_and_keeps_the_original() {
+    let place = Place::new();
+    let mut bytes = include_bytes!("../../babydeer-rar/tests/fixtures/rar5-stored.rar").to_vec();
+    let text = "안녕하세요".as_bytes();
+    let first = bytes.windows(text.len()).position(|w| w == text).unwrap();
+    bytes[first] ^= 1;
+    let archive = place.write("bad.rar", &bytes);
+    assert_eq!(
+        place.error(&["test", "bad.rar"])["code"],
+        "checksum_mismatch"
+    );
+    let report = place.data(&["repair", "bad.rar"]);
+    assert_eq!(report["intact"], false);
+    assert_eq!(report["files"], 1);
+    assert_eq!(report["format"], "zip");
+    assert_eq!(fs::read(archive).unwrap(), bytes);
+    let recovered = place.run(&["cat", "bad.repair.zip", "folder/한글.txt"]);
+    assert_eq!(recovered.ok(), "안녕하세요\n");
+}
+
+#[test]
 fn cat() {
     let place = Place::new();
     let entries: [(&str, EntryKind, &[u8]); 3] = [

@@ -18,7 +18,7 @@ use babydeer_core::{
 use crate::{
     MAGIC,
     archive::{Builder, Chain, Codec, CommentEncoding, Encryption, Member, Part, Volume},
-    crypto::{Cbc, CbcReader, KeyStore, Keys3, Keys5},
+    crypto::{Cbc, DecryptReader, FileCipher, KeyStore, Keys5, Legacy},
     header4, header5,
     headers::{End, Scan},
     packed::{Packed, PackedReader, Verifier},
@@ -45,9 +45,11 @@ struct Data {
     decoder_memory: Option<u64>,
 }
 
-/// The two formats of headers.
+/// The three generations of headers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Layout {
+    /// Before RAR 1.5.
+    Early,
     /// RAR 1.5 to 4.
     Old,
     /// Since RAR 5.
@@ -57,6 +59,9 @@ enum Layout {
 impl Layout {
     fn of(source: &SharedSource) -> Result<Self> {
         let head = source.read_up_to_at(0, MAGIC.len() + 2)?;
+        if head.starts_with(crate::early::MAGIC) {
+            return Ok(Layout::Early);
+        }
         match head.strip_prefix(MAGIC) {
             Some([0, ..]) => Ok(Layout::Old),
             Some([1, 0]) => Ok(Layout::New),
@@ -89,10 +94,19 @@ pub(crate) fn open(
         source: Arc::clone(&input.source),
     }];
     let pool = Arc::new(FilePool::default());
+    let mut budget = crate::recovery::budget(ctx);
     loop {
         let number = volumes.len() - 1;
+        if options.lenient && layout == Layout::Old {
+            match crate::recovery::repair(&volumes[number].source, ctx, &mut budget) {
+                Ok(Some(repaired)) => volumes[number].source = repaired,
+                Err(error) if error.is_fatal() => return Err(error),
+                _ => {}
+            }
+        }
         let source = Arc::clone(&volumes[number].source);
         let end = match layout {
+            Layout::Early => crate::early::scan(&mut scan, &source, number),
             Layout::Old => header4::scan(&mut scan, &source, number),
             Layout::New => header5::scan(&mut scan, &source, number),
         };
@@ -226,11 +240,17 @@ fn next_volume(
 /// What people call the format.
 fn variant(layout: Layout, members: &[Member]) -> &'static str {
     let has = |codec| members.iter().any(|m| m.codec == Some(codec));
+    let encrypted = |legacy| {
+        members
+            .iter()
+            .any(|m| matches!(m.encryption, Encryption::Legacy(algorithm) if algorithm == legacy))
+    };
     match layout {
+        Layout::Early => "RAR 1.3",
         Layout::New if has(Codec::Rar70) => "RAR 7",
         Layout::New => "RAR 5",
-        Layout::Old if has(Codec::Rar15) => "RAR 1.5",
-        Layout::Old if has(Codec::Rar20) => "RAR 2.0",
+        Layout::Old if has(Codec::Rar15) || encrypted(Legacy::Rar15) => "RAR 1.5",
+        Layout::Old if has(Codec::Rar20) || encrypted(Legacy::Rar20) => "RAR 2.0",
         Layout::Old => "RAR 4",
     }
 }
@@ -262,7 +282,7 @@ fn set_target(entry: &mut Entry, raw: &[u8]) {
 
 /// The key for the data of a file.
 struct Unlocked {
-    cbc: Cbc,
+    cipher: FileCipher,
     /// Needed for keyed checksums.
     keys: Option<Arc<Keys5>>,
     /// Set if there was no way to find out whether the password is correct.
@@ -293,6 +313,30 @@ impl Data {
             Encryption::Unsupported(version) => Err(Error::unsupported_method(format!(
                 "the encryption of {version} is not supported"
             ))),
+            Encryption::Legacy(algorithm) => self
+                .passwords
+                .unlock(path, entry, |password| {
+                    for (index, bytes) in password.legacy_byte_candidates().iter().enumerate() {
+                        ctx.check_cancelled()?;
+                        let keys = self.keys.legacy(*algorithm, password, index, bytes);
+                        let verdict = self.verdict(
+                            &keys.verdict,
+                            |method| matches!(method, Encryption::Legacy(other) if other == algorithm),
+                            || keys.start(),
+                            !password.as_str().is_ascii(),
+                            ctx,
+                        )?;
+                        if verdict != Verdict::Wrong {
+                            return Ok(Some(Unlocked {
+                                cipher: keys.start(),
+                                keys: None,
+                                guess: (verdict == Verdict::Unknown).then(|| password.clone()),
+                            }));
+                        }
+                    }
+                    Ok(None)
+                })
+                .map(Some),
             Encryption::Aes256(crypt) => {
                 let keys = self.passwords.unlock(path, entry, |password| {
                     let keys = self.keys.rar5(password, crypt.kdf, ctx)?;
@@ -302,7 +346,7 @@ impl Data {
                 });
                 let (keys, guess) = keys?;
                 Ok(Some(Unlocked {
-                    cbc: Cbc::aes256(&keys.cipher, crypt.iv),
+                    cipher: Cbc::aes256(&keys.cipher, crypt.iv).into(),
                     keys: Some(keys),
                     guess,
                 }))
@@ -310,14 +354,25 @@ impl Data {
             Encryption::Aes128 { salt } => {
                 let (keys, guess) = self.passwords.unlock(path, entry, |password| {
                     let keys = self.keys.rar3(password, *salt);
-                    Ok(match self.verdict(&keys, password, *salt, ctx)? {
+                    let verdict = if self.keys.is_trusted(password) {
+                        Verdict::Right
+                    } else {
+                        self.verdict(
+                            &keys.verdict,
+                            |method| matches!(method, Encryption::Aes128 { salt: s } if s == salt),
+                            || Cbc::aes128(&keys.key, keys.iv).into(),
+                            false,
+                            ctx,
+                        )?
+                    };
+                    Ok(match verdict {
                         Verdict::Wrong => None,
                         Verdict::Right => Some((keys, None)),
                         Verdict::Unknown => Some((keys, Some(password.clone()))),
                     })
                 })?;
                 Ok(Some(Unlocked {
-                    cbc: Cbc::aes128(&keys.key, keys.iv),
+                    cipher: Cbc::aes128(&keys.key, keys.iv).into(),
                     keys: None,
                     guess,
                 }))
@@ -325,72 +380,97 @@ impl Data {
         }
     }
 
-    /// Find out whether a RAR 3 password is correct by unpacking something.
+    /// RAR 1 through 4 have no password check field. Test a small member
+    /// with the same encryption and salt before accepting the supplied password.
     fn verdict(
         &self,
-        keys: &Keys3,
-        password: &Password,
-        salt: Option<[u8; 8]>,
+        known: &std::sync::OnceLock<Verdict>,
+        same_key: impl Fn(&Encryption) -> bool,
+        cipher: impl Fn() -> FileCipher,
+        check_encoding: bool,
         ctx: &Ctx,
     ) -> Result<Verdict> {
-        if self.keys.is_trusted(password) {
-            return Ok(Verdict::Right);
-        }
-        if let Some(verdict) = keys.verdict.get() {
+        if let Some(verdict) = known.get() {
             return Ok(*verdict);
         }
-        Ok(match self.try_key(keys, salt, ctx)? {
-            Some(verdict) => *keys.verdict.get_or_init(|| verdict),
+        Ok(match self.try_key(same_key, cipher, check_encoding, ctx)? {
+            Some(verdict) => *known.get_or_init(|| verdict),
             None => Verdict::Unknown,
         })
     }
 
     /// Returns `None` if something else than the archive prevents an answer.
-    fn try_key(&self, keys: &Keys3, salt: Option<[u8; 8]>, ctx: &Ctx) -> Result<Option<Verdict>> {
+    fn try_key(
+        &self,
+        same_key: impl Fn(&Encryption) -> bool,
+        cipher: impl Fn() -> FileCipher,
+        check_encoding: bool,
+        ctx: &Ctx,
+    ) -> Result<Option<Verdict>> {
         /// Files to try before a password is considered to be wrong; one of
         /// them may be damaged.
         const SAMPLES: usize = 3;
         const MAX_SAMPLE: u64 = 16 << 20;
-        /// No decoder gets this far with random data, which is what a wrong key
-        /// makes of a compressed file.
-        const CONVINCING: u64 = 1 << 16;
-        let mut samples: Vec<(u64, &Member)> = self
-            .members
-            .iter()
-            .enumerate()
-            .filter(|(index, member)| {
-                matches!(&member.encryption, Encryption::Aes128 { salt: s } if *s == salt)
-                    && member.headless.is_none()
-                    && member.cut.is_none()
-                    && member.check.crc32.is_some()
-                    && member
-                        .chain
-                        .is_none_or(|c| self.chains[c].members.first() == Some(index))
-            })
-            .filter_map(|(_, member)| Some((member.size.filter(|&size| size > 0)?, member)))
-            .collect();
-        samples.sort_by_key(|(size, _)| *size);
+        let mut samples: Vec<(u64, &Member)> = Vec::with_capacity(SAMPLES);
+        for (index, member) in self.members.iter().enumerate() {
+            if index.is_multiple_of(1024) {
+                ctx.check_cancelled()?;
+            }
+            let Some(size) = member.size.filter(|&size| size > 0) else {
+                continue;
+            };
+            if !same_key(&member.encryption)
+                || member.headless.is_some()
+                || member.cut.is_some()
+                || matches!(member.codec, Some(Codec::Unknown(_)))
+                || (member.check.crc32.is_none() && member.check.short.is_none())
+                || member
+                    .chain
+                    .is_some_and(|c| self.chains[c].members.first() != Some(&index))
+            {
+                continue;
+            }
+            let place = samples.partition_point(|&(other, _)| other <= size);
+            if place < SAMPLES {
+                samples.truncate(SAMPLES - 1);
+                samples.insert(place, (size, member));
+            }
+        }
         let mut verdict = Verdict::Unknown;
         let mut is_readable = true;
         let mut unpacker = Unpacker::new();
-        for (size, member) in samples.into_iter().take(SAMPLES) {
+        for (size, member) in samples {
             if size > MAX_SAMPLE && verdict == Verdict::Wrong {
                 break;
             }
             let key = Unlocked {
-                cbc: Cbc::aes128(&keys.key, keys.iv),
+                cipher: cipher(),
                 keys: None,
                 guess: None,
             };
-            let data = self.open(member, Some(key), false, &mut unpacker, ctx)?;
-            let mut data = data.take(MAX_SAMPLE);
-            let result = io::copy(&mut data, &mut io::sink());
-            let read = MAX_SAMPLE - data.limit();
-            if member.codec.is_some() && read >= CONVINCING {
-                return Ok(Some(Verdict::Right));
-            }
-            match result {
-                Ok(_) if size <= MAX_SAMPLE => return Ok(Some(Verdict::Right)),
+            let data = match self.open(member, Some(key), false, &mut unpacker, ctx) {
+                Ok(data) => data,
+                Err(error) if error.is_cancelled() => return Err(error),
+                // A bad header or a local limit says nothing about the
+                // password for any of the other files.
+                Err(_) => {
+                    is_readable = false;
+                    continue;
+                }
+            };
+            // A legacy stored member has no markers to distinguish password
+            // encodings. Read through its checksum when the limits allow it.
+            // One extra read triggers verification at exactly the limit.
+            let cap = if check_encoding && member.codec.is_none() {
+                size.min(ctx.limits().max_total_bytes.unwrap_or(u64::MAX))
+            } else {
+                MAX_SAMPLE
+            };
+            let mut data = data.take(cap.saturating_add(1));
+            match io::copy(&mut data, &mut io::sink()) {
+                Ok(_) if size <= cap || member.codec.is_some() => {
+                    return Ok(Some(Verdict::Right));
+                }
                 Ok(_) => return Ok(Some(Verdict::Unknown)),
                 Err(e) => match Error::from(e) {
                     // The file itself will fail with the same error.
@@ -418,6 +498,20 @@ impl Data {
         if let Some(error) = &member.headless {
             return Err(error.clone());
         }
+        if member.codec.is_none()
+            && member.cut.is_none()
+            && matches!(
+                member.check.short,
+                Some(crate::archive::ShortCheck::Rolling(_))
+            )
+            && member.size
+                != member
+                    .parts
+                    .iter()
+                    .try_fold(0u64, |total, part| total.checked_add(part.len()))
+        {
+            return Err(Error::corrupt("stored RAR file has inconsistent sizes"));
+        }
         let (keys, guess) = match &key {
             Some(key) => (key.keys.clone(), key.guess.clone()),
             None => (None, None),
@@ -425,7 +519,7 @@ impl Data {
         let verifier = Verifier::new(&member.check, keys.clone());
         let packed = PackedReader::new(&self.volumes, member, keys);
         let packed = match key {
-            Some(key) => Packed::Encrypted(Box::new(CbcReader::new(packed, key.cbc))),
+            Some(key) => Packed::Encrypted(Box::new(DecryptReader::new(packed, key.cipher))),
             None => Packed::Plain(packed),
         };
         let content = match member.codec {
@@ -457,7 +551,7 @@ impl Data {
     }
 }
 
-/// What is known about a password for RAR 3.
+/// What is known about a supplied password for RAR 1 through 4.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Verdict {
     Right,
@@ -539,7 +633,10 @@ impl Read for MemberReader<'_> {
             return Ok(0);
         }
         let left = self.left.unwrap_or(u64::MAX);
-        let want = usize::try_from(left).unwrap_or(usize::MAX).min(buf.len());
+        let want = usize::try_from(left)
+            .unwrap_or(usize::MAX)
+            .min(buf.len())
+            .min(256 << 10);
         let buf = &mut buf[..want];
         let result = match &mut self.content {
             _ if want == 0 => Ok(0),

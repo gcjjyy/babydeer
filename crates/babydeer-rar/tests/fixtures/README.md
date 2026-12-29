@@ -18,7 +18,7 @@ The switches `-idp -cfg- -y` were always given, too.
 | `rar2.rar` | `a -r`, then `c` and `cf` | comments of the archive and of `notes.txt` inside of the headers, no mark at the end |
 | `rar2-audio.rar` | `a -s -mmf`, then `a -s -mmf -apagain` | method for sound; the data of some files, even of an empty one, ends with the table for the next one |
 | `rar2-volumes.rar`, `.r00`, `.r01` | `a -s -v1000b` | volumes that do not tell their number |
-| `rar2-password.rar` | `a -ppw` | encryption that is not supported |
+| `rar2-password.rar` | `a -ppw` | RAR 2 encryption of the compressed `notes.txt` from `rar2.rar`, with two bytes of padding |
 
 ## RAR 4.20 for Linux
 

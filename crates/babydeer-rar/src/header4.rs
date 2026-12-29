@@ -83,9 +83,10 @@ use zeroize::Zeroizing;
 
 use crate::{
     archive::{
-        Check, Codec, CommentEncoding, Encryption, FileHeader, Link, LinkKind, Member, Part, Text,
+        Check, Codec, CommentEncoding, Encryption, FileHeader, Link, LinkKind, Member, Part,
+        ShortCheck, Text,
     },
-    crypto::Cbc,
+    crypto::{Cbc, Legacy},
     fields::Fields,
     headers::{End, HeaderSource, Scan},
     volume::Naming,
@@ -213,6 +214,18 @@ pub(crate) fn is_volume(archive: &[u8]) -> Option<bool> {
     let kind = fields.u8().ok()?;
     let flags = fields.u16().ok()?;
     (kind == MAIN).then_some(flags & MAIN_VOLUME != 0)
+}
+
+/// Avoid searching ordinary volumes for recovery signatures inside files.
+/// A damaged main header might itself be repairable.
+pub(crate) fn may_recover(source: &SharedSource) -> bool {
+    let mut input = HeaderSource::new(source);
+    match read_plain(&mut input, MARKER) {
+        Ok(main) if main.kind == MAIN && main.is_intact() => {
+            main.flags & (MAIN_ENCRYPTED | MAIN_RECOVERY) == MAIN_RECOVERY
+        }
+        _ => true,
+    }
 }
 
 /// Read the headers of one volume.
@@ -438,6 +451,10 @@ fn find_block(scan: &Scan<'_>, input: &mut HeaderSource, mut at: u64) -> Result<
 /// Take over a file or service header.
 fn file(scan: &mut Scan<'_>, block: &Block, volume_size: u64, volume: usize) -> Result<()> {
     let (mut header, rest) = parse_file(block)?;
+    // RAR 1.5 has only the archive-wide solid flag.
+    if header.member.codec == Some(Codec::Rar15) {
+        header.member.solid |= scan.out.solid;
+    }
     let mut part = Part {
         volume,
         range: block.end..block.next(),
@@ -556,8 +573,9 @@ fn parse_file(block: &Block) -> Result<(FileHeader, Fields<'_>)> {
     let encryption = match version {
         _ if flags & FILE_ENCRYPTED == 0 => Encryption::None,
         29.. => Encryption::Aes128 { salt },
-        20.. => Encryption::Unsupported("RAR 2.0"),
-        _ => Encryption::Unsupported("RAR 1.5"),
+        20.. => Encryption::Legacy(Legacy::Rar20),
+        15.. => Encryption::Legacy(Legacy::Rar15),
+        _ => Encryption::Legacy(Legacy::Rar13),
     };
     let header = FileHeader {
         name: parse_name(raw_name, flags & FILE_UNICODE != 0),
@@ -628,7 +646,7 @@ fn old_comment(block: &[u8], place: u64, volume: usize) -> Option<Member> {
         codec: codec(method, version),
         dictionary: 0x10000,
         check: Check {
-            crc16: Some(crc16),
+            short: Some(ShortCheck::Crc(crc16)),
             ..Check::default()
         },
         ..Member::default()

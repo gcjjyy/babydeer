@@ -17,7 +17,8 @@ use super::{
 };
 
 /// The first or only file of every archive that [`PASSWORD`] opens.
-pub const ARCHIVES: [&str; 22] = [
+pub const ARCHIVES: [&str; 23] = [
+    "rar2-password.rar",
     "rar2.rar",
     "rar2-audio.rar",
     "rar4.rar",
