@@ -1,5 +1,22 @@
 # Changes
 
+## 1.2.0
+
+- Extract ZIPX files compressed with packMP3 (MPEG-1 Layer III), sequential
+  JPEG or lossless WavPack (RIFF/WAVE).
+- Read compressed DOS RAR archives and open RAR 1.x and 2.x files with
+  their original passwords.
+- Repair damaged archives using embedded RAR 2–4 recovery records and
+  single-sector RAR 5 backups. RAR 5 recovery requires an unencrypted stored
+  file and a recovery record of at most 128 KiB. Recovered files go into a
+  separate ZIP.
+- Open split ISO and UDF images from any numbered I00 part. Read additional
+  uncompressed CDSpace LCD track layouts and WAV tracks named by a CUE sheet.
+- Choose which disc images to open with Baby Deer on Windows, including
+  BIN, CUE, CCD, MDF, MDS, LCD and I00.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate. The system may ask for confirmation on first launch.
+
 ## 1.1.0
 
 - Opt in to automatic installation of signed desktop updates in Settings.
