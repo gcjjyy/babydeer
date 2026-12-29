@@ -42,6 +42,14 @@ brew install --cask gcjjyy/tap/babydeer
   <a href="docs/images/macos/ko/search.webp"><img src="docs/images/macos/ko/search.webp" width="49%" alt="9월 12일부터 14일까지 수정한 1~2MB 파일 9개를 찾은 결과"></a>
 </p>
 
+### Finder에서 바로 압축 풀기
+
+압축 파일을 오른쪽 클릭하고 **빠른 동작**이나 **서비스**를 열어요.
+**여기에 풀기**는 현재 폴더에 바로 풀고, **알아서 풀기**는 필요한 경우에만 새 폴더를 만들어요.
+저장할 위치를 직접 고르려면 **다른 폴더에 풀기…**를 누르세요.
+
+[![Finder에서 국립공원 여행.zip을 선택하고 빠른 동작을 열면 아기사슴 메뉴 6개가 보여요](docs/images/macos/finder.webp)](docs/images/macos/finder.webp)
+
 ### 파일 이름까지 암호로 보호하기
 
 7z를 고르고 암호를 입력한 뒤 **파일 이름도 숨기기**를 켜 두세요. 압축 파일을 열 때 암호를 입력해야 파일 목록이 보여요.
@@ -110,11 +118,9 @@ brew install --cask gcjjyy/tap/babydeer
 
 기존 개별 탭에서 설치한 경우 [통합 탭 이전 안내](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기)를 한 번 따라 주세요.
 
-아기사슴을 응용 프로그램 폴더에 넣고 아기사슴의 **설정 > 오른쪽 메뉴**에서 메뉴를 켜세요.
-Finder에서 압축 파일을 오른쪽 클릭한 뒤 **빠른 동작**이나 **서비스**를 열어요.
-**여기에 풀기**는 현재 폴더에 바로 풀어요. **알아서 풀기**는 맨 위에 파일이 여러 개 있는 등
-새 폴더가 필요할 때만 폴더를 만들어요. **다른 폴더에 풀기…**를 켜면 매번 위치를
-고를 수 있어요. Finder에서 파일을 선택하고 스페이스 바를 누르면 미리 볼 수 있어요.
+[Finder 빠른 동작](#finder에서-바로-압축-풀기)을 쓰려면 아기사슴을 응용 프로그램 폴더에 넣고
+아기사슴의 **설정 > 오른쪽 메뉴**에서 사용할 항목을 켜세요.
+Finder에서 압축 파일을 선택하고 스페이스 바를 누르면 미리 볼 수 있어요.
 
 터미널에서는 `man babydeer`로 도움말을 열 수 있어요. zsh·bash·fish 자동 완성도 함께 설치돼요.
 Homebrew로 설치했다면 `brew upgrade --cask gcjjyy/tap/babydeer`로 업데이트하세요.

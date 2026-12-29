@@ -42,6 +42,14 @@ Preview pictures, text, music and video inside an archive. Search by name, date,
   <a href="docs/images/macos/en/search.webp"><img src="docs/images/macos/en/search.webp" width="49%" alt="Nine files between 1 and 2 MB modified September 12–14"></a>
 </p>
 
+### Extract from Finder
+
+Right-click an archive and open **Quick Actions** (빠른 동작) or **Services**.
+Choose **Extract here** (여기에 풀기) to unpack beside the archive, **Smart extract** (알아서 풀기)
+to create a folder only when needed, or **Extract to…** (다른 폴더에 풀기…) to pick a destination.
+
+[![Finder’s Quick Actions submenu with six Baby Deer commands for the selected ZIP file, shown in Korean](docs/images/macos/finder.webp)](docs/images/macos/finder.webp)
+
 ### Protect file names as well as contents
 
 Choose 7z, enter a password and keep *Hide the file names, too* enabled. Anyone opening the archive needs the password to see the file list.
@@ -110,11 +118,9 @@ On macOS, `brew install --cask gcjjyy/tap/babydeer` installs both the app and th
 
 If you installed from the previous tap, [switch to the shared tap](https://github.com/gcjjyy/homebrew-tap#move-from-an-older-tap--기존-탭에서-옮기기) once.
 
-For Finder actions, put Baby Deer in Applications and turn on *Settings > Right-click menu*
-in Baby Deer. Right-click an archive in Finder and open *Quick Actions* or *Services*.
-Enable *Extract to…* to choose a destination. Press Space in Finder to preview an archive.
-*Extract here* unpacks directly beside the archive. *Smart extract* creates a folder
-when needed, for example if there are several top-level files.
+To enable [Finder actions](#extract-from-finder), put Baby Deer in Applications and choose
+the commands you want under *Settings > Right-click menu* in Baby Deer.
+Press Space in Finder to preview an archive.
 
 The cask links `man babydeer` and completions for zsh, bash and fish.
 Use `brew upgrade --cask gcjjyy/tap/babydeer` to update a Homebrew installation.
