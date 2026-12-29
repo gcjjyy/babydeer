@@ -520,7 +520,7 @@ impl Data {
         let packed = PackedReader::new(&self.volumes, member, keys);
         let packed = match key {
             Some(key) => Packed::Encrypted(Box::new(DecryptReader::new(packed, key.cipher))),
-            None => Packed::Plain(packed),
+            None => Packed::Plain(Box::new(packed)),
         };
         let content = match member.codec {
             None => Content::Stored(packed),

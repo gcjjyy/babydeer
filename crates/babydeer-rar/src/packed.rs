@@ -175,7 +175,7 @@ impl Read for PackedReader {
 
 /// The packed data of a file without encryption.
 pub(crate) enum Packed {
-    Plain(PackedReader),
+    Plain(Box<PackedReader>),
     Encrypted(Box<DecryptReader<PackedReader>>),
 }
 
