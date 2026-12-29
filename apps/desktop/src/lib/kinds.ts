@@ -6,6 +6,9 @@
  */
 import type { Kind } from "./api/types";
 
+/** The first numbered volume can belong to any format. */
+export const FIRST_VOLUME_EXTENSION = "001";
+
 const EXTENSIONS: Record<Exclude<Kind, "other">, string> = {
   document:
     "pdf doc docx docm dot dotx dotm odt rtf txt md hwp hwpx hwt xls xlsx xlsm xltx xlsb ods csv " +
@@ -24,7 +27,8 @@ const EXTENSIONS: Record<Exclude<Kind, "other">, string> = {
   archive:
     "zip zipx 7z rar alz egg tar gz tgz bz2 tbz tbz2 xz txz zst tzst lz lz4 lzma br z lzh lha " +
     "arj ace cab iso img dmg wim jar war apk ipa deb rpm cpio xar pkg xip asar squashfs snap " +
-    "isz daa lcd nrg vhd zpaq arc zoo bh ha pea uue",
+    "isz daa lcd nrg vhd zpaq arc zoo bh ha pea uue aes tlz pma bz uu xxe xpi " +
+    `i00 cue ccd mdf mds udf ${FIRST_VOLUME_EXTENSION}`,
   program: "exe msi dll so dylib sys com scr app appimage bin run elf o a lib class pyc",
 };
 
@@ -35,5 +39,6 @@ for (const [kind, extensions] of Object.entries(EXTENSIONS)) {
 
 export function kindOf(path: string): Kind {
   const dot = path.lastIndexOf(".");
-  return (dot > path.lastIndexOf("/") && kinds.get(path.slice(dot + 1).toLowerCase())) || "other";
+  if (dot <= Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1) return "other";
+  return kinds.get(path.slice(dot + 1).toLowerCase()) ?? "other";
 }

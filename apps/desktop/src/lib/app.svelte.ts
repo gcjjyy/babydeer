@@ -16,7 +16,7 @@ import { bestLanguage } from "./i18n/language";
 import { languages } from "./i18n/messages";
 import { isBusy } from "./jobs/job.svelte";
 import { JobQueue } from "./jobs/queue.svelte";
-import { kindOf } from "./kinds";
+import { FIRST_VOLUME_EXTENSION, kindOf } from "./kinds";
 import type { HashSource } from "../views/hash/state.svelte";
 import { setPlaces } from "./places";
 import { preferences } from "./preferences.svelte";
@@ -257,7 +257,9 @@ export class App {
    * as well, but nobody drops a letter to see how it is stored.
    */
   isArchive(path: string): boolean {
-    if (kindOf(path) === "document") return false;
+    const kind = kindOf(path);
+    if (kind === "document") return false;
+    if (kind === "archive" && path.endsWith(`.${FIRST_VOLUME_EXTENSION}`)) return true;
     const name = path.toLowerCase();
     return this.startup.formats.some((format) =>
       format.extensions.some((extension) => name.endsWith(`.${extension}`)),

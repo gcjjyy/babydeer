@@ -237,6 +237,18 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeIconFile</key>
+			<string>pma.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>PMA archive</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array><string>io.github.gcjjyy.babydeer.pmarc-archive</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
 			<string>ace.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>ACE archive</string>
@@ -591,6 +603,42 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeIconFile</key>
+			<string>i00.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>I00 disc image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array><string>io.github.gcjjyy.babydeer.split-disc-image</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>ccd.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>CCD disc image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array><string>io.github.gcjjyy.babydeer.clonecd-control</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>mds.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>MDS disc image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>LSItemContentTypes</key>
+			<array><string>io.github.gcjjyy.babydeer.media-descriptor</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeIconFile</key>
 			<string>udf.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>UDF disc image</string>
@@ -829,6 +877,21 @@
 				<array><string>arj</string></array>
 				<key>public.mime-type</key>
 				<string>application/x-arj</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.gcjjyy.babydeer.pmarc-archive</string>
+			<key>UTTypeDescription</key>
+			<string>PMA archive</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.archive</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>pma</string></array>
+				<key>public.mime-type</key>
+				<string>application/x-pmarc</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1159,6 +1222,51 @@
 				<array><string>lcd</string></array>
 				<key>public.mime-type</key>
 				<string>application/x-cdspace-lcd</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.gcjjyy.babydeer.split-disc-image</string>
+			<key>UTTypeDescription</key>
+			<string>I00 disc image</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.disk-image</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>i00</string></array>
+				<key>public.mime-type</key>
+				<string>application/x-split-disc-image</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.gcjjyy.babydeer.clonecd-control</string>
+			<key>UTTypeDescription</key>
+			<string>CCD disc image</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.disk-image</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>ccd</string></array>
+				<key>public.mime-type</key>
+				<string>application/x-clonecd-control</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.gcjjyy.babydeer.media-descriptor</string>
+			<key>UTTypeDescription</key>
+			<string>MDS disc image</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.disk-image</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array><string>mds</string></array>
+				<key>public.mime-type</key>
+				<string>application/x-media-descriptor</string>
 			</dict>
 		</dict>
 		<dict>

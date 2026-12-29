@@ -1399,7 +1399,8 @@
         "mdf",
         "mds",
         "nrg",
-        "udf"
+        "udf",
+        "i00"
       ],
       "id": "disc",
       "name": "Disc image",

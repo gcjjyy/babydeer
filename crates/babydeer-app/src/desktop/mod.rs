@@ -54,6 +54,7 @@ use crate::{
     contents::{self, EncodingSample, FolderNode, Found, PathInfo, Row, SearchRequest},
     i18n,
     jobs::{Access, Answer, Ask, Control},
+    kinds::FIRST_VOLUME_EXTENSION,
     options::SelfExtractor,
     passwords::SavedPassword,
     recent::Recent,
@@ -578,6 +579,7 @@ impl Desktop {
         let mut known = HashSet::new();
         wanted
             .flat_map(|f| f.extensions.iter().copied())
+            .chain(format.is_none().then_some(FIRST_VOLUME_EXTENSION))
             .filter(|extension| known.insert(*extension))
             .collect()
     }

@@ -675,7 +675,11 @@ pub(crate) fn is_archive(engine: &Engine, path: &Path, look_inside: bool) -> boo
 /// Whether Baby Deer can open a file. Without a look inside, its name has to do.
 pub(crate) fn can_open(engine: &Engine, path: &Path, look_inside: bool) -> bool {
     let name = file_name(path);
-    if engine.format_by_name(&name).is_some() {
+    if engine.format_by_name(&name).is_some()
+        || path
+            .extension()
+            .is_some_and(|ext| ext == crate::kinds::FIRST_VOLUME_EXTENSION)
+    {
         return true;
     }
     if !look_inside {

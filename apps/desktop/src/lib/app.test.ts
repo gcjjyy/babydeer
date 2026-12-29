@@ -3,6 +3,23 @@ import type { Backend, JobResult, Settings, Startup } from "./api/types";
 import type { ArchiveState } from "../views/archive/state.svelte";
 import { App } from "./app.svelte";
 
+test("a dropped first volume opens as an archive even without a format of its own", () => {
+  const startup = {
+    settings: {},
+    platform: "linux",
+    places: {},
+    formats: [{ extensions: ["7z", "docx", "bin", "cue"] }],
+  } as unknown as Startup;
+  const app = new App({} as Backend, startup);
+  expect(app.isArchive("split.7z.001")).toBe(true);
+  expect(app.isArchive("split.001")).toBe(true);
+  expect(app.isArchive("split.7z.002")).toBe(false);
+  expect(app.isArchive("folder/.001")).toBe(false);
+  expect(app.isArchive("letter.docx")).toBe(false);
+  expect(app.isArchive("disc.CUE")).toBe(true);
+  expect(app.isArchive("disc.BIN")).toBe(true);
+});
+
 test("saves the settings one after another, the latest ones last", async () => {
   const settings = { theme: "system", remember: true } as Settings;
   const written: Settings["theme"][] = [];

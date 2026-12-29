@@ -12,3 +12,12 @@ test("kindOf looks at the extension only", () => {
   expect(kindOf("Makefile")).toBe("other");
   expect(kindOf("notes.")).toBe("other");
 });
+
+test("split archives, legacy formats and disc images are grouped with archives", () => {
+  for (const ext of "001 i00 aes tlz PMA bz uu xxe xpi CUE ccd mdf MDS udf".split(" ")) {
+    expect(kindOf(`backup.${ext}`), ext).toBe("archive");
+  }
+  expect(kindOf("program.bin")).toBe("program");
+  expect(kindOf("folder/.001")).toBe("other");
+  expect(kindOf("folder\\.001")).toBe("other");
+});

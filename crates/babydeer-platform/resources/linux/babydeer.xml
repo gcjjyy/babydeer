@@ -110,6 +110,92 @@
     </magic>
     <glob pattern="*.lcd"/>
   </mime-type>
+  <mime-type type="application/x-split-disc-image">
+    <comment>I00 disc image</comment>
+    <comment xml:lang="de">I00-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco I00</comment>
+    <comment xml:lang="fr">Image disque I00</comment>
+    <comment xml:lang="id">Citra disk I00</comment>
+    <comment xml:lang="it">Immagine disco I00</comment>
+    <comment xml:lang="ja">I00ディスクイメージ</comment>
+    <comment xml:lang="ko">I00 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku I00</comment>
+    <comment xml:lang="pt_BR">Imagem de disco I00</comment>
+    <comment xml:lang="ru">Образ диска I00</comment>
+    <comment xml:lang="tr">I00 disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска I00</comment>
+    <comment xml:lang="vi">Ảnh đĩa I00</comment>
+    <comment xml:lang="zh_CN">I00 光盘映像</comment>
+    <comment xml:lang="zh_TW">I00 光碟映像檔</comment>
+    <generic-icon name="application-x-split-disc-image"/>
+    <glob pattern="*.i00"/>
+  </mime-type>
+  <mime-type type="application/x-clonecd-control">
+    <comment>CCD disc image</comment>
+    <comment xml:lang="de">CCD-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco CCD</comment>
+    <comment xml:lang="fr">Image disque CCD</comment>
+    <comment xml:lang="id">Citra disk CCD</comment>
+    <comment xml:lang="it">Immagine disco CCD</comment>
+    <comment xml:lang="ja">CCDディスクイメージ</comment>
+    <comment xml:lang="ko">CCD 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku CCD</comment>
+    <comment xml:lang="pt_BR">Imagem de disco CCD</comment>
+    <comment xml:lang="ru">Образ диска CCD</comment>
+    <comment xml:lang="tr">CCD disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска CCD</comment>
+    <comment xml:lang="vi">Ảnh đĩa CCD</comment>
+    <comment xml:lang="zh_CN">CCD 光盘映像</comment>
+    <comment xml:lang="zh_TW">CCD 光碟映像檔</comment>
+    <generic-icon name="application-x-clonecd-control"/>
+    <magic priority="50">
+      <match type="string" value="[CloneCD]" offset="0"/>
+    </magic>
+    <glob pattern="*.ccd"/>
+  </mime-type>
+  <mime-type type="application/x-media-descriptor">
+    <comment>MDS disc image</comment>
+    <comment xml:lang="de">MDS-Datenträgerabbild</comment>
+    <comment xml:lang="es">Imagen de disco MDS</comment>
+    <comment xml:lang="fr">Image disque MDS</comment>
+    <comment xml:lang="id">Citra disk MDS</comment>
+    <comment xml:lang="it">Immagine disco MDS</comment>
+    <comment xml:lang="ja">MDSディスクイメージ</comment>
+    <comment xml:lang="ko">MDS 디스크 이미지</comment>
+    <comment xml:lang="pl">Obraz dysku MDS</comment>
+    <comment xml:lang="pt_BR">Imagem de disco MDS</comment>
+    <comment xml:lang="ru">Образ диска MDS</comment>
+    <comment xml:lang="tr">MDS disk görüntüsü</comment>
+    <comment xml:lang="uk">Образ диска MDS</comment>
+    <comment xml:lang="vi">Ảnh đĩa MDS</comment>
+    <comment xml:lang="zh_CN">MDS 光盘映像</comment>
+    <comment xml:lang="zh_TW">MDS 光碟映像檔</comment>
+    <generic-icon name="application-x-media-descriptor"/>
+    <magic priority="50">
+      <match type="string" value="MEDIA DESCRIPTOR" offset="0"/>
+    </magic>
+    <glob pattern="*.mds"/>
+  </mime-type>
+  <mime-type type="application/x-pmarc">
+    <comment>PMA archive</comment>
+    <comment xml:lang="de">PMA-Archiv</comment>
+    <comment xml:lang="es">Archivo comprimido PMA</comment>
+    <comment xml:lang="fr">Archive PMA</comment>
+    <comment xml:lang="id">Arsip PMA</comment>
+    <comment xml:lang="it">Archivio PMA</comment>
+    <comment xml:lang="ja">PMA圧縮ファイル</comment>
+    <comment xml:lang="ko">PMA 압축 파일</comment>
+    <comment xml:lang="pl">Archiwum PMA</comment>
+    <comment xml:lang="pt_BR">Arquivo compactado PMA</comment>
+    <comment xml:lang="ru">Архив PMA</comment>
+    <comment xml:lang="tr">PMA arşivi</comment>
+    <comment xml:lang="uk">Архів PMA</comment>
+    <comment xml:lang="vi">Tệp nén PMA</comment>
+    <comment xml:lang="zh_CN">PMA 压缩包</comment>
+    <comment xml:lang="zh_TW">PMA 壓縮檔</comment>
+    <generic-icon name="application-x-pmarc"/>
+    <glob pattern="*.pma"/>
+  </mime-type>
   <mime-type type="application/x-udf-image">
     <comment>UDF disc image</comment>
     <comment xml:lang="de">UDF-Datenträgerabbild</comment>
@@ -332,6 +418,12 @@
     <comment xml:lang="zh_TW">ZPAQ 壓縮檔</comment>
     <generic-icon name="application-x-zpaq"/>
     <glob pattern="*.zpaq"/>
+  </mime-type>
+  <mime-type type="application/zip">
+    <glob pattern="*.zipx"/>
+  </mime-type>
+  <mime-type type="application/mac-binhex40">
+    <glob pattern="*.hqx"/>
   </mime-type>
   <mime-type type="application/x-ms-wim">
     <glob pattern="*.esd"/>

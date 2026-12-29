@@ -41,7 +41,7 @@ const FAMILIES = {
   // From Unix.
   jade: "tar gz tgz bz2 tbz2 xz txz zst tzst br tbr lz4 lzma tlz lz z taz cpio deb rpm",
   // From the time of DOS, and what is still like it.
-  mugwort: "lzh arj ace zoo bh ha zpaq",
+  mugwort: "lzh pma arj arc ace zoo bh ha zpaq",
 };
 
 function dye(name) {

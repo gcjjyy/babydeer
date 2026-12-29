@@ -4,10 +4,9 @@
 //! them is generated from here, see `resources/README.md`.
 //!
 //! Some types are missing on purpose. Documents such as `docx` and `epub` are ZIP
-//! files, but nobody wants an archiver for them. `bin`, `pak`, `dat` and `mdf` are
-//! used by too many programs for something else, `a` and `lib` belong to compilers.
-//! Of split archives only the first part is listed (`001`, not `002`, `r00` or
-//! `z01`), because opening another one makes no sense.
+//! files, but nobody wants an archiver for them. `pak` and `dat` are used by many
+//! programs for something else, `a` and `lib` belong to compilers.
+//! Only the first part of a split set (`001` or `i00`) gets a file association.
 //!
 //! Sources: extensions and MIME types from shared-mime-info 2.5.1, type identifiers
 //! from the lists of macOS and from programs that declare the types already.
@@ -192,6 +191,9 @@ pub const TYPES: &[FileType] = &[
 
     row("cab",  More, ALL,      "CAB",      Archive, "cab",               "application/vnd.ms-cab-compressed",                    Known("com.microsoft.cab-archive")),
     row("arj",  More, ALL,      "ARJ",      Archive, "arj",               "application/x-arj",                                    Known("cx.c3.arj-archive")),
+    row("pma",  More, ALL,      "PMA",      Archive, "pma",               "application/x-pmarc",                                  Own("pmarc-archive")),
+    row("arc",  More, W,        "ARC",      Archive, "arc",               "application/x-arc",                                    NO_UTI),
+    row("aes",  More, W,        "AES",      Archive, "aes",               "",                                                     NO_UTI),
     row("ace",  More, ALL,      "ACE",      Archive, "ace",               "application/x-ace",                                    Known("com.winace.ace-archive")),
     row("zoo",  More, ALL,      "ZOO",      Archive, "zoo",               "application/x-zoo",                                    Known("cx.c3.zoo-archive")),
     row("bh",   More, ALL,      "BH",       Archive, "bh",                "application/x-bh",                                     Own("blakhole-archive")),
@@ -214,6 +216,7 @@ pub const TYPES: &[FileType] = &[
     row("deb",  More, W | M,    "DEB",      Package, "deb",               "application/vnd.debian.binary-package application/x-deb application/x-debian-package", Known("org.debian.deb-archive")),
     row("rpm",  More, W | M,    "RPM",      Package, "rpm",               "application/x-rpm application/x-redhat-package-manager", Known("com.redhat.rpm-archive")),
     row("pkg",  More, W,        "PKG",      Package, "pkg",               "application/x-xar",                                    mac("com.apple.installer-package-archive")),
+    row("xip",  More, W,        "XIP",      Package, "xip",               "application/x-xar",                                    NO_UTI),
     row("uu",   More, ALL,      "UUE",      Encoded, "uue uu",            "text/x-uuencode",                                      mac("public.uuencoded-archive")),
     row("xxe",  More, ALL,      "XXE",      Encoded, "xxe",               "application/x-xxencode",                               Own("xxencoded-archive")),
     row("b64",  More, ALL,      "MIME",     Encoded, "b64 mim",           "application/x-mime-encoded",                           Own("mime-encoded-archive")),
@@ -224,6 +227,14 @@ pub const TYPES: &[FileType] = &[
     row("isz",  Disc, ALL,      "ISZ",      Kind::Disc, "isz",            "application/x-isz",                                    Own("isz-image")),
     row("daa",  Disc, ALL,      "DAA",      Kind::Disc, "daa",            "application/x-daa",                                    Own("daa-image")),
     row("lcd",  Disc, ALL,      "LCD",      Kind::Disc, "lcd",            "application/x-cdspace-lcd",                            Own("cdspace-lcd-image")),
+    row("i00",  Disc, ALL,      "I00",      Kind::Disc, "i00",            "application/x-split-disc-image",                       Own("split-disc-image")),
+    row("ccd",  Disc, ALL,      "CCD",      Kind::Disc, "ccd",            "application/x-clonecd-control",                        Own("clonecd-control")),
+    row("mds",  Disc, ALL,      "MDS",      Kind::Disc, "mds",            "application/x-media-descriptor",                       Own("media-descriptor")),
+    // These extensions are also used for music, databases and arbitrary binaries.
+    // Keep each choice separate and avoid claiming a generic system type.
+    row("cue",  Disc, W | L,    "CUE",      Kind::Disc, "cue",            "application/x-cue",                                    NO_UTI),
+    row("bin",  Disc, W,        "BIN",      Kind::Disc, "bin",            "",                                                     NO_UTI),
+    row("mdf",  Disc, W,        "MDF",      Kind::Disc, "mdf",            "",                                                     NO_UTI),
     row("udf",  Disc, ALL,      "UDF",      Kind::Disc, "udf",            "application/x-udf-image",                              Own("udf-image")),
     row("wim",  Disc, ALL,      "WIM",      Kind::Disc, "wim swm esd",    "application/x-ms-wim",                                 Own("wim-image")),
 
@@ -240,8 +251,6 @@ pub const TYPES: &[FileType] = &[
     row("whl",  More, MENU,     "WHL",      Package, "whl nupkg gem crate", "",                                                   NO_UTI),
     row("cbz",  More, MENU,     "CBZ",      Archive, "cbz cbr cb7 cbt",   "application/vnd.comicbook+zip application/x-cbz application/vnd.comicbook-rar application/x-cbr application/x-cb7 application/x-cbt", NO_UTI),
     row("chm",  More, MENU,     "CHM",      Archive, "chm",               "application/vnd.ms-htmlhelp application/x-chm",        NO_UTI),
-    row("arc",  More, MENU,     "ARC",      Archive, "arc",               "application/x-arc",                                    NO_UTI),
-    row("aes",  More, MENU,     "AES",      Archive, "aes",               "",                                                     NO_UTI),
     row("ar",   More, MENU,     "AR",       Archive, "ar",                "application/x-archive",                                NO_UTI),
     row("img",  Disc, MENU,     "IMG",      Kind::Disc, "img ima",        "application/vnd.efi.img application/x-raw-disk-image", mac("com.apple.disk-image-ndif")),
     // Installers and archives that extract themselves.
@@ -295,6 +304,41 @@ mod tests {
             .filter(|extension| !matches!(*extension, "001" | "exe") && !known.contains(extension))
             .collect();
         assert!(unknown.is_empty(), "no format knows {unknown:?}");
+    }
+
+    #[test]
+    fn menus_include_disc_tracks_and_archive_aliases() {
+        for system in [System::Windows, System::Macos, System::Linux] {
+            let extensions: BTreeSet<_> = TYPES
+                .iter()
+                .filter(|t| t.is_in_menu(system))
+                .flat_map(FileType::last_extensions)
+                .collect();
+            for name in [
+                "lcd", "bin", "cue", "mdf", "mds", "ccd", "img", "i00", "pma", "xip",
+            ] {
+                assert!(extensions.contains(name), "{name} on {system:?}");
+            }
+            assert!(!extensions.contains("i01"));
+        }
+    }
+
+    #[test]
+    fn windows_users_can_opt_into_extra_types_individually() {
+        for (group, names) in [
+            (Disc, "bin cue mdf mds ccd lcd i00"),
+            (More, "arc aes pma xip"),
+        ] {
+            for name in names.split(' ') {
+                assert!(
+                    choices(System::Windows).any(|choice| {
+                        choice[0].group == group
+                            && choice.iter().flat_map(FileType::extensions).eq([name])
+                    }),
+                    "{name}"
+                );
+            }
+        }
     }
 
     #[test]

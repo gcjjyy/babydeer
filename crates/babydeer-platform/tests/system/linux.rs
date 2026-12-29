@@ -14,7 +14,9 @@ use babydeer_platform::{refresh, state, undo};
 
 use crate::{Options, Programs, apply, files_in, install, ours, output, started_with};
 
-const TYPES: [&str; 8] = ["zip", "7z", "egg", "gz", "zst", "001", "ace", "lz4"];
+const TYPES: [&str; 14] = [
+    "zip", "7z", "egg", "gz", "zst", "001", "ace", "lz4", "pma", "lcd", "cue", "ccd", "mds", "i00",
+];
 const FILE_MANAGERS: [&str; 5] = ["dolphin", "nemo", "thunar", "nautilus", "caja"];
 const SCENARIO: &str = "BABYDEER_TEST_SCENARIO";
 

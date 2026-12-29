@@ -311,6 +311,11 @@ be reset on its own, and that can be undone.
 | Command line and AI | the `babydeer` command in every terminal, and a text to copy that tells AI assistants to use it |
 | About | version, licences, website, manual or startup GitHub update checks, optional automatic installation |
 
+Disc image associations are optional. On Windows, users can choose BIN, CUE,
+CCD, MDF, MDS, LCD and I00 separately. BIN and MDF have other uses, so the
+Linux and macOS installers leave their associations alone. For split images,
+choose the first file (`.i00`) and keep the other parts in the same folder.
+
 ### Updates
 
 Under *Settings > About*, enable startup checks to reveal the separate

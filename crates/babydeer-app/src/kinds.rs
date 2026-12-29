@@ -7,6 +7,9 @@ use std::{collections::HashMap, sync::LazyLock};
 
 use serde::{Deserialize, Serialize};
 
+/// Numbered volumes can belong to any format.
+pub(crate) const FIRST_VOLUME_EXTENSION: &str = "001";
+
 /// Categories files are grouped by.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -82,7 +85,19 @@ impl Kind {
         if stem.is_empty() {
             return Kind::Other;
         }
-        Kind::from_extension(extension)
+        // These aliases are for display only. Keep the executable-bit check for
+        // them in is_program, which uses from_extension directly.
+        const ARCHIVE_ALIASES: &str = "aes tlz pma bz uu xxe xpi i00 cue ccd mdf mds udf";
+        let kind = Kind::from_extension(extension);
+        if kind == Kind::Other
+            && (extension == FIRST_VOLUME_EXTENSION
+                || ARCHIVE_ALIASES
+                    .split(' ')
+                    .any(|alias| alias.eq_ignore_ascii_case(extension)))
+        {
+            return Kind::Archive;
+        }
+        kind
     }
 
     fn from_extension(extension: &str) -> Kind {
@@ -204,6 +219,25 @@ mod tests {
             ("c:\\x.dir\\setup.exe", Kind::Program),
         ] {
             assert_eq!(Kind::of(path), kind, "{path}");
+        }
+    }
+
+    #[test]
+    fn split_archives_legacy_formats_and_disc_images_are_grouped_with_archives() {
+        let mut entry = babydeer_core::Entry {
+            path: "program.bin".into(),
+            ..Default::default()
+        };
+        assert_eq!(Kind::of(&entry.path), Kind::Program);
+        assert!(is_program(&entry));
+        assert_eq!(Kind::of("folder/.001"), Kind::Other);
+
+        // Grouping these names must not suppress an executable file's warning.
+        entry.meta.unix_mode = Some(0o755);
+        for extension in "001 i00 aes tlz PMA bz uu xxe xpi CUE ccd mdf MDS udf".split(' ') {
+            entry.path = format!("backup.{extension}");
+            assert_eq!(Kind::of(&entry.path), Kind::Archive, "{extension}");
+            assert!(is_program(&entry), "{extension}");
         }
     }
 

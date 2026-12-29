@@ -57,6 +57,16 @@ const DEFINITIONS: &[Definition] = &[
         magic: Some("Shin, Joon-il. SPACE INTERNATIONAL/SOUTH KOREA"),
         ..simple("application/x-cdspace-lcd")
     },
+    simple("application/x-split-disc-image"),
+    Definition {
+        magic: Some("[CloneCD]"),
+        ..simple("application/x-clonecd-control")
+    },
+    Definition {
+        magic: Some("MEDIA DESCRIPTOR"),
+        ..simple("application/x-media-descriptor")
+    },
+    simple("application/x-pmarc"),
     simple("application/x-udf-image"),
     simple("application/x-bh"),
     // Its two-byte signature is too short to distinguish HA from ordinary text.
@@ -89,6 +99,9 @@ pub fn picture(mime: &str) -> String {
 
 /// Extensions missing from types that are known otherwise.
 const MORE_EXTENSIONS: &[(&str, &str)] = &[
+    // shared-mime-info 2.1 on Enterprise Linux 9 lacks both globs.
+    ("application/zip", "zipx"),
+    ("application/mac-binhex40", "hqx"),
     ("application/x-ms-wim", "esd"),
     ("application/mac-binhex40", "bhx"),
     ("text/x-uuencode", "uu"),

@@ -67,6 +67,32 @@ fn change_settings(desktop: &Desktop, change: impl FnOnce(&mut Settings)) {
 }
 
 #[test]
+fn open_filter_includes_split_archives_and_optical_images_without_changing_save_names() {
+    let place = Place::with_all_formats();
+    let (desktop, _host) = desktop(&place.app);
+    let open = desktop.extensions(None);
+    for extension in [
+        "001", "i00", "bin", "mdf", "mds", "lcd", "cue", "ccd", "nrg", "iso",
+    ] {
+        assert!(open.contains(&extension), "{extension}");
+    }
+    assert!(!open.contains(&"002"));
+    assert_eq!(desktop.extensions(Some("zip")), ["zip"]);
+    assert!(!desktop.extensions(Some("7z")).contains(&"001"));
+}
+
+#[test]
+fn first_volumes_are_recognised_by_name_for_opening() {
+    let place = Place::with_all_formats();
+    let (desktop, _host) = desktop(&place.app);
+    let paths =
+        ["backup.7z.001", "backup.7z.002", ".001"].map(|name| place.write(name, "fragment"));
+    let inspected = desktop.inspect(&paths);
+    let archives: Vec<_> = inspected.iter().map(|file| file.archive).collect();
+    assert_eq!(archives, [true, false, false]);
+}
+
+#[test]
 fn an_archive_in_another_one() {
     let place = Place::with_all_formats();
     let (desktop, host) = desktop(&place.app);
