@@ -10,10 +10,13 @@ and handles ALZip's ALZ and EGG in both directions.
 
 <p align="center">
 <a href="https://github.com/gcjjyy/babydeer/releases/latest">Download</a> |
+<a href="#macos-screenshots">macOS screenshots</a> |
 <a href="docs/CLI.md">Command line</a> |
 <a href="docs/agent-guide.md">For AI agents</a> |
 <a href="README.ko.md">한국어 (아기사슴)</a>
 </p>
+
+[![Baby Deer on macOS with recently opened ZIP, 7z, EGG, ALZ and TAR.GZ archives](docs/images/macos/en/start.webp)](docs/images/macos/en/start.webp)
 
 **Install on macOS with [Homebrew](https://brew.sh):**
 
@@ -24,24 +27,60 @@ brew install --cask gcjjyy/tap/babydeer
 
 For Windows, Linux and the disk image for macOS, see [Download](#download).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/archive-dark.webp">
-  <img src="docs/images/archive-light.webp" alt="An open archive: a strip shows what takes up the space, below it the files and a preview">
-</picture>
+## macOS screenshots
 
-## What you get
+**Find a photo without extracting the whole archive.** Click *Images* below the color bar, then switch to *Pictures* to see photos from every folder. Select the ones you want and extract just those files.
 
-* **You see what is inside.** A strip at the top shows what takes up the space: pictures,
-  documents, programs. Click on a part of it to see only those files. Pictures, text, music
-  and films can be looked at without extracting anything.
-* **Find a file** by date, size or text. Preview the text of PDF and Office documents.
-* **Queue several jobs** and retry failures from the same window. Choose a fresh
-  folder to keep an extraction separate from existing files.
+[![Fifteen photos from three national parks in the thumbnail grid, with a sunrise over the Tetons selected](docs/images/macos/en/pictures.webp)](docs/images/macos/en/pictures.webp)
+
+### Preview and search
+
+Preview pictures, text, music and video inside an archive. Search by name, date, size or text, and read text from PDF and Office documents.
+
+<p align="center">
+  <a href="docs/images/macos/en/archive.webp"><img src="docs/images/macos/en/archive.webp" width="49%" alt="File sizes by type and a preview of Lake Sherburne"></a>
+  <a href="docs/images/macos/en/search.webp"><img src="docs/images/macos/en/search.webp" width="49%" alt="Nine files between 1 and 2 MB modified September 12–14"></a>
+</p>
+
+### Protect file names as well as contents
+
+Choose 7z, enter a password and keep *Hide the file names, too* enabled. Anyone opening the archive needs the password to see the file list.
+
+<p align="center">
+  <a href="docs/images/macos/en/create.webp"><img src="docs/images/macos/en/create.webp" width="49%" alt="Creating National Parks.7z with file name encryption enabled"></a>
+  <a href="docs/images/macos/en/locked.webp"><img src="docs/images/macos/en/locked.webp" width="49%" alt="Password prompt before listing the contents of National Parks.7z"></a>
+</p>
+
+### Extract or convert several archives at once
+
+Drop several archives into the window. Extract them together, or choose *Convert all* to turn a mix of EGG, TAR.GZ, ALZ and 7z archives into separate ZIP files.
+
+<p align="center">
+  <a href="docs/images/macos/en/batch.webp"><img src="docs/images/macos/en/batch.webp" width="49%" alt="Four archives ready to extract, queue or convert"></a>
+  <a href="docs/images/macos/en/convert.webp"><img src="docs/images/macos/en/convert.webp" width="49%" alt="Converting the four archives to ZIP"></a>
+</p>
+
+### Check the results
+
+Review extracted files in the job queue and retry failed jobs. To check a download, paste the published checksum and Baby Deer highlights the matching file.
+
+<p align="center">
+  <a href="docs/images/macos/en/finished.webp"><img src="docs/images/macos/en/finished.webp" width="49%" alt="Four completed extraction jobs and twelve extracted files"></a>
+  <a href="docs/images/macos/en/hash.webp"><img src="docs/images/macos/en/hash.webp" width="49%" alt="A SHA-256 checksum matches Glacier.egg"></a>
+</p>
+
+Photos by [David Restivo, National Park Service](https://npgallery.nps.gov/SearchResults/albumid/D46EE835-1DD8-B71B-0B6ECE170829F39F).
+
+[First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [Finder extraction window](docs/images/task-light.webp) · [File icons](docs/images/file-icons.webp)
+
+## More features
+
 * **Old names come out right.** Archives from Korea, Japan, China or Eastern Europe often do
   not say how their file names are written. Baby Deer works it out from all names together and
   lets you choose if it was wrong.
 * **Archives can be changed.** Add, delete, rename and move files in place, set or change the
   password, convert, split, join, repair.
+* **Extract to a fresh folder** to keep new files separate from existing ones.
 * **It is careful with your files.** Nothing is replaced without asking, nothing lands
   outside the folder you chose, an archive is only replaced after the new one is complete,
   and files from the internet stay marked as such.
@@ -49,13 +88,6 @@ For Windows, Linux and the disk image for macOS, see [Download](#download).
   questions at the first start set everything up; one answer connects all archive types.
 * **The same engine works in a terminal** and answers programs in JSON.
 * No ads or accounts. Update checks contact GitHub only on request or if enabled in Settings.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/create-dark.webp">
-  <img src="docs/images/create-light.webp" alt="Making a new archive: the files on the left, format, compression, password and size of the parts on the right">
-</picture>
-
-[Start screen](docs/images/start-light.webp) · [First launch](docs/images/setup-light.webp) · [Extraction progress](docs/images/progress-light.webp) · [Finder extraction window](docs/images/task-light.webp) · [File icons](docs/images/file-icons.webp)
 
 ## Download
 

@@ -10,10 +10,13 @@
 
 <p align="center">
 <a href="https://github.com/gcjjyy/babydeer/releases/latest">내려받기</a> |
+<a href="#macos-화면">macOS 화면</a> |
 <a href="docs/CLI.md">명령줄</a> |
 <a href="docs/agent-guide.md">AI 에이전트용 안내</a> |
 <a href="README.md">English (Baby Deer)</a>
 </p>
+
+[![맥에서 아기사슴을 열면 최근에 연 ZIP, 7z, EGG, ALZ, TAR.GZ 파일이 보여요](docs/images/macos/ko/start.webp)](docs/images/macos/ko/start.webp)
 
 **맥에서는 [Homebrew](https://brew.sh/ko/)로 바로 설치할 수 있어요.**
 
@@ -24,23 +27,60 @@ brew install --cask gcjjyy/tap/babydeer
 
 윈도우와 리눅스, 맥용 디스크 이미지(DMG)는 [내려받기](#내려받기)에 있어요.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/archive-ko-dark.webp">
-  <img src="docs/images/archive-ko-light.webp" alt="압축 파일을 연 화면. 위쪽 띠는 무엇이 공간을 차지하는지, 아래는 파일 목록과 미리 보기를 보여 줘요">
-</picture>
+## macOS 화면
 
-## 무엇을 할 수 있나요
+**압축을 풀기 전에 사진부터 골라요.** 색상 띠 아래에서 **이미지**를 누르고 **사진** 보기로 바꾸면 여러 폴더의 사진이 한곳에 모여요. 마음에 드는 사진만 골라서 풀 수 있어요.
 
-* **안에 뭐가 들었는지 한눈에 보여요.** 위쪽 띠가 사진, 문서, 프로그램이 각각 얼마나 차지하는지
-  보여 줘요. 띠를 누르면 그 종류만 볼 수 있어요. 사진, 글, 음악, 영상은 풀지 않고도 볼 수 있어요.
-* **날짜, 크기, 내용으로 검색해요.** PDF와 오피스 문서 안에 있는 글도 미리 볼 수 있어요.
-* **여러 작업을 대기열에 넣고** 실패한 항목만 다시 시도할 수 있어요. 기존 파일과 섞이지 않게
-  새 폴더에 따로 풀 수도 있어요.
+[![국립공원 세 곳에서 찍은 사진 15장과 선택한 티턴 산맥의 일출 사진](docs/images/macos/ko/pictures.webp)](docs/images/macos/ko/pictures.webp)
+
+### 미리 보기와 검색
+
+압축 파일 안에서 사진과 영상을 보고 음악을 들어요. 이름, 날짜, 크기, 내용으로 파일을 찾고 PDF와 오피스 문서의 글도 미리 읽을 수 있어요.
+
+<p align="center">
+  <a href="docs/images/macos/ko/archive.webp"><img src="docs/images/macos/ko/archive.webp" width="49%" alt="파일 종류별 용량과 셔번 호수 사진 미리 보기"></a>
+  <a href="docs/images/macos/ko/search.webp"><img src="docs/images/macos/ko/search.webp" width="49%" alt="9월 12일부터 14일까지 수정한 1~2MB 파일 9개를 찾은 결과"></a>
+</p>
+
+### 파일 이름까지 암호로 보호하기
+
+7z를 고르고 암호를 입력한 뒤 **파일 이름도 숨기기**를 켜 두세요. 압축 파일을 열 때 암호를 입력해야 파일 목록이 보여요.
+
+<p align="center">
+  <a href="docs/images/macos/ko/create.webp"><img src="docs/images/macos/ko/create.webp" width="49%" alt="국립공원 여행.7z를 만들 때 파일 이름도 숨기도록 설정한 화면"></a>
+  <a href="docs/images/macos/ko/locked.webp"><img src="docs/images/macos/ko/locked.webp" width="49%" alt="국립공원 여행.7z의 파일 목록을 열기 위한 암호 입력 화면"></a>
+</p>
+
+### 여러 압축 파일을 한 번에 풀거나 변환하기
+
+압축 파일을 여러 개 끌어다 놓고 **모두 풀기**를 누르세요. **모두 변환**을 고르면 EGG, TAR.GZ, ALZ, 7z 파일을 각각 ZIP으로 바꿀 수 있어요.
+
+<p align="center">
+  <a href="docs/images/macos/ko/batch.webp"><img src="docs/images/macos/ko/batch.webp" width="49%" alt="압축 파일 네 개를 열어 풀기, 대기열 추가, 변환 중에서 고르는 화면"></a>
+  <a href="docs/images/macos/ko/convert.webp"><img src="docs/images/macos/ko/convert.webp" width="49%" alt="선택한 압축 파일 네 개를 ZIP으로 변환하는 화면"></a>
+</p>
+
+### 작업 결과와 체크섬 확인하기
+
+작업 대기열에서 압축을 푼 파일을 확인하고 실패한 작업만 다시 시도할 수 있어요. 내려받은 파일을 확인하려면 배포처에서 제공한 체크섬을 붙여 넣으세요. 값이 일치하는 파일을 표시해 줘요.
+
+<p align="center">
+  <a href="docs/images/macos/ko/finished.webp"><img src="docs/images/macos/ko/finished.webp" width="49%" alt="압축 파일 네 개에서 파일 12개를 푼 작업 기록"></a>
+  <a href="docs/images/macos/ko/hash.webp"><img src="docs/images/macos/ko/hash.webp" width="49%" alt="입력한 SHA-256 체크섬과 일치하는 글레이셔 사진.egg 파일"></a>
+</p>
+
+예제 사진은 [미국 국립공원관리청의 David Restivo](https://npgallery.nps.gov/SearchResults/albumid/D46EE835-1DD8-B71B-0B6ECE170829F39F)가 촬영했어요.
+
+[첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [Finder 압축 풀기 창](docs/images/task-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
+
+## 그 밖의 기능
+
 * **옛날 파일 이름도 깨지지 않아요.** 한국, 일본, 중국, 동유럽의 오래된 압축 파일에는 이름을 어떤
   인코딩으로 적었는지가 없는 경우가 많아요. 아기사슴은 모든 이름을 함께 살펴 알아내고, 틀렸을 때는
   직접 고를 수 있어요.
 * **압축 파일을 바로 고칠 수 있어요.** 파일을 더하고, 지우고, 이름을 바꾸고, 암호를 걸거나 바꾸고,
   다른 형식으로 변환하고, 나누고 합치고, 망가진 파일을 복구해요.
+* **새 폴더에 따로 풀면** 기존 파일과 섞이지 않아요.
 * **내 파일을 조심스럽게 다뤄요.** 묻지 않고 덮어쓰지 않아요. 고른 폴더 밖에는 아무것도 만들지
   않아요. 새 압축 파일이 완성된 뒤에만 옛 파일을 바꿔요. 인터넷에서 받은 파일이라는 표시도 그대로
   남겨요.
@@ -48,13 +88,6 @@ brew install --cask gcjjyy/tap/babydeer
   처음 켤 때 짧은 질문 여섯 개에 답하면 준비가 끝나고, 모든 압축 파일을 한 번에 연결할 수 있어요.
 * **터미널에서도 똑같이 동작하고**, 다른 프로그램에는 JSON으로 답해요.
 * 광고도, 가입도 없어요. 직접 업데이트를 확인하거나 시작할 때 확인하도록 설정한 경우에만 GitHub에 접속해요.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/create-ko-dark.webp">
-  <img src="docs/images/create-ko-light.webp" alt="새 압축 파일을 만드는 화면. 왼쪽에는 파일 목록, 오른쪽에는 형식, 압축률, 암호, 나누기 설정이 있어요">
-</picture>
-
-[시작 화면](docs/images/start-ko-light.webp) · [첫 실행 화면](docs/images/setup-ko-light.webp) · [압축 풀기 진행 화면](docs/images/progress-ko-light.webp) · [Finder 압축 풀기 창](docs/images/task-ko-light.webp) · [파일 아이콘 모음](docs/images/file-icons.webp)
 
 ## 내려받기
 
