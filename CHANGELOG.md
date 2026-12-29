@@ -1,5 +1,17 @@
 # Changes
 
+## 1.2.2
+
+- On Windows 11, choose **Show more options** to see Baby Deer's commands
+  directly. On Windows 10, they appear in the right-click menu. Quick
+  compression shows the suggested archive name for one or more items.
+- The app now extracts ordinary programs and scripts without asking. It still
+  asks about names that can hide a file's type, such as `report.pdf.exe`.
+  **Skip flagged files** skips only those entries. Opening a program from
+  an archive still requires confirmation.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate. The system may ask for confirmation on first launch.
+
 ## 1.2.1
 
 - The progress bar and fawn move more smoothly during compression and
