@@ -1,5 +1,12 @@
 # Changes
 
+## 1.2.1
+
+- The progress bar and fawn move more smoothly during compression and
+  extraction. They stop together when you pause a job.
+- Update packages are signed. This release has no Apple notarization or Windows
+  publisher certificate. The system may ask for confirmation on first launch.
+
 ## 1.2.0
 
 - Extract ZIPX files compressed with packMP3 (MPEG-1 Layer III), sequential
