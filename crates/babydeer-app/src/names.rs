@@ -65,23 +65,11 @@ pub(crate) fn free_path(engine: &Engine, path: &Path, taken: impl Fn(&Path) -> b
         return path.to_path_buf();
     }
     let name = file_name(path);
-    let (stem, extension) = split_extension(engine, &name);
+    let (stem, extension) = engine.split_extension(&name);
     (2..)
         .map(|n| path.with_file_name(format!("{stem} ({n}){extension}")))
         .find(|p| !taken(p))
         .unwrap_or_else(|| path.to_path_buf())
-}
-
-/// `photos.tar.gz` → `photos` and `.tar.gz`.
-fn split_extension<'a>(engine: &Engine, name: &'a str) -> (&'a str, &'a str) {
-    let stem = engine.stem(name);
-    if stem.len() < name.len() && name.starts_with(stem) {
-        return name.split_at(stem.len());
-    }
-    match name.rfind('.') {
-        Some(dot) if dot > 0 => name.split_at(dot),
-        _ => (name, ""),
-    }
 }
 
 pub(crate) fn file_name(path: &Path) -> String {
@@ -98,16 +86,14 @@ pub(crate) fn parent(path: &Path) -> PathBuf {
     }
 }
 
-/// How an archive made from one input is called, without folder and extension.
-fn base_name(engine: &Engine, input: &Path, format: &FormatInfo) -> String {
-    let name = file_name(input);
+/// How an archive is called, without folder and extension.
+fn base_name(engine: &Engine, first: &Path, multiple: bool, format: &FormatInfo) -> String {
     let holds_one = format.write.is_some_and(|w| !w.multiple_entries);
-    if holds_one || name.is_empty() || input.is_dir() {
-        // `data.csv.gz` has to give back `data.csv`, and a folder called `v1.2`
-        // has no extension.
-        return name;
+    if !multiple && (holds_one || first.file_name().is_none()) {
+        // `data.csv.gz` has to give back `data.csv`.
+        return file_name(first);
     }
-    split_extension(engine, &name).0.to_owned()
+    engine.suggested_stem(first, multiple, !multiple && first.is_dir())
 }
 
 /// Where to put an archive made from these files if nobody says otherwise: next
@@ -128,11 +114,7 @@ pub(crate) fn suggested_output(
     };
     let first = inputs.first().map(|p| absolute(p)).unwrap_or_default();
     let folder = parent(&first);
-    let mut name = if inputs.len() == 1 {
-        base_name(engine, &first, format)
-    } else {
-        file_name(&folder)
-    };
+    let mut name = base_name(engine, &first, inputs.len() != 1, format);
     if name.is_empty() {
         name = "archive".to_owned();
     }
@@ -171,7 +153,7 @@ pub(crate) fn outputs_for_each(
     let key = |path: &Path| path.to_string_lossy().to_lowercase();
     let short: Vec<PathBuf> = inputs
         .iter()
-        .map(|input| place(input, &base_name(engine, input, format)))
+        .map(|input| place(input, &base_name(engine, input, false, format)))
         .collect();
     let mut uses: HashMap<String, usize> = HashMap::new();
     for path in &short {
@@ -240,6 +222,27 @@ mod tests {
             root.join("trip.tbox")
         );
         assert_eq!(suggest(&["v1.2/.."]), root.with_file_name("trip.tbox"));
+    }
+
+    #[test]
+    fn selection_names_match_the_suggested_archive_without_opening_the_input() {
+        let engine = babydeer_formats::engine();
+        let root = Path::new("여름.2026");
+        let photo = root.join("사진.final.jpg");
+        assert_eq!(engine.suggested_stem(&photo, false, false), "사진.final");
+        assert_eq!(engine.suggested_stem(&photo, true, false), "여름.2026");
+        assert_eq!(engine.suggested_stem(root, false, true), "여름.2026");
+        assert_eq!(
+            engine.suggested_stem(Path::new("photos.tar.gz"), false, false),
+            "photos"
+        );
+        assert_eq!(engine.suggested_stem(Path::new(".rc"), false, false), ".rc");
+        assert_eq!(
+            engine.suggested_stem(Path::new("/a"), true, false),
+            "archive"
+        );
+        let gzip = engine.format_by_id("gz").unwrap().1;
+        assert!(suggested_output(&engine, &[photo], gzip).ends_with("사진.final.jpg.gz"));
     }
 
     #[test]

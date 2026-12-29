@@ -18,6 +18,8 @@
   "test": "測試壓縮檔",
   "convert": "轉換…",
   "compress": "壓縮…",
+  "compress-with": "用 Baby Deer 壓縮…",
+  "compress-to": "壓縮為「{name}」",
   "compress-zip": "壓縮為 ZIP",
   "compress-7z": "壓縮為 7z",
   "compress-each": "逐一單獨壓縮",

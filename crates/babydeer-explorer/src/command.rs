@@ -4,7 +4,7 @@
 use std::{
     ffi::{OsString, c_void},
     os::windows::ffi::OsStringExt,
-    path::Path,
+    path::PathBuf,
     sync::{
         Arc, Mutex, PoisonError,
         atomic::{AtomicUsize, Ordering},
@@ -20,10 +20,11 @@ use windows::{
             CLSCTX_LOCAL_SERVER, CoCreateInstance, CoTaskMemFree, IBindCtx, IClassFactory,
             IClassFactory_Impl,
         },
+        System::SystemServices::{SFGAO_FOLDER, SFGAO_STREAM},
         UI::Shell::{
             ECF_DEFAULT, ECF_HASSUBCOMMANDS, ECF_SEPARATORBEFORE, ECS_ENABLED, ECS_HIDDEN,
             IEnumExplorerCommand, IEnumExplorerCommand_Impl, IExecuteCommand, IExplorerCommand,
-            IExplorerCommand_Impl, IObjectWithSelection, IShellItemArray, SHStrDupW,
+            IExplorerCommand_Impl, IObjectWithSelection, IShellItem, IShellItemArray, SHStrDupW,
             SIGDN_FILESYSPATH,
         },
     },
@@ -74,11 +75,14 @@ unsafe extern "system" fn DllGetClassObject(
     // SAFETY: COM provides pointers to two identifiers and the output slot.
     unsafe {
         object.write(std::ptr::null_mut());
-        if *class != CLASS && *class != crate::preview::CLASS {
+        if !matches!(
+            *class,
+            CLASS | crate::preview::CLASS | crate::classic::CLASS
+        ) {
             return CLASS_E_CLASSNOTAVAILABLE;
         }
         let factory: IClassFactory = Factory {
-            preview: *class == crate::preview::CLASS,
+            class: *class,
             _lifetime: Lifetime::new(),
         }
         .into();
@@ -88,7 +92,7 @@ unsafe extern "system" fn DllGetClassObject(
 
 #[implement(IClassFactory)]
 struct Factory {
-    preview: bool,
+    class: GUID,
     _lifetime: Lifetime,
 }
 
@@ -105,10 +109,10 @@ impl IClassFactory_Impl for Factory_Impl {
         if interface.is_null() || object.is_null() {
             return Err(E_POINTER.into());
         }
-        let root: IUnknown = if self.preview {
-            crate::preview::handler()
-        } else {
-            Command::new(None).into()
+        let root: IUnknown = match self.class {
+            crate::preview::CLASS => crate::preview::handler(),
+            crate::classic::CLASS => crate::classic::handler(),
+            _ => Command::new(None).into(),
         };
         // SAFETY: the interface id and the output slot belong to the COM caller.
         unsafe { root.query(interface, object).ok() }
@@ -124,23 +128,27 @@ impl IClassFactory_Impl for Factory_Impl {
     }
 }
 
-/// Explorer decides which verbs to offer from the first item. The desktop app
-/// still receives the whole selection, including long and non-Unicode paths.
-fn menu_for(items: &IShellItemArray) -> Option<Menu> {
-    // SAFETY: the array is valid for the duration of the shell call. Windows
-    // returns a terminated name that the caller frees with CoTaskMemFree.
-    let path = unsafe {
-        let name = items
-            .GetItemAt(0)
-            .ok()?
-            .GetDisplayName(SIGDN_FILESYSPATH)
-            .ok()?;
+/// A ZIP file can be both a folder and a stream in the shell. Avoid any
+/// filesystem calls here, especially for files on network drives.
+fn item(items: &IShellItemArray, index: u32) -> Option<(PathBuf, bool)> {
+    // SAFETY: the array lives throughout the call. The shell allocates a
+    // terminated string that the caller must free with CoTaskMemFree.
+    unsafe {
+        let item: IShellItem = items.GetItemAt(index).ok()?;
+        let flags = item.GetAttributes(SFGAO_FOLDER | SFGAO_STREAM).ok()?;
+        let name = item.GetDisplayName(SIGDN_FILESYSPATH).ok()?;
         let path = OsString::from_wide(name.as_wide());
         CoTaskMemFree(Some(name.as_ptr().cast()));
-        path
-    };
+        Some((path.into(), flags == SFGAO_FOLDER))
+    }
+}
+
+pub(crate) fn menu_for(items: &IShellItemArray) -> Option<Menu> {
+    // SAFETY: the array is borrowed from Explorer.
+    let count = unsafe { items.GetCount() }.ok()?;
     menu::read(
-        Path::new(&path),
+        count,
+        |i| item(items, i),
         |key, name| {
             let key = CURRENT_USER.open(key).ok()?;
             if name == "CommandFlags" {
@@ -155,6 +163,17 @@ fn menu_for(items: &IShellItemArray) -> Option<Menu> {
                 .unwrap_or_default()
         },
     )
+}
+
+pub(crate) fn invoke(verb: &Verb, items: &IShellItemArray) -> Result<()> {
+    let class = GUID::try_from(verb.class.as_str())?;
+    // SAFETY: Explorer has initialised COM. Only the existing out-of-process
+    // server for this action is allowed. The selection is valid until return.
+    unsafe {
+        let action: IExecuteCommand = CoCreateInstance(&class, None, CLSCTX_LOCAL_SERVER)?;
+        action.cast::<IObjectWithSelection>()?.SetSelection(items)?;
+        action.Execute()
+    }
 }
 
 fn text(label: &str) -> Result<PWSTR> {
@@ -227,18 +246,7 @@ impl IExplorerCommand_Impl for Command_Impl {
     }
 
     fn Invoke(&self, items: Ref<IShellItemArray>, _: Ref<IBindCtx>) -> Result<()> {
-        if self.verb.is_none() {
-            return Err(E_NOTIMPL.into());
-        }
-        let class = self.GetCanonicalName()?;
-        let items = items.ok()?;
-        // SAFETY: Explorer has initialised COM. Only the existing out-of-process
-        // server for this action is allowed. The selection is valid until return.
-        unsafe {
-            let action: IExecuteCommand = CoCreateInstance(&class, None, CLSCTX_LOCAL_SERVER)?;
-            action.cast::<IObjectWithSelection>()?.SetSelection(items)?;
-            action.Execute()
-        }
+        invoke(self.verb.as_ref().ok_or(E_NOTIMPL)?, items.ok()?)
     }
 
     fn GetFlags(&self) -> Result<u32> {

@@ -18,6 +18,8 @@
   "test": "Testar arquivo compactado",
   "convert": "Converter…",
   "compress": "Compactar…",
+  "compress-with": "Compactar com o Baby Deer…",
+  "compress-to": "Compactar para “{name}”",
   "compress-zip": "Compactar em ZIP",
   "compress-7z": "Compactar em 7z",
   "compress-each": "Compactar cada um separadamente",

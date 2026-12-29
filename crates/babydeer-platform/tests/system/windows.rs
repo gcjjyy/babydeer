@@ -16,7 +16,7 @@ use babydeer_platform::{refresh, state, undo};
 use windows::{
     Win32::{
         Foundation::{LPARAM, WPARAM},
-        System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx},
+        System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoTaskMemFree},
         UI::{
             Shell::{
                 BHID_SFUIObject, CMF_NORMAL, CMINVOKECOMMANDINFO, Common::ITEMIDLIST, IContextMenu,
@@ -24,8 +24,8 @@ use windows::{
                 SHParseDisplayName, ShellExecuteW,
             },
             WindowsAndMessaging::{
-                CreatePopupMenu, GetMenuItemCount, GetMenuItemID, GetMenuStringW, GetSubMenu,
-                HMENU, MF_BYPOSITION, SW_SHOWNORMAL, WM_INITMENUPOPUP,
+                CreatePopupMenu, DestroyMenu, GetMenuItemCount, GetMenuItemID, GetMenuStringW,
+                GetSubMenu, HMENU, MF_BYPOSITION, SW_SHOWNORMAL, WM_INITMENUPOPUP,
             },
         },
     },
@@ -57,7 +57,7 @@ pub fn run() {
     check_types(&programs, &folder, is_wine);
     check_command(&programs);
     if !is_wine {
-        check_menu(&programs, &folder);
+        check_menu(&programs, &folder, false);
     }
     apply(&programs, &TYPES);
     assert_same(&registry(), &once);
@@ -86,6 +86,9 @@ pub fn run() {
         assert_eq!(ours(&repaired), ["egg"]);
     }
 
+    if !is_wine && let Some(dll) = env::var_os("BABYDEER_EXPLORER_DLL") {
+        check_dll(&moved, &folder, Path::new(&dll));
+    }
     undo(&moved).unwrap();
     assert_same(&registry(), &before);
     println!("windows is right");
@@ -231,7 +234,28 @@ fn check_command(programs: &Programs) {
     );
 }
 
-fn check_menu(programs: &Programs, folder: &Path) {
+/// Simulate the installer's registration and upgrade the existing menu.
+fn check_dll(programs: &Programs, folder: &Path, source: &Path) {
+    let dll = programs
+        .gui
+        .as_ref()
+        .unwrap()
+        .with_file_name("BabyDeerExplorer.dll");
+    fs::copy(source, &dll).unwrap();
+    let class = r"Software\Classes\CLSID\{e132b35e-166c-4e42-bdac-e5abc35c428e}";
+    assert!(CURRENT_USER.open(class).is_err());
+    let key = CURRENT_USER
+        .create(format!(r"{class}\InprocServer32"))
+        .unwrap();
+    key.set_string("", dll.to_str().unwrap()).unwrap();
+    key.set_string("ThreadingModel", "Apartment").unwrap();
+    drop(key);
+    apply(programs, &["egg"]);
+    check_menu(programs, folder, true);
+    CURRENT_USER.remove_tree(class).unwrap();
+}
+
+fn check_menu(programs: &Programs, folder: &Path, dynamic: bool) {
     let file = |name: &str| {
         let path = folder.join(name);
         fs::write(&path, "x").unwrap();
@@ -242,12 +266,12 @@ fn check_menu(programs: &Programs, folder: &Path) {
     let mut many: Vec<PathBuf> = (0..40).map(|i| file(&format!("사진 {i}.jpg"))).collect();
     many.push(directory.clone());
     let extract = ("여기에 풀기", "Action(ExtractHere)");
-    let compress = ("Compress…", "Action(Compress)");
+    let compress = ("Compress with Baby Deer…", "Action(Compress)");
     let preset = (
         r#"Compress: 100% "mail" && $HOME's"#,
         r#"Preset("100% \"mail\" & $HOME's")"#,
     );
-    for (paths, (label, command)) in [
+    let mut cases = vec![
         (vec![file("a.zip")], extract),
         (
             vec![file("smart.zip")],
@@ -262,8 +286,23 @@ fn check_menu(programs: &Programs, folder: &Path) {
         (many, compress),
         (vec![directory], compress),
         (vec![file("a.txt")], preset),
-    ] {
-        choose(&paths, label);
+    ];
+    let multiple = format!(
+        "Compress to {}.zip",
+        folder.file_name().unwrap().to_string_lossy()
+    );
+    if dynamic {
+        cases.push((
+            vec![file("abc.txt")],
+            ("Compress to abc.zip", "Action(CompressZip)"),
+        ));
+        cases.push((
+            vec![file("a.zip"), file("b.txt")],
+            (&multiple, "Action(CompressZip)"),
+        ));
+    }
+    for (paths, (label, command)) in cases {
+        choose(&paths, label, dynamic);
         let line = started_with(programs.gui.as_ref());
         let (found, files) = line.trim_end_matches(']').split_once(" [").unwrap();
         assert_eq!(found, command);
@@ -274,8 +313,8 @@ fn check_menu(programs: &Programs, folder: &Path) {
     }
 }
 
-/// Opens the right-click menu for some files, and chooses an entry of our submenu.
-fn choose(paths: &[PathBuf], label: &str) {
+/// Opens the right-click menu for some files, and chooses an entry.
+fn choose(paths: &[PathBuf], label: &str, dynamic: bool) {
     const FIRST: u32 = 1;
     let text = |menu: HMENU, i: u32| {
         let mut buffer = [0u16; 256];
@@ -295,6 +334,9 @@ fn choose(paths: &[PathBuf], label: &str) {
             })
             .collect();
         let items = SHCreateShellItemArrayFromIDLists(&ids).unwrap();
+        for id in ids {
+            CoTaskMemFree(Some(id.cast()));
+        }
         let context: IContextMenu = items.BindToHandler(None, &BHID_SFUIObject).unwrap();
         let menu = CreatePopupMenu().unwrap();
         context
@@ -303,15 +345,21 @@ fn choose(paths: &[PathBuf], label: &str) {
         let entries = 0..GetMenuItemCount(Some(menu)) as u32;
         let texts: Vec<String> = entries.map(|i| text(menu, i)).collect();
         let ours = texts.iter().position(|text| text == "Baby Deer");
-        let ours = ours.unwrap_or_else(|| panic!("no submenu for {paths:?}: {texts:?}"));
-        let submenu = GetSubMenu(menu, ours as i32);
-        assert!(!submenu.is_invalid());
-        // Submenus are filled when they are opened.
-        let (with, position) = (WPARAM(submenu.0 as usize), LPARAM(ours as isize));
-        let context3: IContextMenu3 = context.cast().unwrap();
-        // The result is the one of the last extension that was asked.
-        let _ = context3.HandleMenuMsg2(WM_INITMENUPOPUP, with, position, None);
+        let submenu = if dynamic {
+            assert!(ours.is_none(), "old submenu still present: {texts:?}");
+            menu
+        } else {
+            let ours = ours.unwrap_or_else(|| panic!("no submenu for {paths:?}: {texts:?}"));
+            let submenu = GetSubMenu(menu, ours as i32);
+            assert!(!submenu.is_invalid());
+            // Submenus are filled when they are opened.
+            let (with, position) = (WPARAM(submenu.0 as usize), LPARAM(ours as isize));
+            let context3: IContextMenu3 = context.cast().unwrap();
+            // The result is the one of the last extension that was asked.
+            let _ = context3.HandleMenuMsg2(WM_INITMENUPOPUP, with, position, None);
 
+            submenu
+        };
         let entries = 0..GetMenuItemCount(Some(submenu)) as u32;
         let texts: Vec<String> = entries.map(|i| text(submenu, i)).collect();
         let entry = texts.iter().position(|text| text == label);
@@ -325,5 +373,6 @@ fn choose(paths: &[PathBuf], label: &str) {
             ..Default::default()
         };
         context.InvokeCommand(&info).unwrap();
+        DestroyMenu(menu).unwrap();
     }
 }

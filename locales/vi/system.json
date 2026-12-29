@@ -18,6 +18,8 @@
   "test": "Kiểm tra tệp nén",
   "convert": "Chuyển đổi…",
   "compress": "Nén…",
+  "compress-with": "Nén bằng Baby Deer…",
+  "compress-to": "Nén thành “{name}”",
   "compress-zip": "Nén thành ZIP",
   "compress-7z": "Nén thành 7z",
   "compress-each": "Nén riêng từng mục",

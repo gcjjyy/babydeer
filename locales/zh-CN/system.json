@@ -18,6 +18,8 @@
   "test": "测试压缩包",
   "convert": "转换…",
   "compress": "压缩…",
+  "compress-with": "用 Baby Deer 压缩…",
+  "compress-to": "压缩为“{name}”",
   "compress-zip": "压缩为 ZIP",
   "compress-7z": "压缩为 7z",
   "compress-each": "逐个单独压缩",

@@ -534,3 +534,68 @@ fn preview_only_follows_our_own_registered_file_types() {
     register();
     assert_eq!(registry.text(handler, ""), None);
 }
+
+#[test]
+fn installed_explorer_replaces_old_submenus_and_keeps_the_users_choices() {
+    let registry = computer();
+    let programs = programs("installed");
+    let gui = programs.gui.as_ref().unwrap();
+    let class = "{e132b35e-166c-4e42-bdac-e5abc35c428e}";
+    let server = format!(r"Software\Classes\CLSID\{class}\InprocServer32");
+    let dll = gui.with_file_name("BabyDeerExplorer.dll");
+    let before = registry.content();
+    let options = Options {
+        presets: vec!["For mail".into()],
+        ..Options::default()
+    };
+    let previous = apply(&registry, &programs, &[]);
+    registry
+        .set_text(&server, "", &dll.to_string_lossy())
+        .unwrap();
+    refresh_in(&registry, &programs, &options).unwrap();
+    for place in ["*", "Directory"] {
+        let key = format!(r"Software\Classes\{place}\shellex\ContextMenuHandlers\BabyDeer");
+        assert_eq!(registry.text(&key, "").as_deref(), Some(class));
+    }
+    for place in ["*", "Directory", r"SystemFileAssociations\.zip"] {
+        let key = format!(r"Software\Classes\{place}\shell\BabyDeer");
+        assert!(registry.values(&key).is_empty());
+    }
+    assert_eq!(state_in(&registry, &programs).menu, previous.menu);
+    let changes = registry.changes.get();
+    refresh_in(&registry, &programs, &options).unwrap();
+    assert_eq!(registry.changes.get(), changes);
+    // Uninstall removes the DLL registration before asking the CLI to undo setup.
+    registry
+        .remove_key(&format!(r"Software\Classes\CLSID\{class}"))
+        .unwrap();
+    undo_in(&registry).unwrap();
+    assert_eq!(registry.content(), before);
+}
+
+#[test]
+fn explorer_only_changes_its_own_handler_registration() {
+    let registry = computer();
+    let programs = programs("installed");
+    let gui = programs.gui.as_ref().unwrap();
+    let server = r"Software\Classes\CLSID\{e132b35e-166c-4e42-bdac-e5abc35c428e}\InprocServer32";
+    let dll = gui.with_file_name("BabyDeerExplorer.dll");
+    registry
+        .set_text(server, "", &dll.to_string_lossy())
+        .unwrap();
+    let key = r"Software\Classes\*\shellex\ContextMenuHandlers\BabyDeer";
+    registry.set_text(key, "", "Other").unwrap();
+    let before = registry.content();
+    let enable = || set_menu(&registry, gui, &Menu::recommended(), &Options::default());
+    assert!(enable().is_err());
+    menu::remove(&registry).unwrap();
+    assert_eq!(registry.content(), before);
+
+    registry.remove_key(key).unwrap();
+    enable().unwrap();
+    registry.set_text(key, "UserSetting", "keep").unwrap();
+    enable().unwrap();
+    menu::remove(&registry).unwrap();
+    assert_eq!(registry.text(key, ""), None);
+    assert_eq!(registry.text(key, "UserSetting").as_deref(), Some("keep"));
+}

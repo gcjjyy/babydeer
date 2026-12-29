@@ -18,6 +18,8 @@
   "test": "압축 파일 검사",
   "convert": "다른 형식으로 변환…",
   "compress": "압축하기…",
+  "compress-with": "아기사슴으로 압축하기…",
+  "compress-to": "{name}로 압축하기",
   "compress-zip": "ZIP으로 압축",
   "compress-7z": "7z로 압축",
   "compress-each": "파일마다 따로 압축",

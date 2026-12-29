@@ -18,6 +18,21 @@ use crate::{
 const COMMENT: &str = "Generated, see README.md in the folder above.";
 
 #[test]
+fn explorer_labels_identify_the_program_and_the_output_file() {
+    for (language, texts) in translations() {
+        assert!(
+            texts.get("compress-with").contains(texts.program()),
+            "{language}"
+        );
+        assert_eq!(
+            texts.get("compress-to").matches("{name}").count(),
+            1,
+            "{language}"
+        );
+    }
+}
+
+#[test]
 fn files_for_installers_are_up_to_date() {
     let translations = translations();
     let texts: Vec<(&str, &Texts)> = translations.iter().map(|(l, t)| (l.as_str(), t)).collect();

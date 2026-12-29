@@ -7,8 +7,7 @@ use crate::{
     table::{FileType, Kind},
 };
 
-/// Keys and English texts. `{name}` stands for the short name of a file type, or
-/// for the name of a preset.
+/// Keys and English texts. `{name}` stands for a file type, preset or output file.
 const ENGLISH: &[(&str, &str)] = &[
     ("program", "Baby Deer"),
     ("genericName", "Archive manager"),
@@ -32,6 +31,8 @@ const ENGLISH: &[(&str, &str)] = &[
     ("test", "Test archive"),
     ("convert", "Convert…"),
     ("compress", "Compress…"),
+    ("compress-with", "Compress with Baby Deer…"),
+    ("compress-to", "Compress to {name}"),
     ("compress-zip", "Compress to ZIP"),
     ("compress-7z", "Compress to 7z"),
     ("compress-each", "Compress each one on its own"),
@@ -42,8 +43,8 @@ const ENGLISH: &[(&str, &str)] = &[
 /// Texts that become part of the system's own lists and menus.
 ///
 /// The system does not translate them, so they have to be in the language of the
-/// user when they are registered. They are the same for every file: most systems
-/// cannot put the name of a file into a menu.
+/// user when they are registered. Explorer can fill in the suggested archive
+/// name when it builds a menu for the selection.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Texts(BTreeMap<&'static str, String>);
 

@@ -18,6 +18,8 @@
   "test": "Проверить архив",
   "convert": "Преобразовать…",
   "compress": "Сжать…",
+  "compress-with": "Сжать в Baby Deer…",
+  "compress-to": "Сжать в «{name}»",
   "compress-zip": "Сжать в ZIP",
   "compress-7z": "Сжать в 7z",
   "compress-each": "Сжать каждый объект отдельно",

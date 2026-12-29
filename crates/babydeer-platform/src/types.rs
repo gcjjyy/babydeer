@@ -119,14 +119,13 @@ impl Menu {
 
     /// A few entries for the beginning, which fit into a menu shared with others.
     pub fn recommended() -> Self {
-        Menu::with(&[
-            MenuAction::ExtractHere,
-            MenuAction::ExtractSmart,
-            MenuAction::ExtractTo,
-            MenuAction::Open,
-            MenuAction::Compress,
-            MenuAction::CompressZip,
-        ])
+        use MenuAction::*;
+        let [first, second] = if cfg!(windows) {
+            [CompressZip, Compress]
+        } else {
+            [Compress, CompressZip]
+        };
+        Menu::with(&[ExtractHere, ExtractSmart, ExtractTo, Open, first, second])
     }
 }
 

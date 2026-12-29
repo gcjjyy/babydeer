@@ -90,6 +90,12 @@ jobs:
           cargo test --all-features --locked --no-fail-fast
           cargo test --package babydeer-gui --locked
 
+      - name: Build the Explorer DLL for the system test
+        if: runner.os == 'Windows'
+        run: |
+          cargo build --package babydeer-explorer --locked
+          echo "BABYDEER_EXPLORER_DLL=$(cygpath -m "$PWD/target/debug/babydeer_explorer.dll")" >> "$GITHUB_ENV"
+
       # This changes file types, menus and PATH of the user, which is fine on a machine
       # that is thrown away afterwards.
       - name: Register Baby Deer with the system and remove it again

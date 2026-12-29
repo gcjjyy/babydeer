@@ -18,6 +18,8 @@
   "test": "Test archive",
   "convert": "Convert…",
   "compress": "Compress…",
+  "compress-with": "Compress with Baby Deer…",
+  "compress-to": "Compress to {name}",
   "compress-zip": "Compress to ZIP",
   "compress-7z": "Compress to 7z",
   "compress-each": "Compress each one on its own",

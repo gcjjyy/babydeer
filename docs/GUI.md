@@ -345,9 +345,15 @@ use a folder chosen on this computer, with their own folder and conflict choices
 If the destination is missing, the app asks for a folder. These actions keep
 the archive and never overwrite files automatically.
 
-Windows 11's top-level
-Explorer menu requires a signed installation with a trusted package identity.
-The classic menu is available through *Show more options*.
+On Windows 11 choose *Show more options* to see the installed app's commands
+directly. On Windows 10 they appear in the right-click menu. *Compress to abc.zip*
+starts a job immediately. *Compress with Baby Deer…* opens the compression window.
+The suggested name comes from the selected file or folder, or from the parent
+folder for multiple items. Naming settings and collisions may change the final
+name. Extraction commands appear only when all selected items are archives.
+
+The Windows 11 top-level menu requires a trusted signed identity package.
+Unbundled copies without the Explorer DLL use a static submenu.
 
 ## Keyboard
 

@@ -18,6 +18,8 @@
   "test": "Arşivi sına",
   "convert": "Dönüştür…",
   "compress": "Sıkıştır…",
+  "compress-with": "Baby Deer ile sıkıştır…",
+  "compress-to": "“{name}” olarak sıkıştır",
   "compress-zip": "ZIP olarak sıkıştır",
   "compress-7z": "7z olarak sıkıştır",
   "compress-each": "Her birini ayrı sıkıştır",

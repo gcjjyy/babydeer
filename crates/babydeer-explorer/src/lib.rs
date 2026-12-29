@@ -1,5 +1,9 @@
-//! Explorer hosts the commands in a COM surrogate. They send the selection to
-//! the desktop app. Only the separate, low-integrity preview host reads bytes.
+//! Explorer builds menus in a COM surrogate (Windows 11) or in-process (classic).
+//! Both send the selection to the desktop app. Only the preview host reads bytes.
+
+#[cfg(windows)]
+#[allow(unsafe_code, reason = "COM shell selection and menu handles")]
+mod classic;
 
 #[cfg(windows)]
 #[allow(unsafe_code, reason = "COM interfaces and DLL entry points")]

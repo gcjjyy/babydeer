@@ -234,24 +234,36 @@ const extracting = (action) => (archive, out, check, count) => {
 /** Git brings programs with the same names. */
 const ofWindows = (name) => `C:\\Windows\\System32\\${name}.exe`;
 
-/** The installer registers the preview handler before the user chooses file types. */
+/** The installer registers the DLL classes. Setup attaches the classic handler. */
 function checkExplorer(installed, signedMenu) {
   const dll = join(process.env.LOCALAPPDATA, "Baby Deer", "BabyDeerExplorer.dll");
   assert(existsSync(dll) === installed, `unexpected installation state of ${dll}`);
   powershell(String.raw`
     $ErrorActionPreference = 'Stop'
-    $id = '{c413129f-b980-4785-bcdc-73411f8903b9}'
+    $preview = '{c413129f-b980-4785-bcdc-73411f8903b9}'
+    $classic = '{e132b35e-166c-4e42-bdac-e5abc35c428e}'
     $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey('CurrentUser', 'Registry64')
-    $class = $root.OpenSubKey("Software\Classes\CLSID\$id")
-    $handlers = $root.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\PreviewHandlers')
-    $name = if ($handlers) { $handlers.GetValue($id) }
-    if ($${installed}) {
-      $dll = Join-Path $env:LOCALAPPDATA 'Baby Deer\BabyDeerExplorer.dll'
-      if ($name -ne 'Baby Deer' -or $class.OpenSubKey('InprocServer32').GetValue('') -ne $dll) {
-        throw 'Missing or incorrect Explorer preview handler'
+    $dll = Join-Path $env:LOCALAPPDATA 'Baby Deer\BabyDeerExplorer.dll'
+    foreach ($id in $preview, $classic) {
+      $class = $root.OpenSubKey("Software\Classes\CLSID\$id")
+      if ($${installed}) {
+        $server = $class.OpenSubKey('InprocServer32')
+        if ($server.GetValue('') -ne $dll -or $server.GetValue('ThreadingModel') -ne 'Apartment') {
+          throw "Incorrect Explorer DLL registration for $id"
+        }
+      } elseif ($class) {
+        throw "Explorer DLL still registered for $id"
       }
-    } elseif ($class -or $name) {
-      throw 'Explorer preview handler still registered'
+    }
+    $handlers = $root.OpenSubKey('Software\Microsoft\Windows\CurrentVersion\PreviewHandlers')
+    $name = if ($handlers) { $handlers.GetValue($preview) }
+    $expected = if ($${installed}) { 'Baby Deer' }
+    if ($name -ne $expected) { throw 'Unexpected Explorer preview handler' }
+    foreach ($type in '*', 'Directory') {
+      $key = $root.OpenSubKey("Software\Classes\$type\shellex\ContextMenuHandlers\BabyDeer")
+      if ($${installed}) {
+        if ($key.GetValue('') -ne $classic) { throw "Wrong classic menu for $type" }
+      } elseif ($key) { throw "Classic menu still registered for $type" }
     }
     if ($${signedMenu} -and [Environment]::OSVersion.Version.Build -ge 22000 -and
         (Get-CimInstance Win32_OperatingSystem).ProductType -eq 1) {
@@ -292,7 +304,6 @@ const systems = {
       assert(existsSync(babydeer) && existsSync(gui), "the programs are missing");
     });
     const signedMenu = existsSync(join(folder, "BabyDeerExplorer.msix"));
-    await step("Explorer integration", () => checkExplorer(true, signedMenu));
     await useCommand(babydeer);
     const tar = extracting((archive, out) => run(ofWindows("tar"), ["-xf", archive, "-C", out]));
     // It copies in the background.
@@ -335,6 +346,7 @@ const systems = {
       run(babydeer, ["setup", "--defaults"]);
       run(babydeer, ["setup", "--status"]);
     });
+    await step("Explorer integration", () => checkExplorer(true, signedMenu));
     await useWindow(
       (archive) => spawn(gui, [archive], { detached: true, stdio: "ignore" }).unref(),
       () => run("taskkill", ["/F", "/IM", "babydeer-gui.exe"]),

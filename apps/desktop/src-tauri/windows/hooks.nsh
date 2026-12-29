@@ -14,9 +14,7 @@
   ${EndIf}
 !macroend
 
-; Register a signed identity package only on Windows 11. The directory is
-; passed as data, including when its name contains PowerShell punctuation.
-; If package registration is unavailable, the classic menu remains usable.
+!define BABYDEER_CLASSIC_KEY "Software\Classes\CLSID\{e132b35e-166c-4e42-bdac-e5abc35c428e}"
 !define BABYDEER_PREVIEW "{c413129f-b980-4785-bcdc-73411f8903b9}"
 !define BABYDEER_PREVIEW_KEY "Software\Classes\CLSID\${BABYDEER_PREVIEW}"
 !define PREVIEW_HANDLERS "Software\Microsoft\Windows\CurrentVersion\PreviewHandlers"
@@ -40,10 +38,14 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  ; Only the BabyDeer file types selected later by the user refer to this class.
-  ; Prevhost keeps its normal low-integrity isolation.
+  ; Only register the DLL classes. Setup attaches them to menu entries and
+  ; file types when the user enables those features.
   ${If} ${FileExists} "$INSTDIR\BabyDeerExplorer.dll"
     SetRegView 64
+    WriteRegStr HKCU "${BABYDEER_CLASSIC_KEY}" "" "Baby Deer"
+    WriteRegStr HKCU "${BABYDEER_CLASSIC_KEY}\InprocServer32" "" "$INSTDIR\BabyDeerExplorer.dll"
+    WriteRegStr HKCU "${BABYDEER_CLASSIC_KEY}\InprocServer32" "ThreadingModel" "Apartment"
+    ; Only the preview class runs in the low-integrity Prevhost.
     WriteRegStr HKCU "${BABYDEER_PREVIEW_KEY}" "" "Baby Deer"
     WriteRegStr HKCU "${BABYDEER_PREVIEW_KEY}" "AppID" "{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}"
     WriteRegStr HKCU "${BABYDEER_PREVIEW_KEY}\InprocServer32" "" "$INSTDIR\BabyDeerExplorer.dll"
@@ -52,15 +54,23 @@
     SetRegView lastused
     ClearErrors
   ${EndIf}
+  ; Windows 11 also needs a signed identity package. Pass the install
+  ; directory as data, including when it contains PowerShell punctuation.
   ${If} ${FileExists} "$INSTDIR\BabyDeerExplorer.msix"
     !insertmacro BABYDEER_ENTER_APPX
     nsExec::ExecToLog '"$1" -NoProfile -NonInteractive -Command "if ([Environment]::OSVersion.Version.Build -ge 22000) { Add-AppxPackage -Path (Join-Path $$env:BABYDEER_INSTALL BabyDeerExplorer.msix) -ExternalLocation $$env:BABYDEER_INSTALL -ErrorAction Stop }"'
     !insertmacro BABYDEER_LEAVE_APPX
   ${EndIf}
+  ; SHCNE_ASSOCCHANGED tells Explorer to refresh its cached handlers.
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
   SetRegView 64
+  ReadRegStr $0 HKCU "${BABYDEER_CLASSIC_KEY}\InprocServer32" ""
+  ${If} $0 == "$INSTDIR\BabyDeerExplorer.dll"
+    DeleteRegKey HKCU "${BABYDEER_CLASSIC_KEY}"
+  ${EndIf}
   ReadRegStr $0 HKCU "${BABYDEER_PREVIEW_KEY}\InprocServer32" ""
   ${If} $0 == "$INSTDIR\BabyDeerExplorer.dll"
     DeleteRegValue HKCU "${PREVIEW_HANDLERS}" "${BABYDEER_PREVIEW}"
@@ -86,6 +96,7 @@
     nsExec::ExecToLog '"$INSTDIR\bin\babydeer.exe" setup --undo --yes'
     Pop $0
   ${EndIf}
+  System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
   Delete "$INSTDIR\bin\babydeer.old.exe"
   ClearErrors
 !macroend

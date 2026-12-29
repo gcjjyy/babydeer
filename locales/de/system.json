@@ -18,6 +18,8 @@
   "test": "Archiv prüfen",
   "convert": "Umwandeln…",
   "compress": "Komprimieren…",
+  "compress-with": "Mit Baby Deer komprimieren…",
+  "compress-to": "Als „{name}“ komprimieren",
   "compress-zip": "Als ZIP komprimieren",
   "compress-7z": "Als 7z komprimieren",
   "compress-each": "Jedes einzeln komprimieren",

@@ -18,6 +18,8 @@
   "test": "圧縮ファイルを検査",
   "convert": "変換…",
   "compress": "圧縮…",
+  "compress-with": "Baby Deerで圧縮…",
+  "compress-to": "「{name}」に圧縮",
   "compress-zip": "ZIPに圧縮",
   "compress-7z": "7zに圧縮",
   "compress-each": "それぞれ別々に圧縮",

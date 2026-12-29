@@ -123,6 +123,39 @@ impl Engine {
         if stem.is_empty() { name } else { stem }
     }
 
+    /// Split off a recognised archive suffix, or just the last extension for
+    /// other files. For example, `photos.tar.gz` gives `photos` and `.tar.gz`.
+    pub fn split_extension<'a>(&self, name: &'a str) -> (&'a str, &'a str) {
+        let stem = self.stem(name);
+        if stem.len() < name.len() && name.starts_with(stem) {
+            return name.split_at(stem.len());
+        }
+        match name.rfind('.') {
+            Some(dot) if dot > 0 => name.split_at(dot),
+            _ => (name, ""),
+        }
+    }
+
+    /// Base name for an archive of the selection, before applying user settings
+    /// or resolving conflicts. The caller supplies the folder flag so a shell
+    /// menu can suggest a name without accessing the selected files.
+    pub fn suggested_stem(&self, first: &Path, multiple: bool, is_folder: bool) -> String {
+        let source = if multiple {
+            first.parent()
+        } else {
+            Some(first)
+        };
+        let Some(name) = source.and_then(Path::file_name) else {
+            return "archive".to_owned();
+        };
+        let name = name.to_string_lossy();
+        if multiple || is_folder {
+            name.into_owned()
+        } else {
+            self.split_extension(&name).0.to_owned()
+        }
+    }
+
     /// All interpretations of a file, most likely first.
     pub fn identify(&self, input: &Input) -> Result<Vec<Candidate>> {
         let head = input.source.read_up_to_at(0, PROBE_HEAD_LEN)?;

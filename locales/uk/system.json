@@ -18,6 +18,8 @@
   "test": "Перевірити архів",
   "convert": "Перетворити…",
   "compress": "Стиснути…",
+  "compress-with": "Стиснути в Baby Deer…",
+  "compress-to": "Стиснути в «{name}»",
   "compress-zip": "Стиснути в ZIP",
   "compress-7z": "Стиснути в 7z",
   "compress-each": "Стиснути кожен об’єкт окремо",

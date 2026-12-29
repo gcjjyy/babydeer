@@ -1,4 +1,6 @@
-//! The right-click menu of Explorer. Windows 11 shows it under "Show more options".
+//! Both Explorer menus read the same ordered verbs. The installer registers
+//! the DLL, and we attach its classic handler only while the menu is enabled.
+//! Unbundled copies without the DLL can still use static cascading verbs.
 //!
 //! ```text
 //! Software\Classes\SystemFileAssociations\.zip\shell\BabyDeer    a submenu
@@ -14,7 +16,7 @@
 //! A plain command would be started once for each selected file, and not at all for
 //! many of them. So each entry names a COM class instead, whose server is the
 //! desktop app: Windows starts it once and hands over the whole selection, see
-//! `verb.rs`. Nothing of Baby Deer runs inside of Explorer.
+//! `verb.rs`. Only the menu is built in Explorer. The desktop app does the work.
 
 use std::{collections::BTreeMap, path::Path};
 
@@ -35,6 +37,32 @@ use crate::{
 pub const CLASS_PREFIX: &str = "BabyDeer.Menu.";
 const ARCHIVES: &str = "BabyDeer.Menu.Archive";
 const OTHERS: &str = "BabyDeer.Menu.File";
+/// Installed alongside the preview handler, also on Windows 10.
+const CLASSIC: &str = "{e132b35e-166c-4e42-bdac-e5abc35c428e}";
+const HANDLERS: [&str; 2] = [
+    r"Software\Classes\*\shellex\ContextMenuHandlers\BabyDeer",
+    r"Software\Classes\Directory\shellex\ContextMenuHandlers\BabyDeer",
+];
+
+fn has_handler(registry: &dyn Registry, key: &str) -> bool {
+    registry
+        .text(key, "")
+        .is_some_and(|id| id.eq_ignore_ascii_case(CLASSIC))
+}
+
+fn handlers(registry: &dyn Registry) -> impl Iterator<Item = &'static str> {
+    HANDLERS
+        .into_iter()
+        .filter(|key| has_handler(registry, key))
+}
+
+fn installed(registry: &dyn Registry, gui: &Path) -> bool {
+    let server = format!(r"{SERVERS}\{CLASSIC}\InprocServer32");
+    registry
+        .text(&server, "")
+        .is_some_and(|dll| same_path(Path::new(&dll), &gui.with_file_name("BabyDeerExplorer.dll")))
+}
+
 /// Name of our entry in the menus of others.
 const VERB: &str = "BabyDeer";
 /// Value of this entry with the class that has the entries of the submenu.
@@ -106,7 +134,23 @@ pub fn install(
     texts: &Texts,
     commands: &[MenuCommand],
 ) -> Result<()> {
-    let new = entries(gui, texts, commands);
+    let dynamic = installed(registry, gui);
+    if dynamic {
+        for key in HANDLERS {
+            if has_handler(registry, key) {
+                continue;
+            }
+            if !registry.keys(key).is_empty()
+                || !registry.values(key).is_empty()
+                || registry.value(key, "")?.is_some()
+            {
+                return Err(Error::unsupported_operation(format!(
+                    "another menu handler owns {key}"
+                )));
+            }
+        }
+    }
+    let new = entries(gui, texts, commands, dynamic);
     let mut places = new.iter().filter(|(_, name, _)| *name == SUBMENU);
     if let Some((key, _, _)) = places.find(|(key, _, _)| !is_ours(registry, key)) {
         let message = format!("there is another entry with this name already, {key}");
@@ -128,7 +172,7 @@ pub fn install(
     Ok(())
 }
 
-fn entries(gui: &Path, texts: &Texts, commands: &[MenuCommand]) -> Vec<Entry> {
+fn entries(gui: &Path, texts: &Texts, commands: &[MenuCommand], dynamic: bool) -> Vec<Entry> {
     let mut entries = Vec::new();
     for command in commands {
         let key = format!(r"{SERVERS}\{}", braced(class_id(command)));
@@ -147,6 +191,21 @@ fn entries(gui: &Path, texts: &Texts, commands: &[MenuCommand]) -> Vec<Entry> {
     entries.extend(submenu(OTHERS, texts, &others));
     let types = TYPES.iter().filter(|t| t.is_in_menu(System::Windows));
     let types = types.flat_map(FileType::last_extensions);
+    if dynamic {
+        let key = format!(r"{CLASSES}\{ARCHIVES}");
+        for (name, value) in [
+            ("Extensions", types.collect::<Vec<_>>().join(" ")),
+            ("MUIVerb", label(texts.program())),
+            ("Icon", super::program_icon(gui)),
+            ("CompressTo", label(texts.get("compress-to"))),
+        ] {
+            entries.push((key.clone(), name, Value::Text(value)));
+        }
+        for handler in HANDLERS {
+            entries.push((handler.to_owned(), "", Value::Text(CLASSIC.to_owned())));
+        }
+        return entries;
+    }
     let mut places: Vec<(String, &str)> = types
         .map(|extension| (format!(r"{EXTENSIONS}\.{extension}"), ARCHIVES))
         .collect();
@@ -188,7 +247,11 @@ fn submenu(class: &str, texts: &Texts, commands: &[&MenuCommand]) -> Vec<Entry> 
             "MultiSelectModel",
             Value::Text("Player".to_owned()),
         ));
-        entries.push((key, "MUIVerb", Value::Text(label(&texts.label(command)))));
+        let title = match command {
+            MenuCommand::Action(MenuAction::Compress) => texts.get("compress-with").to_owned(),
+            _ => texts.label(command),
+        };
+        entries.push((key, "MUIVerb", Value::Text(label(&title))));
     }
     entries
 }
@@ -214,6 +277,12 @@ fn values(registry: &dyn Registry) -> Values {
     let mut found = Values::new();
     for key in keys(registry) {
         collect(registry, &key, &mut found);
+    }
+    // Only the default value attaches the handler. Keep any other settings
+    // added under the same key when disabling the menu or changing installs.
+    for key in handlers(registry) {
+        let value = registry.value(key, "").unwrap_or_default();
+        found.insert((key.to_lowercase(), String::new()), value);
     }
     found
 }
@@ -262,7 +331,8 @@ pub fn registered(registry: &dyn Registry) -> Option<RegisteredMenu> {
 /// The menu that starts the given program.
 pub fn state(registry: &dyn Registry, gui: &Path) -> Menu {
     let place = format!(r"{EXTENSIONS}\.zip\shell\{VERB}");
-    let is_there = registry.text(&place, SUBMENU).is_some();
+    let is_there = registry.text(&place, SUBMENU).is_some()
+        || (installed(registry, gui) && HANDLERS.iter().all(|key| has_handler(registry, key)));
     let found = registered(registry).filter(|_| is_there);
     Menu::of(found.filter(|found| same_path(&found.program, gui)))
 }
@@ -278,7 +348,7 @@ fn is_ours(registry: &dyn Registry, verb: &str) -> bool {
     registry.keys(verb).is_empty() && registry.values(verb).iter().all(is_known)
 }
 
-/// Everything that belongs to the menu, also of older versions.
+/// Keys that belong entirely to the menu, also of older versions.
 fn keys(registry: &dyn Registry) -> Vec<String> {
     let mut places = vec![format!(r"{CLASSES}\*"), format!(r"{CLASSES}\Directory")];
     let extensions = registry.keys(EXTENSIONS).into_iter();
@@ -298,10 +368,15 @@ fn keys(registry: &dyn Registry) -> Vec<String> {
 }
 
 pub fn remove(registry: &dyn Registry) -> Result<()> {
-    crate::attempt_all(keys(registry).into_iter().map(|key| {
+    let detach = handlers(registry).map(|key| {
+        registry.remove_value(key, "")?;
+        clean_up(registry, key)
+    });
+    let remove = keys(registry).into_iter().map(|key| {
         registry.remove_key(&key)?;
         clean_up(registry, &key)
-    }))
+    });
+    crate::attempt_all(detach.chain(remove))
 }
 
 /// Removes a key and those above it while they are empty, up to `Software\Classes`,

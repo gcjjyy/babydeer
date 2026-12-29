@@ -18,6 +18,8 @@
   "test": "Uji arsip",
   "convert": "Konversi…",
   "compress": "Kompres…",
+  "compress-with": "Kompres dengan Baby Deer…",
+  "compress-to": "Kompres ke “{name}”",
   "compress-zip": "Kompres ke ZIP",
   "compress-7z": "Kompres ke 7z",
   "compress-each": "Kompres masing-masing sendiri",
