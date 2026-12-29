@@ -1,5 +1,5 @@
 /** What a job of the made-up computer does, asks and leaves behind. */
-import { fileName, parentFolder, stem } from "../../paths";
+import { fileName, parentFolder, stem, visiblePath } from "../../paths";
 import type { Checksum, JobRequest, JobResult, Problem } from "../types";
 import type { MockArchive } from "./archives";
 import { checksum, type Computer, type Stored } from "./computer";
@@ -124,8 +124,10 @@ function planExtraction(computer: Computer, request: Request<"extract">): Plan {
 
   // Exercise the review panel in the nested archive with the disguised invoice.
   const stepsToRead = parts.flatMap(({ files }) => files);
-  const flags = new Set(stepsToRead.filter((step) => /\.(exe|bat|sys)$/i.test(step.path)));
-  const review = parts.length === 1 && stepsToRead.some((step) => /\.pdf\.exe$/i.test(step.path));
+  const flags = new Set(
+    stepsToRead.filter(({ path }) => /\.pdf\.exe$/i.test(path) || visiblePath(path) !== path),
+  );
+  const review = parts.length === 1 && flags.size > 0;
   return {
     ...reading(computer, request.archives, request.password),
     steps: stepsToRead,

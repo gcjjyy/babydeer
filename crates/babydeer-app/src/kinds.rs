@@ -160,47 +160,65 @@ pub(crate) fn is_program(entry: &babydeer_core::Entry) -> bool {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) enum Risk {
-    Disguised,
-    Program,
-}
-
-/// Warn about disguised names even if the final extension looks harmless.
-/// Generic binary data and object files may be worth asking about when
-/// opening them directly, but rarely when simply unpacking them.
-pub(crate) fn risk(entry: &babydeer_core::Entry) -> Option<Risk> {
+/// Extracting a program does not launch it. Ask only when a name can
+/// conceal what it is. Opening a program still uses the full is_program check.
+pub(crate) fn has_deceptive_name(entry: &babydeer_core::Entry) -> bool {
     let mut previous = None;
     if entry
         .path
         .chars()
         .any(|c| babydeer_core::display::is_hidden(previous.replace(c), c))
     {
-        return Some(Risk::Disguised);
+        return true;
     }
-    if !is_program(entry) {
-        return None;
-    }
-    let Some((stem, ext)) = entry.path.rsplit_once('.') else {
-        return Some(Risk::Program);
+    let name = entry
+        .path
+        .rsplit(['/', '\\'])
+        .next()
+        .unwrap_or_default()
+        .trim_end_matches([' ', '.']);
+    let Some((stem, _)) = name.rsplit_once('.') else {
+        return false;
     };
-    if matches!(
-        Kind::of(stem),
-        Kind::Image | Kind::Document | Kind::Audio | Kind::Video | Kind::Archive
-    ) {
-        return Some(Risk::Disguised);
-    }
-    let object = matches!(
-        ext.to_ascii_lowercase().as_str(),
-        "bin" | "a" | "o" | "lib" | "class" | "pyc"
-    );
-    let executable = entry.meta.unix_mode.is_some_and(|mode| mode & 0o111 != 0);
-    (!object || executable).then_some(Risk::Program)
+    is_program(entry)
+        && matches!(
+            Kind::of(stem.trim_end_matches([' ', '.'])),
+            Kind::Image | Kind::Document | Kind::Audio | Kind::Video | Kind::Archive
+        )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn review_names_that_hide_the_file_type() {
+        let disguised = |name: &str| {
+            has_deceptive_name(&babydeer_core::Entry {
+                path: name.into(),
+                ..Default::default()
+            })
+        };
+        for name in [
+            "install.exe",
+            "program.v2.exe",
+            "notes.pdf/run.cmd",
+            "photos.tar.gz",
+            "image.png",
+            "🐕‍🦺.jpg",
+        ] {
+            assert!(!disguised(name), "{name}");
+        }
+        for name in [
+            "report.PDF.exe",
+            "image.jpg   .cmd",
+            "a.zip.lnk",
+            "a\u{202e}b.txt",
+            "a\u{200b}b.png",
+        ] {
+            assert!(disguised(name), "{name}");
+        }
+    }
 
     #[test]
     fn names_are_classified_by_their_last_extension() {

@@ -211,13 +211,28 @@ test("closes the window at once if nothing is going on", async ({ page }) => {
   await expect.poll(() => outside).toEqual(["close the window"]);
 });
 
-test("reviews programs before extracting, cancels by default and can omit them", async ({
-  page,
-}) => {
+test("extracts ordinary programs and scripts without asking to review them", async ({ page }) => {
+  const outside = watchOutside(page);
+  await openArchive(page, "inner", "speed=1000&platform=windows");
+  await row(page, "audio").click();
+  await row(page, "wifi").click({ modifiers: ["Control"] });
+  await page.keyboard.press("Control+e");
+  await expect(page.getByText(/^Extracted 4 files/)).toBeVisible();
+
+  await row(page, "audio").dblclick();
+  await row(page, "setup.exe").dblclick();
+  await expect(panel(page).getByRole("button", { name: "Run anyway" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel(page)).toHaveCount(0);
+  expect(outside).toEqual([]);
+});
+
+test("reviews only the disguised invoice, cancels by default and can omit it", async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 440 });
   await openArchive(page, "inner", "speed=1000&platform=windows");
   await page.keyboard.press("Control+e");
   await expect(panel(page)).toHaveAccessibleName("Check the files in drivers.zip");
+  await expect(panel(page).getByRole("listitem")).toHaveCount(1);
   await expect(panel(page)).toContainText("Invoice_2021.pdf.exe");
   await expect(panel(page).getByRole("button", { name: "Cancel" })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -228,5 +243,5 @@ test("reviews programs before extracting, cancels by default and can omit them",
   await expect(panel(page)).toContainText("Other apps can still run scripts.");
   await panel(page).getByText("Skip flagged files").click();
   await panel(page).getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByText(/^Extracted 2 files/)).toBeVisible();
+  await expect(page.getByText(/^Extracted 6 files/)).toBeVisible();
 });

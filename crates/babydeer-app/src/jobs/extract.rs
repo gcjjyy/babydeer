@@ -48,7 +48,7 @@ pub struct ExtractRequest {
     pub keep_broken: bool,
     /// Move archives to the trash that were extracted completely.
     pub trash_archive: bool,
-    /// Ask before writing programs or suspicious names from desktop extraction jobs.
+    /// Ask before writing entries with deceptive names in desktop jobs.
     pub review: bool,
     /// Only find out what would happen.
     pub dry_run: bool,
@@ -299,7 +299,7 @@ impl Run<'_> {
         entries: &[babydeer_core::Entry],
         wanted: &mut Selection,
     ) -> Result<ReviewAction> {
-        use crate::kinds::risk;
+        use crate::kinds::has_deceptive_name;
 
         let mut examples = Vec::new();
         let mut other = false;
@@ -311,14 +311,10 @@ impl Run<'_> {
             if !wanted.contains(entry.index) || entry.is_dir() {
                 continue;
             }
-            if let Some(reason) = risk(entry) {
+            if has_deceptive_name(entry) {
                 count += 1;
-                // Keep disguised names visible even when a bundle starts with
-                // a long list of otherwise ordinary programs.
-                let position = examples.partition_point(|(r, _)| *r <= reason);
-                if position < 3 {
-                    examples.insert(position, (reason, entry.path.as_str()));
-                    examples.truncate(3);
+                if examples.len() < 3 {
+                    examples.push(entry.path.as_str());
                 }
             } else {
                 other = true;
@@ -331,7 +327,7 @@ impl Run<'_> {
             archive: crate::names::file_name(path),
             entries: examples
                 .into_iter()
-                .map(|(_, name)| {
+                .map(|name| {
                     // A hostile name may be much longer than any filesystem allows.
                     let start = name.ceil_char_boundary(name.len().saturating_sub(512));
                     let tail = name.get(start..).unwrap_or_default();
@@ -355,7 +351,7 @@ impl Run<'_> {
             ReviewAction::Omit if other => {
                 *wanted = entries
                     .iter()
-                    .filter(|e| wanted.contains(e.index) && (e.is_dir() || risk(e).is_none()))
+                    .filter(|e| wanted.contains(e.index) && (e.is_dir() || !has_deceptive_name(e)))
                     .map(|e| e.index)
                     .collect();
             }

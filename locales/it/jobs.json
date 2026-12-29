@@ -167,7 +167,7 @@
   "repairArchive": "Ripara archivio",
 
   "reviewTitle": "Controlla i file in {name}",
-  "reviewHint": "Questi file possono avviare programmi o avere nomi ingannevoli. Aprili solo se ti fidi del mittente.",
+  "reviewHint": "Caratteri invisibili o una doppia estensione possono far sembrare questi file di un altro tipo. Aprili solo se ti fidi del mittente.",
   "reviewOmit": "Salta i file segnalati",
   "reviewRestrict": "Limita esecuzione",
   "reviewExtract": "Estrai comunque",

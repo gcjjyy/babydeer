@@ -272,6 +272,7 @@ fn everything_the_window_gets_is_in_the_contract() {
             ("folder/song.mp3", file.clone(), b"no music"),
             ("folder/film.mp4", file.clone(), b"no film"),
             ("folder/run.sh", file.clone(), b"echo"),
+            ("folder/ticket.pdf.exe", file.clone(), b"program"),
             ("folder/data.bin", file, b"\0\x01\x02\xff"),
             ("folder/link", link, b""),
         ]),

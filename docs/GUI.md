@@ -229,13 +229,16 @@ and percentage. A moving marker means the total is unknown. It stops when paused
 or when reduced motion is enabled. The current file retains its coloured square.
 Only successful jobs reach 100%.
 
-**Review before extracting.** Desktop extraction checks the selected entries
-for programs, scripts and deceptive names before writing anything. This includes
-queue and right-click jobs. Cancel is focused first. The choices apply to the
-current archive only. Skip flagged files when there are other files to extract,
-or explicitly extract everything. Windows also offers a fresh folder with an
-inherited permission denying file execution. The operation checks that the deny
-rule takes effect before filling each file. Other programs can still interpret scripts.
+**Review before extracting.** The desktop app asks only about names that
+can hide the file type, including hidden characters and programs with a second
+extension such as `invoice.pdf.exe`. Ordinary programs and scripts extract
+without a prompt. Opening them from the archive still requires confirmation.
+The check runs before writing anything, including in queue and right-click jobs.
+Cancel is focused first. Choices apply to the current archive only. Skip just
+the flagged names when there are other files to extract, or extract everything.
+Windows also offers a fresh folder with an inherited permission denying file
+execution. The operation checks that the deny rule takes effect before filling
+each file. Other programs can still interpret scripts.
 Both skipping and limiting execution keep the source archive.
 
 **Conflict panel.** "report.docx already exists here." Both files side by side with

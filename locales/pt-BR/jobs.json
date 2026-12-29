@@ -167,7 +167,7 @@
   "repairArchive": "Reparar arquivo compactado",
 
   "reviewTitle": "Confira os arquivos em {name}",
-  "reviewHint": "Esses arquivos podem executar programas ou ter nomes enganosos. Abra-os apenas se confiar no remetente.",
+  "reviewHint": "Caracteres ocultos ou uma extensão dupla podem fazer esses arquivos parecerem de outro tipo. Abra-os apenas se confiar no remetente.",
   "reviewOmit": "Pular arquivos marcados",
   "reviewRestrict": "Limitar execução",
   "reviewExtract": "Extrair mesmo assim",

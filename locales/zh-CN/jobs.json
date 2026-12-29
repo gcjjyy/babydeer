@@ -135,7 +135,7 @@
   "repairArchive": "修复压缩包",
 
   "reviewTitle": "请检查 {name} 中的文件",
-  "reviewHint": "这些文件可能运行程序或使用误导性的名称。请仅在信任发件人时打开。",
+  "reviewHint": "隐藏字符或双重扩展名可能让这些文件看起来像其他类型的文件。请仅在信任发件人时打开。",
   "reviewOmit": "跳过可疑文件",
   "reviewRestrict": "限制执行",
   "reviewExtract": "仍然解压",

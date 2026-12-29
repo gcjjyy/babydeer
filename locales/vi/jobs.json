@@ -135,7 +135,7 @@
   "repairArchive": "Sửa chữa tệp nén",
 
   "reviewTitle": "Kiểm tra các tệp trong {name}",
-  "reviewHint": "Những tệp này có thể chạy chương trình hoặc có tên gây nhầm lẫn. Chỉ mở khi bạn tin tưởng người gửi.",
+  "reviewHint": "Ký tự ẩn hoặc phần mở rộng kép có thể khiến bạn nhầm những tệp này với loại tệp khác. Chỉ mở khi bạn tin tưởng người gửi.",
   "reviewOmit": "Bỏ qua tệp đã đánh dấu",
   "reviewRestrict": "Hạn chế chạy",
   "reviewExtract": "Vẫn giải nén",

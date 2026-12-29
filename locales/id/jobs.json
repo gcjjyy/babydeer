@@ -135,7 +135,7 @@
   "repairArchive": "Perbaiki arsip",
 
   "reviewTitle": "Periksa berkas di {name}",
-  "reviewHint": "Berkas ini dapat menjalankan program atau memiliki nama yang menyesatkan. Buka hanya jika Anda memercayai pengirimnya.",
+  "reviewHint": "Karakter tersembunyi atau ekstensi ganda bisa menyamarkan jenis berkas ini. Buka hanya jika Anda memercayai pengirimnya.",
   "reviewOmit": "Lewati yang ditandai",
   "reviewRestrict": "Batasi eksekusi",
   "reviewExtract": "Tetap ekstrak",

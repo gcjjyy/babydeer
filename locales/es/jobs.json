@@ -167,7 +167,7 @@
   "repairArchive": "Reparar archivo comprimido",
 
   "reviewTitle": "Revisa los archivos de {name}",
-  "reviewHint": "Estos archivos podrían ejecutar programas o tener nombres engañosos. Ábrelos solo si confías en el remitente.",
+  "reviewHint": "Los caracteres ocultos o una doble extensión pueden hacer que estos archivos parezcan de otro tipo. Ábrelos solo si confías en el remitente.",
   "reviewOmit": "Omitir marcados",
   "reviewRestrict": "Limitar ejecución",
   "reviewExtract": "Extraer igualmente",

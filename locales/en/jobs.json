@@ -158,7 +158,7 @@
   "repairArchive": "Repair archive",
 
   "reviewTitle": "Check the files in {name}",
-  "reviewHint": "These files may run programs or have misleading names. Open them only if you trust the sender.",
+  "reviewHint": "Hidden characters or a double extension can make these files look like a different type. Open them only if you trust the sender.",
   "reviewOmit": "Skip flagged files",
   "reviewRestrict": "Limit execution",
   "reviewExtract": "Extract anyway",

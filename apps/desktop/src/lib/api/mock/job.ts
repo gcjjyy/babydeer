@@ -1,4 +1,5 @@
 /** A job that does nothing but behaves like one: it takes time, asks and fails. */
+import { visiblePath } from "../../paths";
 import type { Answer, Job, JobEvent, JobResult, Problem, Question } from "../types";
 
 export type ConflictAction = Extract<Answer, { kind: "conflict" }>["action"];
@@ -135,13 +136,12 @@ export class MockJob implements Job {
       const { review } = this.plan;
       let omitted: Set<Step> | undefined;
       if (review) {
-        const disguised = (step: Step) => Number(/\.pdf\.exe$/i.test(step.path));
-        const flagged = [...review.flags].sort((a, b) => disguised(b) - disguised(a));
+        const flagged = [...review.flags];
         const response = await this.#ask({
           kind: "review",
           archive: flagged[0]!.archive,
           count: flagged.length,
-          entries: flagged.slice(0, 3).map((step) => step.path),
+          entries: flagged.slice(0, 3).map((step) => visiblePath(step.path)),
           other: flagged.length < this.plan.steps.length,
           restrict: review.restrict,
         });

@@ -176,7 +176,7 @@
   "repairArchive": "Archiv reparieren",
 
   "reviewTitle": "Dateien in {name} prüfen",
-  "reviewHint": "Diese Dateien können Programme starten oder irreführende Namen haben. Öffnen Sie sie nur, wenn Sie dem Absender vertrauen.",
+  "reviewHint": "Unsichtbare Zeichen oder eine doppelte Endung können den Dateityp verschleiern. Öffnen Sie diese Dateien nur, wenn Sie dem Absender vertrauen.",
   "reviewOmit": "Markierte auslassen",
   "reviewRestrict": "Ausführung einschränken",
   "reviewExtract": "Trotzdem entpacken",

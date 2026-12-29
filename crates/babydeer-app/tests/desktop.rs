@@ -1055,6 +1055,30 @@ fn file_promises_wait_for_a_drop_and_never_replace_a_target() {
 }
 
 #[test]
+fn ordinary_programs_extract_without_questions_but_still_need_consent_to_open() {
+    let place = Place::new();
+    let (desktop, _host) = desktop(&place.app);
+    let one = place.archive(
+        "tools.tbox",
+        &[("setup.exe", "program"), ("tools.dll", "library")],
+    );
+    let two = place.archive(
+        "scripts.tbox",
+        &[("run.cmd", "script"), ("build.py", "source")],
+    );
+    let mut request = extract(&[&one, &two], Some(&place.path("out")));
+    request["folder"] = json!("never");
+    assert_eq!(done(&desktop, request).files, 4);
+    assert_eq!(place.read("out/setup.exe"), "program");
+    assert_eq!(place.read("out/build.py"), "source");
+    let id = open(&desktop, &one).id;
+    assert!(matches!(
+        desktop.open_entry(id, "setup.exe", false).unwrap(),
+        Opened::Program { .. }
+    ));
+}
+
+#[test]
 fn review_selected_files_before_extracting_anything() {
     let place = Place::new();
     let (desktop, _host) = desktop(&place.app);
@@ -1071,6 +1095,7 @@ fn review_selected_files_before_extracting_anything() {
     let out = place.path("out");
     let mut request = extract(&[&archive], Some(&out));
     request["trashArchive"] = json!(true);
+    request["folder"] = json!("never");
     let (cancelled, events) = run(&desktop, request.clone(), &[json!({"kind":"cancel"})]);
     assert_eq!(cancelled.outcome, Outcome::Cancelled);
     assert!(!out.exists());
@@ -1083,10 +1108,10 @@ fn review_selected_files_before_extracting_anything() {
         .unwrap();
     assert_eq!(question["kind"], "review");
     assert_eq!(question["archive"], "mail.tbox");
-    assert_eq!(question["count"], 4);
+    assert_eq!(question["count"], 2);
     assert_eq!(
         question["entries"],
-        json!(["report.pdf.EXE", r"a\u{202e}b.txt", "notes/run.ps1"])
+        json!(["report.pdf.EXE", r"a\u{202e}b.txt"])
     );
     assert_eq!(question["other"], true);
 
@@ -1096,29 +1121,35 @@ fn review_selected_files_before_extracting_anything() {
         &[json!({"kind":"review","action":"omit"})],
     );
     assert_eq!(filtered.outcome, Outcome::Done);
-    assert_eq!(filtered.files, 1);
+    assert_eq!(filtered.files, 3);
     assert!(!filtered.fully_extracted);
+    assert_eq!(place.read("out/notes/run.ps1"), "script");
+    assert_eq!(place.read("out/other.lnk"), "shortcut");
+    assert!(!out.join("report.pdf.EXE").exists());
+    assert!(!out.join("a\u{202e}b.txt").exists());
     assert_eq!(place.read("out/readme.txt"), "welcome");
     assert!(archive.exists());
 
     request["entries"] = json!(["readme.txt"]);
     assert_eq!(done(&desktop, request.clone()).files, 1);
     request["entries"] = json!(["notes"]);
+    assert_eq!(done(&desktop, request.clone()).files, 1);
+    request["entries"] = json!(["report.pdf.EXE"]);
     let (confirmed, _) = run(
         &desktop,
         request,
         &[json!({"kind":"review","action":"extract"})],
     );
     assert_eq!(confirmed.outcome, Outcome::Done);
-    assert_eq!(place.read("out/notes/run.ps1"), "script");
+    assert_eq!(place.read("out/report.pdf.EXE"), "program");
 }
 
 #[test]
 fn a_review_answer_never_carries_over_to_the_next_archive() {
     let place = Place::new();
     let (desktop, _host) = desktop(&place.app);
-    let one = place.archive("one.tbox", &[("first.cmd", "script")]);
-    let two = place.archive("two.tbox", &[(".EXE", "program")]);
+    let one = place.archive("one.tbox", &[("first.jpg.cmd", "script")]);
+    let two = place.archive("two.tbox", &[("other.txt.EXE", "program")]);
     let three = place.archive("three.tbox", &[("readme.txt", "safe")]);
     let out = place.path("out");
     let (result, _) = run(
@@ -1130,8 +1161,8 @@ fn a_review_answer_never_carries_over_to_the_next_archive() {
         ],
     );
     assert_eq!(result.outcome, Outcome::Cancelled);
-    assert_eq!(place.read("out/first.cmd"), "script");
-    assert!(!out.join(".EXE").exists());
+    assert_eq!(place.read("out/first.jpg.cmd"), "script");
+    assert!(!out.join("other.txt.EXE").exists());
     assert!(!out.join("readme.txt").exists());
 }
 

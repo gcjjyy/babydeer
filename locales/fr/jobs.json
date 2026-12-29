@@ -167,7 +167,7 @@
   "repairArchive": "Réparer l’archive",
 
   "reviewTitle": "Vérifiez les fichiers de {name}",
-  "reviewHint": "Ces fichiers peuvent exécuter des programmes ou avoir des noms trompeurs. Ouvrez-les uniquement si vous faites confiance à l’expéditeur.",
+  "reviewHint": "Des caractères invisibles ou une double extension peuvent masquer le type réel de ces fichiers. Ouvrez-les uniquement si vous faites confiance à l’expéditeur.",
   "reviewOmit": "Ignorer les fichiers signalés",
   "reviewRestrict": "Limiter l’exécution",
   "reviewExtract": "Extraire quand même",

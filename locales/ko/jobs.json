@@ -91,7 +91,7 @@
   "repairArchive": "압축 파일 복구",
 
   "reviewTitle": "{name} 안의 파일을 확인해 주세요",
-  "reviewHint": "프로그램이 실행되거나 이름이 실제와 다르게 보일 수 있어요. 보낸 사람을 신뢰할 때만 열어 주세요.",
+  "reviewHint": "숨은 문자나 이중 확장자 때문에 파일 형식이 실제와 다르게 보일 수 있어요. 보낸 사람을 신뢰할 때만 열어 주세요.",
   "reviewOmit": "의심 파일 빼고 풀기",
   "reviewRestrict": "실행 제한하기",
   "reviewExtract": "그대로 풀기",

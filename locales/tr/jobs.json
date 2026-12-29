@@ -176,7 +176,7 @@
   "repairArchive": "Arşivi onar",
 
   "reviewTitle": "{name} içindeki dosyaları denetleyin",
-  "reviewHint": "Bu dosyalar program çalıştırabilir veya yanıltıcı adlara sahip olabilir. Yalnızca gönderene güveniyorsanız açın.",
+  "reviewHint": "Gizli karakterler veya çift uzantı bu dosyaların türünü farklı gösterebilir. Yalnızca gönderene güveniyorsanız açın.",
   "reviewOmit": "İşaretlileri atla",
   "reviewRestrict": "Çalıştırmayı sınırla",
   "reviewExtract": "Yine de çıkar",
