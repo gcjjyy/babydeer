@@ -99,7 +99,7 @@ winapi-util = "0.1.11"
 winsafe = { version = "0.0.29", features = ["kernel"] }
 xattr = "1.7"
 xxhash-rust = { version = "0.8", features = ["xxh3"] }
-zbus = "6.9"
+zbus = "6.10"
 zbus-secret-service-keyring-store = { version = "2", features = ["crypto-rust"] }
 zeroize = { version = "1.9", features = ["derive"] }
 zopfli = { version = "0.8.4", default-features = false, features = ["std"] }

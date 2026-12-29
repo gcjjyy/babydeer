@@ -9,6 +9,8 @@
   asks about names that can hide a file's type, such as `report.pdf.exe`.
   **Skip flagged files** skips only those entries. Opening a program from
   an archive still requires confirmation.
+- Update the Linux D-Bus library to address
+  [RUSTSEC-2026-0740](https://github.com/RustSec/advisory-db/blob/main/crates/zbus/RUSTSEC-2026-0740.md).
 - Update packages are signed. This release has no Apple notarization or Windows
   publisher certificate. The system may ask for confirmation on first launch.
 
