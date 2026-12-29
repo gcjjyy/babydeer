@@ -18,6 +18,14 @@ Where nothing else is said they contain the same text of 3,004 bytes (CRC-32
 
 The following come from the tests of other projects under the MIT licence:
 
+* `winzip21-94.zipx` and `winzip21-96.zipx` contain synthetic MP3 and JPEG test
+  patterns packed with WinZip 21.0.12288, 64-bit, Best method. See
+  [unpackio's generation steps and SHA-256 hashes](https://github.com/bwhitn/unpackio/blob/b70a5e23e75c83f045593e2106a26d9f62b2245f/CORPUS.md#L133-L168).
+* `packmp3-*.zipx` use the matching
+  [unpackio PMP and MP3 pairs](https://github.com/bwhitn/unpackio/blob/b70a5e23e75c83f045593e2106a26d9f62b2245f/CORPUS.md#L196-L232)
+  from packMP3 1.0g. Python 3 `struct` wrapped each PMP in a one-entry ZIP
+  (method 94, version 20, flags 0, name `expected.mp3`, size and CRC-32 from
+  the original MP3). The two mono samples exercise empty Huffman regions.
 * `zip_shrink.zip`, `zip_reduce4.zip` and `zip_implode.zip` use the methods of
   PKZIP 1.x. They are from [fstool](https://crates.io/crates/fstool) 0.6.2.
 * `winzip-zstd.zipx` was made by WinZip 27 with Zstandard. It is one entry, a source
@@ -26,6 +34,7 @@ The following come from the tests of other projects under the MIT licence:
 
 > MIT License
 >
+> Copyright (c) 2026 unpackio contributors\
 > Copyright (c) 2026 Karpelès Lab Inc. (fstool)\
 > Copyright (c) 2014 Adam Hathcock (SharpCompress)
 >

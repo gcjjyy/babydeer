@@ -10,7 +10,7 @@ use babydeer_codecs::{
     winzip_aes::KeySize,
     zstd,
 };
-use babydeer_core::{Error, ErrorCode, Limits, Result};
+use babydeer_core::{Ctx, Error, ErrorCode, Result};
 use bzip2::bufread::MultiBzDecoder;
 use deflate64::Deflate64Decoder;
 use flate2::bufread::DeflateDecoder;
@@ -136,13 +136,8 @@ pub(crate) enum Decoder<'a, R: Read> {
 impl<'a, R: Read + 'a> Decoder<'a, R> {
     /// A decoder for `input`, which must end with the packed data. `size` is needed
     /// by methods that do not mark the end of the data.
-    pub fn new(
-        id: u16,
-        flags: u16,
-        mut input: R,
-        size: Option<u64>,
-        limits: &Limits,
-    ) -> Result<Self> {
+    pub fn new(id: u16, flags: u16, mut input: R, size: Option<u64>, ctx: &Ctx) -> Result<Self> {
+        let limits = ctx.limits();
         const BUFFER: usize = 32 << 10;
         let size = || {
             size.ok_or_else(|| {
@@ -165,6 +160,14 @@ impl<'a, R: Read + 'a> Decoder<'a, R> {
                 return Ok(Decoder::Deflate(DeflateDecoder::new(buffered(input))));
             }
             _ if !FULL => return Err(unsupported()),
+            #[cfg(feature = "full")]
+            method::MP3 => Box::new(crate::mp3::open(input, size()?, ctx)?),
+            #[cfg(feature = "full")]
+            method::JPEG => Box::new(crate::jpeg::open(input, size()?, ctx)?),
+            #[cfg(feature = "full")]
+            method::WAVPACK => {
+                Box::new(crate::wavpack::Decoder::new(buffered(input), size()?, ctx)?)
+            }
             method::DEFLATE64 => {
                 let decoder = Deflate64Decoder::with_buffer(buffered(input));
                 Box::new(decoder)
@@ -246,6 +249,62 @@ impl<'a, R: Read + 'a> Decoder<'a, R> {
     }
 }
 
+/// Recompression methods revisit the input and rebuild a file in memory.
+/// Charge both to the decoder before allowing any extra working storage.
+/// Only grow the input buffer after receiving data, never to a declared size.
+#[cfg(feature = "full")]
+pub(crate) fn media_input(
+    mut input: impl Read,
+    size: u64,
+    ctx: &Ctx,
+) -> Result<(Vec<u8>, babydeer_core::Limits)> {
+    let mut limits = *ctx.limits();
+    let mut packed = Vec::new();
+    let mut scratch = [0; 32 << 10];
+    limits.check_decoder_memory(size)?;
+    loop {
+        ctx.check_cancelled()?;
+        let n = input.read(&mut scratch)?;
+        if n == 0 {
+            break;
+        }
+        let needed = size
+            .saturating_add(packed.len() as u64)
+            .saturating_add(n as u64);
+        limits.check_decoder_memory(needed)?;
+        let end = packed
+            .len()
+            .checked_add(n)
+            .ok_or_else(|| Error::limit("compressed media is too large"))?;
+        if end > packed.capacity() {
+            let bound = limits
+                .max_decoder_memory
+                .and_then(|m| usize::try_from(m - size).ok())
+                .unwrap_or(usize::MAX);
+            let capacity = packed.capacity().saturating_mul(2).max(end).min(bound);
+            packed
+                .try_reserve_exact(capacity - packed.len())
+                .map_err(|_| Error::limit("not enough memory for compressed media"))?;
+        }
+        let bytes = scratch
+            .get(..n)
+            .ok_or_else(|| Error::corrupt("invalid media read length"))?;
+        packed.extend_from_slice(bytes);
+    }
+    // The ZIP directory announces the output size. Use the same policy as
+    // the engine's OutputMeter, including the opt-in ratio check.
+    let mut announced = limits;
+    if !announced.ratio_of_announced {
+        announced.max_ratio = None;
+    }
+    announced.check_output(size, packed.len() as u64)?;
+    packed.shrink_to_fit();
+    let used = size.saturating_add(packed.capacity() as u64);
+    limits.check_decoder_memory(used)?;
+    limits.max_decoder_memory = limits.max_decoder_memory.map(|n| n - used);
+    Ok((packed, limits))
+}
+
 impl<R: Read> Read for Decoder<'_, R> {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         let result = match self {
@@ -279,5 +338,98 @@ fn damaged(error: io::Error) -> Error {
             Error::truncated("the packed data ends too early").with_source(error)
         }
         _ => error,
+    }
+}
+
+#[cfg(all(test, feature = "full"))]
+mod media_tests {
+    use super::*;
+    use babydeer_core::{CancelToken, Limits};
+
+    // Both WinZip fixtures have a 29-byte filename and no local extras.
+    fn cases() -> [(u16, &'static [u8], u64); 2] {
+        let mp3 = include_bytes!("../tests/fixtures/winzip21-94.zipx");
+        let jpeg = include_bytes!("../tests/fixtures/winzip21-96.zipx");
+        [
+            (method::MP3, &mp3[59..59 + 216], 55587),
+            (method::JPEG, &jpeg[59..59 + 3155], 7823),
+        ]
+    }
+
+    fn decode(id: u16, bytes: &[u8], size: u64, ctx: &Ctx) -> Result<()> {
+        let mut data = Decoder::new(id, 0, bytes, Some(size), ctx)?;
+        let n = io::copy(&mut data, &mut io::sink())?;
+        assert_eq!(n, size);
+        Ok(())
+    }
+
+    #[test]
+    fn media_lengths_and_headers_are_checked() {
+        let ctx = Ctx::default();
+        for (id, bytes, size) in cases() {
+            for boundary in [0, 2, 8, 11, bytes.len() / 2, bytes.len() - 5] {
+                assert!(
+                    decode(id, &bytes[..boundary], size, &ctx).is_err(),
+                    "{id}, {boundary}"
+                );
+            }
+            for wrong in [0, size - 1, size + 1] {
+                assert!(decode(id, bytes, wrong, &ctx).is_err());
+            }
+            let mut bad = bytes.to_vec();
+            bad.extend_from_slice(&[1; 8]);
+            assert!(decode(id, &bad, size, &ctx).is_err());
+            let mut bad = bytes.to_vec();
+            bad[0] = 0;
+            assert_eq!(
+                decode(id, &bad, size, &ctx).unwrap_err().code(),
+                ErrorCode::Corrupt
+            );
+            let mut bad = bytes.to_vec();
+            let offset = if id == method::MP3 { 7 } else { 4 };
+            bad[offset..offset + 4].fill(255);
+            assert!(decode(id, &bad, size, &ctx).is_err());
+        }
+    }
+
+    #[test]
+    fn media_respects_limits_and_cancellation() {
+        let token = CancelToken::new();
+        let stopped = Ctx::builder().cancel(token.clone()).build();
+        token.cancel();
+        for (id, bytes, size) in cases() {
+            assert_eq!(
+                decode(id, bytes, size, &stopped).unwrap_err().code(),
+                ErrorCode::Cancelled
+            );
+            for limit in [
+                size - 1,
+                size + bytes.len() as u64 - 1,
+                size + bytes.len() as u64 + 64,
+            ] {
+                let restricted = Ctx::builder()
+                    .limits(Limits {
+                        max_decoder_memory: Some(limit),
+                        ..Limits::default()
+                    })
+                    .build();
+                assert_eq!(
+                    decode(id, bytes, size, &restricted).unwrap_err().code(),
+                    ErrorCode::LimitExceeded
+                );
+            }
+            let mut limits = Limits {
+                max_ratio: Some(1),
+                ratio_floor_bytes: 0,
+                ..Limits::default()
+            };
+            decode(id, bytes, size, &Ctx::builder().limits(limits).build()).unwrap();
+            limits.ratio_of_announced = true;
+            let strict = Ctx::builder().limits(limits).build();
+            assert_eq!(
+                decode(id, bytes, size, &strict).unwrap_err().code(),
+                ErrorCode::LimitExceeded
+            );
+        }
     }
 }

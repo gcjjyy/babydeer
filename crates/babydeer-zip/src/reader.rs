@@ -412,7 +412,7 @@ impl Zip {
             header.flags,
             input.clone(),
             size.filter(|_| !record.truncated_sizes),
-            ctx.limits(),
+            ctx,
         )?;
         Ok(EntryReader {
             decoder,

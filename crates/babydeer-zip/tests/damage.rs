@@ -316,14 +316,21 @@ fn one_bad_byte_of_a_local_signature_can_be_recovered() {
 
 /// Other files stay readable, and the user learns what is missing.
 #[test]
-fn unsupported_methods_are_named() {
+fn wrong_and_unsupported_methods_are_named() {
     let encrypted = 1 | 1 << 6;
-    for (method, flags, name) in [
-        (94, 0, "MP3 (packMP3)"),
-        (96, 0, "JPEG (WinZip)"),
-        (97, 0, "WavPack"),
-        (200, 0, "method 200"),
-        (8, encrypted, "PKWARE encryption Deflate"),
+    // The actual contents are plain text, too short even for a WavPack block.
+    for (method, flags, name, code) in [
+        (94, 0, "MP3 (packMP3)", ErrorCode::Corrupt),
+        (96, 0, "JPEG (WinZip)", ErrorCode::Corrupt),
+        (97, 0, "WavPack", ErrorCode::Truncated),
+        (10, 0, "PKWARE Implode", ErrorCode::UnsupportedMethod),
+        (200, 0, "method 200", ErrorCode::UnsupportedMethod),
+        (
+            8,
+            encrypted,
+            "PKWARE encryption Deflate",
+            ErrorCode::UnsupportedMethod,
+        ),
     ] {
         let mut data = archive(FILES);
         let list = position(&data, b"PK\x01\x02");
@@ -334,7 +341,7 @@ fn unsupported_methods_are_named() {
         let mut archive = open_with(data, false, &ctx).unwrap();
         assert_eq!(archive.entries()[0].method.as_deref(), Some(name));
         let mut files = all_good();
-        files[0] = bad("a.txt", ErrorCode::UnsupportedMethod);
+        files[0] = bad("a.txt", code);
         assert_eq!(read(&mut archive, &ctx), (files, vec![]), "{name}");
     }
 }
@@ -657,11 +664,19 @@ fn limits_are_kept() {
 #[test]
 fn damaged_samples() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
-    for file in std::fs::read_dir(dir).unwrap() {
+    for file in std::fs::read_dir(&dir).unwrap() {
         let path = file.unwrap().path();
         if path.extension().is_some_and(|ext| ext == "zip") {
             let data = std::fs::read(&path).unwrap();
             mutate(&engine(), &data, "x.zip", 250);
         }
+    }
+    for name in [
+        "packmp3-mono_44100_032.zipx",
+        "winzip21-96.zipx",
+        "wavpack/waves.zipx",
+    ] {
+        let data = std::fs::read(dir.join(name)).unwrap();
+        mutate(&engine(), &data, "x.zipx", 64);
     }
 }

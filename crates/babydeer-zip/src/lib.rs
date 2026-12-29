@@ -29,12 +29,18 @@ use babydeer_core::{
 mod directory;
 mod entries;
 mod formats;
+#[cfg(feature = "full")]
+mod jpeg;
 mod methods;
+#[cfg(feature = "full")]
+mod mp3;
 mod pack;
 mod reader;
 mod records;
 mod salvage;
 mod volumes;
+#[cfg(feature = "full")]
+mod wavpack;
 mod writer;
 
 /// Whether this crate can do more than read what Baby Deer writes, see `Cargo.toml`. It is a

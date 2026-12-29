@@ -13,7 +13,7 @@ publish.workspace = true
 default = ["full"]
 # Without `full` the crate only reads what Baby Deer itself writes into ZIP archives. That is
 # enough for the program in self-extracting ones, which has to be small.
-full = ["babydeer-core/full"]
+full = ["babydeer-core/full", "dep:md-5"]
 
 [dependencies]
 babydeer-codecs.workspace = true
@@ -23,6 +23,7 @@ crc32fast.workspace = true
 deflate64.workspace = true
 flate2.workspace = true
 lzma-rust2.workspace = true
+md-5 = { workspace = true, optional = true }
 ppmd-rust.workspace = true
 zeroize.workspace = true
 zopfli.workspace = true

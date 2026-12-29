@@ -237,3 +237,21 @@ fn names_of_old_windows_programs() {
         Ok(&b"soft"[..])
     );
 }
+
+#[cfg(feature = "full")]
+#[test]
+fn winzip_media() {
+    for (name, length, crc) in [
+        ("winzip21-96.zipx", 7823, 0x7422_fe59),
+        ("winzip21-94.zipx", 55587, 0xe6cd_b0ac),
+        ("packmp3-mono_44100_032.zipx", 4180, 0x8939_084d),
+        ("packmp3-mono_44100_040.zipx", 5224, 0xb184_f6fe),
+        ("packmp3-stereo_intensity.zipx", 2085, 0x180b_0e34),
+    ] {
+        let files = read(&mut open(name, None));
+        assert_eq!(files.len(), 1);
+        let (_, result) = files.values().next().unwrap();
+        let bytes = result.as_ref().unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert_eq!((bytes.len(), crc32fast::hash(bytes)), (length, crc));
+    }
+}
