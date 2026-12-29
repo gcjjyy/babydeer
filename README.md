@@ -97,16 +97,22 @@ Use `brew upgrade --cask gcjjyy/tap/babydeer` to update a Homebrew installation.
 
 | | Create, change and open | Open |
 |---|---|---|
-| Everyday | **ZIP**, ZIPX, **7z**, **EGG**, **ALZ** | **RAR** (versions 1.5 to 7) |
+| Everyday | **ZIP**, ZIPX, **7z**, **EGG**, **ALZ** | **RAR** (versions 1.3 to 7) |
 | Linux and macOS | **TAR**, alone or with GZ, XZ, ZST, BZ2, LZ4, LZ, LZMA, BR or Z, and all of these for single files | CPIO, AR |
 | Packages and documents | JAR, CBZ; APK, DOCX, EPUB and other files that are ZIP archives inside can be changed | DEB, RPM, PKG, XIP, XAR, ASAR, installers made with NSIS |
 | Windows | CAB (create and open) | MSI, WIM, SWM, ESD, CHM, old Office files |
-| Disc images | **ISO** (create and open) | UDF, fixed and dynamic VHD, single-track LCD, BIN with CUE, CCD or MDS, NRG, ISZ, DAA; **DMG**; images with FAT, exFAT, HFS+ or APFS; SquashFS, AppImage, snap |
-| Older and rare ones | LZH, ZPAQ | ARJ, ACE, ARC, PAK, ZOO, BH, PEA, HA |
+| Disc images | **ISO** (create and open) | UDF, [split ISO and UDF (I00)](docs/CLI.md#extract), [uncompressed CDSpace LCD](docs/formats/lcd.md), BIN/CUE, IMG/CCD, MDF/MDS, standalone BIN and MDF data images, NRG, ISZ, DAA, fixed and dynamic VHD, **DMG**, images with FAT, exFAT, HFS+ or APFS, SquashFS, AppImage, snap |
+| Older and rare ones | LZH (LHA), ZPAQ | ARJ, PMA, ACE, ARC, PAK, ZOO, BH, PEA, HA |
 | Single files | | UUE (including UUencoded `.enc` attachments), XXE, Base64, attachments of MIME mails, yEnc, BinHex; files encrypted by AES Crypt |
 
-Passwords (AES, LEA and the old ZipCrypto), split archives and programs that extract
-themselves work with every format that has them. A ZIP, 7z, EGG or ALZ archive can also become a
+Support for passwords (AES, LEA and the old ZipCrypto), split archives and
+self-extracting archives varies by format. Baby Deer can open password-protected
+RAR 1.x and 2.x archives with the original password. [Repair](docs/CLI.md#repair)
+can use recovery records in RAR 2–4 and certain small RAR 5 archives.
+Baby Deer also extracts ZIPX entries
+compressed with packMP3 (MPEG-1 Layer III), WinZip JPEG (sequential scans)
+and lossless WavPack (RIFF/WAVE). See the [compatibility checks](docs/INTEROP.md#zip-and-zipx).
+A ZIP, 7z, EGG or ALZ archive can also become a
 [Windows program that extracts itself](docs/SFX.md).
 
 `babydeer formats` prints the complete list with methods, ciphers and options.
@@ -190,5 +196,5 @@ and how to report a weakness: [SECURITY.md](SECURITY.md).
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The licences of all libraries come with
 every download.
 
-The feature set of Bandizip and ALZip was the yardstick. Neither of them was decompiled or
-copied, and Baby Deer is not connected with their makers.
+Baby Deer is an independent project with no affiliation with the makers of Bandizip
+or ALZip. It includes no code from either program. See the [interoperability checks](docs/INTEROP.md).

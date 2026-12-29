@@ -96,16 +96,20 @@ Homebrew로 설치했다면 `brew upgrade --cask gcjjyy/tap/babydeer`로 업데�
 
 | | 만들기, 고치기, 풀기 | 풀기 |
 |---|---|---|
-| 많이 쓰는 형식 | **ZIP**, ZIPX, **7z**, **EGG**, **ALZ** | **RAR** (1.5부터 7까지) |
+| 많이 쓰는 형식 | **ZIP**, ZIPX, **7z**, **EGG**, **ALZ** | **RAR** (1.3부터 7까지) |
 | 리눅스와 맥 | **TAR**, 그리고 GZ, XZ, ZST, BZ2, LZ4, LZ, LZMA, BR, Z로 압축한 TAR와 낱개 파일 | CPIO, AR |
 | 패키지와 문서 | JAR, CBZ. APK, DOCX, EPUB처럼 속이 ZIP인 파일은 고칠 수도 있어요 | DEB, RPM, PKG, XIP, XAR, ASAR, NSIS로 만든 설치 파일 |
 | 윈도우 | CAB(만들기와 열기) | MSI, WIM, SWM, ESD, CHM, 옛 오피스 파일 |
-| 디스크 이미지 | **ISO**(만들기와 열기) | UDF, 고정·동적 VHD, 단일 트랙 LCD, CUE·CCD·MDS가 딸린 BIN, NRG, ISZ, DAA, **DMG**, FAT·exFAT·HFS+·APFS 이미지, SquashFS, AppImage, snap |
-| 오래됐거나 드문 형식 | LZH, ZPAQ | ARJ, ACE, ARC, PAK, ZOO, BH, PEA, HA |
+| 디스크 이미지 | **ISO**(만들기와 열기) | UDF, [분할 ISO·UDF(I00)](docs/CLI.md#extract), [비압축 CDSpace LCD](docs/formats/lcd.md), BIN/CUE, IMG/CCD, MDF/MDS, 단독 BIN·MDF 데이터 이미지, NRG, ISZ, DAA, 고정·동적 VHD, **DMG**, FAT·exFAT·HFS+·APFS 이미지, SquashFS, AppImage, snap |
+| 오래됐거나 드문 형식 | LZH(LHA), ZPAQ | ARJ, PMA, ACE, ARC, PAK, ZOO, BH, PEA, HA |
 | 낱개 파일 | | UUE(UU 인코딩한 `.enc` 첨부 파일 포함), XXE, Base64, MIME 메일의 첨부 파일, yEnc, BinHex, AES Crypt로 암호화한 파일 |
 
-암호(AES, LEA, 옛 방식인 ZipCrypto), 나눠 압축한 파일, 스스로 풀리는 실행 파일도 그 기능이 있는
-형식이라면 모두 열 수 있어요. ZIP, 7z, EGG, ALZ는 압축 프로그램 없이도 풀리는
+암호(AES, LEA, 옛 방식인 ZipCrypto), 분할 압축, 자동 풀림 파일은 형식마다 지원 범위가 달라요.
+RAR 1.x와 2.x도 원래 암호를 입력하면 풀 수 있어요. RAR 2~4와 일부 작은 RAR 5 파일은
+[복구](docs/CLI.md#repair)할 때 보관 파일에 들어 있는 복구 레코드를 사용할 수 있어요.
+ZIPX 안에서 packMP3(MPEG-1 Layer III), WinZip JPEG(순차 방식), 무손실 WavPack(RIFF/WAVE)으로
+압축한 파일도 풀 수 있어요. [호환성 검사 결과](docs/INTEROP.md#zip-and-zipx)에서 지원 범위를 확인할 수 있어요.
+ZIP, 7z, EGG, ALZ는 압축 프로그램 없이도 풀리는
 [윈도우 실행 파일](docs/SFX.md)로 만들 수도 있어요.
 
 `babydeer formats`를 실행하면 압축 방식, 암호 방식, 옵션까지 모두 볼 수 있어요.
@@ -189,5 +193,5 @@ Rust로 만들었고, 이 부분은 디스크에 직접 손댈 수 없어요. �
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)에 밝혔어요. 함께 쓰는 모든 라이브러리의
 라이선스는 내려받는 파일에 들어 있어요.
 
-기능의 기준은 반디집과 알집이었어요. 두 프로그램을 역컴파일하거나 베끼지 않았고, 아기사슴은 두 회사와
-관계가 없어요.
+아기사슴은 반디집이나 알집을 만든 회사와 관계없는 독립 프로젝트예요. 두 프로그램의 코드는
+들어 있지 않아요. [호환성 검사 결과](docs/INTEROP.md)도 볼 수 있어요.

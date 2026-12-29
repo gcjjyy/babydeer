@@ -142,6 +142,16 @@ babydeer extract photos.zip 2024/ '*.jpg' -o out
 babydeer extract --each *.alz *.egg -o out --on-conflict skip
 ```
 
+For a split archive or disc image, keep the parts in one folder and pass
+just the first file, such as `backup.7z.001` or `disc.i00`. Split ISO and UDF
+images use consecutive pieces named `.i00` through `.i99`. All but the last
+piece must be the same size. The reader expects 2,048-byte sectors and checks
+the disc length against the ISO descriptor, MDS or UDF end records.
+
+To include audio tracks on a mixed CD, keep its CUE, CCD or MDS beside the
+data and open the description file. Standalone BIN and MDF data images can
+also be opened directly.
+
 ### list
 
 ```
@@ -288,9 +298,18 @@ repacked as 7z or with `--to`.
 babydeer repair <ARCHIVE> [-o <OUTPUT>]
 ```
 
-Reads the archive entry by entry, ignoring a damaged directory, and writes every
-file that is still intact to `<name>.repair.<ext>`. If something is lost, the exit code is 1:
-`outputs` names the new archive, `failures` what is missing in it.
+Reads the archive entry by entry and, when necessary, scans past a damaged
+directory. It saves the files it can verify to `<name>.repair.<ext>` and leaves
+the input untouched. If something is lost, the exit code is 1. The `outputs`
+field names the new archive and `failures` lists what is missing.
+
+For RAR the destination is `<name>.repair.zip`. On the salvage pass, a valid
+inline RAR 2–4 recovery record can restore one damaged 512-byte sector in
+each parity group. For RAR 5 the reader can use a single-sector backup of
+a complete, unencrypted stored member. The recovery record must fit in
+128 KiB and the copy must match the original CRC-32 or BLAKE2sp checksum.
+Encrypted recovery headers, separate `.rev` files and multi-sector RAR 5
+records are unsupported. Ordinary `test` and `extract` still report the damage.
 
 ### hash
 

@@ -23,7 +23,8 @@ telemetry and advertising. Checking for updates is optional.
 
 This is an independent implementation. It is based on public specifications,
 published format documentation and permissively licensed open-source software.
-No proprietary archiver was decompiled or disassembled. When code is ported from
+No code from proprietary archivers is incorporated. [Interoperability tests](INTEROP.md)
+compare the files produced by different readers. When code is ported from
 a permissively licensed project, the source file names the project and its
 licence, and `THIRD-PARTY-NOTICES.md` contains the full text. Copyleft sources
 may be read to learn facts about a format, but no code is taken from them.
