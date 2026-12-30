@@ -58,6 +58,11 @@ pub fn run() {
     check_command(&programs);
     if !is_wine {
         check_menu(&programs, &folder, false);
+        // COM can cache the local server's path. Test the upgrade in place
+        // before moving either executable.
+        if let Some(dll) = env::var_os("BABYDEER_EXPLORER_DLL") {
+            check_dll(&programs, &folder, Path::new(&dll));
+        }
     }
     apply(&programs, &TYPES);
     assert_same(&registry(), &once);
@@ -86,9 +91,6 @@ pub fn run() {
         assert_eq!(ours(&repaired), ["egg"]);
     }
 
-    if !is_wine && let Some(dll) = env::var_os("BABYDEER_EXPLORER_DLL") {
-        check_dll(&moved, &folder, Path::new(&dll));
-    }
     undo(&moved).unwrap();
     assert_same(&registry(), &before);
     println!("windows is right");
@@ -103,6 +105,11 @@ fn settings_of_the_user() {
             .set_string(name, text)
             .unwrap();
     };
+    set(
+        r"Software\RegisteredApplications",
+        "Other",
+        r"Software\Other\Capabilities",
+    );
     set(r"Software\Classes\.egg", "", "Other.egg");
     set(
         r"Software\Classes\.egg",
@@ -250,7 +257,7 @@ fn check_dll(programs: &Programs, folder: &Path, source: &Path) {
     key.set_string("", dll.to_str().unwrap()).unwrap();
     key.set_string("ThreadingModel", "Apartment").unwrap();
     drop(key);
-    apply(programs, &["egg"]);
+    apply(programs, &TYPES);
     check_menu(programs, folder, true);
     CURRENT_USER.remove_tree(class).unwrap();
 }
